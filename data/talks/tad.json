@@ -1,0 +1,40 @@
+{
+  "id": "tad",
+  "start": "hello",
+  "starts": [ { "if": { "flag": "tad_met" }, "node": "again" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Ah. The youth. Are you with the parade, or merely in front of it?",
+      "reads": { "remy": { "text": "There is a boat shoe with a hole in it under all that cologne." } },
+      "onEnter": [ { "op": "clue", "clue": "tad_stick", "to": "here" }, { "op": "flag", "flag": "tad_met" } ],
+      "choices": [
+        { "label": "Where were you on Sunday night?", "next": "sunday" },
+        { "label": "Nice stick.", "next": "stick", "once": true }
+      ]
+    },
+    "stick": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Grandfather's. It has struck a duke. It was an accident, and he was only visiting.",
+      "choices": [ { "label": "Where were you on Sunday night?", "next": "sunday" } ]
+    },
+    "sunday": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Losing at cards, if you must know, aboard a vessel. Then losing at supper. Gumbo below decks, with a headache, and that infernal tapping overhead the entire time.",
+      "reads": {
+        "trey": { "text": "Cards on the Delta Lady. That's a crime, and he just told four of us. He really does have a headache." },
+        "maisie": { "text": "He said \"tapping overhead\" and rubbed his own temple. He isn't performing for once." }
+      },
+      "choices": [ { "label": "We never heard it from you.", "next": null } ]
+    },
+    "again": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Do stand to one side. You are in the General's light.",
+      "choices": [ { "label": "Our mistake.", "next": null } ]
+    }
+  }
+}

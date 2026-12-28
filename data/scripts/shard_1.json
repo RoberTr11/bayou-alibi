@@ -1,0 +1,17 @@
+{
+  "id": "shard_1",
+  "audience": "townie:delphine",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "pier_night", "ms": 1200 },
+        { "op": "caption", "text": "He is remembering. You can hear it with him. The others can't.", "ms": 3000 },
+        { "op": "card", "art": "pier_runner", "ms": 500 },
+        { "op": "taps", "pattern": "pier" },
+        { "op": "wait", "ms": 800 },
+        { "op": "caption", "text": "It limped. Then he ran, and it stopped limping.", "ms": 3400 }
+      ],
+      "onComplete": [ { "op": "clue", "clue": "cane_on_pier", "to": "delphine" }, { "op": "flag", "flag": "shard_1" } ]
+    }
+  ]
+}

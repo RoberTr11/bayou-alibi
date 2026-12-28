@@ -1,0 +1,46 @@
+{
+  "id": "sarge",
+  "start": "hello",
+  "starts": [ { "if": { "flag": "sarge_met" }, "node": "again" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Four of you, walking like one of you is scared of the dark. Sit down or keep going. Don't hover.",
+      "reads": { "delphine": { "text": "He put his back to the wall before he spoke to us. He always does." } },
+      "onEnter": [ { "op": "clue", "clue": "sarge_cane", "to": "here" }, { "op": "flag", "flag": "sarge_met" } ],
+      "choices": [ { "label": "Sit down.", "next": "sit" }, { "label": "Did you hear anything on Sunday?", "next": "sunday" } ]
+    },
+    "sit": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Huh. Most people pick \"keep going.\"",
+      "reads": { "trey": { "text": "He moved the thermos over. That is as good as a hug." } },
+      "choices": [ { "label": "Did you hear anything on Sunday?", "next": "sunday" } ]
+    },
+    "sunday": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "I was drunk Sunday. I heard a cane out on the boards and I thought, well, that's me, then. And I went back to sleep.",
+      "reads": {
+        "remy": { "text": "His cane has a rubber foot. It didn't make a sound when he set it down." },
+        "maisie": { "text": "He's ashamed of the sleeping, not the drinking." }
+      },
+      "choices": [ { "label": "And on Monday?", "next": "monday" } ]
+    },
+    "monday": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Monday I was sober, which is worse. Before light there was a big fella on his knees at the General's statue with a hammer and chisel. I told Deputy Hebert. Hebert wrote it down and then lost the pencil.",
+      "onEnter": [ { "op": "clue", "clue": "chisel_man", "to": "here" } ],
+      "reads": { "trey": { "text": "Clay Hebert has never lost a pencil in his life. He was hall monitor." } },
+      "choices": [ { "label": "Thank you, Sarge.", "next": null } ]
+    },
+    "again": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Still here. So is the river.",
+      "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    }
+  }
+}

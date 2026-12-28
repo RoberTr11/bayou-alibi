@@ -1,0 +1,61 @@
+{
+  "title": "Bayou Alibi",
+  "startLocation": "dixie_drive_in",
+  "boardLocation": "dixie_drive_in",
+  "startEffects": [ { "op": "startScript", "script": "cold_open" } ],
+  "acts": {
+    "1": { "label": "The Free Show", "date": "1991-07-16" },
+    "2": { "label": "Everybody Lies", "date": "1991-07-17" },
+    "3": { "label": "The Bend Keeps Secrets", "date": "1991-07-19" }
+  },
+  "taps": {
+    "limp": [ 0, 720, 960, 1900, 2620, 2860, 3800, 4520, 4760 ],
+    "pier": [ 0, 720, 960, 1900, 2620, 2860, 3700, 3960, 4220, 4480, 4740, 5000, 5260, 5520, 5780 ]
+  },
+  "defaults": {
+    "look": {
+      "default": "Nothing worth writing home about.",
+      "maisie": "Not a story. Not even a caption.",
+      "trey": "I have seen that before and I will see it again.",
+      "delphine": "Quiet. Just a thing being a thing."
+    },
+    "use": { "default": "That does not want to be used.", "remy": "It's not broken, so I'm not needed." },
+    "talk": { "default": "It has nothing to say.", "delphine": "It has nothing to say. And I would know." },
+    "take": { "default": "It stays here.", "trey": "I am not getting charged with that." },
+    "item": { "default": "Those two have no future together.", "remy": "I could make it fit. I shouldn't." },
+    "wrong": [
+      "\"And what am I supposed to do with that?\"",
+      "\"That's real nice. Put it away.\"",
+      "\"You brought me that? On purpose?\""
+    ],
+    "string": [
+      "It looked better in your head.",
+      "The corkboard is embarrassed for everyone.",
+      "Those are two true things that have never met.",
+      "Bold. Wrong, but bold."
+    ]
+  },
+  "sprites": {
+    "zelda": { "hair": "#5a1f1f", "skin": "#e0b97e", "top": "#8f2f27", "legs": "#1d2a4a", "hat": "scarf", "skirt": true },
+    "sheriff_mouton": { "hair": "#a39f96", "skin": "#e0b97e", "top": "#96693e", "legs": "#4a3020", "hat": "sheriff", "wide": true },
+    "gideon": { "hair": "#2a1c14", "skin": "#e0b97e", "top": "#5a7fae", "legs": "#3b3b3f", "giant": true },
+    "tolliver": {
+      "hair": "#d8d2c4",
+      "skin": "#e8b088",
+      "top": "#fff4d6",
+      "legs": "#f2dfaa",
+      "hat": "planter",
+      "cane": "#c9a24b",
+      "wide": true
+    },
+    "doc_boudreaux": { "hair": "#d8d2c4", "skin": "#e0b97e", "top": "#6b6a68", "legs": "#3b3b3f", "bag": true },
+    "pruitt": { "hair": "#2a1c14", "skin": "#c28a68", "top": "#3b3b3f", "legs": "#14232a", "hat": "cap" },
+    "tad": { "hair": "#c08e56", "skin": "#fff4d6", "top": "#93b5d1", "legs": "#d8d2c4", "cravat": true },
+    "sarge": { "hair": "#6b6a68", "skin": "#5c3a2c", "top": "#3f6b4f", "legs": "#2b4a45", "cane": "#96693e" },
+    "green_ghost": { "hair": "#8fb27a", "skin": "#c3d19a", "top": "#5f8f5e", "legs": "#3f6b4f", "ghost": true, "glasses": true }
+  },
+  "ending": {
+    "title": "End of Episode 1",
+    "text": "Four envelopes. One cane in two places. And a supper table full of people who would all swear to the same thing. Tomorrow is Wednesday, July 17. In this town that date already means something to somebody."
+  }
+}

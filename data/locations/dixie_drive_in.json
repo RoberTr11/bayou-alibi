@@ -1,0 +1,130 @@
+{
+  "id": "dixie_drive_in",
+  "name": "Dixie Drive-In",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/dixie_drive_in",
+  "mood": "dusk",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 936, 272 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 45, 150 ],
+  "spawns": { "default": [ 180, 310 ], "from_town_square": [ 900, 316 ] },
+  "exits": [
+    {
+      "id": "to_town_square",
+      "label": "Town Square",
+      "rect": [ 924, 270, 36, 82 ],
+      "to": "town_square",
+      "spawn": "from_dixie_drive_in"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "corkboard",
+      "name": "Corkboard",
+      "rect": [ 92, 176, 84, 58 ],
+      "approach": [ 134, 284 ],
+      "fresh": { "not": { "flag": "board_seen" } },
+      "look": [
+        {
+          "say": {
+            "default": "A corkboard, a coffee can of pushpins and a ball of red string. We have wanted a use for this since we were nine.",
+            "maisie": "Finally. An editorial department."
+          }
+        }
+      ],
+      "use": [ { "effects": [ { "op": "flag", "flag": "board_seen" }, { "op": "cue", "key": "board" } ] } ]
+    },
+    {
+      "id": "cb_radio",
+      "name": "CB radio",
+      "rect": [ 196, 200, 40, 34 ],
+      "approach": [ 214, 284 ],
+      "look": [
+        {
+          "say": {
+            "default": "Channel 19. The knob broke off in 1987, so it is always channel 19.",
+            "trey": "Handle: Bait Boy. And everybody listens to nineteen. Everybody. Remember that."
+          }
+        }
+      ],
+      "use": [
+        {
+          "say": {
+            "default": "Static, a trucker selling a boat, and somebody humming.",
+            "trey": "Breaker one-nine. Nothing but gossip and weather. Same thing, some days."
+          }
+        }
+      ]
+    },
+    {
+      "id": "busted_screen",
+      "name": "Busted movie screen",
+      "rect": [ 330, 56, 250, 150 ],
+      "approach": [ 455, 286 ],
+      "look": [
+        {
+          "say": {
+            "default": "There is a hole in it shaped like a pickup truck. The last film shown here was a rumor.",
+            "remy": "I put that hole there. Allegedly.",
+            "maisie": "'Hole in Screen Predates Local Man.'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speaker_pole",
+      "name": "Old speaker pole",
+      "rect": [ 612, 196, 26, 80 ],
+      "approach": [ 624, 292 ],
+      "look": [
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "not": { "clue": "josie_echo" } } ] },
+          "say": "There is somebody here. Not dead. Just gone.",
+          "effects": [ { "op": "clue", "clue": "josie_echo" } ]
+        },
+        {
+          "say": {
+            "default": "Row nine. The speaker still hums if you lean on it.",
+            "delphine": "She is still there on the hood of that car, counting.",
+            "trey": "Mama says every girl in the class of seventy-nine sat on row nine and swore she was leaving. Most of them work at the Plant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "toolbox",
+      "name": "Remy's toolbox",
+      "rect": [ 262, 232, 46, 26 ],
+      "approach": [ 284, 288 ],
+      "look": [ { "say": { "default": "Red metal, held shut with a bungee cord.", "remy": "Everything I own that works." } } ],
+      "take": [
+        {
+          "if": { "not": { "flag": "oil_taken" } },
+          "say": { "default": "One can of penetrating oil. He will not mind. He might mind.", "remy": "Oil. You never regret oil." },
+          "effects": [ { "op": "giveItem", "item": "penetrating_oil" }, { "op": "flag", "flag": "oil_taken" } ]
+        },
+        { "say": "The rest of it is load-bearing." }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "zelda",
+      "name": "Madame Zelda",
+      "sprite": "zelda",
+      "pos": [ 776, 292 ],
+      "approach": [ 738, 304 ],
+      "facing": "left",
+      "fresh": { "not": { "flag": "hired" } },
+      "look": [
+        {
+          "say": {
+            "default": "Head scarf, eleven rings, and shoes for somebody who loads her own trucks.",
+            "delphine": "She is not psychic. She is just paying attention. It is almost the same thing."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "zelda" } ] } ]
+    }
+  ]
+}

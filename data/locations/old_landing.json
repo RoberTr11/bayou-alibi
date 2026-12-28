@@ -1,0 +1,108 @@
+{
+  "id": "old_landing",
+  "name": "The Old Landing",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/old_landing",
+  "mood": "dusk",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 280 ], [ 936, 280 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 280, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 200, 226 ],
+  "spawns": { "default": [ 70, 314 ] },
+  "exits": [
+    {
+      "id": "to_town_square",
+      "label": "Town Square",
+      "rect": [ 0, 274, 36, 78 ],
+      "to": "town_square",
+      "spawn": "from_old_landing"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "pier_boards",
+      "name": "Pier planks",
+      "rect": [ 430, 264, 190, 30 ],
+      "approach": [ 520, 306 ],
+      "look": [
+        {
+          "if": { "all": [ { "townie": "remy" }, { "not": { "clue": "planks" } } ] },
+          "say": "Hold on. Look at these dents. That is not a boot, and it is not hail.",
+          "effects": [ { "op": "clue", "clue": "planks" } ]
+        },
+        {
+          "say": {
+            "default": "Scuffed. Something small and round hit these boards, a lot. Remy reads wood better than I do.",
+            "remy": "Short, short, long, short, short, long. Then straight as a rail to the edge."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pier_edge",
+      "name": "End of the pier",
+      "rect": [ 800, 250, 120, 40 ],
+      "approach": [ 850, 308 ],
+      "look": [
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "not": { "clue": "pier_echo" } } ] },
+          "say": "Rain. It is not raining. He is right here.",
+          "effects": [ { "op": "clue", "clue": "pier_echo" } ]
+        },
+        {
+          "say": {
+            "default": "Black water, moving faster than it looks. This is where he went in.",
+            "delphine": "1841. 1867. 1841. 1867. He never got to finish."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mooring_post",
+      "name": "Mooring post",
+      "rect": [ 704, 226, 24, 48 ],
+      "approach": [ 716, 300 ],
+      "look": [
+        {
+          "say": {
+            "default": "A post for a boat that is not here.",
+            "remy": "Fresh rope wear on the river side. Somebody tied up here lately, and not for long."
+          }
+        }
+      ]
+    },
+    {
+      "id": "riverboat",
+      "name": "The Lucky Delta Lady",
+      "rect": [ 560, 96, 300, 110 ],
+      "approach": [ 640, 300 ],
+      "look": [
+        {
+          "say": {
+            "default": "Two hundred yards upriver, neon on in the daytime. You can hear somebody drop a pan in the galley from here.",
+            "trey": "It's an excursion boat the way I'm an astronaut. Ma Gaudet runs cards on the top deck and supper below.",
+            "maisie": "Two hundred yards. Sound carries on the water."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sarge",
+      "name": "Sarge Tillery",
+      "sprite": "sarge",
+      "pos": [ 232, 300 ],
+      "approach": [ 270, 312 ],
+      "facing": "right",
+      "look": [
+        {
+          "say": {
+            "default": "Under the trestle with a paperback and a thermos. He heard you coming before you did.",
+            "trey": "Two tours. Town throws a parade for the Gulf boys and crosses the street for him."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "sarge" } ] } ]
+    }
+  ]
+}

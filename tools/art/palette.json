@@ -1,0 +1,15 @@
+{
+  "name": "bayou_1991",
+  "note": "One shared 32-colour palette for every image. Change it deliberately: all art must be re-quantized after a change.",
+  "colors": [
+    "#0b1214", "#14232a", "#1f3a3f", "#2b4a45",
+    "#3f6b4f", "#5f8f5e", "#8fb27a", "#c3d19a",
+    "#2a1c14", "#4a3020", "#6e4a2e", "#96693e", "#c08e56", "#e0b97e",
+    "#f2dfaa", "#fff4d6",
+    "#5a1f1f", "#8f2f27", "#c4472e", "#e8795a",
+    "#1d2a4a", "#2f4a7a", "#5a7fae", "#93b5d1",
+    "#3b3b3f", "#6b6a68", "#a39f96", "#d8d2c4",
+    "#c9a24b", "#e0527a",
+    "#5c3a2c", "#c28a68"
+  ]
+}

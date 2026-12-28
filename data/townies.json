@@ -1,0 +1,46 @@
+{
+  "remy": {
+    "name": "Remy Thibodeaux",
+    "ability": "Force",
+    "does": "Fixes, pries, climbs, reads machines and marks.",
+    "weak": "Small talk.",
+    "blurb": "Towboat deckhand. Gideon once pulled his truck out of a ditch with one hand.",
+    "color": "#e8795a",
+    "shape": "circle",
+    "items": [],
+    "sprite": { "hair": "#2a1c14", "skin": "#e0b97e", "top": "#c4472e", "legs": "#2f4a7a", "hat": "cap" }
+  },
+  "maisie": {
+    "name": "Maisie Dupree",
+    "ability": "Record",
+    "does": "Tapes, photographs, notices how things are said.",
+    "weak": "Anything heavy.",
+    "blurb": "Writes obituaries for the St. Jude Picayune. Wants a byline above the fold.",
+    "color": "#93b5d1",
+    "shape": "square",
+    "items": [ "tape_recorder" ],
+    "sprite": { "hair": "#c4472e", "skin": "#fff4d6", "top": "#93b5d1", "legs": "#6e4a2e", "glasses": true, "skirt": true }
+  },
+  "trey": {
+    "name": "Trey Washington",
+    "ability": "Rumor",
+    "does": "Knows who, when and who with. Overhears.",
+    "weak": "Flattery. They have heard his stories.",
+    "blurb": "Nights at the bait shop. Handle: Bait Boy.",
+    "color": "#c3d19a",
+    "shape": "triangle",
+    "items": [],
+    "sprite": { "hair": "#0b1214", "skin": "#6e4a2e", "top": "#c9a24b", "legs": "#1f3a3f" }
+  },
+  "delphine": {
+    "name": "Delphine Marchand",
+    "ability": "Sense",
+    "does": "Sees echoes, talks to the dead, knows her herbs.",
+    "weak": "Half the town calls her the witch girl.",
+    "blurb": "Works at Mama Odalie's botanica. Tired of hiding it.",
+    "color": "#e0527a",
+    "shape": "diamond",
+    "items": [],
+    "sprite": { "hair": "#0b1214", "skin": "#96693e", "top": "#e0527a", "legs": "#5a1f1f", "skirt": true }
+  }
+}

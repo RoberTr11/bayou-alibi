@@ -1,0 +1,22 @@
+{
+  "id": "cold_open",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "pier_night", "ms": 3200 },
+        { "op": "caption", "text": "St. Jude's Bend, Louisiana. Sunday, July 14, 1991. Nine o'clock.", "ms": 3600 },
+        { "op": "card", "art": "pier_runner", "ms": 1200 },
+        { "op": "taps", "pattern": "pier" },
+        { "op": "wait", "ms": 900 }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "black_water", "ms": 2600 },
+        { "op": "caption", "text": "\"Q. In what year was St. Jude's Bend founded?\"", "ms": 3400 },
+        { "op": "card", "art": "title", "ms": 3600 }
+      ],
+      "onComplete": [ { "op": "startScript", "script": "montage" } ]
+    }
+  ]
+}

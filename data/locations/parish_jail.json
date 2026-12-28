@@ -1,0 +1,114 @@
+{
+  "id": "parish_jail",
+  "name": "Parish Jail",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/parish_jail",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 170, 98 ],
+  "spawns": { "default": [ 96, 312 ] },
+  "exits": [ { "id": "to_town_square", "label": "Out", "rect": [ 0, 262, 34, 90 ], "to": "town_square", "spawn": "from_parish_jail" } ],
+  "hotspots": [
+    {
+      "id": "payphone",
+      "name": "Lobby payphone",
+      "rect": [ 62, 166, 34, 60 ],
+      "approach": [ 82, 284 ],
+      "look": [ { "say": { "default": "The desk phone is ten feet away. The number is written on the wall, by several people." } } ],
+      "use": [
+        { "if": { "not": { "flag": "hired" } }, "say": "You have nobody to call." },
+        {
+          "say": {
+            "default": "A quarter. The desk phone rings. The sheriff turns his back to answer it. Don't move.",
+            "remy": "'Uh. Hello. This is... a man.' It's working. Somebody hurry.",
+            "maisie": "'State Police, please hold.' He is holding. He is holding beautifully.",
+            "trey": "'Sheriff, there is a cow in the Texaco. No sir. Inside.' Go, go.",
+            "delphine": "I am just breathing. He keeps saying 'who is this' and getting nervous."
+          },
+          "effects": [ { "op": "hold", "hold": "sheriff_phone" } ]
+        }
+      ]
+    },
+    {
+      "id": "evidence_tray",
+      "name": "Evidence tray",
+      "rect": [ 236, 218, 62, 30 ],
+      "approach": [ 262, 286 ],
+      "look": [ { "say": { "default": "A wire tray on the sheriff's desk, right by his elbow. He can see you looking." } } ],
+      "use": [
+        {
+          "if": { "all": [ { "held": "sheriff_phone" }, { "not": { "flag": "tray_seen" } } ] },
+          "say": {
+            "default": "His back is turned. A wallet, and a plastic bag of Gideon's treasures. Quick.",
+            "remy": "His back is turned. A wallet, dry as toast, and a bag of shiny junk."
+          },
+          "effects": [ { "op": "clue", "clue": "dry_wallet" }, { "op": "clue", "clue": "red_bead" }, { "op": "flag", "flag": "tray_seen" } ]
+        },
+        { "if": { "flag": "tray_seen" }, "say": "One dry wallet. One bag of bottle caps and a red bead. You have seen it." },
+        { "who": "sheriff_mouton", "say": "\"Something you need, hon?\" He sets his hat on top of the tray." }
+      ]
+    },
+    {
+      "id": "desk_photo",
+      "name": "Photograph on the desk",
+      "rect": [ 318, 206, 30, 32 ],
+      "approach": [ 330, 286 ],
+      "look": [
+        {
+          "if": { "not": { "clue": "josie_flyer" } },
+          "say": { "default": "It is a school portrait, and it is taped to a missing-person flyer." },
+          "effects": [ { "op": "clue", "clue": "josie_flyer" } ]
+        },
+        {
+          "say": {
+            "default": "Seventeen, feathered hair, looking at something past the camera.",
+            "trey": "Josie Mouton. Mama was in her class. Nobody says her name in front of him."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "sprite": "sheriff_mouton",
+      "pos": [ 372, 284 ],
+      "approach": [ 340, 300 ],
+      "facing": "left",
+      "fresh": { "all": [ { "deduced": "wallet_planted" }, { "not": { "flag": "gideon_open" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Delmar Mouton. He looks like he slept in the chair, and like the chair lost.",
+            "delphine": "He is not lying about anything. That is what scares me."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "sheriff" } ] } ]
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon Pomeroy",
+      "sprite": "gideon",
+      "pos": [ 548, 296 ],
+      "approach": [ 492, 306 ],
+      "facing": "left",
+      "fresh": { "all": [ { "flag": "gideon_open" }, { "not": { "flag": "gideon_met" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Seven foot four, sitting on the floor because the bunk is a joke. His lip is split.",
+            "remy": "He pulled my truck out of a ditch once. One hand. Would not take a beer for it.",
+            "maisie": "Split lip. The report says he 'fell.' The report does not say off what."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "flag": "gideon_open" }, "effects": [ { "op": "startTalk", "talk": "gideon" } ] },
+        { "who": "sheriff_mouton", "say": "\"Prisoner's not receiving.\"" }
+      ]
+    }
+  ]
+}

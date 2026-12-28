@@ -1,0 +1,105 @@
+// Animated film cards. Each is (k, t seconds) => paint one 640x360 frame. Placeholder until real art exists.
+import { rng } from './kit.js';
+import { lady } from './scenesDark.js';
+
+const W = 640;
+const H = 360;
+
+function rain(k, t, n = 110) {
+  const r = rng(41);
+  for (let i = 0; i < n; i++) {
+    const sp = 320 + r() * 260;
+    const y = (r() * H + t * sp) % (H + 30) - 20;
+    const x = (r() * (W + 80) - t * 50 + 8000) % (W + 40) - 20;
+    k.line(x, y, x - 2, y + 11, '#5a7fae', 1);
+  }
+}
+
+function pier(k, t) {
+  k.fade(0, 0, W, 190, '#0b1214', '#14232a', '#1d2a4a').trees(0, W, 172, 40, '#0b1214', 6).fade(0, 170, W, 90, '#1d2a4a', '#0b1214');
+  lady(k, 372, 116, 0.7);
+  if (Math.sin(t * 21) > 0.93) k.box(400, 92, 120, 16, '#0b1214');
+  for (let i = 0; i < 12; i++) k.box(396 + ((i * 53) % 150) + Math.sin(t * 2 + i) * 5, 178 + i * 5, 26 + (i * 13) % 30, 1, '#e0527a');
+  k.planks(0, 246, W, 114, '#4a3020', '#2a1c14', 6).box(0, 242, W, 5, '#6e4a2e');
+  for (let x = 20; x < W; x += 104) k.box(x, 200, 12, 48, '#2a1c14').box(x, 200, 3, 48, '#4a3020');
+}
+
+function runner(k, x, y, t, fast) {
+  const s = Math.sin(t * (fast ? 17 : 9));
+  k.poly('#5f8f5e', [x - 9, y - 44], [x + 7, y - 46], [x + 9, y - 20], [x - 8, y - 20]).box(x - 5, y - 60, 13, 14, '#e0b97e').box(x - 6, y - 62, 13, 5, '#4a3020');
+  k.box(x + 2, y - 55, 7, 1, '#0b1214').line(x, y - 21, x + 10 * s, y, '#3b3b3f', 5).line(x, y - 21, x - 10 * s, y, '#2a1c14', 5);
+  k.line(x - 3, y - 40, x - 14, y - 26 + s * 4, '#3f6b4f', 5).box(x - 24, y - 30 + s * 3, 14, 11, '#96693e');
+}
+
+export const CARDS = {
+  pier_night(k, t) { pier(k, t); rain(k, t); },
+  pier_runner(k, t) {
+    pier(k, t);
+    const fast = t > 3.4;
+    const x = 90 + Math.min(t, 3.4) * 46 + Math.max(0, t - 3.4) * 128;
+    runner(k, x, 306, t, fast);
+    for (let i = 0; i < 9; i++) { const born = 1.2 + i * 0.42; if (t > born) { const bx = 80 + Math.min(born, 3.4) * 46 + Math.max(0, born - 3.4) * 128; const f = Math.min(1, (t - born) * 1.5); k.box(bx - f * 14, 276 + f * 38, 9, 6, '#fff4d6').box(bx - f * 14 + 2, 278 + f * 38, 5, 1, '#a39f96'); } }
+    // one shadow behind him, and only one
+    const sx = x - 120 - Math.max(0, 1.4 - t) * 60;
+    k.poly('#0b1214', [sx - 46, 330], [sx + 22, 318], [sx + 40, 322], [sx + 30, 332], [sx - 40, 342]).line(sx + 28, 326, sx + 62, 316, '#0b1214', 3);
+    if (Math.sin(t * 2.4) > 0) k.oval(sx - 40, 262, 1.6, 1.6, '#e8795a');
+    rain(k, t);
+  },
+  black_water(k, t) {
+    k.fade(0, 0, W, H, '#14232a', '#0b1214');
+    for (let i = 0; i < 26; i++) k.box(((i * 97) % W) + Math.sin(t + i) * 12, 10 + i * 13, 30 + (i * 31) % 60, 1, i % 5 ? '#1f3a3f' : '#e0527a');
+    const y = 120 + t * 15;
+    const a = Math.sin(t * 1.3) * 10;
+    k.poly('#f2dfaa', [250 + a, y], [390 + a, y + 8], [384 - a, y + 92], [244 - a, y + 84]);
+    for (let i = 0; i < 3; i++) k.line(266 + a, y + 26 + i * 16, 362 + a - i * 16, y + 32 + i * 16, '#6b6a68', 2);
+    const gy = 70 + t * 34;
+    for (const dx of [0, 34]) { k.ctx.strokeStyle = '#a39f96'; k.ctx.lineWidth = 3; k.ctx.beginPath(); k.ctx.ellipse(430 + dx, gy + dx * 0.2, 13, 10, 0.3, 0, 7); k.ctx.stroke(); }
+    k.line(443, gy + 2, 452, gy + 4, '#a39f96', 3);
+    const gx = 540; if (t > 1.6 && t < 4.4) k.oval(gx, 40 + (t - 1.6) * 10, 2, 2, '#c4472e').glow(gx, 40 + (t - 1.6) * 10, 14, '#c4472e', 0.6);
+  },
+  title(k, t) {
+    k.fade(0, 0, W, H, '#0b1214', '#14232a', '#1f3a3f').trees(0, W, 300, 90, '#0b1214', 12).box(0, 298, W, 62, '#0b1214');
+    const on = t > 0.35 && !(t > 0.6 && t < 0.72);
+    k.text('BAYOU ALIBI', W / 2, 178, 76, on ? '#e0527a' : '#5a1f1f', 'center', 'Georgia, serif');
+    if (on) k.glow(W / 2, 152, 260, '#e0527a', 0.35);
+    k.text('A MYSTERY FOR FOUR LIARS', W / 2, 214, 15, '#f2dfaa', 'center');
+    for (let i = 0; i < 20; i++) k.box((i * 131 + Math.sin(t + i) * 14) % W, 306 + (i * 17) % 50, 24, 1, on ? '#8f2f27' : '#1f3a3f');
+  },
+  main_street_dawn(k, t) {
+    k.fade(0, 0, W, 230, '#2f4a7a', '#e8795a', '#f2dfaa').oval(470, 196, 34, 34, '#fff4d6');
+    k.trees(0, W, 226, 40, '#4a3020', 8);
+    const p = t * 7;
+    for (let i = 0; i < 7; i++) { const x = i * 118 - p; const h = 70 + (i * 37) % 46; k.box(x, 250 - h, 108, h, ['#5a1f1f', '#2b4a45', '#6b6a68', '#4a3020'][i % 4]).box(x, 246 - h, 108, 5, '#c9a24b').box(x + 12, 214, 84, 28, i % 3 ? '#1d2a4a' : '#f2dfaa'); }
+    k.box(0, 250, W, 110, '#96693e').box(0, 250, W, 5, '#a39f96');
+    for (let i = 0; i < 6; i++) k.box(i * 140 - ((p * 2) % 140), 304, 60, 5, '#f2dfaa');
+  },
+  montage_you(k, t) {
+    k.fade(0, 0, W, H, '#4a3020', '#2a1c14');
+    for (let i = 0; i < 12; i++) k.poly(i % 2 ? '#5c3a2c' : '#4a3020', [320, 180], [320 + 500 * Math.cos(i * 0.5236 + t * 0.05), 180 + 500 * Math.sin(i * 0.5236 + t * 0.05)], [320 + 500 * Math.cos((i + 1) * 0.5236 + t * 0.05), 180 + 500 * Math.sin((i + 1) * 0.5236 + t * 0.05)]);
+  },
+  drive_in_truck(k, t) {
+    k.fade(0, 0, W, 240, '#1d2a4a', '#c4472e', '#f2dfaa').trees(0, W, 236, 54, '#14232a', 3).box(0, 232, W, 128, '#4a3020');
+    k.box(60, 60, 220, 128, '#d8d2c4').poly('#8a4a5a', [130, 140], [136, 122], [160, 104], [184, 122], [210, 130], [204, 146]).box(90, 188, 6, 60, '#2a1c14').box(240, 188, 6, 60, '#2a1c14');
+    const x = Math.max(360, 660 - t * 190);
+    k.box(x, 150, 210, 100, '#c9a24b').box(x, 150, 210, 9, '#c4472e').poly('#8f2f27', [x, 250], [x, 190], [x - 36, 192], [x - 52, 222], [x - 52, 250]).poly('#93b5d1', [x - 6, 196], [x - 32, 197], [x - 44, 220], [x - 6, 220]);
+    k.text("PIKE'S PAGEANT", x + 105, 200, 20, '#5a1f1f', 'center', 'Georgia, serif').text('OF WONDERS', x + 105, 222, 15, '#5a1f1f', 'center', 'Georgia, serif');
+    for (const dx of [-26, 40, 170]) k.oval(x + dx, 254, 17, 17, '#0b1214').oval(x + dx, 254, 6, 6, '#6b6a68');
+  },
+  newspaper(k, t, text) {
+    k.box(0, 0, W, H, '#2a1c14');
+    const s = Math.min(1, t * 2.4);
+    k.ctx.save(); k.ctx.translate(W / 2, H / 2); k.ctx.rotate((1 - s) * 7 - 0.03); k.ctx.scale(0.2 + s * 0.8, 0.2 + s * 0.8);
+    k.box(-215, -150, 430, 330, '#f2dfaa').text('THE ST. JUDE PICAYUNE', 0, -118, 26, '#14232a', 'center', 'Georgia, serif').box(-200, -108, 400, 2, '#14232a').text("FOUNDERS' WEEK EXTRA   WEDNESDAY, JULY 17, 1991   FREE", 0, -94, 10, '#3b3b3f', 'center').box(-200, -88, 400, 1, '#14232a');
+    const words = (text ?? '').split(' '); const lines = ['']; for (const w of words) { if ((lines[lines.length - 1] + w).length > 21) lines.push(''); lines[lines.length - 1] += `${w} `; }
+    lines.forEach((l, i) => k.text(l.trim(), 0, -52 + i * 31, 27, '#0b1214', 'center', 'Georgia, serif'));
+    const y0 = -34 + lines.length * 31;
+    for (let c = 0; c < 3; c++) for (let i = 0; i < 16; i++) k.box(-198 + c * 136, y0 + i * 8, i % 5 === 4 ? 70 : 122, 2, '#a39f96');
+    k.ctx.restore();
+  },
+  night_porch(k, t) {
+    k.fade(0, 0, W, H, '#0b1214', '#1d2a4a').box(0, 270, W, 90, '#2a1c14').box(230, 70, 180, 200, '#4a3020').box(242, 82, 156, 188, '#6e4a2e').box(256, 96, 56, 70, '#4a3020').box(328, 96, 56, 70, '#4a3020').box(380, 176, 7, 7, '#c9a24b');
+    k.glow(440, 96, 170, '#f2dfaa', 0.55).box(434, 86, 12, 18, '#fff4d6');
+    k.poly('#fff4d6', [282, 286], [366, 282], [370, 322], [286, 326]).line(284, 288, 328, 308, '#a39f96').line(366, 284, 328, 308, '#a39f96').oval(328, 307, 5, 5, '#8f2f27');
+    for (let i = 0; i < 5; i++) k.box(440 + Math.sin(t * 3 + i * 2) * 28, 90 + Math.cos(t * 4 + i) * 22, 2, 2, '#f2dfaa');
+  },
+};

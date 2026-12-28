@@ -1,0 +1,95 @@
+{
+  "open_wagon": {
+    "title": "The wagon stood open",
+    "text": "Gideon's wagon had no canvas on it Sunday night. Zelda bailed it out with a bucket on Monday.",
+    "act": 1
+  },
+  "dry_wallet": {
+    "title": "The wallet is dry",
+    "text": "Percy Landry's wallet, from Gideon's wagon. The leather is dry and the photograph inside has not run.",
+    "act": 1
+  },
+  "red_bead": {
+    "title": "A red bead",
+    "text": "In the bag of Gideon's things: bottle caps, a doubloon, and one red bead that matches nothing else.",
+    "act": 1
+  },
+  "josie_flyer": {
+    "title": "Missing since 1978",
+    "text": "Josephine Mouton, 17. Last seen July 17, 1978, the week a carnival left town. She is the sheriff's niece.",
+    "act": 1
+  },
+  "josie_echo": {
+    "title": "A girl on a car hood",
+    "text": "An old echo at the Drive-In. A girl counts bills on the hood of a car. \"If I stay I'll turn into the furniture.\"",
+    "act": 1
+  },
+  "gideon_quiet": {
+    "title": "Gideon has an alibi",
+    "text": "He was at supper Sunday night. He won't say with whom. \"They don't like the law, and they fed me.\"",
+    "act": 1
+  },
+  "planks": {
+    "title": "Dents in the pier",
+    "text": "Fresh round dents in the planks. At the shore end they are uneven. Out by the edge they run straight, deep and far apart.",
+    "act": 1
+  },
+  "pier_echo": {
+    "title": "Percy was counting",
+    "text": "An echo on the pier: a man running, dropping cards, saying two years over and over. \"1841. 1867. 1841. 1867.\"",
+    "act": 1
+  },
+  "sarge_cane": {
+    "title": "Sarge walks with a cane",
+    "text": "Sarge Tillery sleeps under the trestle, a stone's throw from the pier. He limps on a government-issue cane, rubber foot and all.",
+    "act": 1
+  },
+  "chisel_man": {
+    "title": "A man with a chisel",
+    "text": "Before light on Monday, Sarge saw a big man chiselling at the base of the General's monument.",
+    "act": 1
+  },
+  "tad_stick": {
+    "title": "Tad's swagger stick",
+    "text": "Tad Beaumont-Clarke taps a silver-topped stick on everything he owns, which is less than it used to be.",
+    "act": 1
+  },
+  "rope_burn": {
+    "title": "Rope burn",
+    "text": "Tolliver's handshake: fresh rope burn across both palms. He has a driver, a golf cart and a man to carry his hat.",
+    "act": 1
+  },
+  "limp_tape": {
+    "title": "The limp, on tape",
+    "text": "Tolliver crossing the stage on Tuesday. Tap. Pause. Tap-tap. You could dance to it, badly.",
+    "taps": "limp",
+    "act": 1
+  },
+  "pedestal_call": {
+    "title": "\"Nothing in the pedestal\"",
+    "text": "Pruitt, on the Cadillac's bag phone: \"Nothing in the pedestal, boss.\" The boss was ten feet away.",
+    "act": 1
+  },
+  "general_salutes": {
+    "title": "The General salutes",
+    "text": "The ghost on the monument stood up straight and saluted B.J. Tolliver like an old friend.",
+    "act": 1
+  },
+  "tolliver_alibi": {
+    "title": "Tolliver was on the boat",
+    "text": "Nine o'clock Sunday. Doc Boudreaux: \"He never left. We heard that poor man's cane going right over our heads all through supper.\"",
+    "act": 1
+  },
+  "nineteen_leaks": { "title": "Channel 19 has ears", "text": "Tolliver knew something you had only ever said over the CB.", "act": 1 },
+  "percy_nook": {
+    "title": "Percy's hiding place",
+    "text": "A folding chair, a lantern and a shoebox of trivia cards inside the Beaumont crypt. The school ID says P. LANDRY.",
+    "act": 1
+  },
+  "cane_on_pier": {
+    "title": "A cane on the pier",
+    "text": "Nine o'clock Sunday. Percy heard a cane behind him on the old pier. It limped. Then he ran, and it stopped limping.",
+    "taps": "pier",
+    "act": 1
+  }
+}

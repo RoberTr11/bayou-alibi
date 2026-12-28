@@ -1,0 +1,62 @@
+{
+  "id": "gideon",
+  "start": "hello",
+  "starts": [ { "if": { "flag": "gideon_met" }, "node": "again" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "Hello. Mind the step. I have been minding it for you.",
+      "reads": {
+        "remy": { "text": "That lip didn't come from a fall. Somebody right-handed, and not tall." },
+        "maisie": { "text": "There is an untouched tray, and a western he has read so often the cover is tape." }
+      },
+      "choices": [
+        { "label": "What happened to your lip?", "next": "lip", "once": true },
+        { "label": "Tell us about Monday.", "next": "monday" }
+      ]
+    },
+    "lip": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "The sheriff was upset. He isn't a bad man. He is scared. I know scared.",
+      "choices": [ { "label": "Tell us about Monday.", "next": "monday" } ]
+    },
+    "monday": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "I walk early, before folks are up to look. I find things. I found a red one, stuck down between the boards. It winked at me. Then I found the man.",
+      "reads": {
+        "delphine": { "text": "He said \"the man\" the way you would say \"my friend.\"" },
+        "trey": { "text": "The red bead in the evidence bag. He thinks of it as a present." }
+      },
+      "choices": [ { "label": "Where were you on Sunday night?", "next": "sunday" } ]
+    },
+    "sunday": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "At supper. Gumbo and television. I can't say with who. They don't like the law, and they fed me.",
+      "onEnter": [ { "op": "clue", "clue": "gideon_quiet", "to": "here" } ],
+      "choices": [ { "label": "They could clear you.", "next": "key" } ]
+    },
+    "key": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "Yes. I thought about that all night. ...You can have this. He let me keep it, since it isn't shiny. It was by the red one.",
+      "onEnter": [ { "op": "giveItem", "item": "rusty_key" }, { "op": "flag", "flag": "gideon_met" } ],
+      "choices": [ { "label": "Thank you, Gideon.", "next": "bye" } ]
+    },
+    "bye": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "There's a fella in the graveyard laughs at his own jokes. I hear him over the wall. If you see him, tell him the one about Vermont was good.",
+      "choices": [ { "label": "...We will.", "next": null } ]
+    },
+    "again": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "I am all right. Did you tell him? About Vermont?",
+      "choices": [ { "label": "We're getting there.", "next": null } ]
+    }
+  }
+}

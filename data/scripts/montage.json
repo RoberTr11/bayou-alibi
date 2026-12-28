@@ -1,0 +1,36 @@
+{
+  "id": "montage",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "main_street_dawn", "ms": 600 },
+        {
+          "op": "say",
+          "name": "WBND, 1340 AM",
+          "text": "\"...it's Tuesday, it's ninety-one already, and in case you slept through Monday: they pulled a schoolteacher out of the river, and Sheriff Mouton says he has his man. He's seven foot four, so I'd hope so.\""
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "montage_you", "ms": 500 },
+        {
+          "op": "caption",
+          "text": {
+            "remy": "You were on the river Sunday night. You heard nothing. You have been thinking about that.",
+            "maisie": "You wrote Percy Landry's obituary yesterday. Four lines. You could not find a fifth.",
+            "trey": "You sold Percy Landry a coffee on Sunday at eight. He told you about Vermont. You were not listening.",
+            "delphine": "Somebody new has been laughing in the graveyard since Monday. You haven't told anyone."
+          },
+          "ms": 6200
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "drive_in_truck", "ms": 500 },
+        { "op": "caption", "text": "Tuesday, July 16. There is a carnival truck at your drive-in.", "ms": 3400 }
+      ]
+    }
+  ]
+}

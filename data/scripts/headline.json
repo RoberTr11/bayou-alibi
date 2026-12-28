@@ -1,0 +1,48 @@
+{
+  "id": "headline",
+  "beats": [
+    {
+      "cmds": [
+        {
+          "op": "card",
+          "art": "newspaper",
+          "ms": 300,
+          "byFlag": "act1_cane_done",
+          "options": {
+            "sarge": "TRESTLE VETERAN CARRIES CANE",
+            "tad": "LOCAL HEIR OWNS SUSPICIOUS STICK",
+            "tolliver": "TOLLIVER DENIES EVERYTHING NOBODY ASKED HIM",
+            "stranger": "SECOND CANE SOUGHT IN LANDRY DROWNING"
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "act1_cane_done",
+          "ms": 6000,
+          "options": {
+            "sarge": "By M. Dupree. Somebody will read it to Sarge. He'll say he has been called worse by better papers.",
+            "tad": "By M. Dupree. Tad buys eleven copies and is seen underlining.",
+            "tolliver": "By M. Dupree. The back page, where his ad goes, is blank. It looks very white.",
+            "stranger": "By M. Dupree. By noon four different people have hidden their umbrellas."
+          }
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "night_porch", "ms": 900 },
+        {
+          "op": "letter",
+          "text": {
+            "remy": "Mr. Thibodeaux. The roof is paid for. So is the note on your mother's house, if you like. Come and see me tonight. Come alone, and don't trouble your friends with it. B.J.T.",
+            "maisie": "Miss Dupree. There is a desk at the Baton Rouge paper with nobody sitting at it. I know the man. Come and see me tonight. Come alone, and don't trouble your friends with it. B.J.T.",
+            "trey": "Mr. Washington. I would like to sell you the bait shop lot. The price is one dollar. Come and see me tonight. Come alone, and don't trouble your friends with it. B.J.T.",
+            "delphine": "Miss Marchand. My mother heard voices too. I know what it costs a person. Come and see me tonight. Come alone, and don't trouble your friends with it. B.J.T."
+          }
+        }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "episode_over" } ]
+    }
+  ]
+}

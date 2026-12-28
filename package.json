@@ -1,0 +1,29 @@
+{
+  "name": "bayou-alibi",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "4-player online co-op point-and-click mystery",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node scripts/verify-rules.js && node scripts/validate-data.js && node tools/art/asset-report.js --strict && node --test",
+    "test": "node --test",
+    "demo": "node scripts/build-demo.js",
+    "manual": "node scripts/build-manual.js",
+    "assets": "node tools/art/asset-report.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "phaser": "3.90.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "pngjs": "^7.0.0",
+    "socket.io-client": "^4.8.4"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "zelda",
+  "start": "hello",
+  "starts": [ { "if": { "flag": "hired" }, "node": "again" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "You want your fortune, it's two dollars. You want the truth, it's two hundred, and I'm the one paying.",
+      "reads": {
+        "trey": { "text": "Two hundred. Pike's Pageant grossed about three hundred on Sunday. This is all she has." },
+        "maisie": { "text": "The accent slid from Budapest to Tulsa in the middle of that sentence." }
+      },
+      "choices": [ { "label": "Truth, please.", "next": "job" }, { "label": "What's two dollars get me?", "next": "fortune", "once": true } ]
+    },
+    "fortune": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "You're about to do something kind and stupid. That'll be two dollars.",
+      "choices": [ { "label": "...And the two hundred?", "next": "job" } ]
+    },
+    "job": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "They have my Gideon in that jail. Seven foot four, and he apologises to doors. A man drowned Sunday, and by breakfast Monday your sheriff had his carny.",
+      "reads": {
+        "delphine": { "text": "She keeps touching one ring. Not a stage ring. A plain one." },
+        "remy": { "text": "Her truck has a cracked block. She was never leaving town this week, whatever she tells people." }
+      },
+      "choices": [ { "label": "What did they find on him?", "next": "wallet" }, { "label": "Did he do it?", "next": "did", "once": true } ]
+    },
+    "did": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "He found a baby bird in Shreveport and we missed two shows. No.",
+      "choices": [ { "label": "What did they find on him?", "next": "wallet" } ]
+    },
+    "wallet": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "The dead man's wallet, in Gideon's wagon. His wagon! No canvas on it, it stood open to the sky all night in that storm. I bailed it out Monday with a bucket.",
+      "onEnter": [ { "op": "clue", "clue": "open_wagon", "to": "here" } ],
+      "choices": [ { "label": "We'll look into it.", "next": "deal" } ]
+    },
+    "deal": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "Go look at what that sheriff's got. And listen. Half of what I do is let people finish their sentences.",
+      "onEnter": [ { "op": "flag", "flag": "hired" } ],
+      "choices": [ { "label": "Deal.", "next": null } ]
+    },
+    "again": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "Well? Is he eating? He won't eat if nobody sits with him.",
+      "reads": {
+        "trey": { "text": "\"Hargrove Brothers\" is painted out on the side of her truck, under \"Pike.\" Old paint. Late seventies." }
+      },
+      "choices": [
+        { "label": "We're working on it.", "next": null },
+        { "label": "You've been through here before?", "next": "before", "once": true }
+      ]
+    },
+    "before": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "Once. A long time ago, with another show. It's a cheap lot.",
+      "reads": { "delphine": { "text": "It is not the cheap lot. She is standing exactly where row nine starts." } },
+      "choices": [ { "label": "Right.", "next": null } ]
+    }
+  }
+}

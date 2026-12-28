@@ -1,0 +1,40 @@
+// The data checker has to catch the mistakes people really make when writing content.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+function check(file, edit) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bayou-'));
+  fs.cpSync('data', dir, { recursive: true });
+  if (file) {
+    const f = path.join(dir, file);
+    const before = fs.readFileSync(f, 'utf8');
+    const after = edit(before);
+    assert.notEqual(after, before, 'the sabotage must change something');
+    fs.writeFileSync(f, after);
+  }
+  const r = spawnSync(process.execPath, ['scripts/validate-data.js'], { env: { ...process.env, DATA_DIR: dir }, encoding: 'utf8' });
+  fs.rmSync(dir, { recursive: true });
+  return { code: r.status, out: r.stdout + r.stderr };
+}
+
+const CASES = [
+  ['a typo in a clue id', 'talks/zelda.json', (s) => s.replace('"open_wagon"', '"open_wagn"'), /unknown clue "open_wagn"/],
+  ['a conversation that leads nowhere', 'talks/zelda.json', (s) => s.replace('"next": "deal"', '"next": "daal"'), /"daal" does not exist/],
+  ['a flag nobody sets', 'locations/town_square.json', (s) => s.replaceAll('"gideon_met"', '"gideon_mt"'), /that nothing ever sets/],
+  ['a hotspot nobody can reach', 'locations/parish_jail.json', (s) => s.replace('"approach": [ 82, 284 ]', '"approach": [ 82, 20 ]'), /approach point/],
+  ['a clue nobody can learn', 'locations/old_landing.json', (s) => s.replace('{ "op": "clue", "clue": "planks" }', '{ "op": "cue", "key": "x" }'), /nobody can ever learn this/],
+  ['a missing comma', 'clues.json', (s) => s.replace(',', ''), /clues\.json/],
+];
+
+test('the shipped data passes', () => assert.equal(check().code, 0));
+for (const [name, file, edit, want] of CASES) {
+  test(`catches ${name}`, () => {
+    const r = check(file, edit);
+    assert.equal(r.code, 1);
+    assert.match(r.out, want);
+  });
+}

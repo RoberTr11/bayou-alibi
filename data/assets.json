@@ -1,0 +1,771 @@
+{
+  "palette": "bayou_1991",
+  "note": "graybox = the game draws a placeholder in code. Put the PNG in public/assets/<file>, set status to placeholder or final, done.",
+  "assets": [
+    {
+      "id": "bg/cemetery",
+      "kind": "backdrop",
+      "file": "bg/cemetery.png",
+      "size": [ 960, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "St. Jude Cemetery"
+    },
+    {
+      "id": "prop/crypt_door_open",
+      "kind": "prop",
+      "file": "prop/crypt_door_open.png",
+      "size": [ 74, 98 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "St. Jude Cemetery: crypt_door, open"
+    },
+    {
+      "id": "prop/crypt_door_shut",
+      "kind": "prop",
+      "file": "prop/crypt_door_shut.png",
+      "size": [ 74, 98 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "St. Jude Cemetery: crypt_door, shut"
+    },
+    {
+      "id": "bg/dixie_drive_in",
+      "kind": "backdrop",
+      "file": "bg/dixie_drive_in.png",
+      "size": [ 960, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Dixie Drive-In"
+    },
+    {
+      "id": "bg/old_landing",
+      "kind": "backdrop",
+      "file": "bg/old_landing.png",
+      "size": [ 960, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "The Old Landing"
+    },
+    {
+      "id": "bg/parish_jail",
+      "kind": "backdrop",
+      "file": "bg/parish_jail.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Parish Jail"
+    },
+    {
+      "id": "bg/town_square",
+      "kind": "backdrop",
+      "file": "bg/town_square.png",
+      "size": [ 1280, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Town Square"
+    },
+    {
+      "id": "sheet/remy",
+      "kind": "sheet",
+      "file": "sheet/remy.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Remy Thibodeaux: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/remy_calm",
+      "kind": "face",
+      "file": "face/remy_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Remy Thibodeaux, calm"
+    },
+    {
+      "id": "face/remy_hard",
+      "kind": "face",
+      "file": "face/remy_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Remy Thibodeaux, hard"
+    },
+    {
+      "id": "face/remy_sad",
+      "kind": "face",
+      "file": "face/remy_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Remy Thibodeaux, sad"
+    },
+    {
+      "id": "sheet/maisie",
+      "kind": "sheet",
+      "file": "sheet/maisie.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Maisie Dupree: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/maisie_calm",
+      "kind": "face",
+      "file": "face/maisie_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Maisie Dupree, calm"
+    },
+    {
+      "id": "face/maisie_hard",
+      "kind": "face",
+      "file": "face/maisie_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Maisie Dupree, hard"
+    },
+    {
+      "id": "face/maisie_sad",
+      "kind": "face",
+      "file": "face/maisie_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Maisie Dupree, sad"
+    },
+    {
+      "id": "sheet/trey",
+      "kind": "sheet",
+      "file": "sheet/trey.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Trey Washington: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/trey_calm",
+      "kind": "face",
+      "file": "face/trey_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Trey Washington, calm"
+    },
+    {
+      "id": "face/trey_hard",
+      "kind": "face",
+      "file": "face/trey_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Trey Washington, hard"
+    },
+    {
+      "id": "face/trey_sad",
+      "kind": "face",
+      "file": "face/trey_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Trey Washington, sad"
+    },
+    {
+      "id": "sheet/delphine",
+      "kind": "sheet",
+      "file": "sheet/delphine.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Delphine Marchand: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/delphine_calm",
+      "kind": "face",
+      "file": "face/delphine_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Delphine Marchand, calm"
+    },
+    {
+      "id": "face/delphine_hard",
+      "kind": "face",
+      "file": "face/delphine_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Delphine Marchand, hard"
+    },
+    {
+      "id": "face/delphine_sad",
+      "kind": "face",
+      "file": "face/delphine_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Delphine Marchand, sad"
+    },
+    {
+      "id": "sheet/zelda",
+      "kind": "sheet",
+      "file": "sheet/zelda.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "zelda: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/zelda_calm",
+      "kind": "face",
+      "file": "face/zelda_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "zelda, calm"
+    },
+    {
+      "id": "face/zelda_hard",
+      "kind": "face",
+      "file": "face/zelda_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "zelda, hard"
+    },
+    {
+      "id": "face/zelda_sad",
+      "kind": "face",
+      "file": "face/zelda_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "zelda, sad"
+    },
+    {
+      "id": "sheet/sheriff_mouton",
+      "kind": "sheet",
+      "file": "sheet/sheriff_mouton.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sheriff mouton: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/sheriff_mouton_calm",
+      "kind": "face",
+      "file": "face/sheriff_mouton_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sheriff mouton, calm"
+    },
+    {
+      "id": "face/sheriff_mouton_hard",
+      "kind": "face",
+      "file": "face/sheriff_mouton_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sheriff mouton, hard"
+    },
+    {
+      "id": "face/sheriff_mouton_sad",
+      "kind": "face",
+      "file": "face/sheriff_mouton_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sheriff mouton, sad"
+    },
+    {
+      "id": "sheet/gideon",
+      "kind": "sheet",
+      "file": "sheet/gideon.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "gideon: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/gideon_calm",
+      "kind": "face",
+      "file": "face/gideon_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "gideon, calm"
+    },
+    {
+      "id": "face/gideon_hard",
+      "kind": "face",
+      "file": "face/gideon_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "gideon, hard"
+    },
+    {
+      "id": "face/gideon_sad",
+      "kind": "face",
+      "file": "face/gideon_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "gideon, sad"
+    },
+    {
+      "id": "sheet/tolliver",
+      "kind": "sheet",
+      "file": "sheet/tolliver.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tolliver: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/tolliver_calm",
+      "kind": "face",
+      "file": "face/tolliver_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tolliver, calm"
+    },
+    {
+      "id": "face/tolliver_hard",
+      "kind": "face",
+      "file": "face/tolliver_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tolliver, hard"
+    },
+    {
+      "id": "face/tolliver_sad",
+      "kind": "face",
+      "file": "face/tolliver_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tolliver, sad"
+    },
+    {
+      "id": "sheet/doc_boudreaux",
+      "kind": "sheet",
+      "file": "sheet/doc_boudreaux.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "doc boudreaux: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/doc_boudreaux_calm",
+      "kind": "face",
+      "file": "face/doc_boudreaux_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "doc boudreaux, calm"
+    },
+    {
+      "id": "face/doc_boudreaux_hard",
+      "kind": "face",
+      "file": "face/doc_boudreaux_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "doc boudreaux, hard"
+    },
+    {
+      "id": "face/doc_boudreaux_sad",
+      "kind": "face",
+      "file": "face/doc_boudreaux_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "doc boudreaux, sad"
+    },
+    {
+      "id": "sheet/pruitt",
+      "kind": "sheet",
+      "file": "sheet/pruitt.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "pruitt: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/pruitt_calm",
+      "kind": "face",
+      "file": "face/pruitt_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "pruitt, calm"
+    },
+    {
+      "id": "face/pruitt_hard",
+      "kind": "face",
+      "file": "face/pruitt_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "pruitt, hard"
+    },
+    {
+      "id": "face/pruitt_sad",
+      "kind": "face",
+      "file": "face/pruitt_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "pruitt, sad"
+    },
+    {
+      "id": "sheet/tad",
+      "kind": "sheet",
+      "file": "sheet/tad.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tad: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/tad_calm",
+      "kind": "face",
+      "file": "face/tad_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tad, calm"
+    },
+    {
+      "id": "face/tad_hard",
+      "kind": "face",
+      "file": "face/tad_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tad, hard"
+    },
+    {
+      "id": "face/tad_sad",
+      "kind": "face",
+      "file": "face/tad_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "tad, sad"
+    },
+    {
+      "id": "sheet/sarge",
+      "kind": "sheet",
+      "file": "sheet/sarge.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sarge: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/sarge_calm",
+      "kind": "face",
+      "file": "face/sarge_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sarge, calm"
+    },
+    {
+      "id": "face/sarge_hard",
+      "kind": "face",
+      "file": "face/sarge_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sarge, hard"
+    },
+    {
+      "id": "face/sarge_sad",
+      "kind": "face",
+      "file": "face/sarge_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "sarge, sad"
+    },
+    {
+      "id": "sheet/green_ghost",
+      "kind": "sheet",
+      "file": "sheet/green_ghost.png",
+      "size": [ 192, 96 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "green ghost: 3 frames of 64x96, facing right: stand, step, step"
+    },
+    {
+      "id": "face/green_ghost_calm",
+      "kind": "face",
+      "file": "face/green_ghost_calm.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "green ghost, calm"
+    },
+    {
+      "id": "face/green_ghost_hard",
+      "kind": "face",
+      "file": "face/green_ghost_hard.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "green ghost, hard"
+    },
+    {
+      "id": "face/green_ghost_sad",
+      "kind": "face",
+      "file": "face/green_ghost_sad.png",
+      "size": [ 72, 72 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "green ghost, sad"
+    },
+    {
+      "id": "item/tape_recorder",
+      "kind": "item",
+      "file": "item/tape_recorder.png",
+      "size": [ 32, 32 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Tape Recorder"
+    },
+    {
+      "id": "item/rusty_key",
+      "kind": "item",
+      "file": "item/rusty_key.png",
+      "size": [ 32, 32 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Rusty Key"
+    },
+    {
+      "id": "item/penetrating_oil",
+      "kind": "item",
+      "file": "item/penetrating_oil.png",
+      "size": [ 32, 32 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Penetrating Oil"
+    },
+    {
+      "id": "item/working_key",
+      "kind": "item",
+      "file": "item/working_key.png",
+      "size": [ 32, 32 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Working Key"
+    },
+    {
+      "id": "item/percy_cards",
+      "kind": "item",
+      "file": "item/percy_cards.png",
+      "size": [ 32, 32 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Shoebox of Cards"
+    },
+    {
+      "id": "card/pier_night",
+      "kind": "card",
+      "file": "card/pier_night.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/pier_runner",
+      "kind": "card",
+      "file": "card/pier_runner.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/black_water",
+      "kind": "card",
+      "file": "card/black_water.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/title",
+      "kind": "card",
+      "file": "card/title.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/main_street_dawn",
+      "kind": "card",
+      "file": "card/main_street_dawn.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/montage_you",
+      "kind": "card",
+      "file": "card/montage_you.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/drive_in_truck",
+      "kind": "card",
+      "file": "card/drive_in_truck.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/newspaper",
+      "kind": "card",
+      "file": "card/newspaper.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "card/night_porch",
+      "kind": "card",
+      "file": "card/night_porch.png",
+      "size": [ 640, 360 ],
+      "episode": "E1",
+      "status": "graybox",
+      "note": "Film card"
+    },
+    {
+      "id": "bg/delta_lady_saloon",
+      "kind": "backdrop",
+      "file": "bg/delta_lady_saloon.png",
+      "size": [ 960, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Seedy card saloon, texas deck above, galley stairs, blackout lantern"
+    },
+    {
+      "id": "bg/delta_lady_deck",
+      "kind": "backdrop",
+      "file": "bg/delta_lady_deck.png",
+      "size": [ 1280, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Texas deck: service gangway winch, wet boards, pier lights 200 yards off"
+    },
+    {
+      "id": "bg/plant_row",
+      "kind": "backdrop",
+      "file": "bg/plant_row.png",
+      "size": [ 1280, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Company houses, flare stack, company store, gate"
+    },
+    {
+      "id": "bg/magnolia_rest",
+      "kind": "backdrop",
+      "file": "bg/magnolia_rest.png",
+      "size": [ 960, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Peeling Greek revival house, sold-off lots, gift shop"
+    },
+    {
+      "id": "bg/indian_village",
+      "kind": "backdrop",
+      "file": "bg/indian_village.png",
+      "size": [ 960, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Fiberglass chief, plywood teepees, and the back porch with lawn chairs"
+    },
+    {
+      "id": "bg/botanica",
+      "kind": "backdrop",
+      "file": "bg/botanica.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Shelves, bait cooler, back room"
+    },
+    {
+      "id": "bg/carnival_lot",
+      "kind": "backdrop",
+      "file": "bg/carnival_lot.png",
+      "size": [ 960, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Free-show platform, fortune tent, Zelda's trailer"
+    },
+    {
+      "id": "bg/free_hope",
+      "kind": "backdrop",
+      "file": "bg/free_hope.png",
+      "size": [ 1280, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Church, schoolhouse, houses with notices"
+    },
+    {
+      "id": "bg/plant_office",
+      "kind": "backdrop",
+      "file": "bg/plant_office.png",
+      "size": [ 960, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Records room, golf cart shed"
+    },
+    {
+      "id": "bg/courthouse_steps",
+      "kind": "backdrop",
+      "file": "bg/courthouse_steps.png",
+      "size": [ 960, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "The trial"
+    },
+    {
+      "id": "bg/river_chase",
+      "kind": "backdrop",
+      "file": "bg/river_chase.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Tug deck, scrolling river"
+    },
+    {
+      "id": "bg/freedmens_bar",
+      "kind": "backdrop",
+      "file": "bg/freedmens_bar.png",
+      "size": [ 960, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Sandbar, grounded steamer"
+    }
+  ]
+}

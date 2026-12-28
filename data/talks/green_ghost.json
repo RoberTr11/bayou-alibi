@@ -1,0 +1,106 @@
+{
+  "id": "green_ghost",
+  "only": "delphine",
+  "outside": "Delphine is talking to nobody, in front of a tombstone. She laughs at something. Ask her what.",
+  "start": "hello",
+  "starts": [
+    { "if": { "flag": "shard_1" }, "node": "after" },
+    { "if": { "partyHasItem": "percy_cards" }, "node": "jog" },
+    { "if": { "flag": "ghost_met" }, "node": "again" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "Oh! You can see me! Fun fact: that is extremely rare. Fun fact: I have no idea who I am.",
+      "onEnter": [ { "op": "flag", "flag": "ghost_met" } ],
+      "outside": "Delphine just waved at an empty patch of grass. She looks pleased. She looks like it waved back.",
+      "choices": [
+        { "label": "You don't remember your name?", "next": "name" },
+        { "label": "Do you remember how you got here?", "next": "memory" }
+      ]
+    },
+    "name": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "I have been going alphabetically. Shiloh? It sounds right. Fun fact: Shiloh was in 1862. Fun fact: that isn't helping.",
+      "choices": [ { "label": "Do you remember how you got here?", "next": "memory" } ]
+    },
+    "memory": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Rain. I was in a hurry, and I had something very good to tell somebody. ...Fun fact: Vermont was its own country for fourteen years.",
+      "choices": [
+        { "label": "The big man says that one was good.", "next": "vermont", "if": { "flag": "gideon_met" } },
+        { "label": "I'll come back.", "next": null }
+      ]
+    },
+    "vermont": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "He did? He did! Nobody has ever said that. I don't think anybody has ever said that.",
+      "choices": [ { "label": "I'll come back.", "next": null } ]
+    },
+    "again": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "You came back! Fun fact: people mostly don't. Bring me something of mine, if you find it. Things jog a ghost.",
+      "choices": [ { "label": "I'll look.", "next": null } ]
+    },
+    "jog": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "Is that a box? I feel strongly about that box. Fun fact: I don't know why.",
+      "outside": "Delphine is holding out a hand to nobody. She wants to show it something.",
+      "choices": [ { "label": "Not yet.", "next": null } ],
+      "present": [
+        { "id": "percy_cards", "next": "cards" },
+        { "id": "percy_nook", "next": "cards" },
+        { "id": "rusty_key", "next": "keyjog" }
+      ],
+      "wrong": [ "Hmm. Nothing. Though I do love a clue.", "Fun fact: no." ]
+    },
+    "keyjog": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "I had a key like that. I had a chair. Oh, I had such a good chair.",
+      "choices": [ { "label": "Let me show you something else.", "next": "jog" } ]
+    },
+    "cards": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "That is a seven with a line through it. I cross my sevens. I... that's my hand. I wrote these. I was carrying them, and there was somebody behind me.",
+      "outside": "Delphine has stopped laughing.",
+      "onEnter": [ { "op": "startScript", "script": "shard_1" } ],
+      "choices": [
+        { "label": "Percy. Your name is Percy Landry.", "next": "told", "effects": [ { "op": "flag", "flag": "percy_told" } ] },
+        { "label": "You're doing fine. Keep guessing.", "next": "untold" }
+      ]
+    },
+    "told": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Percy. ...Oh. That is not as good as Shiloh. And the river is why I'm here, isn't it. ...I had papers to grade.",
+      "reads": { "delphine": { "text": "He dimmed. Only a little. I don't know if I can give that back." } },
+      "outside": "Delphine says a name out loud. Then she stands there a while.",
+      "choices": [ { "label": "I'm going to find out who did this.", "next": null } ]
+    },
+    "untold": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "You'd tell me if it was something bad. ...Fun fact: I'm good at guessing.",
+      "reads": { "delphine": { "text": "He is brighter than any of us. He's going to ask me again." } },
+      "outside": "Delphine smiles at nobody. It isn't her real one.",
+      "choices": [ { "label": "I would tell you.", "next": null } ]
+    },
+    "after": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "Tap. Tap-tap. And then it ran. Fun fact: a person with a limp can't do that. ...That one isn't a fun fact, is it.",
+      "choices": [ { "label": "No. But it helps.", "next": null } ]
+    }
+  }
+}

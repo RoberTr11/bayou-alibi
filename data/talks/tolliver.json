@@ -1,0 +1,84 @@
+{
+  "id": "tolliver",
+  "start": "arrive",
+  "nodes": {
+    "arrive": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "Three steps up to that stage, and he makes every one of them expensive. He waves his man off, then takes the arm after all, once people are looking. \"Morning, General,\" he tells the statue. Then he sees you.",
+      "mustFinish": true,
+      "reads": {
+        "maisie": { "text": "My recorder is running. Tap. Pause. Tap-tap. Got it.", "clue": "limp_tape" },
+        "delphine": { "text": "Every pigeon left at once. The General's ghost stood up straight and saluted him.", "clue": "general_salutes" }
+      },
+      "choices": [ { "label": "Go and say hello.", "next": "shake" } ]
+    },
+    "shake": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"Thibodeaux. Your mama's at Number Nine. I had Lyle see to that roof on Friday. Miss Dupree, I read your obituaries, nobody dies as well as they do in your column. Mr. Washington, that bait shop is on my lot, isn't it? And Odalie's girl. I never begrudged anybody a comfort.\"",
+      "mustFinish": true,
+      "reads": {
+        "remy": { "text": "He shook my hand. Fresh rope burn, both palms. When does that man haul rope?", "clue": "rope_burn" },
+        "trey": {
+          "text": "Behind him, Pruitt is on the car phone. \"Nothing in the pedestal, boss.\" His boss is right here. So who is he being careful of?",
+          "clue": "pedestal_call"
+        }
+      },
+      "choices": [
+        { "label": "You know a lot about us.", "next": "cb", "if": { "flag": "cb_used" } },
+        { "label": "You know a lot about us.", "next": "keep", "if": { "not": { "flag": "cb_used" } } }
+      ]
+    },
+    "cb": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"I do like to hear young people taking an interest. Pinning things up. Radio carries so far on a warm night, doesn't it?\"",
+      "mood": "hard",
+      "mustFinish": true,
+      "onEnter": [ { "op": "clue", "clue": "nineteen_leaks", "to": "here" } ],
+      "reads": { "trey": { "text": "Nineteen. Somebody is sitting on nineteen for him." } },
+      "choices": [ { "label": "...Doesn't it.", "next": "keep" } ]
+    },
+    "keep": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"People think I want to own this town. I don't want to own it. I want to keep it. A town isn't the folks in it. A town is the deeds. Everything else is weather.\"",
+      "mustFinish": true,
+      "reads": { "delphine": { "text": "He believes every word of that." } },
+      "choices": [ { "label": "Did you know Percy Landry?", "next": "percy" } ]
+    },
+    "percy": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mood": "sad",
+      "text": "\"Taught my grand-niece about the War of Eighteen-Twelve. She came home and told us who lost. A terrible thing. I was at Mrs. Gaudet's table that night, and I won't say what for in front of a church.\"",
+      "mustFinish": true,
+      "reads": { "maisie": { "text": "Nobody had asked him where he was." } },
+      "choices": [ { "label": "At nine o'clock?", "next": "doc" } ]
+    },
+    "doc": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "text": "\"He never left, son. Those galley stairs are too much for his hip, so he stayed up top while we ate. We heard that poor man's cane going right over our heads all through supper.\"",
+      "mustFinish": true,
+      "onEnter": [ { "op": "clue", "clue": "tolliver_alibi", "to": "here" } ],
+      "reads": {
+        "maisie": {
+          "text": "Doc looked at the ground for the first half of that and straight at me for the second half. The second half is true."
+        },
+        "delphine": { "text": "He isn't lying. He's relieved to have something he doesn't have to lie about." }
+      },
+      "choices": [ { "label": "Thank you, Doctor.", "next": "cold" } ]
+    },
+    "cold": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mood": "hard",
+      "text": "\"Lyle. Walk our young friends back to their afternoon.\"",
+      "onEnter": [ { "op": "flag", "flag": "tolliver_met" } ],
+      "mustFinish": true,
+      "choices": [ { "label": "Go.", "next": null } ]
+    }
+  }
+}

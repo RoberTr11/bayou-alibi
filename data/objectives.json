@@ -1,0 +1,69 @@
+[
+  {
+    "id": "hire",
+    "text": "There is a woman by the carnival truck. See what she wants.",
+    "hint": "Tap Madame Zelda at the right side of the Drive-In and choose Talk.",
+    "done": { "flag": "hired" }
+  },
+  {
+    "id": "tray",
+    "text": "Get a look at the evidence the sheriff has on Gideon.",
+    "hint": "At the jail one townie uses the lobby payphone and stays there. While the sheriff answers his desk, another townie looks in the evidence tray.",
+    "done": { "flag": "tray_seen" }
+  },
+  {
+    "id": "wallet",
+    "text": "That wallet does not fit. Work it out on the corkboard.",
+    "hint": "Pin \"The wallet is dry\" and Zelda's \"The wagon stood open\" at the Drive-In, then tie them together.",
+    "done": { "deduced": "wallet_planted" }
+  },
+  {
+    "id": "confront",
+    "text": "Put it to the sheriff.",
+    "hint": "Talk to the sheriff. Page to the statement about the wallet and present \"The wallet was planted.\"",
+    "done": { "flag": "gideon_open" }
+  },
+  {
+    "id": "gideon",
+    "text": "You have five minutes with Gideon.",
+    "hint": "Talk to the big man in the cell.",
+    "done": { "flag": "gideon_met" }
+  },
+  {
+    "id": "landing",
+    "text": "Gideon found him at the Old Landing. Look around. Somebody lives there.",
+    "hint": "Take the path from the Square. Remy should look at the planks, Delphine at the end of the pier. Talk to Sarge.",
+    "done": { "flag": "sarge_met" }
+  },
+  {
+    "id": "tolliver",
+    "text": "A white Cadillac just stopped in the Square. Bring everybody.",
+    "hint": "Talk to the man in white by the reviewing stand. Each townie there notices something different.",
+    "done": { "flag": "tolliver_met" }
+  },
+  {
+    "id": "crypt",
+    "text": "Gideon's key fits something old.",
+    "hint": "Take the oil from the toolbox at the Drive-In. Remy combines it with the key. Then try the crypt in the cemetery.",
+    "done": { "flag": "crypt_open" }
+  },
+  {
+    "id": "cards",
+    "text": "Whose shoebox is that? Somebody in the graveyard might know the handwriting.",
+    "hint": "Take the shoebox from the crypt. Give it to Delphine, talk to the Green Ghost and present it.",
+    "done": { "flag": "shard_1" }
+  },
+  {
+    "id": "nine",
+    "text": "Nine o'clock Sunday does not add up. Get it on the board.",
+    "hint": "Pin Delphine's \"A cane on the pier\" and \"Tolliver was on the boat\", then tie them together at the Drive-In.",
+    "done": { "deduced": "two_places" }
+  },
+  {
+    "id": "vote",
+    "text": "Everybody writes down a name.",
+    "hint": "Pick a suspect. It is allowed to be wrong.",
+    "done": { "flag": "act1_cane_done" }
+  },
+  { "id": "end", "text": "Read your mail.", "hint": "That is the end of Episode 1.", "done": { "flag": "never" } }
+]

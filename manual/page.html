@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayou Alibi manual</title>
+<meta name="claude:search" content="Animated manual for Bayou Alibi, a one to four player co-op point-and-click mystery set in Louisiana in summer 1991. Playable demos show private reads, the corkboard, holds, the ghost only one player can hear, the impossible alibi, the private offers, the river chase, the town map and how to build the rest.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime:wght@400;700&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1214;--panel:#14232a;--panel2:#1b2f35;--line:#2b4a45;--text:#ece5d0;--muted:#a3b3ab;--brass:#c9a24b;--brassd:#8a6c27;--red:#e8795a;--green:#8fb27a;--neon:#e0527a;--paper:#f2dfaa;--display:'Rye',Georgia,serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif;--mono:'Courier Prime',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+section{padding:44px 0 48px;border-top:2px solid var(--brassd)}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:400}h1{font:400 clamp(46px,14vw,92px)/.95 var(--display);color:var(--neon);text-shadow:0 0 30px #e0527a77}
+h2{font:400 30px/1.15 var(--display);color:var(--brass);margin-bottom:10px}h3{font:700 18px/1.3 var(--body);margin:20px 0 6px}
+p{margin:0 0 12px;max-width:62ch}.lede{font-size:19px}.dim{color:var(--muted)}
+button{font:700 15px/1.25 var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--brass)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.main,button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#14100a}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.scene{width:100%;display:block;image-rendering:pixelated;border:2px solid var(--brassd);border-radius:8px}
+.face{width:88px;image-rendering:pixelated;border-radius:8px;border:2px solid var(--line);flex:none}
+.line{display:flex;gap:12px;align-items:flex-start}.line p{margin:0;font-size:18px}
+.read{border-left:4px solid var(--neon);background:#e0527a1f;border-radius:4px;padding:8px 12px;margin-top:10px;min-height:44px}.read b{color:#f59ab4}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.who button{padding:6px;display:grid;justify-items:center;gap:4px;font-size:14px;text-align:center}.who canvas{width:100%;max-width:84px;image-rendering:pixelated;border-radius:5px}
+.cork{background:#96693e;border:6px solid #4a3020;border-radius:6px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.note{background:var(--paper);color:#1a140c;border:0;border-radius:2px;font-weight:400;font-size:14px;line-height:1.3;padding:12px 10px;display:block}.note b{display:block;font:700 16px/1.15 Georgia,serif;margin-bottom:4px}.note[aria-pressed=true]{background:#fff4d6;color:#1a140c;outline:4px solid #c4472e}
+.note:nth-child(odd){rotate:-1deg}.note:nth-child(3n){rotate:1.2deg}.note.new{background:#fff4d6;border-top:5px solid #c4472e;grid-column:1/-1;rotate:0deg}
+nav{position:sticky;top:0;z-index:10;background:#0b1214f2;border-bottom:1px solid var(--line)}nav div{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:780px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;color:var(--text);text-decoration:none;font:700 14px/1 var(--body);padding:14px 12px;border-radius:8px;border:1px solid var(--line)}
+.beats{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.track{position:relative;height:30px;flex:1;min-width:190px;background:#0b1214;border-radius:6px;overflow:hidden}.track i{position:absolute;top:7px;width:7px;height:16px;margin-left:4px;border-radius:3px;background:var(--line)}.track i.on{background:var(--neon)}
+.rhythm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.rhythm button{width:150px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--brass);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--brass);height:44px}
+.gate{text-align:center;padding:26px 14px}.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.stations .card{margin:0}
+.map{position:relative;background:linear-gradient(#14232a,#1f3a3f 70%,#2f4a7a 70%,#1d2a4a);border:2px solid var(--brassd);border-radius:8px;aspect-ratio:4/3;margin:12px 0}.map button{position:absolute;translate:-50% -50%;padding:7px 9px;font-size:13px;min-height:44px;max-width:112px;text-align:center}.map button.todo{border-style:dashed;color:var(--muted);background:#0b1214}
+.map button[aria-pressed=true]{background:var(--brass);color:#14100a;border-style:solid}
+footer{padding:30px 0 60px;border-top:2px solid var(--brassd);color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:480px){.map{aspect-ratio:3/4}.map button{font-size:12px;padding:5px 6px;max-width:92px}.who button{font-size:13px;padding:4px}}
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-top:34px;padding-bottom:26px">
+  <h1>Bayou Alibi</h1>
+  <p class="lede" style="margin-top:14px">Louisiana, July 1991. At nine o'clock on Sunday night a cane tapped on the old pier, behind a man about to die. At nine o'clock on Sunday night the same cane tapped over a supper table on a riverboat, two hundred yards away.</p>
+  <canvas class="scene" id="cover" width="640" height="360" role="img" aria-label="A man in a green cardigan runs along a pier in the rain, dropping cards. A shadow follows him."></canvas>
+  <div class="row"><button class="main" id="hear">Hear it</button><div class="track" id="coverTrack" aria-hidden="true"></div></div>
+  <p class="dim">A manual for one to four players, and for the person building it. Everything you can touch here runs on the game's own code and pictures.</p>
+</header>
+<nav aria-label="Chapters"><div><a href="#notice">Noticing</a><a href="#board">The board</a><a href="#hold">Holding</a><a href="#ghost">The ghost</a><a href="#case">The case</a><a href="#offers">The offers</a><a href="#josie">Josie</a><a href="#river">The river</a><a href="#town">The town</a><a href="#build">Building it</a></div></nav>
+<main>
+<section id="notice"><div class="wrap">
+  <h2>Everybody hears it. You notice something.</h2>
+  <p>Four friends, one conversation, the same words on every screen. Then each of you gets a line nobody else can see. Pick a townie.</p>
+  <div class="who" id="whoRead" role="group" aria-label="Townies"></div>
+  <div class="card"><div class="line"><canvas class="face" id="shFace" width="72" height="72"></canvas><p id="shLine"></p></div><div class="read" id="shRead" aria-live="polite"></div></div>
+  <div class="row"><button id="shNext">Next thing he says</button></div>
+  <p>Anybody can <b>press</b> him or <b>put something in front of him</b>. The person who noticed should be the one to speak up. If they don't, that is a very good argument to have.</p>
+  <p class="dim">Playing with fewer than four? Free townies walk with you, and you can become any of them by tapping their face. If a friend drops out, somebody can borrow their townie until they are back.</p>
+</div></section>
+<section id="board"><div class="wrap">
+  <h2>Say it, pin it, tie it</h2>
+  <p>A clue is yours alone until you pin it to the corkboard at the Drive-In. Clues say what somebody <em>saw</em>. The game never tells you what they mean. Pick two notes that belong together.</p>
+  <div class="cork" id="cork"></div>
+  <div class="row"><button class="main" id="tie" disabled>Tie them together</button><span id="tieSay" aria-live="polite" class="dim"></span></div>
+  <p>With friends, a second player has to agree before the string goes up. A wrong guess snaps it and hands it to somebody else, so nobody can guess their way through alone.</p>
+  <p>In a hurry? You can read a note over the CB from anywhere. Channel 19 is not private.</p>
+</div></section>
+<section id="hold"><div class="wrap">
+  <h2>Somebody hold the phone</h2>
+  <p>Some things only last while you stand there doing them. Walk off, and it stops. Get Remy a look at that tray.</p>
+  <canvas class="scene" id="jail" width="640" height="360" role="img" aria-label="The parish jail: a payphone, the sheriff's desk with an evidence tray, and the sheriff"></canvas>
+  <div class="row"><button id="hPhone">Trey: ring the sheriff's desk</button><button id="hTray">Remy: look in the tray</button><button id="hWalk">Trey: wander off</button></div>
+  <p id="hSay" class="read" aria-live="polite">The sheriff is at his desk, and the tray is by his elbow.</p>
+</div></section>
+<section id="ghost"><div class="wrap">
+  <h2>Delphine is talking to nobody again</h2>
+  <p>Same graveyard, same minute, two screens.</p>
+  <div class="row" id="gTabs"><button aria-pressed="true" data-g="delphine">Delphine's screen</button><button aria-pressed="false" data-g="trey">Trey's screen</button></div>
+  <canvas class="scene" id="grave" width="640" height="360" role="img" aria-label="St. Jude Cemetery at night"></canvas>
+  <div class="card"><div class="line"><canvas class="face" id="gFace" width="72" height="72"></canvas><p id="gLine" aria-live="polite"></p></div></div>
+</div></section>
+<section id="case"><div class="wrap">
+  <h2>How it was done</h2>
+  <div class="card gate" id="gate"><p style="margin-inline:auto">From here down this manual gives away the whole mystery, for whoever is building the game.</p><button class="main" id="reveal">Show me everything</button></div>
+  <div id="secret" hidden>
+    <p>Four people swear B.J. Tolliver never left the boat. The party will spend an act trying to prove they are lying. <b>They are not lying. They heard him. None of them saw him.</b></p>
+    <canvas class="scene" id="split" width="640" height="360" role="img" aria-label="Two places at once: the riverboat's top deck above, the pier below"></canvas>
+    <label for="clock"><b id="clockT"></b></label><input type="range" id="clock" min="0" max="50" value="0" step="1">
+    <p id="clockSay" class="read" aria-live="polite" style="min-height:92px"></p>
+    <h3>Three recordings</h3>
+    <p>The players collect these one act at a time and compare them by ear, or by eye with the sound off. Two of them are the same man.</p>
+    <div id="rhythms"></div>
+    <h3>Two walls, and what brings each one down</h3>
+    <table><tr><th>What everyone knows</th><th>What the party finds</th></tr>
+    <tr><td><b>He was on the boat.</b> Four witnesses.</td><td>"We <em>heard</em> that poor man's cane." An untouched supper plate. Ma's secret tape. A left-handed man who took a week to learn another man's walk.</td></tr>
+    <tr><td><b>He couldn't have.</b> He can barely climb a step.</td><td>Rope burn on both palms. Dents in the pier that limp, then sprint. Bees, a dropped cane, and one photograph.</td></tr></table>
+    <p style="margin-top:14px">Being right is not enough. On Thursday night the party can accuse him in front of the whole parish, with only one wall down. They lose, because he takes such a very long time to reach the microphone.</p>
+  </div>
+</div></section>
+<div id="after" hidden>
+<section id="offers"><div class="wrap">
+  <h2>Four envelopes</h2>
+  <p>Act 1 ends with a letter for each player, on their own screen only. In Act 2 Tolliver meets each of them alone. He offers exactly what they want. He asks for one small thing: keep one note off the board until Sunday.</p>
+  <div class="who" id="whoOffer" role="group" aria-label="Whose envelope"></div>
+  <div class="card" id="offer" aria-live="polite" style="font:italic 18px/1.5 Georgia,serif;background:#fff4d6;color:#1a140c"></div>
+  <div class="row"><button data-o="take">Take it</button><button data-o="refuse">Refuse</button><button data-o="tell">Take it, then confess</button></div>
+  <p class="read" id="offerSay" aria-live="polite">What would you do? Your friends will not be told.</p>
+</div></section>
+<section id="josie"><div class="wrap">
+  <h2>Why Josie left</h2>
+  <p>The sheriff's niece vanished in 1978, the week a carnival left town. Everybody has the reason. Each of them has a different one. Tap them all.</p>
+  <div class="cork" id="layers"></div>
+  <p class="read" id="josieSay" aria-live="polite">"A carny took her." Sheriff Mouton has believed that for thirteen years.</p>
+  <p>It is the same mistake the four witnesses make about the cane: everyone is honest, and everyone has one piece.</p>
+</div></section>
+<section id="river"><div class="wrap">
+  <h2>Last call on the bend</h2>
+  <p>Every ending goes through the river. Fog, a tug, and nobody who can see enough. Delphine hears Percy walking on the water ahead, calling the channel the only way he knows how. <b>Even is port. Odd is starboard.</b> You have the wheel.</p>
+  <canvas class="scene" id="tug" width="640" height="300" role="img" aria-label="A tug on a foggy river"></canvas>
+  <p class="read" id="riddle" aria-live="polite"></p>
+  <div class="row"><button class="main" id="port">Port</button><button class="main" id="star">Starboard</button><span id="paint"></span></div>
+  <div class="stations"><div class="card"><b>Remy, the wheel</b><br>Sees the gauges. No river.</div><div class="card"><b>Delphine, the bow</b><br>Hears Percy.</div><div class="card"><b>Maisie, the searchlight</b><br>Sees snags for three seconds.</div><div class="card"><b>Trey, the radio</b><br>Hears the barges.</div></div>
+  <p style="margin-top:12px">You cannot fail it. You can only bring the captain's boat back with less paint on.</p>
+</div></section>
+</div>
+<section id="town"><div class="wrap">
+  <h2>St. Jude's Bend</h2>
+  <p>Solid places are playable today. Dashed ones are designed and waiting to be written.</p>
+  <div class="map" id="map"></div>
+  <div class="card" id="place" aria-live="polite"></div>
+</div></section>
+<section id="build"><div class="wrap">
+  <h2>Building the rest</h2>
+  <p>The engine is finished, and so is Act 1. What is left is mostly places, people and conversations, written as data files the engine already plays.</p>
+  <table><tr><th>Who</th><th>Does what</th></tr>
+  <tr><td><b>You</b></td><td>Play it with friends first. Then choose what happens next.</td></tr>
+  <tr><td><b>Claude</b></td><td>The big scenes and the few hard pieces of code. In the Claude chat or Claude Code. A Claude Pro login does not work inside Kilo.</td></tr>
+  <tr><td><b>Kilo</b> in VS Code</td><td>Small cards, with a free model or Gemini Flash. "go E1.4".</td></tr>
+  <tr><td><b>ComfyUI</b> on the 4090</td><td>Real art, one file at a time. Drop in the PNG, change one word, reload.</td></tr>
+  <tr><td><b>GitHub and Render</b></td><td>Every push goes live.</td></tr></table>
+  <h3>One card, one evening</h3>
+  <div class="stations" id="loop"></div>
+  <h3>What happens when you tap</h3>
+  <p class="read" id="tapSay" aria-live="polite"></p>
+  <div class="row"><button id="tapNext">Next step</button></div>
+  <h3>Three episodes</h3>
+  <table><tr><td><b>Episode 1</b></td><td>Playable now, alone or online. Ends on four envelopes.</td></tr><tr><td><b>Episode 2</b></td><td>The offers, four honest witnesses, the heist, the tape, the loss. Eleven cards.</td></tr><tr><td><b>Episode 3</b></td><td>The sprint, the route book, the trial, the river, the dusk. Designed; cards come after people have played Episode 2.</td></tr></table>
+</div></section>
+</main>
+<footer><div class="wrap">The pictures are placeholders drawn in code. The people are not finished either.</div></footer>
+<!--SCRIPT-->
+</body>
+</html>

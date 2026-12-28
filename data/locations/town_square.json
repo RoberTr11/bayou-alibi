@@ -1,0 +1,170 @@
+{
+  "id": "town_square",
+  "name": "Town Square",
+  "size": { "w": 1280, "h": 360 },
+  "backdrop": "bg/town_square",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 276 ], [ 1256, 276 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 276, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 170, 150 ],
+  "spawns": {
+    "default": [ 240, 316 ],
+    "from_dixie_drive_in": [ 62, 316 ],
+    "from_cemetery": [ 1218, 316 ],
+    "from_parish_jail": [ 330, 300 ],
+    "from_old_landing": [ 1010, 300 ]
+  },
+  "exits": [
+    {
+      "id": "to_dixie_drive_in",
+      "label": "Drive-In",
+      "rect": [ 0, 272, 36, 80 ],
+      "to": "dixie_drive_in",
+      "spawn": "from_town_square"
+    },
+    { "id": "to_parish_jail", "label": "Jail", "rect": [ 304, 214, 52, 66 ], "to": "parish_jail", "spawn": "default" },
+    { "id": "to_old_landing", "label": "Old Landing", "rect": [ 984, 226, 54, 54 ], "to": "old_landing", "spawn": "default" },
+    { "id": "to_cemetery", "label": "Cemetery", "rect": [ 1244, 272, 36, 80 ], "to": "cemetery", "spawn": "from_town_square" }
+  ],
+  "hotspots": [
+    {
+      "id": "monument",
+      "name": "Beaumont monument",
+      "rect": [ 560, 84, 96, 184 ],
+      "approach": [ 608, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "General Augustus Beaumont, 1891, forever about to sneeze. Somebody has scrubbed one corner of the base.",
+            "remy": "Chisel marks. Somebody went at the base in the dark, and he didn't bring the right chisel.",
+            "maisie": "'Erected 1891.' The apostrophe on 'it's' is a choice.",
+            "trey": "Pigeons love him. Honestly, same.",
+            "delphine": "He's glaring at me. No. Not the statue."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanging_oak",
+      "name": "The old oak",
+      "rect": [ 700, 70, 150, 196 ],
+      "approach": [ 772, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "There is a plaque on the trunk, sanded smooth. Somebody wanted the town to forget a name.",
+            "delphine": "Odile. It is in the bark. Odile, Odile.",
+            "maisie": "Sanded, not worn. That is a story. That is two stories."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gem_theater",
+      "name": "Gem Theater",
+      "rect": [ 92, 120, 150, 140 ],
+      "approach": [ 168, 292 ],
+      "look": [
+        {
+          "say": { "default": "TERMINATOR 2, except the R is hanging by one screw.", "trey": "Ten bucks says it is TEMINATO by Friday." }
+        }
+      ]
+    },
+    {
+      "id": "bank_photo",
+      "name": "Bank window",
+      "rect": [ 420, 160, 90, 96 ],
+      "approach": [ 466, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "Tolliver Savings and Loan. In the window, a photo of the man himself cutting a ribbon, one hand on that silver alligator cane.",
+            "maisie": "Ribbon cutting, March. I wrote the caption. They cut the caption.",
+            "remy": "That cane has red eyes. Cost more than my truck."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "sprite": "tad",
+      "pos": [ 850, 296 ],
+      "approach": [ 812, 306 ],
+      "facing": "left",
+      "look": [
+        {
+          "say": {
+            "default": "Cravat. In July. He is tapping a silver-topped stick against his own shoe.",
+            "maisie": "Last of the Beaumonts. He sends in his own birthday notices."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "tad" } ] } ]
+    },
+    {
+      "id": "tolliver",
+      "name": "B.J. Tolliver",
+      "sprite": "tolliver",
+      "pos": [ 1118, 300 ],
+      "approach": [ 1072, 314 ],
+      "facing": "left",
+      "if": { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] },
+      "fresh": { "not": { "flag": "tolliver_met" } },
+      "look": [
+        {
+          "say": {
+            "default": "White linen, a cigar, and a silver alligator on top of a cane. He leans on it like a man listening to a doctor.",
+            "delphine": "The alligator has two red eyes. The sun likes one of them better than the other."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "tolliver" } ] } ]
+    },
+    {
+      "id": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "sprite": "doc_boudreaux",
+      "pos": [ 1168, 292 ],
+      "approach": [ 1140, 310 ],
+      "facing": "left",
+      "if": { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Delivered half the town. Signs for the other half.",
+            "trey": "He used to give out butterscotch. He stopped looking people in the eye around the same time he stopped giving out butterscotch."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "tolliver_met" },
+          "who": "doc_boudreaux",
+          "say": "\"Accidental drowning. I signed it. I have patients.\" He has his bag open. There is nothing in it but the form."
+        },
+        { "who": "doc_boudreaux", "say": "\"Mr. Tolliver was speaking to you, I believe.\"" }
+      ]
+    },
+    {
+      "id": "pruitt",
+      "name": "Lyle Pruitt",
+      "sprite": "pruitt",
+      "pos": [ 1206, 298 ],
+      "approach": [ 1176, 312 ],
+      "facing": "left",
+      "if": { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Head of security at the Plant. Built like a door somebody painted gray.",
+            "remy": "Stone dust in the seams of his boots. He carries things left-handed."
+          }
+        }
+      ],
+      "talk": [ { "who": "pruitt", "say": "He looks at you until you stop." } ]
+    }
+  ]
+}

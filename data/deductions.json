@@ -1,0 +1,41 @@
+{
+  "wallet_planted": {
+    "links": [ "dry_wallet", "open_wagon" ],
+    "title": "The wallet was planted",
+    "text": "It rained into that wagon all Sunday night. The wallet is dry. Somebody put it there after the rain stopped.",
+    "act": 1,
+    "needed": true
+  },
+  "two_places": {
+    "links": [ "cane_on_pier", "tolliver_alibi" ],
+    "title": "One cane, two places",
+    "text": "At nine on Sunday a cane tapped on the old pier. At nine on Sunday a cane tapped over a supper table two hundred yards away. Somebody was holding each of them.",
+    "effects": [ { "op": "startVote", "vote": "act1_cane" } ],
+    "act": 1,
+    "needed": true
+  },
+  "stopped_limping": {
+    "links": [ "planks", "cane_on_pier" ],
+    "title": "He stopped limping",
+    "text": "The dents say what the ghost says: a limp at the shore end, a flat run by the edge. Whoever held that cane did not need it.",
+    "act": 1
+  },
+  "same_walk": {
+    "links": [ "limp_tape", "cane_on_pier" ],
+    "title": "The same walk",
+    "text": "Play them back to back. The cane on the pier starts out in Tolliver's own time. Which would be something, if he had not been on the boat.",
+    "act": 1
+  },
+  "pruitt_hunting": {
+    "links": [ "chisel_man", "pedestal_call" ],
+    "title": "Pruitt is hunting something",
+    "text": "The man with the chisel was Lyle Pruitt, and he came up empty. Percy hid something, and they think it is in that monument.",
+    "act": 1
+  },
+  "josie_ran": {
+    "links": [ "josie_echo", "josie_flyer" ],
+    "title": "Nobody took Josie",
+    "text": "The girl on the car hood is the sheriff's niece, and she is counting bus money. That is not what kidnapped looks like.",
+    "act": 1
+  }
+}

@@ -1,0 +1,64 @@
+# DATA_SCHEMAS: writing the game
+
+The whole story is in `data/`. `npm run check` catches misspelled ids, dead-end conversations, unreachable spots, flags nobody sets and clues nobody can learn. Best way to learn this: open the Act 1 file next to each heading.
+
+## Conditions (`if`, `fresh`, `done`)
+| Key | True when |
+|---|---|
+| `flag` | the party flag is set |
+| `clue` | this townie knows it, or it is pinned |
+| `pinned` / `deduced` | it is on the board / it has been worked out |
+| `hasItem` / `partyHasItem` | in this townie's pockets / anyone's |
+| `townie` | this is that townie |
+| `here` | that townie is in the same place |
+| `held` | **another** townie is holding that hold |
+| `actAtLeast` | act number |
+| `all`, `any`, `not` | combine them |
+
+## Effects (`effects`, `onEnter`, `onComplete`)
+| Op | Fields | Note |
+|---|---|---|
+| `clue` | `clue`, `to?` | default: whoever triggered it, whispered. `"to": "here"` tells everyone present |
+| `pin` | `clue` | straight onto the board |
+| `flag` / `unflag` | `flag`, `value?` | |
+| `giveItem` / `takeItem` | `item` | an item exists once; giving it twice does nothing |
+| `setState` | `target`, `state` | for art that changes |
+| `startTalk` / `startScript` / `startVote` | `talk` / `script` / `vote` | |
+| `advanceAct` | `act` | |
+| `hold` | `hold` | lasts until this townie moves |
+| `say` | `text`, `who?` | out loud |
+| `cue` | `key` | a sound from `synth.js`, or `board` to open the corkboard |
+
+## Lines
+A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. Give the important ones four voices.
+
+## `locations/<id>.json`
+`id`, `name`, `size`, `backdrop`, `mood` (`day`, `dusk`, `night`, `inside`), `walk { cell, polys, blockers }`, `scale { yFar, yNear, far, near }`, `spawns`, `exits`, `hotspots`, `npcs`, `props?`, `triggers?`.
+- **Exit:** `id`, `label`, `rect`, `to`, `spawn` (a spawn name in the *other* place), `if?`, `locked?` (what to say when it is).
+- **Hotspot / NPC:** `id`, `name`, `rect` or `pos` + `sprite`, `approach` (where to stand), `if?`, `fresh?` (shows a "!"), and rule lists `look`, `use`, `talk`, `take`, plus `items: { itemId: [rules] }`.
+- **Rule list:** the first rule whose `if` passes wins. End with one that has no `if`. A rule is `{ if?, say?, who?, effects? }`.
+- **Trigger:** `{ id, if?, effects }`, once, on arriving.
+- **A hold puzzle** is two hotspots: one with `{ "op": "hold", "hold": "x" }`, one with `"if": { "held": "x" }`.
+
+## `clues.json`
+`{ id: { title, text, taps?, act } }`. **Write what was seen, not what it means.** Title under 28 characters. `taps` names a rhythm in `game.json` and adds a Listen button.
+
+## `deductions.json`
+`{ id: { links: [a, b], title, text, effects?, needed?, act } }`. Links two clues, or a clue and an earlier deduction. `needed` marks the ones the story cannot go on without. Aim for one needed link per two optional ones.
+
+## `talks/<id>.json`
+`start`, `starts?: [{ if, node }]` (first match wins), `only?` (a townie; the rest see `outside`), `nodes`.
+- **Conversation node:** `speaker`, `name`, `text`, `mood?` (`calm`, `hard`, `sad`), `reads?`, `onEnter?`, `choices`, `present?`, `wrong?`, `mustFinish?`, `outside?`.
+- **Read:** `reads: { remy: { text, clue?, item? } }`. One or two per line, never four. A read is what that person would notice.
+- **Choice:** `label`, `next` (`null` ends it), `if?`, `once?`, `effects?`. At least one must always be there.
+- **Present:** `[{ id, next, effects? }]`: a clue, a deduction or an item.
+- **Testimony node:** `statements` instead of `text`, plus `title`, `patience`, `onFail`, `wrong`. A statement is `{ id, text, mood?, reads?, press { text, effects? }, present? }`. Good testimony: four statements, one lie or mistake, one that is only sad.
+
+## `scripts/<id>.json`
+`audience?` (`townie:<id>`), `beats: [{ cmds, onComplete?, keep? }]`. Commands: `card { art, ms }`, `caption { text }`, `say { name, text }`, `taps { pattern }`, `letter { text }`, `sfx { key }`, `wait { ms }`, `shake`. `byFlag` + `options` picks text by a flag's value. Text may be per townie.
+
+## `votes.json`, `objectives.json`, `items.json`, `townies.json`, `game.json`
+- **Vote:** `question`, `note`, `tieBreaker`, `options [{ id, label, sub, effects }]`, `effects`. Sets the flags `<vote>_<option>` and `<vote>_done` (value: the option).
+- **Objectives** are a list. Players see the first whose `done` is not met. Each needs a plain `hint`.
+- **Item:** `name`, `desc`, `icon`, `slots?`, `combine? [{ with, gives, townie?, say, refuse }]`.
+- **game.json** also holds rhythms (`taps`), fallback lines (`defaults`), NPC looks (`sprites`) and the ending.

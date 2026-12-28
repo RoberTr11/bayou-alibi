@@ -1,0 +1,135 @@
+{
+  "id": "cemetery",
+  "name": "St. Jude Cemetery",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/cemetery",
+  "mood": "night",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 276 ], [ 936, 276 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 276, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 295, 150 ],
+  "props": [ { "key": "crypt_door", "x": 618, "y": 166, "w": 74, "h": 98, "openWhen": "crypt_nook" } ],
+  "spawns": { "default": [ 110, 312 ], "from_town_square": [ 62, 316 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 272, 36, 80 ], "to": "town_square", "spawn": "from_cemetery" }
+  ],
+  "hotspots": [
+    {
+      "id": "crypt_gate",
+      "name": "Beaumont crypt",
+      "rect": [ 600, 128, 110, 140 ],
+      "approach": [ 654, 290 ],
+      "if": { "not": { "flag": "crypt_open" } },
+      "look": [
+        {
+          "say": {
+            "default": "BEAUMONT, in letters you could land a plane on. The padlock is newer than the gate.",
+            "remy": "Good lock. Bad gate. The right key would do it."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "hasItem": "working_key" },
+          "say": { "default": "It turns. The gate screams. Something in the next row says \"ooh.\"" },
+          "effects": [
+            { "op": "takeItem", "item": "working_key" },
+            { "op": "setState", "target": "crypt_gate", "state": "open" },
+            { "op": "flag", "flag": "crypt_open" },
+            { "op": "cue", "key": "gate" }
+          ]
+        },
+        { "if": { "hasItem": "rusty_key" }, "say": "It fits. It will not turn. More rust than key." },
+        { "say": "Locked tight." }
+      ],
+      "items": {
+        "working_key": [
+          {
+            "say": "It turns. The gate screams. Something in the next row says \"ooh.\"",
+            "effects": [
+              { "op": "takeItem", "item": "working_key" },
+              { "op": "setState", "target": "crypt_gate", "state": "open" },
+              { "op": "flag", "flag": "crypt_open" },
+              { "op": "cue", "key": "gate" }
+            ]
+          }
+        ],
+        "rusty_key": [ { "say": "It fits. It will not turn. More rust than key." } ],
+        "penetrating_oil": [ { "say": "The lock is fine. It is the key that needs help." } ]
+      }
+    },
+    {
+      "id": "crypt_nook",
+      "name": "Somebody's reading nook",
+      "rect": [ 616, 160, 78, 104 ],
+      "approach": [ 654, 290 ],
+      "if": { "flag": "crypt_open" },
+      "fresh": { "not": { "flag": "nook_seen" } },
+      "look": [
+        {
+          "say": {
+            "default": "A folding chair and a camping lantern, between two dead Beaumonts. There is a shoebox on the General's great-aunt."
+          }
+        }
+      ],
+      "take": [
+        {
+          "if": { "not": { "flag": "nook_seen" } },
+          "say": {
+            "default": "Four hundred trivia cards, and a school ID.",
+            "maisie": "Oh. I wrote his obituary. I wrote that he had no hobbies."
+          },
+          "effects": [
+            { "op": "giveItem", "item": "percy_cards" },
+            { "op": "clue", "clue": "percy_nook" },
+            { "op": "flag", "flag": "nook_seen" }
+          ]
+        },
+        { "say": "You have the shoebox. The great-aunt can keep the chair." }
+      ]
+    },
+    {
+      "id": "cold_spot",
+      "name": "A cold spot",
+      "rect": [ 424, 200, 52, 72 ],
+      "approach": [ 450, 298 ],
+      "if": { "not": { "townie": "delphine" } },
+      "look": [
+        {
+          "say": {
+            "default": "It is ninety-four degrees out, and you can see your breath right here.",
+            "trey": "Del! Your thing is doing the thing!"
+          }
+        }
+      ],
+      "talk": [ { "say": { "default": "You say hello to nothing. Nothing feels weirdly pleased." } } ]
+    },
+    {
+      "id": "free_hope_plot",
+      "name": "Free Hope plot",
+      "rect": [ 770, 214, 130, 54 ],
+      "approach": [ 830, 298 ],
+      "look": [
+        {
+          "say": {
+            "default": "Outside the wall. Wooden markers, and grass nobody has cut. The oldest one says 1867.",
+            "trey": "My great-great-grandmother is here. The town has a line item for mowing. It stops at the wall."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "green_ghost",
+      "name": "The Green Ghost",
+      "sprite": "green_ghost",
+      "pos": [ 450, 292 ],
+      "approach": [ 406, 304 ],
+      "facing": "left",
+      "if": { "townie": "delphine" },
+      "fresh": { "not": { "flag": "ghost_met" } },
+      "look": [ { "say": { "default": "A ghost.", "delphine": "A ghost. A dorky one. In a cardigan." } } ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "green_ghost" } ] } ]
+    }
+  ]
+}

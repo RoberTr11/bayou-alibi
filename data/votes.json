@@ -1,0 +1,15 @@
+{
+  "act1_cane": {
+    "id": "act1_cane",
+    "question": "Whose cane was on the pier?",
+    "note": "Write a name and fold the paper. Nobody sees yours until everyone has written one. The majority is what Maisie prints in the morning.",
+    "tieBreaker": "maisie",
+    "options": [
+      { "id": "sarge", "label": "Sarge Tillery", "sub": "Limps. Sleeps by the pier. Was drunk.", "effects": [] },
+      { "id": "tad", "label": "Tad Beaumont-Clarke", "sub": "Never puts that stick down.", "effects": [] },
+      { "id": "tolliver", "label": "B.J. Tolliver", "sub": "Was on the boat. Everyone says so.", "effects": [] },
+      { "id": "stranger", "label": "Somebody we have not met", "sub": "A third cane, and a careful owner.", "effects": [] }
+    ],
+    "effects": [ { "op": "startScript", "script": "headline" } ]
+  }
+}

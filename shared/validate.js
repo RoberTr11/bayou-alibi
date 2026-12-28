@@ -1,0 +1,81 @@
+// Payload validation for every client -> server event. The engine calls validatePayload() first.
+import { EV, LIMITS, TOWNIE_IDS, VERBS, EMOTES } from './protocol.js';
+
+const bad = (message) => ({ ok: false, code: 'BAD_PAYLOAD', message });
+const good = (value) => ({ ok: true, value });
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const isId = (v) => typeof v === 'string' && /^[A-Za-z0-9_:-]{1,64}$/.test(v);
+const isIndex = (v) => Number.isInteger(v) && v >= 0 && v < 24;
+const isTownie = (v) => TOWNIE_IDS.includes(v);
+
+export function cleanText(text, max) {
+  if (typeof text !== 'string') return null;
+  // eslint-disable-next-line no-control-regex
+  const t = text.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+  return t.length > 0 ? t : null;
+}
+
+export function normalizePartyCode(code) {
+  if (typeof code !== 'string') return null;
+  const c = code.trim().toUpperCase();
+  return /^[A-Z]{4}$/.test(c) ? c : null;
+}
+
+const id = (key) => (p) => (isId(p[key]) ? good({ [key]: p[key] }) : bad(key));
+const index = (p) => (isIndex(p.index) ? good({ index: p.index }) : bad('index'));
+const point = (p) => (isNum(p.x) && isNum(p.y) ? good({ x: p.x, y: p.y }) : bad('x and y must be numbers'));
+
+const validators = {
+  [EV.PARTY_CREATE]: (p) => {
+    const name = cleanText(p.name, LIMITS.NAME_MAX);
+    return name && isTownie(p.townieId) ? good({ name, townieId: p.townieId }) : bad('name and townieId required');
+  },
+  [EV.PARTY_JOIN]: (p) => {
+    const partyCode = normalizePartyCode(p.partyCode);
+    const name = cleanText(p.name, LIMITS.NAME_MAX);
+    if (!partyCode || !name) return bad('partyCode and name required');
+    if (p.townieId !== undefined && !isTownie(p.townieId)) return bad('townieId');
+    return good({ partyCode, name, townieId: p.townieId });
+  },
+  [EV.PARTY_REJOIN]: (p) => {
+    const partyCode = normalizePartyCode(p.partyCode);
+    return partyCode && isId(p.playerToken) ? good({ partyCode, playerToken: p.playerToken }) : bad('partyCode and playerToken required');
+  },
+  [EV.PARTY_RESTORE]: (p) => (isObj(p.snapshot) && isId(p.playerToken)
+    ? good({ snapshot: p.snapshot, playerToken: p.playerToken }) : bad('snapshot and playerToken required')),
+  [EV.TOWNIE_TAKE]: (p) => (isTownie(p.townieId) ? good({ townieId: p.townieId }) : bad('townieId')),
+  [EV.TOWNIE_FOLLOW]: (p) => (isTownie(p.townieId) ? good({ townieId: p.townieId, follow: p.follow === true }) : bad('townieId')),
+  [EV.MOVE_TO]: point,
+  [EV.PING_PLACE]: point,
+  [EV.EXIT_USE]: id('exitId'),
+  [EV.TRAVEL]: id('locationId'),
+  [EV.ACT]: (p) => {
+    if (!isId(p.targetId) || !VERBS.includes(p.verb)) return bad('targetId and verb required');
+    if (p.itemId !== undefined && !isId(p.itemId)) return bad('itemId');
+    return good({ targetId: p.targetId, verb: p.verb, itemId: p.itemId });
+  },
+  [EV.ITEM_GIVE]: (p) => (isTownie(p.townieId) && isId(p.itemId) && (p.from === undefined || isTownie(p.from))
+    ? good({ townieId: p.townieId, itemId: p.itemId, from: p.from }) : bad('townieId, itemId')),
+  [EV.ITEM_COMBINE]: (p) => (isId(p.a) && isId(p.b) && p.a !== p.b ? good({ a: p.a, b: p.b }) : bad('a, b')),
+  [EV.TALK_CHOOSE]: index,
+  [EV.TALK_SUGGEST]: index,
+  [EV.TALK_PAGE]: (p) => ([1, -1].includes(p.dir) ? good({ dir: p.dir }) : bad('dir')),
+  [EV.TALK_PRESENT]: id('id'),
+  [EV.CLUE_PIN]: (p) => (isId(p.clueId) && ['hand', 'cb'].includes(p.via) ? good({ clueId: p.clueId, via: p.via }) : bad('clueId, via')),
+  [EV.BOARD_LINK]: (p) => (isId(p.a) && isId(p.b) && p.a !== p.b ? good({ a: p.a, b: p.b }) : bad('a, b')),
+  [EV.VOTE_CAST]: id('option'),
+  [EV.SCRIPT_DONE]: (p) => (isId(p.scriptId) && isIndex(p.beat) ? good({ scriptId: p.scriptId, beat: p.beat }) : bad('scriptId and beat')),
+  [EV.CHAT_SAY]: (p) => {
+    const text = cleanText(p.text, LIMITS.CHAT_MAX);
+    return text ? good({ text, radio: p.radio === true }) : bad('text');
+  },
+  [EV.EMOTE_PLAY]: (p) => (EMOTES.includes(p.emote) ? good({ emote: p.emote }) : bad('emote')),
+};
+
+export function validatePayload(event, payload) {
+  const input = payload ?? {};
+  if (!isObj(input)) return bad('payload must be an object');
+  const fn = validators[event];
+  return fn ? fn(input) : good(input);
+}

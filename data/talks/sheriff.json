@@ -1,0 +1,118 @@
+{
+  "id": "sheriff",
+  "start": "brush",
+  "starts": [ { "if": { "flag": "gideon_open" }, "node": "after" }, { "if": { "flag": "hired" }, "node": "story" } ],
+  "nodes": {
+    "brush": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "If it's a parking ticket, the window's closed. If it's a cat, the window's closed.",
+      "choices": [ { "label": "Never mind.", "next": null } ]
+    },
+    "story": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "title": "The sheriff's story",
+      "mustFinish": false,
+      "patience": 4,
+      "onFail": "thrown_out",
+      "statements": [
+        {
+          "id": "call",
+          "text": "\"Call came in ten to six Monday. Some citizen had seen a carny standing over a dead man at the landing.\"",
+          "reads": {
+            "trey": { "text": "Ten to six. The only phone lit at that hour is the payphone at the Texaco." },
+            "maisie": { "text": "He's reading it off the log. The log has a blank where the name goes." }
+          },
+          "press": { "text": "\"Didn't leave a name. Decent people don't always want their name in it.\"" }
+        },
+        {
+          "id": "blanket",
+          "text": "\"Big fella was headed back out there with a blanket. Fixing to hide him.\"",
+          "reads": {
+            "remy": { "text": "It was pink. With ducks. Who hides a body in ducks?" },
+            "delphine": { "text": "He doesn't like this part. He goes through it fast." }
+          },
+          "press": { "text": "\"...It was a nice blanket. I'll give him that.\"" }
+        },
+        {
+          "id": "wallet",
+          "text": "\"Landry's wallet was in that boy's wagon. Been sitting there since he did it, Sunday night.\"",
+          "mood": "hard",
+          "reads": {
+            "maisie": { "text": "He glanced at the tray when he said \"sitting there.\"" },
+            "remy": { "text": "Sunday night. It rained like a cow on a flat rock Sunday night." }
+          },
+          "press": { "text": "\"Since nine, nine-thirty Sunday. All night long. I'd swear to it, and I'm going to.\"" },
+          "present": [
+            { "id": "wallet_planted", "next": "rattled" },
+            { "id": "dry_wallet", "next": "half_dry" },
+            { "id": "open_wagon", "next": "half_wet" }
+          ]
+        },
+        {
+          "id": "thirteen",
+          "text": "\"I know what carnies do. I've known it thirteen years this week.\"",
+          "mood": "sad",
+          "reads": {
+            "delphine": { "text": "His eyes went to the photograph on the desk and came back fast." },
+            "trey": { "text": "Thirteen years. July of seventy-eight. That's Josie." }
+          },
+          "press": { "text": "\"That's family business, son.\"" }
+        }
+      ],
+      "wrong": [
+        "\"I've got a man in a cell and a wallet in a bag. What have you got? That?\"",
+        "\"Put that away before you hurt yourself.\"",
+        "\"Did your mama send you down here?\"",
+        "\"I'm going to pretend that was a question.\""
+      ]
+    },
+    "half_dry": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"It's dry. So? Things are dry. You're dry. What's your point, hon?\"",
+      "reads": { "remy": { "text": "It needs the other half. What was the wagon doing all night?" } },
+      "choices": [ { "label": "Let us start over.", "next": "story" }, { "label": "Leave.", "next": null } ]
+    },
+    "half_wet": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"So his wagon got rained in. I'll send him a towel. What's your point, hon?\"",
+      "reads": { "remy": { "text": "It needs the other half. What about the wallet?" } },
+      "choices": [ { "label": "Let us start over.", "next": "story" }, { "label": "Leave.", "next": null } ]
+    },
+    "thrown_out": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "hard",
+      "text": "\"That's it. Out. I have a parade to plan and a man to hang it on.\"",
+      "choices": [ { "label": "Go, before he counts to three.", "next": null } ]
+    },
+    "rattled": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "He opens the bag. He feels the leather. He turns the little photograph over, and it is as clean as a school picture. He is quiet for a good while.",
+      "reads": {
+        "delphine": { "text": "He isn't angry. He is frightened, and he doesn't know what of." },
+        "maisie": { "text": "He did not write this down. That's how I know he heard it." }
+      },
+      "choices": [ { "label": "Somebody put it there, Sheriff.", "next": "five" } ]
+    },
+    "five": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"...It doesn't clear him. It doesn't. But you can have five minutes with him. The door stays where I can see it.\"",
+      "onEnter": [ { "op": "flag", "flag": "gideon_open" } ],
+      "choices": [ { "label": "Thank you.", "next": null } ]
+    },
+    "after": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"I'm thinking. Don't rush me. It isn't something I do in front of people.\"",
+      "choices": [ { "label": "We'll let you think.", "next": null } ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tape_recorder": {
+    "name": "Tape Recorder",
+    "desc": "Panasonic, slimline. It is always running. Ask anybody she has interviewed.",
+    "icon": "tape"
+  },
+  "rusty_key": {
+    "name": "Rusty Key",
+    "desc": "Heavy iron. Gideon found it on the pier. It will not turn anything in this state.",
+    "icon": "key",
+    "combine": [
+      {
+        "with": "penetrating_oil",
+        "gives": "working_key",
+        "townie": "remy",
+        "say": "There she goes. Give it a minute, and never ask what is in this can.",
+        "refuse": {
+          "default": "I would snap it. Remy does this for a living.",
+          "trey": "I have seen Remy do this. I have also seen me do this. Get Remy."
+        }
+      }
+    ]
+  },
+  "penetrating_oil": { "name": "Penetrating Oil", "desc": "Frees stuck things. Smells like regret.", "icon": "oil" },
+  "working_key": { "name": "Working Key", "desc": "Still ugly. Now it turns. There is a B on the bow.", "icon": "key_clean" },
+  "percy_cards": { "name": "Shoebox of Cards", "desc": "Four hundred trivia cards in a careful hand. The sevens are crossed.", "icon": "cards" }
+}
