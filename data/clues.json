@@ -143,6 +143,16 @@
     "text": "General Beaumont's ghost will talk about any year you like. Ask him about 1867 and he looks at his boots. \"Nothing was signed in 1867. Nothing that counted.\"",
     "act": 2
   },
+  "table_echo": {
+    "title": "An echo on Doc's table",
+    "text": "An old echo at the clinic, with cigar smoke on it. Somebody gets down and walks to the door and back, quick and even. Doc laughs. \"What name do I put on it?\" A low voice: \"Alcide Guidry. He won't mind.\" Doc stops laughing.",
+    "act": 2
+  },
+  "hip_film": {
+    "title": "Alcide Guidry's X-ray",
+    "text": "A big man's hips, stamped AUG 1981. An old break, a steel plate, six screws. The bone runs straight across, and the joints match, left and right. The sleeve says Alcide Guidry. The levee marker says he drowned in 1927.",
+    "act": 2
+  },
   "untouched_plate": {
     "title": "The untouched plate",
     "text": "Placeholder. A later card writes this note. (E2.7)",

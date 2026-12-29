@@ -705,6 +705,24 @@
       "note": "Library: diary on a stand, the General in oils, bookshelves with gaps, a clean piano. No readable marks on the diary"
     },
     {
+      "id": "bg/clinic",
+      "kind": "backdrop",
+      "file": "bg/clinic.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Front room: four empty chairs, desk with a butterscotch jar, framed papers, exam table, eye chart, back room door"
+    },
+    {
+      "id": "bg/clinic_records",
+      "kind": "backdrop",
+      "file": "bg/clinic_records.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Back room: X-ray arm, light box with nothing on it, steel film cabinet, a cot. No readable names on the cabinet"
+    },
+    {
       "id": "bg/indian_village",
       "kind": "backdrop",
       "file": "bg/indian_village.png",

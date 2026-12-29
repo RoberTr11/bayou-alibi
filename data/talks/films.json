@@ -1,0 +1,71 @@
+{
+  "id": "films",
+  "only": "remy",
+  "outside": "Remy has the 1981 drawer open and is holding something dark up to the light. Ask him what he is looking for. He may be wondering too.",
+  "start": "drawer",
+  "starts": [ { "if": { "clue": "hip_film" }, "node": "film" } ],
+  "nodes": {
+    "drawer": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "One good pull and it lets go. 1981. A couple hundred films in brown sleeves, by last name, and not a thing on the outside to say which one matters. It'd help if somebody knew a name.",
+      "choices": [
+        { "label": "A to F", "next": "early" },
+        { "label": "G to L", "next": "middle" },
+        { "label": "M to Z", "next": "late" },
+        { "label": "Shut the drawer for now.", "next": null }
+      ]
+    },
+    "early": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "A to F. Elbows, mostly. That was the year they opened the roller rink.",
+      "choices": [ { "label": "Back to the front of the drawer.", "next": "drawer" }, { "label": "Shut the drawer for now.", "next": null } ]
+    },
+    "late": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "M to Z. Hands. Plant hands, shrimp hands, one piano hand. I know about half of these to shake.",
+      "choices": [ { "label": "Back to the front of the drawer.", "next": "drawer" }, { "label": "Shut the drawer for now.", "next": null } ]
+    },
+    "middle": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "G to L. Four sleeves stuck together in the damp. I can peel one off at a time.",
+      "choices": [
+        { "label": "GUIDRY, ADELE", "next": "adele" },
+        { "label": "GUIDRY, ALCIDE", "next": "film" },
+        { "label": "GUIDRY, ANTOINE", "next": "antoine" },
+        { "label": "LEJEUNE, JUNIUS", "next": "junius" },
+        { "label": "Back to the front of the drawer.", "next": "drawer" },
+        { "label": "Shut the drawer for now.", "next": null }
+      ]
+    },
+    "adele": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "Miss Adele, and a house key. Swallowed. Schlage. Good lock.",
+      "choices": [ { "label": "Put it back straight.", "next": "middle" }, { "label": "Shut the drawer for now.", "next": null } ]
+    },
+    "antoine": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "Mr. Antoine's left foot, with a treble hook in it. I've been there. Same foot.",
+      "choices": [ { "label": "Put it back straight.", "next": "middle" }, { "label": "Shut the drawer for now.", "next": null } ]
+    },
+    "junius": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "Mr. Junius, right wrist. That's a hand crank kicking back. You only do that twice.",
+      "choices": [ { "label": "Put it back straight.", "next": "middle" }, { "label": "Shut the drawer for now.", "next": null } ]
+    },
+    "film": {
+      "speaker": "remy",
+      "name": "Remy Thibodeaux",
+      "text": "Huh. Mr. Alcide's name is cut in the levee marker, with everybody else the '27 flood took. This is stamped AUG 1981. A big man's hips. Old break, a steel plate, six screws. The bone runs straight across where the break was, and the joints match, left and right.",
+      "outside": "Remy has stopped going through the drawer. He is holding one film up to the light box, and he has not put it down.",
+      "onEnter": [ { "op": "clue", "clue": "hip_film", "to": "remy" } ],
+      "choices": [ { "label": "Put it back straight.", "next": null } ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Placeholder paintings: the Dixie Drive-In, the Town Square and Magnolia Rest.
+// Placeholder paintings: the Dixie Drive-In, the Town Square, Magnolia Rest and the clinic.
 import { rng } from './kit.js';
 
 export function dixie_drive_in(k, w) {
@@ -49,6 +49,9 @@ export function town_square(k, w) {
   k.trees(0, w, 240, 66, '#5f8f5e', 21).trees(0, w, 244, 40, '#3f6b4f', 5);
   k.box(0, 254, w, 20, '#a39f96').box(0, 254, w, 2, '#d8d2c4').ground(0, 272, w, 88, '#c08e56', '#96693e', '#e0b97e', 6);
   for (let i = 0; i < w; i += 44) k.box(i, 256, 1, 16, '#6b6a68');
+  // the clinic: a narrow white front with a shingle
+  k.box(38, 168, 38, 98, '#d8d2c4').box(36, 162, 42, 8, '#5f8f5e').box(42, 206, 32, 60, '#3b3b3f').box(45, 210, 26, 56, '#3f6b4f').box(49, 214, 18, 22, '#93b5d1').box(54, 219, 8, 10, '#fff4d6').box(66, 240, 3, 3, '#c9a24b');
+  k.box(42, 178, 30, 18, '#fff4d6').box(42, 178, 30, 2, '#a39f96').text('DOC', 57, 191, 11, '#8f2f27', 'center');
   // Gem Theater
   shopfront(k, 78, 176, 96, '#5a1f1f', '#c9a24b');
   k.box(70, 156, 192, 44, '#c9a24b').box(74, 160, 184, 36, '#fff4d6').text('TERMINATO', 156, 176, 15, '#14232a', 'center').text('2', 156, 192, 14, '#c4472e', 'center');
@@ -123,4 +126,51 @@ export function magnolia_library(k, w) {
   k.glow(536, 160, 90, '#f2dfaa', 0.5).box(430, 188, 134, 74, '#2a1c14').box(430, 186, 134, 4, '#96693e').box(424, 220, 146, 10, '#4a3020').box(434, 221, 126, 5, '#fff4d6');
   for (let x = 440; x < 558; x += 9) k.box(x, 221, 4, 3, '#0b1214');
   k.box(534, 164, 4, 22, '#c9a24b').poly('#3f6b4f', [522, 166], [530, 150], [542, 150], [550, 166]).poly('#96693e', [446, 186], [451, 164], [457, 164], [462, 186]).box(484, 166, 18, 20, '#c9a24b').box(486, 168, 14, 16, '#d8d2c4').box(468, 246, 54, 7, '#8f2f27').box(474, 253, 4, 12, '#2a1c14').box(512, 253, 4, 12, '#2a1c14');
+}
+
+function clinicWalls(k, w, seed) {
+  k.fade(0, 0, w, 262, '#c3d19a', '#d8d2c4', '#f2dfaa').box(0, 0, w, 14, '#a39f96').box(0, 176, w, 86, '#8fb27a').box(0, 174, w, 4, '#5f8f5e').box(0, 256, w, 8, '#3f6b4f');
+  k.box(0, 262, w, 98, '#d8d2c4');
+  for (let row = 0; row < 5; row++) for (let x = (row % 2) * 32 - 16; x < w; x += 64) k.box(x, 264 + row * 20, 32, 20, '#a39f96');
+  const r = rng(seed);
+  for (let i = 0; i < 46; i++) k.box(r() * w, 20 + r() * 236, 3 + r() * 9, 1, i % 2 ? '#a39f96' : '#c3d19a');
+  k.box(0, 108, 38, 156, '#6e4a2e');
+}
+
+export function clinic(k, w) {
+  clinicWalls(k, w, 71);
+  k.box(0, 114, 32, 148, '#93b5d1').box(0, 214, 32, 48, '#c08e56');
+  // four empty chairs, and magazines
+  for (let i = 0; i < 4; i++) { const x = 54 + i * 28; k.box(x, 200, 22, 26, '#c4472e').box(x, 226, 22, 7, '#8f2f27').box(x + 1, 233, 2, 28, '#3b3b3f').box(x + 19, 233, 2, 28, '#3b3b3f'); }
+  k.box(83, 222, 20, 4, '#fff4d6').box(85, 218, 18, 4, '#5a7fae');
+  // framed papers
+  k.box(206, 80, 34, 28, '#4a3020').box(209, 83, 28, 22, '#fff4d6').box(213, 89, 20, 1, '#6b6a68').box(213, 94, 20, 1, '#6b6a68');
+  k.box(248, 78, 26, 32, '#c9a24b').box(251, 81, 20, 26, '#96693e').oval(261, 90, 4, 5, '#e0b97e').box(255, 95, 12, 12, '#fff4d6').box(224, 116, 18, 20, '#3b3b3f').box(226, 118, 14, 16, '#fff4d6');
+  // desk: phone, forms, butterscotch
+  k.box(188, 212, 108, 7, '#96693e').box(192, 219, 100, 43, '#6e4a2e').box(198, 224, 28, 32, '#4a3020').box(258, 224, 28, 32, '#4a3020');
+  k.box(196, 202, 22, 10, '#0b1214').box(194, 198, 26, 5, '#3b3b3f').box(228, 209, 22, 3, '#fff4d6').box(264, 194, 20, 18, '#93b5d1').box(266, 198, 16, 14, '#c9a24b').box(262, 191, 24, 4, '#a39f96');
+  // a basin on the wall behind him
+  k.box(322, 206, 40, 12, '#fff4d6').box(336, 218, 12, 40, '#a39f96').box(340, 194, 4, 12, '#6b6a68').box(328, 150, 28, 34, '#a39f96').box(330, 152, 24, 30, '#93b5d1');
+  // exam table, clean paper, lamp
+  k.glow(462, 180, 90, '#fff4d6', 0.5).box(396, 206, 130, 16, '#3f6b4f').poly('#5f8f5e', [396, 206], [404, 192], [440, 198], [440, 206]).box(414, 203, 92, 5, '#fff4d6').box(506, 203, 14, 26, '#fff4d6').box(404, 222, 114, 32, '#a39f96').box(410, 228, 48, 20, '#6b6a68').box(464, 228, 48, 20, '#6b6a68').box(408, 254, 6, 8, '#3b3b3f').box(508, 254, 6, 8, '#3b3b3f');
+  // eye chart
+  k.box(440, 70, 48, 88, '#fff4d6').box(440, 70, 48, 3, '#3b3b3f').text('E', 464, 96, 24, '#0b1214', 'center').text('F P', 464, 112, 13, '#0b1214', 'center').text('T O Z', 464, 126, 10, '#0b1214', 'center');
+  for (let i = 0; i < 3; i++) k.box(448 + i * 3, 134 + i * 7, 32 - i * 6, 2, '#6b6a68');
+  // back room door, not quite shut
+  k.box(544, 124, 64, 138, '#6b6a68').box(548, 128, 56, 134, '#14232a').poly('#fff4d6', [556, 128], [604, 128], [604, 262], [556, 256]).box(564, 140, 32, 40, '#93b5d1').box(560, 200, 4, 7, '#c9a24b');
+}
+
+export function clinic_records(k, w) {
+  clinicWalls(k, w, 83);
+  k.box(0, 114, 32, 148, '#f2dfaa').fade(0, 0, w, 60, '#6b6a68', '#c3d19a');
+  // X-ray arm on its rail, a plate stand, a lead apron on a nail
+  k.box(66, 88, 134, 6, '#3b3b3f').box(120, 94, 14, 60, '#5f8f5e').box(100, 144, 56, 30, '#3f6b4f').poly('#2b4a45', [112, 174], [144, 174], [150, 192], [106, 192]).box(104, 150, 14, 8, '#c9a24b').line(134, 100, 190, 150, '#0b1214', 2);
+  k.box(72, 222, 116, 10, '#a39f96').box(80, 232, 8, 30, '#6b6a68').box(172, 232, 8, 30, '#6b6a68').poly('#1d2a4a', [178, 128], [198, 128], [202, 196], [174, 196]).box(187, 122, 3, 7, '#3b3b3f');
+  // light box: lit, and nothing on it
+  k.glow(304, 140, 110, '#fff4d6', 0.6).box(248, 104, 112, 74, '#6b6a68').box(254, 110, 48, 62, '#d8d2c4').box(306, 110, 48, 62, '#fff4d6').box(254, 110, 100, 3, '#a39f96').box(340, 180, 8, 5, '#c4472e');
+  // the film cabinet. The labels are only lines: only Remy gets a drawer open
+  k.box(392, 112, 112, 150, '#6b6a68').box(392, 112, 112, 4, '#a39f96');
+  for (let i = 0; i < 5; i++) { const y = 119 + i * 28; const bent = i === 2 ? 2 : 0; k.box(397, y + bent, 102, 25, '#a39f96').box(397, y + 23, 102, 2, '#3b3b3f').box(434, y + 14 + bent, 28, 4, '#3b3b3f').box(432, y + 4 + bent, 32, 7, '#fff4d6').box(436, y + 7 + bent, 22, 1, bent ? '#8f2f27' : '#6b6a68'); if (bent) for (const [x, h] of [[398, 9], [410, 6], [486, 11], [494, 7]]) k.box(x, y + 2, 5, h, '#96693e'); }
+  // cot, blanket, a clock facing the wall
+  k.box(524, 232, 96, 8, '#3f6b4f').box(524, 240, 96, 3, '#2b4a45').line(532, 243, 556, 262, '#4a3020', 3).line(556, 243, 532, 262, '#4a3020', 3).line(588, 243, 612, 262, '#4a3020', 3).line(612, 243, 588, 262, '#4a3020', 3).box(590, 220, 28, 12, '#96693e').box(528, 224, 26, 8, '#fff4d6').box(566, 204, 14, 14, '#c4472e').box(560, 218, 26, 4, '#6e4a2e');
 }

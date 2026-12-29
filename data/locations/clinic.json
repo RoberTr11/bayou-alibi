@@ -1,0 +1,128 @@
+{
+  "id": "clinic",
+  "name": "Doc's Clinic",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/clinic",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 110, 126 ],
+  "spawns": { "default": [ 76, 312 ], "from_records": [ 572, 304 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 262, 34, 90 ], "to": "town_square", "spawn": "from_clinic" },
+    { "id": "to_clinic_records", "label": "Back room", "rect": [ 548, 128, 56, 130 ], "to": "clinic_records", "spawn": "default" }
+  ],
+  "hotspots": [
+    {
+      "id": "waiting_chairs",
+      "name": "Waiting room",
+      "rect": [ 52, 200, 112, 62 ],
+      "approach": [ 108, 288 ],
+      "look": [
+        {
+          "say": {
+            "default": "Four chairs and a stack of magazines from the last time anybody was optimistic. No one is waiting.",
+            "remy": "Chair on the end has been glued twice. Both times by somebody who sews better than he glues.",
+            "maisie": "He told us he had patients. The sign-in sheet says Friday.",
+            "trey": "Used to be you could not get a seat. You got the news in here before you got the doctor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "doc_desk",
+      "name": "Doc's desk",
+      "rect": [ 188, 194, 108, 66 ],
+      "approach": [ 226, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A telephone, a pad of forms and a big glass jar of butterscotch.",
+            "maisie": "He presses hard. You can read the last form off the blank one under it. ACCIDENTAL. He went over it twice.",
+            "trey": "The jar is full. He still buys them. He just quit handing them out.",
+            "delphine": "He sits here with the phone in his hand and does not dial. The chair is worn out with it."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "They have all melted into one butterscotch. It stays here.", "trey": "I am waiting until he offers." } } ]
+    },
+    {
+      "id": "clinic_lease",
+      "name": "Framed papers",
+      "rect": [ 204, 78, 82, 58 ],
+      "approach": [ 262, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A diploma from Tulane, a photo of a much younger man holding a baby, and a lease in the smallest frame.",
+            "maisie": "The clinic belongs to the Plant. One dollar a year, and the lease starts in August 1981. Before that it was his.",
+            "trey": "That baby is my cousin. Half this town is my cousin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exam_table",
+      "name": "Exam table",
+      "rect": [ 396, 192, 130, 68 ],
+      "approach": [ 460, 292 ],
+      "fresh": { "all": [ { "townie": "delphine" }, { "not": { "clue": "table_echo" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "not": { "clue": "table_echo" } } ] },
+          "say": "Somebody is still getting down off this table. It is ten years ago, and Doc is laughing. Hush. There is a name.",
+          "effects": [ { "op": "clue", "clue": "table_echo" } ]
+        },
+        {
+          "say": {
+            "default": "Cracked green leather and a roll of clean paper. The hair on your arms goes up. Delphine should stand here.",
+            "remy": "Good table. Bolted down level. It is the room that leans.",
+            "maisie": "He changes the paper every morning. Nobody has creased it.",
+            "trey": "I got eleven stitches on that table. I got twelve butterscotch.",
+            "delphine": "They are still at it. Down off the table, over to the door, and back. Doc laughs, and then he stops."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eye_chart",
+      "name": "Eye chart",
+      "rect": [ 440, 70, 48, 88 ],
+      "approach": [ 490, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "It starts out sure of itself and gets smaller.",
+            "remy": "I can read the bottom line. It says who printed it.",
+            "maisie": "Not one vowel after the third row. It reads like a Beaumont family letter.",
+            "trey": "Everybody in town knows it by heart. That is how Mr. Aucoin still has a license.",
+            "delphine": "E. After that it is between you and the wall."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "sprite": "doc_boudreaux",
+      "pos": [ 338, 290 ],
+      "approach": [ 376, 304 ],
+      "facing": "right",
+      "fresh": { "not": { "clue": "heard_doc" } },
+      "look": [
+        {
+          "say": {
+            "default": "He is washing his hands. They were clean when you came in.",
+            "remy": "Steady hands. He could still thread a needle. He keeps them in his pockets.",
+            "maisie": "He straightened every paper on that desk when we walked in, and he put one of them face down.",
+            "trey": "He said hey to me by name, and then he looked like he wished he hadn't.",
+            "delphine": "He saw us look at the back room. He is not going to stop us. I think he would like to be stopped himself."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "doc" } ] } ]
+    }
+  ]
+}

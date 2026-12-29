@@ -50,6 +50,12 @@
     "text": "He says nothing that counted was signed in 1867. Early in 1868 he paid a notary two hundred dollars to put an old date on a deed. Nobody pays that much for a date that is already true.",
     "act": 2
   },
+  "wrong_name": {
+    "links": [ "table_echo", "hip_film" ],
+    "title": "That is not Alcide",
+    "text": "In 1981 somebody climbed down off Doc's table and walked to the door and back, and Doc filed the picture under a man who drowned in 1927. No other name is on it, so the film would never stand up in court. The hip would.",
+    "act": 2
+  },
   "nobody_saw": {
     "linksAny": [ "heard_ma", "heard_tad", "heard_doc", "heard_wendell" ],
     "title": "Nobody saw him",

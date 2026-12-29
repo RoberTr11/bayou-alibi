@@ -1,0 +1,94 @@
+{
+  "id": "clinic_records",
+  "name": "Doc's Clinic: Back Room",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/clinic_records",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 110, 112 ],
+  "spawns": { "default": [ 76, 312 ] },
+  "exits": [
+    { "id": "to_clinic", "label": "Front room", "rect": [ 0, 262, 34, 90 ], "to": "clinic", "spawn": "from_records" }
+  ],
+  "hotspots": [
+    {
+      "id": "xray_machine",
+      "name": "X-ray machine",
+      "rect": [ 66, 84, 134, 176 ],
+      "approach": [ 134, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A big green arm on a rail, and a lead apron on a nail. It hums even when it is off.",
+            "remy": "There is a Plant property tag on it. Same as they put on the forklifts.",
+            "maisie": "DO NOT OPERATE WITHOUT, and then the sticker is torn. I would like the rest of that sentence.",
+            "trey": "Doc let me wear the apron once. I was six. I could not get up."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "You have been told about this by every adult you ever met. You leave it alone.", "remy": "It works. That is a reason not to touch it." } } ]
+    },
+    {
+      "id": "light_box",
+      "name": "Light box",
+      "rect": [ 248, 104, 112, 74 ],
+      "approach": [ 304, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A white glass box on the wall, for holding films up to. It buzzes. There is nothing on it.",
+            "remy": "Left tube is about gone. He's been meaning to get to it.",
+            "delphine": "It is a very patient sort of light."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "On. Off. On. You need a film to put on it, and those are in the cabinet." } } ]
+    },
+    {
+      "id": "film_cabinet",
+      "name": "Film cabinet",
+      "rect": [ 392, 112, 112, 148 ],
+      "approach": [ 448, 290 ],
+      "fresh": { "all": [ { "townie": "remy" }, { "not": { "clue": "hip_film" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Gray steel, one deep drawer for each year. 1981 is rusted shut. That one wants Remy.",
+            "remy": "Somebody shoved 1981 in crooked and leaned on it. I can get that open.",
+            "maisie": "Every drawer has a typed label but 1981. That one he did by hand."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "townie": "remy" }, "effects": [ { "op": "startTalk", "talk": "films" } ] },
+        {
+          "say": {
+            "default": "You pull. The cabinet comes with you and the drawer does not. Get Remy.",
+            "trey": "I loosened it. Tell Remy I loosened it.",
+            "maisie": "I have a pencil and a strong opinion. Neither one opens a drawer. Get Remy.",
+            "delphine": "It does not want to, and it is stronger than I am. Remy will talk it round."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Those are people's insides. They stay with the doctor." } } ]
+    },
+    {
+      "id": "doc_cot",
+      "name": "Cot",
+      "rect": [ 524, 208, 96, 54 ],
+      "approach": [ 572, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "An army cot, a folded blanket and an alarm clock turned to the wall.",
+            "maisie": "He has a house on Church Street. He has a wife in it.",
+            "trey": "Miss Boudreaux told Mama he was working late. She has been telling it since Sunday.",
+            "delphine": "Nobody sleeps on this. Somebody lies on it and listens to the ceiling."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": []
+}
