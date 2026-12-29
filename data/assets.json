@@ -678,6 +678,42 @@
       "note": "Film card: three small houses on the Low Ground, morning, and a lady sweeping the steps"
     },
     {
+      "id": "card/quiz_show",
+      "kind": "card",
+      "file": "card/quiz_show.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: a 1983 TV quiz on the drive-in screen. A man in a green cardigan, grinning, thumb on a buzzer. The pickup-shaped hole takes out his name card"
+    },
+    {
+      "id": "card/quiz_laugh",
+      "kind": "card",
+      "file": "card/quiz_laugh.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the same screen, the studio audience, laughing"
+    },
+    {
+      "id": "card/quiz_smile",
+      "kind": "card",
+      "file": "card/quiz_smile.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the same screen, his face, close, still smiling"
+    },
+    {
+      "id": "card/quiz_blue",
+      "kind": "card",
+      "file": "card/quiz_blue.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the same screen, plain blue, the tape over"
+    },
+    {
       "id": "card/jury_room",
       "kind": "card",
       "file": "card/jury_room.png",
@@ -928,6 +964,15 @@
       "episode": "E2",
       "status": "graybox",
       "note": "Drive-In, Wednesday evening: the sheriff's own blue pickup, facing left, tailgate down at the right, two unopened bottles on it. No star, no lettering. The shut state is empty"
+    },
+    {
+      "id": "prop/tape_projector_open",
+      "kind": "prop",
+      "file": "prop/tape_projector_open.png",
+      "size": [ 78, 60 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Drive-In, Friday: a three-tube video projector on a hand truck, a video recorder on top, an orange cord. The shut state is empty"
     },
     {
       "id": "sheet/sheriff_tailgate",

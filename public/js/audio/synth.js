@@ -67,6 +67,8 @@ export const sfx = {
   item: () => [660, 990].forEach((f, i) => tone(f, i * 0.07, 0.1, { gain: 0.08 })),
   gate: () => { for (let i = 0; i < 9; i++) tone(300 + i * 34 + Math.random() * 50, i * 0.09, 0.16, { type: 'sawtooth', gain: 0.05 }); },
   ping: () => tone(880, 0, 0.2, { type: 'sine', gain: 0.15, to: 1320 }),
+  buzzer: () => { tone(118, 0, 0.9, { type: 'sawtooth', gain: 0.2 }); tone(125, 0, 0.9, { type: 'square', gain: 0.1 }); },
+  laugh: () => { for (let i = 0; i < 46; i++) { const at = i * 0.075 + Math.random() * 0.05; noise(at, 0.11, 500 + Math.random() * 900, 0.5 * Math.min(1, i / 6, (46 - i) / 16), 3); } },
   radio: () => noise(0, 0.35, 2300, 0.5, 0.6),
 };
 

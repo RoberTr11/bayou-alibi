@@ -83,7 +83,7 @@ test('any one of the four who read it is enough to move the day on', () => {
     const { g, w } = town();
     assert.equal(g.view('trey').objective.id, 'friday');
     hears(g, w, place, id);
-    assert.equal(g.view('trey').objective.id, 'end', id);
+    assert.equal(g.view('trey').objective.id, 'claire', id);
   }
 });
 

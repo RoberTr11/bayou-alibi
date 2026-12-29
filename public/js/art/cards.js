@@ -48,7 +48,53 @@ function heads(k) {
   }
 }
 
+// Claire's tape on the Drive-In screen. `show` paints the picture; the pickup-shaped hole is cut out of it after.
+function screen(k, t, show) {
+  k.fade(0, 0, W, 280, '#1d2a4a', '#5a3a5a', '#c4472e').trees(0, W, 300, 56, '#14232a', 3).box(0, 294, W, 66, '#2a1c14').box(150, 270, 10, 40, '#2a1c14').box(480, 270, 10, 40, '#2a1c14').box(62, 14, 516, 262, '#3b3b3f');
+  k.ctx.save(); k.ctx.beginPath(); k.ctx.rect(70, 22, 500, 246); k.ctx.clip();
+  show();
+  for (let y = 22; y < 268; y += 6) k.box(70, y, 500, 1, '#14232a');
+  k.box(70, 22 + ((t * 40) % 246), 500, 3, '#d8d2c4');
+  k.ctx.restore();
+  k.poly('#5a3a5a', [218, 236], [226, 204], [250, 200], [264, 172], [308, 172], [318, 204], [370, 208], [374, 236], [356, 248], [334, 240], [262, 240], [242, 250]);
+}
+
+function quizFace(k, x, y, s, smile) {
+  k.oval(x, y, 17 * s, 21 * s, '#e0b97e').poly('#4a3020', [x - 18 * s, y - 4 * s], [x - 16 * s, y - 20 * s], [x, y - 26 * s], [x + 16 * s, y - 20 * s], [x + 18 * s, y - 4 * s], [x + 10 * s, y - 14 * s], [x - 10 * s, y - 13 * s]);
+  for (const d of [-7, 7]) k.box(x + d * s - 6 * s, y - 6 * s, 12 * s, 10 * s, '#0b1214').box(x + d * s - 5 * s, y - 5 * s, 10 * s, 8 * s, '#fff4d6').box(x + d * s - s, y - 3 * s, 3 * s, 4 * s, '#14232a');
+  k.poly('#fff4d6', [x - 9 * s, y + 8 * s], [x + 9 * s, y + 8 * s], [x + 6 * s, y + (8 + 6 * smile) * s], [x - 6 * s, y + (8 + 6 * smile) * s]).box(x - 9 * s, y + 7 * s, 18 * s, 1.5 * s, '#5a1f1f');
+}
+
 export const CARDS = {
+  quiz_show(k, t) {
+    screen(k, t, () => {
+      k.fade(70, 22, 500, 246, '#2f4a7a', '#5a7fae').box(70, 226, 500, 42, '#4a3020');
+      for (let i = 0; i < 22; i++) k.oval(82 + i * 23, 34, 5, 5, (i + Math.floor(t * 3)) % 2 ? '#f2dfaa' : '#c4472e');
+      k.box(400, 60, 150, 66, '#1d2a4a').text('ST. JUDES BEND', 475, 98, 15, '#f2dfaa', 'center');
+      k.box(462, 160, 34, 70, '#6b6a68').oval(479, 146, 12, 15, '#e8b088').box(467, 129, 24, 8, '#96693e').box(446, 176, 18, 12, '#fff4d6');
+      for (const [x, c, h] of [[130, '#8f2f27', '#a39f96']]) k.box(x - 22, 130, 44, 60, c).oval(x, 114, 13, 16, '#c28a68').box(x - 13, 96, 26, 9, h).box(x - 40, 178, 80, 60, '#c9a24b');
+      const b = Math.abs(Math.sin(t * 4)) * 3; // he can't keep still
+      k.box(262, 122 - b, 64, 70, '#5f8f5e').box(290, 122 - b, 8, 60, '#fff4d6').box(244, 178, 104, 62, '#c9a24b').box(328, 166 - b, 9, 14, '#e0b97e').box(324, 176, 18, 5, '#c4472e');
+      quizFace(k, 294, 94 - b, 1.3, 1);
+    });
+  },
+  quiz_laugh(k, t) {
+    screen(k, t, () => {
+      k.fade(70, 22, 500, 246, '#2a1c14', '#5a1f1f');
+      const r = rng(83);
+      for (let row = 0; row < 4; row++) for (let i = 0; i < 11; i++) {
+        const x = 78 + i * 48 + (row % 2) * 22; const y = 66 + row * 54 + Math.sin(t * 11 + i * 1.7 + row) * 4;
+        k.box(x - 17, y + 14, 34, 40, ['#8f2f27', '#2f4a7a', '#c9a24b', '#3f6b4f', '#d8d2c4'][Math.floor(r() * 5)]).oval(x, y, 12, 15, ['#e8b088', '#c28a68', '#e0b97e', '#6e4a2e'][Math.floor(r() * 4)]).box(x - 12, y - 16, 24, 8, ['#2a1c14', '#96693e', '#a39f96'][Math.floor(r() * 3)]).oval(x, y + 6, 6, 4, '#5a1f1f').box(x - 7, y - 3, 4, 1, '#0b1214').box(x + 3, y - 3, 4, 1, '#0b1214');
+      }
+    });
+  },
+  quiz_smile(k, t) {
+    screen(k, t, () => {
+      k.fade(70, 22, 500, 246, '#2f4a7a', '#5a7fae').poly('#5f8f5e', [300, 268], [330, 214], [510, 214], [540, 268]).poly('#fff4d6', [396, 214], [444, 214], [420, 256]);
+      quizFace(k, 420, 128, 3.6, Math.max(0.25, 1 - t * 0.07)); // it lasts longer than it should
+    });
+  },
+  quiz_blue(k, t) { screen(k, t, () => k.box(70, 22, 500, 246, '#2f4a7a')); },
   pier_night(k, t) { pier(k, t); rain(k, t); },
   pier_runner(k, t) {
     pier(k, t);

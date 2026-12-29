@@ -118,5 +118,12 @@
     "hint": "Tad is in the Square and Sarge is at the Old Landing. Ma and Wendell will have read it too.",
     "done": { "flag": "friday_heard" }
   },
+  {
+    "id": "claire",
+    "if": { "actAtLeast": 3 },
+    "text": "There's a lady you don't know at the Drive-In, with a videotape. Go and see.",
+    "hint": "She's in front of the screen, by the projector. Ask her to play the tape. When it's over, let Delphine have a look around.",
+    "done": { "any": [ { "flag": "claire_seen" }, { "flag": "quiz_shown" } ] }
+  },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

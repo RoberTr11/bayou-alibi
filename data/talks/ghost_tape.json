@@ -1,0 +1,92 @@
+{
+  "id": "ghost_tape",
+  "only": "delphine",
+  "outside": "Delphine is standing by the speaker poles, next to an empty patch of gravel. She has left room on it for somebody.",
+  "while": { "all": [ { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } } ] },
+  "start": "untold",
+  "starts": [ { "if": { "flag": "percy_told" }, "node": "told" } ],
+  "nodes": {
+    "told": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Good evening. That's my good cardigan. They told me not to wear green, on account of the set. ...Look at him. He thinks they're going to ask.",
+      "reads": { "delphine": { "text": "He has his hands behind his back. Up on the screen he couldn't keep them still." } },
+      "choices": [
+        { "label": "It was a good question.", "next": "told_laugh" },
+        { "label": "You know the lady with the tape.", "next": "told_claire" },
+        { "label": "I'll give you a minute.", "next": null }
+      ]
+    },
+    "told_claire": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Claire. She's had her hair cut. She used to ring on Sundays at six, and I'd let it go four rings, so she'd think I was busy. ...Don't say anything to her, please. Not yet. I should like to get it right.",
+      "outside": "Delphine looks over at the lady by the projector. Then she looks at the gravel again, and nods.",
+      "reads": { "delphine": { "text": "She walked right by him to get to the machine. He stepped back to let her through." } },
+      "choices": [ { "label": "I won't.", "next": "told_laugh" } ]
+    },
+    "told_laugh": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "I'd remembered it louder. It's quite an ordinary laugh, isn't it. ...I went home and looked it up again. I was right. Both times.",
+      "outside": "Delphine is listening to the gravel. She almost laughs, and then she doesn't.",
+      "choices": [ { "label": "What did you do then?", "next": "told_home" } ]
+    },
+    "told_home": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "I wrote to them about the apostrophe. One should give people the chance. ...Well. I ought to be getting back. Thank you for having me. It's a very good screen, apart from the truck.",
+      "outside": "Delphine says good night, quietly, and steps aside to let nobody by.",
+      "reads": { "delphine": { "text": "He looked back at it once. It had already gone blue." } },
+      "choices": [ { "label": "Good night.", "next": null, "effects": [ { "op": "flag", "flag": "percy_home" } ] } ]
+    },
+    "untold": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "That's me! That's my cardigan! I'm thirty feet wide, and I'm smiling. ...I came in late. Did the man say who I am?",
+      "reads": { "delphine": { "text": "I know it. It's sitting right behind my teeth. He didn't ask me, though. He asked the screen." } },
+      "choices": [
+        { "label": "The tape starts after that part.", "next": "untold_laugh" },
+        { "label": "I'll give you a minute.", "next": null }
+      ]
+    },
+    "untold_laugh": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "It would. ...But listen to them! They're all laughing. I must have been very good. I must have been the funniest one there.",
+      "outside": "Delphine is watching somebody watch the screen. There's nobody there.",
+      "reads": { "delphine": { "text": "He's so pleased. He keeps looking at me to see if I heard it too." } },
+      "choices": [ { "label": "I heard them.", "next": "untold_smile" } ]
+    },
+    "untold_smile": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Only he stops, look. Right at the end, just before it goes blue. They're still laughing, and he isn't. ...What did I say to them?",
+      "outside": "Delphine has stopped smiling at the gravel.",
+      "choices": [ { "label": "You asked them a question.", "next": "untold_lady" } ]
+    },
+    "untold_lady": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "And nobody answered? That's all right. It'll keep. ...Who's the lady with the tape? Her lips were moving. She knew what I'd say before I did.",
+      "outside": "Delphine looks over at the lady by the projector, and takes a while to look back.",
+      "reads": { "delphine": { "text": "They have the same chin. They're both holding it up." } },
+      "choices": [ { "label": "She came a long way to see this.", "next": "untold_home" } ]
+    },
+    "untold_home": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Then I'm glad I was smiling. I won't bother her. It's rude, when you can't remember a person's name. ...I'll see myself home. I know the way as far as the wall.",
+      "outside": "Delphine says good night, quietly, and steps aside to let nobody by.",
+      "reads": { "delphine": { "text": "He went around her, the long way, on tiptoe. He doesn't make any noise. He did it anyway." } },
+      "choices": [ { "label": "Good night.", "next": null, "effects": [ { "op": "flag", "flag": "percy_home" } ] } ]
+    }
+  }
+}

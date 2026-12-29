@@ -231,5 +231,10 @@
     "title": "Offer made to Delphine",
     "text": "Tolliver offered Delphine a specialist who would not laugh, and a train ticket. He asked her to keep what the ghost remembers next to herself until Sunday. She said yes.",
     "act": 2
+  },
+  "corrected_things": {
+    "title": "He corrected things",
+    "text": "They buzzed Percy Landry on television, and he wrote to the station about something else. They'd left the apostrophe out of St. Jude's. His sister says he couldn't walk past a mistake.",
+    "act": 3
   }
 }

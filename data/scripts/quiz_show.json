@@ -1,0 +1,46 @@
+{
+  "id": "quiz_show",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "quiz_show", "ms": 1400 },
+        { "op": "caption", "text": "1983, and thirty feet wide. The hole in the screen takes out the front of his desk, and the card with his name on it." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "He has his thumb on the buzzer, and he's grinning. None of you ever saw him do that.",
+            "maisie": "He has his thumb on the buzzer, and he's grinning. You had one photograph of him to choose from, and it wasn't this.",
+            "trey": "He has his thumb on the buzzer, and he's grinning. He bought coffee from you for three years. You never saw that.",
+            "delphine": "He has his thumb on the buzzer, and he's grinning. The same face is over by the speaker poles, looking up. Nobody else has turned around."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "say", "name": "The host", "text": "\"For the lead. In what year was St. Jude's Bend founded?\"" },
+        { "op": "say", "name": "The man in the cardigan", "text": "\"Which one? There were two.\"" },
+        { "op": "sfx", "key": "buzzer" },
+        { "op": "shake" },
+        { "op": "wait", "ms": 700 }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "quiz_laugh", "ms": 600 },
+        { "op": "sfx", "key": "laugh" },
+        { "op": "wait", "ms": 2600 },
+        { "op": "caption", "text": "It goes on for a while. The host has to put down his cards." },
+        { "op": "card", "art": "quiz_smile", "ms": 1800 },
+        { "op": "caption", "text": "He's still smiling. He's waiting for somebody to ask him which two." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "quiz_blue", "ms": 1600 },
+        { "op": "say", "name": "Claire Landry", "text": "\"He wrote the station a letter. Not about the buzzer. They'd put the town up on the board, and they'd left the apostrophe out of St. Jude's.\" She lets the tape run. \"He couldn't walk past a mistake.\"" }
+      ],
+      "onComplete": [ { "op": "clue", "clue": "corrected_things", "to": "here" } ]
+    }
+  ]
+}

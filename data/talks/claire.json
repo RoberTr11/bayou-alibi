@@ -1,0 +1,79 @@
+{
+  "id": "claire",
+  "start": "hello",
+  "starts": [
+    { "if": { "flag": "quiz_shown" }, "node": "after" },
+    { "if": { "flag": "claire_met" }, "node": "tape" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "text": "\"Claire Landry. I drove over from Lafayette.\" She's holding a videotape flat in both hands, like a plate with something on it. \"They tell me you all stood up for my brother. I read his obituary. It was four lines.\"",
+      "onEnter": [ { "op": "flag", "flag": "claire_seen" }, { "op": "flag", "flag": "claire_met" } ],
+      "reads": {
+        "maisie": { "text": "I looked for a fifth line all day Monday. Nobody told me he had a sister. I should have asked who I hadn't asked." }
+      },
+      "choices": [
+        { "label": "We're sorry about your brother.", "next": "tape" },
+        { "label": "What's on the tape?", "next": "tape" },
+        { "label": "We'll come back.", "next": null }
+      ]
+    },
+    "tape": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "text": "\"It's him. 1983. He was on that quiz, the one the whole state used to watch. I was so long finding the button that I missed them saying who everybody was. It starts where it starts.\" She looks up at the screen, and at the hole in it. \"I thought somebody ought to see it big.\"",
+      "choices": [
+        { "label": "Play it for us.", "next": null, "effects": [ { "op": "flag", "flag": "quiz_shown" }, { "op": "startScript", "script": "quiz_show" } ] },
+        { "label": "Where did the projector come from?", "next": "projector" },
+        { "label": "We'll come back.", "next": null }
+      ]
+    },
+    "projector": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "text": "\"A man at the office by the Plant. I asked him who'd known my brother. He went very quiet, and then he asked was there anything I needed.\" She straightens the cord with her shoe. \"He brought it out here himself. It took him an hour to get the colors to sit on top of each other. He wouldn't stay.\"",
+      "reads": {
+        "trey": { "text": "That's the Knights of Columbus projector. They bought it for Saints games. One man has the key to that hall, and it's Wendell Aucoin." }
+      },
+      "choices": [
+        { "label": "Let's see the tape.", "next": "tape" },
+        { "label": "We'll come back.", "next": null }
+      ]
+    },
+    "after": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "text": "She's rewinding it. \"He'd send a menu back to the kitchen with the spelling marked. He did my wedding invitations. They'd already gone out.\" It's most of a smile. \"He wasn't showing off. He thought you'd want to know.\"",
+      "onEnter": [ { "op": "clue", "clue": "corrected_things", "to": "here" } ],
+      "reads": {
+        "maisie": { "text": "That's the fifth line. I'd run it just the way she said it." }
+      },
+      "choices": [
+        { "label": "Did he ever tell you which two?", "next": "which_two" },
+        { "label": "Are you staying in town?", "next": "staying" },
+        { "label": "Thank you for bringing it.", "next": null }
+      ]
+    },
+    "which_two": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "mood": "sad",
+      "text": "The tape stops, and the machine clicks. \"I never asked him,\" she says. \"I had eight years.\"",
+      "choices": [
+        { "label": "Are you staying in town?", "next": "staying" },
+        { "label": "Thank you for bringing it.", "next": null }
+      ]
+    },
+    "staying": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "text": "\"Through tomorrow. I'm at the motel. The sign says VACENCY.\" She puts the tape back in its sleeve, the right way around. \"I drove past it, and then I turned the car around. He'd have gone in and told them.\"",
+      "choices": [
+        { "label": "Did he ever tell you which two?", "next": "which_two" },
+        { "label": "Thank you for bringing it.", "next": null }
+      ]
+    }
+  }
+}

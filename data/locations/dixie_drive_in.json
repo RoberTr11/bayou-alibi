@@ -9,7 +9,8 @@
   "map": [ 45, 150 ],
   "props": [
     { "key": "truck_card", "x": 874, "y": 206, "w": 30, "h": 22, "openWhen": "truck_card" },
-    { "key": "tailgate_truck", "x": 428, "y": 212, "w": 162, "h": 66, "openWhen": "sheriff_mouton" }
+    { "key": "tailgate_truck", "x": 428, "y": 212, "w": 162, "h": 66, "openWhen": "sheriff_mouton" },
+    { "key": "tape_projector", "x": 424, "y": 218, "w": 78, "h": 60, "openWhen": "projector" }
   ],
   "spawns": { "default": [ 180, 310 ], "from_town_square": [ 900, 316 ] },
   "triggers": [
@@ -17,6 +18,11 @@
       "id": "friday",
       "if": { "all": [ { "flag": "act2_walker_done" }, { "flag": "episode_over" }, { "not": { "actAtLeast": 3 } } ] },
       "effects": [ { "op": "unflag", "flag": "episode_over" }, { "op": "advanceAct", "act": 3 }, { "op": "startScript", "script": "act3_open" } ]
+    },
+    {
+      "id": "claire",
+      "if": { "all": [ { "actAtLeast": 3 }, { "flag": "friday_heard" } ] },
+      "effects": [ { "op": "flag", "flag": "claire_seen" } ]
     }
   ],
   "exits": [
@@ -131,6 +137,43 @@
           }
         }
       ]
+    },
+    {
+      "id": "projector",
+      "name": "Video projector",
+      "rect": [ 424, 218, 78, 58 ],
+      "approach": [ 462, 296 ],
+      "if": { "actAtLeast": 3 },
+      "look": [
+        {
+          "say": {
+            "default": "A video projector the size of a deep freeze, with three glass eyes: red, green and blue. An orange cord runs all the way back to the snack bar.",
+            "remy": "Three tubes. You have to line them up by hand, or everybody has three heads. Somebody took their time over this.",
+            "maisie": "There's tape on the side. 'K. OF C. HALL. DO NOT LEND.'",
+            "trey": "That's the Knights of Columbus projector. It's for Saints games. Wendell Aucoin has the only key to that hall, and he hasn't said a word about it."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It's Miss Landry's tape. Ask her.", "remy": "I'm not touching those knobs. They're right." } } ]
+    },
+    {
+      "id": "gravel",
+      "name": "A cold spot",
+      "rect": [ 654, 214, 52, 62 ],
+      "approach": [ 722, 306 ],
+      "if": { "all": [ { "not": { "townie": "delphine" } }, { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } } ] },
+      "fresh": { "flag": "quiz_shown" },
+      "look": [
+        {
+          "say": {
+            "default": "It's ninety degrees out here, and you can see your breath, right in this one place. Delphine would want to know.",
+            "trey": "Cold. Just right here. I'm not going to say anything. I'm going to go and get Del, and not say anything.",
+            "maisie": "Cold. In July, on gravel. I'll let Delphine have this one.",
+            "remy": "Cold right here. No pipe, no shade, nothing to fix. That'd be Del's department."
+          }
+        }
+      ],
+      "talk": [ { "say": { "default": "You say good evening to the gravel. It seems to be watching the screen." } } ]
     }
   ],
   "npcs": [
@@ -172,6 +215,40 @@
         }
       ],
       "talk": [ { "effects": [ { "op": "startTalk", "talk": "sheriff_tailgate" } ] } ]
+    },
+    {
+      "id": "claire",
+      "name": "Claire Landry",
+      "sprite": "claire",
+      "pos": [ 548, 290 ],
+      "approach": [ 584, 304 ],
+      "facing": "left",
+      "if": { "actAtLeast": 3 },
+      "fresh": { "not": { "flag": "quiz_shown" } },
+      "look": [
+        {
+          "say": {
+            "default": "A lady in her good shoes, on gravel. She has a videotape, and she hasn't put it down.",
+            "remy": "Lafayette plates, and mud on one side only. She pulled over somewhere, for a while.",
+            "maisie": "She's labeled the tape. Date, channel, and his name, underlined with a ruler.",
+            "trey": "I don't know her. I know everybody. So she's from somewhere else.",
+            "delphine": "She keeps touching her glasses, up by the hinge. I know somebody who does that."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "claire" } ] } ]
+    },
+    {
+      "id": "green_ghost",
+      "name": "The Green Ghost",
+      "sprite": "green_ghost",
+      "pos": [ 680, 292 ],
+      "approach": [ 722, 306 ],
+      "facing": "left",
+      "if": { "all": [ { "townie": "delphine" }, { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } } ] },
+      "fresh": { "flag": "quiz_shown" },
+      "look": [ { "say": { "default": "Gravel.", "delphine": "I'm just looking at the gravel. It's nice gravel." } } ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "ghost_tape" } ] } ]
     }
   ]
 }

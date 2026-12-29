@@ -2,6 +2,7 @@
   "id": "green_ghost",
   "only": "delphine",
   "outside": "Delphine is talking to nobody, in front of a tombstone. She laughs at something. Ask her what.",
+  "while": { "any": [ { "not": { "flag": "quiz_shown" } }, { "flag": "percy_home" } ] },
   "start": "hello",
   "starts": [
     { "if": { "all": [ { "actAtLeast": 2 }, { "flag": "ghost_remembered" } ] }, "node": "quiet" },

@@ -47,6 +47,10 @@ Nothing in Act 2 may say these:
 - **Sheriff Mouton** reads Gideon the whole paper now, with the weather. He says only "They tell me you spoke well."
 - **The Low Ground** sweeps its front steps. The notices go on the doors by dark.
 - **The sign on the Gem** still has its R. Trey owes a screw ten dollars.
+- **Claire Landry** is at the Drive-In all Friday and stays through Saturday, at the motel (the sign says VACENCY). She read the obituary. She never asked her brother which two. Percy corrected her wedding invitations after they had gone out. After the tape starts she never says his name, because he can hear her.
+- **The quiz tape** (`quiz_shown`). It starts after the introductions, and the hole in the screen covers his name card. The station's board said ST. JUDES BEND, and he wrote to them about the apostrophe. Everybody there gets the note `corrected_things`.
+- **The projector** belongs to the Knights of Columbus and is for Saints games. Wendell has the only key. He wheeled it out for Claire himself, spent an hour lining up the colors, and has told nobody. Trey works it out.
+- **Percy at the Drive-In.** He comes when the tape starts and leaves the cemetery until Delphine says good night (`percy_home`). Told: he knows Claire, and asks Delphine to say nothing to her yet, because he wants to get it right. She used to ring on Sundays at six. He looked it up again afterwards, and he was right both times. Not told: he thinks he was the funniest one there, asks what his name is, and does not get it. He does not know Claire. He goes around her on tiptoe.
 - **Delphine's ticket** is dated Thursday, but Tolliver no longer says so out loud, because a party can take it later than that.
 
 ## What the Offers cost

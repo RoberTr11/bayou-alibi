@@ -11,6 +11,17 @@ export function tailgate_truck(k, open) {
   for (const x of [128, 134]) k.box(x, 34, 4, 9, '#4a3020').box(x + 1, 31, 2, 3, '#c9a24b'); // root beer, two
 }
 
+/** A borrowed three-tube video projector, on a hand truck, pointed up at the screen, so this is its back. */
+export function tape_projector(k, open) {
+  if (!open) return;
+  k.oval(38, 56, 34, 3, '#2a1c14').line(0, 57, 16, 54, '#e8795a', 2);
+  k.box(6, 50, 62, 4, '#c4472e').box(4, 12, 3, 42, '#c4472e').oval(16, 54, 5, 5, '#0b1214').oval(60, 54, 5, 5, '#0b1214');
+  ['#c4472e', '#5f8f5e', '#5a7fae'].forEach((c, i) => k.glow(22 + i * 17, 12, 13, c, 0.7).oval(22 + i * 17, 18, 7, 7, '#0b1214').oval(22 + i * 17, 16, 5, 5, c));
+  k.box(10, 18, 58, 32, '#3b3b3f').box(10, 18, 58, 4, '#6b6a68');
+  for (let y = 25; y < 38; y += 3) k.box(14, y, 24, 1, '#0b1214');
+  k.box(14, 42, 20, 5, '#fff4d6').box(16, 44, 16, 1, '#6b6a68').box(42, 26, 22, 9, '#14232a').box(44, 28, 12, 2, '#0b1214').box(59, 28, 3, 2, '#c4472e').line(52, 36, 44, 52, '#e8795a', 2);
+}
+
 /** The Thibodeaux roof, painted over the tarp in plant_row. Both of these cover the whole house front. */
 const roof = (k, c) => k.poly(c, [0, 38], [22, 0], [118, 0], [140, 38]);
 

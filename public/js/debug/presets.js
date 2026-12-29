@@ -48,5 +48,12 @@ export const DEBUG_PRESETS = [
     chapter: 'Open',
     name: 'Act 3 Open (Pruitt)',
     payload: { act: 3, locationId: 'town_square', flags: { hired: true, gideon_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true }, scriptId: 'act3_open' }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Claire',
+    name: 'Claire and the VHS (Percy told)',
+    payload: { act: 3, locationId: 'dixie_drive_in', flags: { hired: true, gideon_met: true, shard_1: true, percy_told: true, ghost_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true } }
   }
 ];
