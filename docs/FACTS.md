@@ -67,7 +67,7 @@ Nothing in Act 2 may say these:
 - **Rev. Hattie Moss** sells Friday plates, $3.50, for the light bill. The Plant takes twenty-six every week, and on this Friday it called to say four. In May she told Percy the register was put away. He told her there was a comma on her sign that didn't need to be there, and she painted it out.
 - **The register** (`register_open`, and the note `free_hope_register`). It was in the church until Thursday night, and then in the trunk of her car, under the spare, in a choir robe. The first page: "April 7, 1867. Met this day on our own ground." That is a Sunday, the day after the act of sale. The same eight, in the same order, and the X's match.
 - **Reading it out.** She says no. Two things would have to be true first: she has knocked on every door on the road and they told her yes, and he is standing outdoors, in front of people, with no chair.
-- **Isaac Moss.** Her finger stops at his name and then goes on. Nobody says whether he is hers. Waiting for Robert.
+- **Isaac Moss.** (Robert) Her finger stops at his name and then goes on. Whether he is her family stays unsaid, for good. No later card answers it.
 - All of Free Hope is invented, on the pattern of real places. The sensitivity read is still to do.
 - **Lyle Pruitt** fishes for sac-a-lait with little crickets, and draws the river bottom very well. He had never told anybody about his stump. He had his back turned, and saw nothing.
 - **Delphine's ticket** is dated Thursday, but Tolliver no longer says so out loud, because a party can take it later than that.

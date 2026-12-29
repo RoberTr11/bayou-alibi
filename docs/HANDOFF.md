@@ -15,7 +15,7 @@ Updated December 29, 2026, after E3.5.
 - **E3.10 changes the contract.** Do not start it without Robert's yes.
 - **Assumed, and Robert has not objected:** the rows marked **(proposed)** in `INDEX.md`, "Act 3, settled for every card".
 
-**Open questions, not blocking.** Is Isaac Moss, second on the page, Rev. Hattie's family? She stops at his name and nobody says. And a party that puts Tolliver off until Friday can still accept Delphine's train ticket, which is dated Thursday.
+**Open question, not blocking.** A party that puts Tolliver off until Friday can still accept Delphine's train ticket, which is dated Thursday.
 
 ## Read only this
 1. `AGENTS.md`, and the two rules files it names.
