@@ -28,6 +28,8 @@ const CASES = [
   ['a flag nobody sets', 'locations/town_square.json', (s) => s.replaceAll('"gideon_met"', '"gideon_mt"'), /that nothing ever sets/],
   ['a hotspot nobody can reach', 'locations/parish_jail.json', (s) => s.replace('"approach": [ 82, 284 ]', '"approach": [ 82, 20 ]'), /approach point/],
   ['a clue nobody can learn', 'locations/old_landing.json', (s) => s.replace('{ "op": "clue", "clue": "planks" }', '{ "op": "cue", "key": "x" }'), /nobody can ever learn this/],
+  ['a deduction that reuses a pair hidden in a linksAny', 'deductions.json', (s) => s.replace('"links": [ "josie_echo", "josie_flyer" ]', '"links": [ "heard_doc", "heard_ma" ]'), /already uses the pair heard_doc\+heard_ma/],
+  ['a linksAny with only two notes', 'deductions.json', (s) => s.replace('"heard_tad", "heard_doc", "heard_wendell"', '"heard_tad"'), /needs three notes or more/],
   ['a missing comma', 'clues.json', (s) => s.replace(',', ''), /clues\.json/],
 ];
 

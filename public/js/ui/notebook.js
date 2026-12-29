@@ -83,10 +83,9 @@ export function notebook(app) {
   function solved(n) {
     clearToasts();
     const v = app.view;
-    const d = v.board.deductions.find((x) => x.id === n.id);
     const pin = (id) => { const c = [...v.board.pins, ...v.board.deductions].find((x) => x.id === id); return el('.note', {}, el('b', {}, c?.title ?? '')); };
     const shut = () => s.remove();
-    const s = sheet('It holds.', shut, el('.cork', {}, el('.cards.pair', {}, d.links.map(pin)), el('.string', { 'aria-hidden': 'true' })), el('h3', {}, n.title), el('p', {}, n.text), el('button.main', { onclick: shut }, 'Go on'));
+    const s = sheet('It holds.', shut, el('.cork', {}, el('.cards.pair', {}, n.links.map(pin)), el('.string', { 'aria-hidden': 'true' })), el('h3', {}, n.title), el('p', {}, n.text), el('button.main', { onclick: shut }, 'Go on'));
     s.style.zIndex = 26;
     document.body.append(s);
     s.querySelector('button.main').focus();

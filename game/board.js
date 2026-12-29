@@ -6,15 +6,18 @@ import { canPin, blockedMessage } from './offers.js';
 
 const nameOf = (g, id) => g.content.townies[id].name.split(' ')[0];
 
+// `links` is one exact pair. `linksAny` is a longer list, and any two different notes from it will do.
+const ties = (d, a, b) => a !== b && [a, b].every((id) => (d.links ?? d.linksAny).includes(id));
+
 function resolve(g, party) {
   const { a, b, by } = party.board.proposal;
   party.board.proposal = null;
-  const match = Object.entries(g.content.deductions).find(([, d]) => d.links.includes(a) && d.links.includes(b));
+  const match = Object.entries(g.content.deductions).find(([, d]) => ties(d, a, b));
   if (match && !party.board.deductions.includes(match[0])) {
     const [id, d] = match;
     party.board.deductions.push(id);
     party.board.coldPid = null;
-    g.toParty(party, EV.NOTICE, { kind: 'deduction', id, title: d.title, text: d.text });
+    g.toParty(party, EV.NOTICE, { kind: 'deduction', id, title: d.title, text: d.text, links: [a, b] });
     applyEffects(g, party, by, d.effects);
     return ok({ hit: true });
   }

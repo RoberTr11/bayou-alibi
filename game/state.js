@@ -114,6 +114,7 @@ export function hydrate(content, snapshot) {
     t.notes = t.notes.filter((c) => content.clues[c]);
   }
   party.board.pins = party.board.pins.filter((p) => content.clues[p.id]);
+  party.board.deductions = party.board.deductions.filter((d) => content.deductions[d]);
   party.talks = {};
   party.offers = Object.fromEntries(Object.entries(party.offers ?? {}).filter(([id]) => TOWNIE_IDS.includes(id) && content.offers[id]));
   for (const p of playerList(party)) p.connected = false;

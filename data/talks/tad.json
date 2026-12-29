@@ -118,12 +118,7 @@
             { "id": "heard_ma", "next": "same" },
             { "id": "heard_doc", "next": "same" },
             { "id": "heard_wendell", "next": "same" },
-            { "id": "nobody_saw", "next": "same" },
-            { "id": "nobody_saw_ma_doc", "next": "same" },
-            { "id": "nobody_saw_ma_wendell", "next": "same" },
-            { "id": "nobody_saw_tad_doc", "next": "same" },
-            { "id": "nobody_saw_tad_wendell", "next": "same" },
-            { "id": "nobody_saw_doc_wendell", "next": "same" }
+            { "id": "nobody_saw", "next": "same" }
           ]
         },
         {

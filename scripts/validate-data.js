@@ -120,11 +120,16 @@ effects('game.startEffects', c.game.startEffects);
 for (const [id, v] of Object.entries(c.votes)) { v.options.forEach((o) => effects(`votes/${id}`, o.effects)); effects(`votes/${id}`, v.effects); }
 const pairs = new Set();
 for (const [id, d] of Object.entries(c.deductions)) {
-  if (d.links.length !== 2) err(`deductions/${id}`, 'links exactly two notes');
-  d.links.forEach((l) => { if (!c.clues[l] && !c.deductions[l]) err(`deductions/${id}`, `unknown note "${l}"`); });
-  const key = [...d.links].sort().join('+');
-  if (pairs.has(key)) err(`deductions/${id}`, 'another deduction already uses this pair');
-  pairs.add(key);
+  const notes = d.links ?? d.linksAny ?? [];
+  if (Boolean(d.links) === Boolean(d.linksAny)) err(`deductions/${id}`, 'needs either "links" or "linksAny"');
+  if (d.links && d.links.length !== 2) err(`deductions/${id}`, 'links exactly two notes');
+  if (d.linksAny && d.linksAny.length < 3) err(`deductions/${id}`, '"linksAny" needs three notes or more; for two, use "links"');
+  if (new Set(notes).size !== notes.length) err(`deductions/${id}`, 'lists the same note twice');
+  notes.forEach((l) => { if (!c.clues[l] && !c.deductions[l]) err(`deductions/${id}`, `unknown note "${l}"`); });
+  for (const key of notes.flatMap((a, i) => notes.slice(i + 1).map((b) => [a, b].sort().join('+')))) {
+    if (pairs.has(key)) err(`deductions/${id}`, `another deduction already uses the pair ${key}`);
+    pairs.add(key);
+  }
   effects(`deductions/${id}`, d.effects);
 }
 c.objectives.forEach((o) => { cond(`objectives/${o.id}`, o.if); cond(`objectives/${o.id}`, o.done); if (!o.hint) err(`objectives/${o.id}`, 'needs a hint'); });
@@ -145,7 +150,7 @@ for (const id of TOWNIE_IDS) {
   for (const r of ['take', 'refuse', 'wait', 'confess']) if (typeof o.replies?.[r] !== 'string' || !o.replies[r]) err(w, `replies.${r} needs text`);
 }
 for (const id of Object.keys(c.offers)) if (!TOWNIE_IDS.includes(id)) err('offers', `offer for unknown townie "${id}"`);
-for (const [id, d] of Object.entries(c.deductions)) if (d.needed && d.links.some((l) => withheld.has(l))) err(`deductions/${id}`, 'is needed, so it cannot depend on a note a townie can be paid to withhold');
+for (const [id, d] of Object.entries(c.deductions)) if (d.needed && (d.links ?? d.linksAny ?? []).filter((l) => !withheld.has(l)).length < 2) err(`deductions/${id}`, 'is needed, so it cannot depend on a note a townie can be paid to withhold');
 for (const [id, k] of Object.entries(c.clues)) { if (!learned.has(id)) err(`clues/${id}`, 'nobody can ever learn this'); if (k.taps && !c.game.taps[k.taps]) err(`clues/${id}`, `unknown tap pattern "${k.taps}"`); }
 for (const [f, w] of flagsRead) if (!flagsSet.has(f)) err(w, `reads flag "${f}" that nothing ever sets`);
 for (const [h, w] of holdsRead) if (!holdsMade.has(h)) err(w, `needs hold "${h}" that nothing ever makes`);

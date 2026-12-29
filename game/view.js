@@ -55,7 +55,7 @@ function boardView(g, party) {
   const { deductions } = g.content;
   return {
     pins: party.board.pins.map((p) => ({ ...p, ...clueCard(g, p.id) })),
-    deductions: party.board.deductions.map((id) => ({ id, title: deductions[id].title, text: deductions[id].text, links: deductions[id].links })),
+    deductions: party.board.deductions.map((id) => ({ id, title: deductions[id].title, text: deductions[id].text })),
     proposal: party.board.proposal && { a: party.board.proposal.a, b: party.board.proposal.b, by: party.board.proposal.by, pid: party.board.proposal.pid },
     coldPid: party.board.coldPid,
   };

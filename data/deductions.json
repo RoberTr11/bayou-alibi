@@ -39,44 +39,9 @@
     "act": 1
   },
   "nobody_saw": {
-    "links": [ "heard_ma", "heard_tad" ],
+    "linksAny": [ "heard_ma", "heard_tad", "heard_doc", "heard_wendell" ],
     "title": "Nobody saw him",
-    "text": "Ma was at the stove. Tad was at the table. Both of them would swear he never left, and both of them mean it. They heard a cane. Neither of them saw who was holding it.",
-    "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
-    "act": 2
-  },
-  "nobody_saw_ma_doc": {
-    "links": [ "heard_ma", "heard_doc" ],
-    "title": "Nobody saw him",
-    "text": "Ma was at the stove. Doc was on his second bowl. Both of them would swear he never left, and both of them mean it. They heard a cane. Neither of them saw who was holding it.",
-    "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
-    "act": 2
-  },
-  "nobody_saw_ma_wendell": {
-    "links": [ "heard_ma", "heard_wendell" ],
-    "title": "Nobody saw him",
-    "text": "Ma stood right under him. Wendell stood on the same deck. Both of them would swear he never left, and both of them mean it. They heard a cane. Neither of them saw who was holding it.",
-    "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
-    "act": 2
-  },
-  "nobody_saw_tad_doc": {
-    "links": [ "heard_tad", "heard_doc" ],
-    "title": "Nobody saw him",
-    "text": "Tad had a headache and Doc had two bowls. Both of them would swear he never left, and both of them mean it. They heard a cane. Neither of them saw who was holding it.",
-    "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
-    "act": 2
-  },
-  "nobody_saw_tad_wendell": {
-    "links": [ "heard_tad", "heard_wendell" ],
-    "title": "Nobody saw him",
-    "text": "Tad sat right under him. Wendell stood on the same deck. Both of them would swear he never left, and both of them mean it. They heard a cane. Neither of them saw who was holding it.",
-    "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
-    "act": 2
-  },
-  "nobody_saw_doc_wendell": {
-    "links": [ "heard_doc", "heard_wendell" ],
-    "title": "Nobody saw him",
-    "text": "Doc knew the sound. Wendell called his name. Both of them would swear he never left, and both of them mean it. They heard a cane. Neither of them saw who was holding it.",
+    "text": "Put them side by side. Each of them would swear he never left, and each of them means it. They heard a cane. Neither of them saw who was holding it.",
     "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
     "act": 2
   }

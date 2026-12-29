@@ -49,7 +49,7 @@ $('#hear').onclick = () => { cover.restart(); playOn($('#coverTrack'), D.game.ta
   cork.append(...ids.map(note));
   const done = new Set();
   $('#tie').onclick = () => {
-    const hit = Object.entries(D.deductions).find(([, d]) => picked.every((p) => d.links.includes(p)));
+    const hit = Object.entries(D.deductions).find(([, d]) => picked.every((p) => (d.links ?? d.linksAny).includes(p)));
     if (!hit) { $('#tieSay').textContent = `The string snaps. ${D.game.defaults.string[picked[0].length % 4]}`; return; }
     const [id, d] = hit;
     if (!done.has(id)) {

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { localGame, content } from './helpers/local.js';
 import { guide, playAct1 } from './helpers/act1.js';
+import { hydrate, serialize } from '../game/state.js';
 import { EV, TOWNIE_IDS } from '../shared/protocol.js';
 
 const WHO = ['ma', 'tad', 'doc', 'wendell'];
@@ -63,6 +64,20 @@ test('any two of the four, tied together, open Nobody saw him', () => {
     assert.equal(g.party.flags.nobody_saw, true, `${a} + ${b}`);
     assert.equal(g.view('trey').board.deductions.at(-1).title, 'Nobody saw him');
   }
+});
+
+test('it is one card, whichever two they tie, and a note cannot be tied to itself', () => {
+  const g = localGame(['trey']);
+  g.as('trey', EV.PARTY_START); g.skipFilms();
+  g.party.board.pins = WHO.map((id) => ({ id: `heard_${id}`, by: 'trey', cb: false }));
+  const tie = (a, b) => g.as('trey', EV.BOARD_LINK, { a: `heard_${a}`, b: `heard_${b}` });
+  assert.notEqual(tie('doc', 'doc').hit, true);
+  assert.equal(tie('doc', 'wendell').hit, true);
+  assert.equal(tie('ma', 'tad').hit, false);
+  assert.deepEqual(g.party.board.deductions, ['nobody_saw']);
+  const old = serialize(g.party);
+  old.board.deductions.push('nobody_saw_ma_doc');
+  assert.deepEqual(hydrate(content, old).board.deductions, ['nobody_saw'], 'an older save still opens');
 });
 
 test('the pier, or another witness, can be put to them too; wrong guesses only cost patience', () => {
