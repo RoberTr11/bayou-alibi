@@ -106,11 +106,25 @@
     "text": "Small round marks in the soft paint by the galley stovepipe, up and back, up and back. All the same depth. Even, and close together.",
     "act": 2
   },
-  "wendell_heard": {
+  "heard_ma": {
+    "title": "Ma heard him",
+    "text": "Sunday, 8:45, the galley. \"I fed five people and heard the sixth.\" Asked if she saw him: she had a ladle in her hand, and she never went up.",
+    "act": 2
+  },
+  "heard_tad": {
+    "title": "Tad heard him",
+    "text": "Sunday supper, below. \"One didn't need to see him. One heard him.\" Up and down over his head, the entire meal.",
+    "act": 2
+  },
+  "heard_doc": {
+    "title": "Doc heard him",
+    "text": "Sunday supper, below. \"I heard him. I'd know it through a wall.\" It was through a floor. He says none of them went up.",
+    "act": 2
+  },
+  "heard_wendell": {
     "title": "Wendell heard him",
-    "text": "Placeholder. A later card writes this note. (E2.7)",
-    "act": 2,
-    "stub": true
+    "text": "Sunday, 8:55, the top deck, in the rain. Wendell left a plate by the cabin door. He heard him walking, forty feet off in the dark. He hollered. Nobody hollered back.",
+    "act": 2
   },
   "untouched_plate": {
     "title": "The untouched plate",

@@ -100,5 +100,25 @@
       "use": [ { "say": { "default": "Locked. Somebody means it.", "remy": "I could lean on it. Then everybody would know I leaned on it." } } ]
     }
   ],
-  "npcs": []
+  "npcs": [
+    {
+      "id": "ma",
+      "name": "Ma Gaudet",
+      "sprite": "ma",
+      "pos": [ 318, 296 ],
+      "approach": [ 354, 308 ],
+      "facing": "right",
+      "fresh": { "not": { "clue": "heard_ma" } },
+      "look": [
+        {
+          "say": {
+            "default": "Small, square, and counting something. She has the only cool spot on the boat, and she isn't sharing it.",
+            "maisie": "Evangeline Gaudet. The paper has never once printed her name. She sent us a ham.",
+            "trey": "Everybody owes Ma. She sends a card on your birthday so you remember it."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "ma" } ] } ]
+    }
+  ]
 }

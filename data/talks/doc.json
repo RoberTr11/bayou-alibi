@@ -1,0 +1,120 @@
+{
+  "id": "doc",
+  "start": "hello",
+  "starts": [ { "if": { "clue": "heard_doc" }, "node": "after" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "text": "\"If it's a rash, sit down. If it's a question, I have patients.\"",
+      "choices": [ { "label": "It's about supper on Sunday.", "next": "supper" }, { "label": "Never mind.", "next": null } ]
+    },
+    "supper": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "title": "Doc's Sunday",
+      "patience": 4,
+      "onFail": "thrown_out",
+      "statements": [
+        {
+          "id": "heard",
+          "text": "\"He never left. I've told the sheriff and I'd tell a judge. We heard that cane going right over our heads from the first spoon to the last.\"",
+          "reads": {
+            "delphine": {
+              "text": "He stood up straighter for that. It is the one thing he can say without looking at the floor."
+            },
+            "maisie": { "text": "Nearly the same words he used in the Square. He isn't reciting. He is just sure." }
+          },
+          "press": {
+            "text": "\"Did you see him, Doctor?\" \"I heard him. I have been listening to that man walk for twelve years, I'd know it through a wall.\" His hand goes to his stethoscope and stays there. \"Through a floor, it was. ...I didn't go up. None of us went up.\"",
+            "effects": [ { "op": "clue", "clue": "heard_doc", "to": "here" } ]
+          },
+          "present": [
+            { "id": "two_places", "next": "pier" },
+            { "id": "heard_ma", "next": "same" },
+            { "id": "heard_tad", "next": "same" },
+            { "id": "heard_wendell", "next": "same" },
+            { "id": "nobody_saw", "next": "same" },
+            { "id": "nobody_saw_ma_doc", "next": "same" },
+            { "id": "nobody_saw_ma_wendell", "next": "same" },
+            { "id": "nobody_saw_tad_doc", "next": "same" },
+            { "id": "nobody_saw_tad_wendell", "next": "same" },
+            { "id": "nobody_saw_doc_wendell", "next": "same" }
+          ]
+        },
+        {
+          "id": "hip",
+          "text": "\"He stayed on the top deck because the galley stairs are too much for that hip. I have said so in writing.\"",
+          "reads": {
+            "remy": { "text": "There is a Plant property tag on the handle of his bag. They put those on the wrenches." },
+            "delphine": { "text": "And there he goes, back to looking at the floor." }
+          },
+          "press": { "text": "\"In writing?\" \"It is a matter of record.\" He tells that to the wall." }
+        },
+        {
+          "id": "bowls",
+          "text": "\"I had two bowls. I ate like a man without a care in the world.\"",
+          "reads": {
+            "trey": {
+              "text": "He used to take his second bowl home for whoever he was seeing in the morning. Mama says you could tell who was sick by what Doc was carrying."
+            }
+          },
+          "press": { "text": "\"Two?\" \"It was good gumbo. That is all that was.\"" }
+        },
+        {
+          "id": "form",
+          "text": "\"They had me down at the landing by seven on Monday. I signed the form standing up.\"",
+          "mood": "sad",
+          "reads": {
+            "trey": { "text": "Doc sits with people. Ask anybody. He sat with my granddaddy until it got light." },
+            "maisie": { "text": "He said \"the form.\" He has not said a name yet." }
+          },
+          "press": {
+            "text": "\"Standing up?\" \"It was a drowning. It had been raining. It was dark.\" He pats his pockets for his pen. It is in his other hand."
+          }
+        }
+      ],
+      "wrong": [
+        "\"I can't prescribe anything for that.\"",
+        "\"I have a waiting room. You're not in it.\"",
+        "\"Take that home and keep it dry.\"",
+        "\"If that hurts when you hold it up, stop holding it up.\""
+      ]
+    },
+    "pier": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "mood": "sad",
+      "reads": { "delphine": { "text": "That was the one true thing he had left, and he is checking it for cracks." } },
+      "onEnter": [ { "op": "clue", "clue": "heard_doc", "to": "here" } ],
+      "text": "\"On the pier.\" He puts his bag down. \"At nine I was eating. He was over my head at nine. I would have put my hand on a Bible.\" He looks at the hand. \"I would have meant it, too.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "same": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "onEnter": [ { "op": "clue", "clue": "heard_doc", "to": "here" } ],
+      "text": "\"Then we agree. Everybody at that table heard him. You won't find one who didn't.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "thrown_out": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "mood": "hard",
+      "text": "\"That is enough. I have people who are actually ill.\"",
+      "choices": [ { "label": "Go.", "next": null } ]
+    },
+    "after": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "text": "\"I went over it again last night. I can hear it as plain as I can hear you. That is all I can do with it. Hear it.\"",
+      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+    }
+  }
+}

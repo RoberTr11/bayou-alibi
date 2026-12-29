@@ -1,0 +1,116 @@
+{
+  "id": "ma",
+  "start": "hello",
+  "starts": [ { "if": { "clue": "heard_ma" }, "node": "after" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"You're standing on my carpet. Careful, it holds on. We open at seven, and you don't open at all.\"",
+      "reads": { "maisie": { "text": "She turned the lamp over the card table a quarter inch before she looked at us." } },
+      "choices": [ { "label": "Tell us about Sunday night.", "next": "supper" }, { "label": "Never mind.", "next": null } ]
+    },
+    "supper": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "title": "Ma's Sunday",
+      "patience": 4,
+      "onFail": "thrown_out",
+      "statements": [
+        {
+          "id": "cards",
+          "text": "\"Six sat down to a friendly game at seven-thirty. One went home early with a headache. I don't give out names, and you can't afford them.\"",
+          "reads": {
+            "trey": {
+              "text": "She looked at every chair but one when she said \"six.\" Somebody is being skipped on purpose."
+            }
+          },
+          "press": { "text": "\"How friendly?\" \"Nobody asked for his money back. Twice.\"" }
+        },
+        {
+          "id": "heard",
+          "text": "\"I served at eight forty-five, down in the galley. I fed five people and heard the sixth. Mr. Tolliver never left this boat, and you can have that one for free.\"",
+          "reads": {
+            "trey": { "text": "Ma counts everything on this boat twice. When she got to the sixth, she counted the ceiling." },
+            "delphine": { "text": "She isn't covering for him. She doesn't like him enough." }
+          },
+          "press": {
+            "text": "\"Did you see him?\" \"I had a ladle in my hand. I heard him. Up and back, up and back, all through supper.\" She looks at the stairs. \"I never did go up. ...Huh.\"",
+            "effects": [ { "op": "clue", "clue": "heard_ma", "to": "here" } ]
+          },
+          "present": [
+            { "id": "two_places", "next": "pier" },
+            { "id": "heard_tad", "next": "same" },
+            { "id": "heard_doc", "next": "same" },
+            { "id": "heard_wendell", "next": "same" },
+            { "id": "nobody_saw", "next": "same" },
+            { "id": "nobody_saw_ma_doc", "next": "same" },
+            { "id": "nobody_saw_ma_wendell", "next": "same" },
+            { "id": "nobody_saw_tad_doc", "next": "same" },
+            { "id": "nobody_saw_tad_wendell", "next": "same" },
+            { "id": "nobody_saw_doc_wendell", "next": "same" }
+          ]
+        },
+        {
+          "id": "gangway",
+          "text": "\"My Boo sat on that gangway the whole of supper with a bowl in his lap. Nobody came on. Nobody got off.\"",
+          "reads": { "remy": { "text": "That gangway is on the bank side. Boo would have been looking at the bank." } },
+          "press": { "text": "\"He'd tell you?\" \"He's my son. He can't lie to me. His ears go red.\"" }
+        },
+        {
+          "id": "schoolteacher",
+          "text": "\"That schoolteacher came aboard one time. Drank one coffee, left a whole dollar, and told me what this boat used to be called.\"",
+          "mood": "sad",
+          "reads": {
+            "maisie": { "text": "She does not say what a dollar buys. For Ma, that is a eulogy." },
+            "delphine": { "text": "She liked him. It surprised her then and it is annoying her now." }
+          },
+          "press": {
+            "text": "\"What did you tell him?\" \"He said it was a shame to paint over a name. I told him shame was extra.\" She wipes a clean glass. \"I should have let him have that one.\""
+          }
+        }
+      ],
+      "wrong": [
+        "\"That and a quarter will get you a phone call.\"",
+        "\"I run a card table, sugar. I know what nothing looks like.\"",
+        "\"Put it away. You're getting it on my felt.\"",
+        "\"Is that supposed to be the winning hand?\""
+      ]
+    },
+    "pier": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "mood": "sad",
+      "reads": { "maisie": { "text": "She said it twice. The first one was for us." } },
+      "onEnter": [ { "op": "clue", "clue": "heard_ma", "to": "here" } ],
+      "text": "Ma reads it twice, moving her lips. \"On the old pier? At nine? No. I was standing right under him.\" She listens to the ceiling a while. There is only the sign up there, buzzing. \"I was standing right under him.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "same": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "onEnter": [ { "op": "clue", "clue": "heard_ma", "to": "here" } ],
+      "text": "\"Well, there you go. Heard him the same as I did. You ask anybody who sat at that table. We all heard him.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "thrown_out": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "mood": "hard",
+      "text": "\"Game's over. That was my patience, and you just lost it at cards.\"",
+      "choices": [ { "label": "Go.", "next": null } ]
+    },
+    "after": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"I keep going over that supper. I could tell you who took seconds. I could tell you who took a spoon.\"",
+      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+    }
+  }
+}

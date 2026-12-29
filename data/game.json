@@ -51,6 +51,8 @@
     "doc_boudreaux": { "hair": "#d8d2c4", "skin": "#e0b97e", "top": "#6b6a68", "legs": "#3b3b3f", "bag": true },
     "pruitt": { "hair": "#2a1c14", "skin": "#c28a68", "top": "#3b3b3f", "legs": "#14232a", "hat": "cap" },
     "tad": { "hair": "#c08e56", "skin": "#fff4d6", "top": "#93b5d1", "legs": "#d8d2c4", "cravat": true },
+    "ma": { "hair": "#a39f96", "skin": "#e8b088", "top": "#5a1f1f", "legs": "#2a1c14", "skirt": true, "wide": true },
+    "wendell": { "hair": "#96693e", "skin": "#e8b088", "top": "#5a7fae", "legs": "#4a3020", "wide": true },
     "sarge": { "hair": "#6b6a68", "skin": "#5c3a2c", "top": "#3f6b4f", "legs": "#2b4a45", "cane": "#96693e" },
     "green_ghost": { "hair": "#8fb27a", "skin": "#c3d19a", "top": "#5f8f5e", "legs": "#3f6b4f", "ghost": true, "glasses": true }
   },

@@ -2,6 +2,7 @@
   "id": "tad",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 2 }, { "clue": "heard_tad" } ] }, "node": "after" },
     { "if": { "flag": "act1_cane_sarge" }, "node": "wed_sarge" },
     { "if": { "flag": "act1_cane_tad" }, "node": "wed_tad" },
     { "if": { "flag": "act1_cane_tolliver" }, "node": "wed_tolliver" },
@@ -47,31 +48,137 @@
       "speaker": "tad",
       "name": "Tad Beaumont-Clarke",
       "text": "Sarge's stick? Absurd. Mine has a silver top.",
-      "choices": [ { "label": "Good day.", "next": null } ]
+      "choices": [ { "label": "About supper on Sunday.", "next": "supper" }, { "label": "Good day.", "next": null } ]
     },
     "wed_tad": {
       "speaker": "tad",
       "name": "Tad Beaumont-Clarke",
       "text": "The paper acknowledges quality at last. Too bad about the spelling.",
-      "choices": [ { "label": "Good day.", "next": null } ]
+      "choices": [ { "label": "About supper on Sunday.", "next": "supper" }, { "label": "Good day.", "next": null } ]
     },
     "wed_tolliver": {
       "speaker": "tad",
       "name": "Tad Beaumont-Clarke",
       "text": "Tolliver. He owns the press, and yet my picture is larger.",
-      "choices": [ { "label": "Good day.", "next": null } ]
+      "choices": [ { "label": "About supper on Sunday.", "next": "supper" }, { "label": "Good day.", "next": null } ]
     },
     "wed_stranger": {
       "speaker": "tad",
       "name": "Tad Beaumont-Clarke",
       "text": "A nameless stick? Vulgar.",
-      "choices": [ { "label": "Good day.", "next": null } ]
+      "choices": [ { "label": "About supper on Sunday.", "next": "supper" }, { "label": "Good day.", "next": null } ]
     },
     "wednesday": {
       "speaker": "tad",
       "name": "Tad Beaumont-Clarke",
       "text": "Wednesday. The humidity is historically offensive.",
-      "choices": [ { "label": "Good day.", "next": null } ]
+      "choices": [ { "label": "About supper on Sunday.", "next": "supper" }, { "label": "Good day.", "next": null } ]
+    },
+    "supper": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "title": "Tad's Sunday",
+      "patience": 4,
+      "onFail": "thrown_out",
+      "statements": [
+        {
+          "id": "cards",
+          "text": "\"I was up forty dollars at eight o'clock and down four hundred by supper. Those cards bear a grudge.\"",
+          "reads": {
+            "trey": {
+              "text": "Four hundred. He owes the grocer, the tailor and the paper boy, and he told us that like a weather report."
+            }
+          },
+          "press": {
+            "text": "\"You owe Ma Gaudet four hundred dollars?\" \"One doesn't owe Mrs. Gaudet. One is merely between payments.\""
+          }
+        },
+        {
+          "id": "rooms",
+          "text": "\"I go because there are people there. Magnolia Rest has nineteen rooms, and on a Sunday I am in all of them.\"",
+          "mood": "sad",
+          "reads": { "delphine": { "text": "That is the first thing he has said today that he didn't rehearse." } },
+          "press": {
+            "text": "\"What do you do up there?\" \"One plays the piano. One turns on a lamp in a different room. It passes for company.\""
+          }
+        },
+        {
+          "id": "heard",
+          "text": "\"And then supper, below, with a headache, and that infernal tapping. Tolliver, up and down, up and down, the entire meal. He never left. I should have been grateful if he had.\"",
+          "reads": {
+            "maisie": { "text": "One finger is keeping time on the top of his stick. He doesn't know he is doing it." },
+            "remy": { "text": "He looked up when he said it. There is nothing up there but a pigeon." }
+          },
+          "press": {
+            "text": "\"Did you see him?\" \"My dear child, one didn't need to. One heard him. My mother's metronome had more feeling.\" He stops. He looks at his own stick for a moment. \"No. How very odd. No, I didn't.\"",
+            "effects": [ { "op": "clue", "clue": "heard_tad", "to": "here" } ]
+          },
+          "present": [
+            { "id": "two_places", "next": "pier" },
+            { "id": "heard_ma", "next": "same" },
+            { "id": "heard_doc", "next": "same" },
+            { "id": "heard_wendell", "next": "same" },
+            { "id": "nobody_saw", "next": "same" },
+            { "id": "nobody_saw_ma_doc", "next": "same" },
+            { "id": "nobody_saw_ma_wendell", "next": "same" },
+            { "id": "nobody_saw_tad_doc", "next": "same" },
+            { "id": "nobody_saw_tad_wendell", "next": "same" },
+            { "id": "nobody_saw_doc_wendell", "next": "same" }
+          ]
+        },
+        {
+          "id": "cuffs",
+          "text": "\"At half past nine we came back up, and there he sat, cards squared, as if he had been sewn to the chair. His cuffs were damp. Linen. One notices.\"",
+          "reads": {
+            "remy": { "text": "Cuffs. He didn't say collar. He didn't say hat." },
+            "trey": { "text": "He can't pay for that cravat, but he would know wet linen from across a ballroom." }
+          },
+          "press": {
+            "text": "\"Damp from what?\" \"The rain blew in, he said. I daresay it did. Everything else on that vessel lets the weather in.\""
+          }
+        }
+      ],
+      "wrong": [
+        "\"How vivid. Do put it back wherever you found it.\"",
+        "\"I have been shown worse, but only by relatives.\"",
+        "\"Is there a second page, or was that the joke?\"",
+        "\"The General is pretending not to look at that. So shall I.\""
+      ]
+    },
+    "pier": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "mood": "sad",
+      "reads": { "delphine": { "text": "He is frightened, and he is being funny as fast as he can." } },
+      "onEnter": [ { "op": "clue", "clue": "heard_tad", "to": "here" } ],
+      "text": "\"A cane on the pier, at nine? Nonsense. At nine it was directly over my soup.\" He taps the stick once against his shoe, and listens to it. Then he holds it quite still. \"One does assume there is a man on top of it.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "same": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "onEnter": [ { "op": "clue", "clue": "heard_tad", "to": "here" } ],
+      "text": "\"There, you see? Independent confirmation. We all heard him. One could hardly hear anything else.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "thrown_out": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "mood": "hard",
+      "text": "\"I find I have an appointment. With anyone.\"",
+      "choices": [ { "label": "Go.", "next": null } ]
+    },
+    "after": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "\"I have been trying to picture him on Sunday night, between the soup and the cards. I keep getting the noise.\"",
+      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
     }
   }
 }

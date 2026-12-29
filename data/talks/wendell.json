@@ -1,0 +1,120 @@
+{
+  "id": "wendell",
+  "start": "hello",
+  "starts": [ { "if": { "clue": "heard_wendell" }, "node": "after" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "\"Come in, come in! Wendell Aucoin, Police Jury. Don't tell me, I know your mama. Big meeting Thursday. Bring her.\"",
+      "choices": [ { "label": "You were on the boat on Sunday.", "next": "supper" }, { "label": "Never mind.", "next": null } ]
+    },
+    "supper": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "title": "Wendell's Sunday",
+      "patience": 4,
+      "onFail": "thrown_out",
+      "statements": [
+        {
+          "id": "observer",
+          "text": "\"Now, I don't gamble. I was aboard to observe. I observed a pair of nines, and it cost me eleven dollars.\"",
+          "reads": {
+            "trey": {
+              "text": "He shook my hand, squeezed my elbow and read his watch, all in one move. That is a professional."
+            }
+          },
+          "press": {
+            "text": "\"Observe what?\" \"Conditions! Somebody on the Police Jury has to know what goes on. I go every week.\""
+          }
+        },
+        {
+          "id": "plate",
+          "text": "\"B.J. couldn't manage the stairs, so I took his supper up to him myself. Five to nine, in the rain. That's the kind of friend I am. I went right up there, and I...\"",
+          "reads": {
+            "trey": { "text": "He was bragging, and then he wasn't. He ran out of road at the word \"I.\"" },
+            "maisie": { "text": "Five to nine. He checked his wrist to say it, as if it were still Sunday." }
+          },
+          "press": {
+            "text": "\"And you what?\" \"Set it down by his cabin door. A man likes his privacy.\" He straightens a pencil that was straight. \"I knocked. I believe I knocked.\""
+          }
+        },
+        {
+          "id": "sleep",
+          "text": "\"You'll have to excuse me, I haven't been sleeping. It's this heat.\"",
+          "mood": "sad",
+          "reads": {
+            "delphine": { "text": "It isn't the heat." },
+            "remy": { "text": "His shirt is buttoned one hole off. He got dressed in the dark, and early." }
+          },
+          "press": { "text": "\"Since when?\" \"Oh, Sunday. Monday. It's been a hot week. Everybody says so.\"" }
+        },
+        {
+          "id": "heard",
+          "text": "\"But I'll swear to this on any book you've got. He was up there. I was on that deck and I heard him walking, not forty feet off. He never left.\"",
+          "reads": {
+            "delphine": { "text": "He believes it. He is holding on to it with both hands." },
+            "maisie": { "text": "He put his right hand up to swear. Nobody had asked him to." }
+          },
+          "press": {
+            "text": "\"Did you see him?\" \"It was raining sideways, and black as a boot past the sign. I heard him. I hollered, 'Supper, B.J.!' and he just kept on walking.\" The smile stays up a second after he has left it. \"He always hollers back.\"",
+            "effects": [ { "op": "clue", "clue": "heard_wendell", "to": "here" } ]
+          },
+          "present": [
+            { "id": "two_places", "next": "pier" },
+            { "id": "heard_ma", "next": "same" },
+            { "id": "heard_tad", "next": "same" },
+            { "id": "heard_doc", "next": "same" },
+            { "id": "nobody_saw", "next": "same" },
+            { "id": "nobody_saw_ma_doc", "next": "same" },
+            { "id": "nobody_saw_ma_wendell", "next": "same" },
+            { "id": "nobody_saw_tad_doc", "next": "same" },
+            { "id": "nobody_saw_tad_wendell", "next": "same" },
+            { "id": "nobody_saw_doc_wendell", "next": "same" }
+          ]
+        }
+      ],
+      "wrong": [
+        "\"Well, isn't that something! What is it?\"",
+        "\"I'll take that under advisement. That's what we call the trash can.\"",
+        "\"Put it in writing and send it to the Jury. We love a letter.\"",
+        "\"Ha! No.\""
+      ]
+    },
+    "pier": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "reads": { "trey": { "text": "I have never seen Wendell Aucoin run out of hands to shake." } },
+      "onEnter": [ { "op": "clue", "clue": "heard_wendell", "to": "here" } ],
+      "text": "The big laugh starts and does not get anywhere. \"At nine? I was on the deck at nine. I was as close as that filing cabinet.\" He looks at the filing cabinet. \"It was dark. But I heard him.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "same": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "onEnter": [ { "op": "clue", "clue": "heard_wendell", "to": "here" } ],
+      "text": "\"There you go! That's what I tell everybody. We all heard him. Every last one of us.\"",
+      "choices": [
+        { "label": "Take us through it again.", "next": "supper" },
+        { "label": "That will do. Thank you.", "next": null }
+      ]
+    },
+    "thrown_out": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "hard",
+      "text": "\"My door is always open! It's right there. Use it.\"",
+      "choices": [ { "label": "Go.", "next": null } ]
+    },
+    "after": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "\"Back again! Good, good. I was just sitting here. I wasn't thinking about anything.\"",
+      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+    }
+  }
+}
