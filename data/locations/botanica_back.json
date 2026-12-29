@@ -138,7 +138,8 @@
         "any": [
           { "all": [ { "clue": "rope_burn" }, { "not": { "flag": "salve_told" } } ] },
           { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] },
-          { "all": [ { "townie": "delphine" }, { "flag": "door_heard" }, { "not": { "flag": "door_told" } } ] }
+          { "all": [ { "townie": "delphine" }, { "flag": "door_heard" }, { "not": { "flag": "door_told" } } ] },
+          { "all": [ { "actAtLeast": 3 }, { "flag": "tray_seen" }, { "not": { "flag": "stone_seen" } }, { "not": { "partyHasItem": "loupe" } } ] }
         ]
       },
       "look": [

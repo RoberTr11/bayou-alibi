@@ -156,10 +156,22 @@ test('if Delphine\'s player drops out, somebody else can wear the apron and ask'
   assert.ok(has(g, 'delphine'));
 });
 
-test('nothing here belongs to Act 3, and the notes say only what was there', () => {
+/** What the back room can say before Friday: no rule, choice or "!" that waits for Act 3, and no node only they lead to. */
+function beforeFriday(x) {
+  const late = (y) => (y?.if ?? y)?.all?.some?.((c) => c.actAtLeast >= 3);
+  const cut = (y) => (Array.isArray(y) ? y.filter((z) => !late(z)).map(cut) : y && typeof y === 'object' ? Object.fromEntries(Object.entries(y).map(([k, v]) => [k, cut(v)])) : y);
+  const out = cut(x);
+  if (!out.nodes) return out;
+  const reach = new Set();
+  const walk = (id) => { if (!id || reach.has(id)) return; reach.add(id); [...out.nodes[id].choices, ...(out.nodes[id].present ?? [])].forEach((c) => walk(c.next)); };
+  [out.start, ...(out.starts ?? []).map((s) => s.node)].forEach(walk);
+  return { ...out, nodes: Object.fromEntries(Object.entries(out.nodes).filter(([id]) => reach.has(id))) };
+}
+
+test('nothing here before Friday belongs to Act 3, and the notes say only what was there', () => {
   const clues = ['salve_tins', 'step_echo'].map((id) => content.clues[id]);
   const cards = ['monday_salve', 'said_sorry'].map((id) => content.deductions[id]);
-  assert.doesNotMatch(JSON.stringify([front, back, TALKS, clues, cards, content.items.ghost_ear]), /garnet|loupe|jewell?er|red bead|roast|taught|took a week|josie|partner/i);
+  assert.doesNotMatch(JSON.stringify([front, beforeFriday(back), TALKS.map(beforeFriday), clues, cards, content.items.ghost_ear]), /garnet|loupe|jewell?er|red bead|roast|taught|took a week|josie|partner/i);
   for (const c of clues) { assert.ok(!c.stub && !c.later && c.title.length < 28); assert.doesNotMatch(c.text, /tolliver|planted|wallet|guilty|because/i); }
   assert.doesNotMatch(content.clues.step_echo.text, /pruitt/i);
   for (const d of cards) assert.ok(!d.needed);

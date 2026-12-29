@@ -88,6 +88,7 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **A hold does not count for its own townie.** `held` looks at everybody except whoever has the floor, so a choice that needs one should name its speaker too: see `Now!` in `data/talks/last_frame.json`.
 - **Do not test that the next goal is `end`.** The next card puts one in between. Test that yours is done.
 - **An unfinished objective blocks every later one.** Things a party can skip, like meeting Sarge, need an `if` that expires. Act 1's all stop at Act 2.
+- **Friday's secrets are checked by word, flag names too.** `tests/act3.test.js` reads all of `objectives.json`, so a goal cannot ask about a flag with "garnet" or "loupe" in its name.
 - **Name the date only when it cannot be wrong.** After `jury_signed` it is Thursday night, and every place is still open. `byFlag` with `"true"` picks a caption by a plain flag: see `back_room.json`.
 - **A Friday line must not hide Wednesday's work.** All of Act 2 can still be done in Act 3, and the first match in `starts` wins. So a Friday node repeats every choice that leads to something unfound (see `doc.json`), or waits for the flag that says it was found (see `dale.json`). One-shot scenes like `door` in `odalie_back.json` stay above it.
 - **A gray `fade` comes out green.** The game snaps every painting to 32 colors, and halfway between two grays the nearest one is a green. Paint stone with a flat `box`, and look at a film card in the game, not only on a canvas.

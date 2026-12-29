@@ -120,6 +120,7 @@
       "name": "Evidence tray",
       "rect": [ 236, 218, 62, 30 ],
       "approach": [ 262, 286 ],
+      "fresh": { "all": [ { "hasItem": "loupe" }, { "not": { "clue": "cut_garnet" } } ] },
       "look": [
         { "if": { "all": [ { "flag": "back_room_done" }, { "not": { "flag": "jury_signed" } } ] }, "say": { "default": "A wire tray on the sheriff's desk. He has stood a full cup of coffee on top of it. He would know." } },
         { "say": { "default": "A wire tray on the sheriff's desk, right by his elbow. He can see you looking." } }
@@ -133,9 +134,37 @@
           },
           "effects": [ { "op": "clue", "clue": "dry_wallet" }, { "op": "clue", "clue": "red_bead" }, { "op": "flag", "flag": "tray_seen" } ]
         },
+        {
+          "if": { "all": [ { "held": "sheriff_phone" }, { "hasItem": "loupe" }, { "not": { "clue": "cut_garnet" } } ] },
+          "say": "One dry wallet. One bag of bottle caps and a red bead. That's as much as you'll see without the little glass, and it's in your pocket."
+        },
         { "if": { "flag": "tray_seen" }, "say": "One dry wallet. One bag of bottle caps and a red bead. You have seen it." },
         { "who": "sheriff_mouton", "say": "\"Something you need, hon?\" He sets his hat on top of the tray." }
-      ]
+      ],
+      "take": [ { "say": { "default": "That's evidence. It has to still be here when somebody asks for it." } } ],
+      "items": {
+        "loupe": [
+          {
+            "if": { "all": [ { "held": "sheriff_phone" }, { "not": { "clue": "cut_garnet" } } ] },
+            "say": {
+              "default": "His back is turned. You hold the bag up to the lamp and put the little glass to your eye. The red one has corners. Then the bag goes back, just the way it was.",
+              "remy": "There's no hole in it. Somebody cut that by hand, and it took them all day. I put the bag back on its own dust.",
+              "maisie": "It's all little windows. I wrote it down before I'd finished looking. The bag's back, label side up, the way he had it.",
+              "trey": "I sell beads. Ten cents a card, for lures. That isn't one. The bag's back where he left it, and I was never here.",
+              "delphine": "It winked at me. I winked back. Then I tucked it in again, with the bottle caps."
+            },
+            "effects": [
+              { "if": { "not": { "flag": "tray_seen" } }, "op": "clue", "clue": "dry_wallet" },
+              { "op": "clue", "clue": "red_bead" },
+              { "op": "clue", "clue": "cut_garnet" },
+              { "op": "flag", "flag": "tray_seen" },
+              { "op": "flag", "flag": "stone_seen" }
+            ]
+          },
+          { "if": { "held": "sheriff_phone" }, "say": "You've had your look, and he's running out of ways to say hello." },
+          { "who": "sheriff_mouton", "say": "\"You lose something, hon?\" He watches the little glass go back in your pocket. Then he sets his hat on top of the tray." }
+        ]
+      }
     },
     {
       "id": "desk_chair",

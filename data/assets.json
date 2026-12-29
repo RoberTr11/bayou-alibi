@@ -804,6 +804,15 @@
       "note": "Jar of Lure: a jam jar, something yellow in it"
     },
     {
+      "id": "item/loupe",
+      "kind": "item",
+      "file": "item/loupe.png",
+      "size": [ 32, 32 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Jeweler's Loupe: a small black eyepiece on a brown ribbon"
+    },
+    {
       "id": "card/jury_room",
       "kind": "card",
       "file": "card/jury_room.png",

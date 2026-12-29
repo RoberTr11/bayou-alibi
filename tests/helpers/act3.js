@@ -64,6 +64,24 @@ const STEPS = {
     x.need('free_hope_register', () => { x.at('trey', 'free_hope', 'hattie', 'talk'); x.leave('trey'); });
     x.solve('same_eight');
   },
+  eye(g, x) {
+    x.need('cut_garnet', () => {
+      const holder = () => TOWNIE_IDS.find((t) => g.party.townies[t].inventory.includes('loupe'));
+      if (!holder()) {
+        charm(g, x); // the back room, if nobody has been let into it
+        const ask = 'Could we borrow a magnifying glass?';
+        x.at('remy', 'botanica_back', 'odalie', 'talk');
+        if (!x.offered('remy', ask)) { x.leave('remy'); x.act('remy', 'odalie', 'talk'); } // she had something to say about the door
+        x.say('remy', ask); x.leave('remy');
+      }
+      const h = holder(); assert.ok(h, 'nobody can get the loupe');
+      const caller = h === 'trey' ? 'remy' : 'trey';
+      x.go(h, 'parish_jail'); x.at(caller, 'parish_jail', 'payphone', 'use');
+      x.act(h, 'evidence_tray', 'use', 'loupe');
+    });
+    x.need('bank_eyes', () => x.at('maisie', 'town_square', 'bank_photo', 'look'));
+    x.solve('two_in_march');
+  },
 };
 
 /** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done. Other options go to playAct2. */

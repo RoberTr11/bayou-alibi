@@ -20,6 +20,9 @@
         { "label": "Did anybody come in on Monday?", "next": "monday" },
         { "label": "You wanted to see me.", "next": "knew", "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] } },
         { "label": "Do you have anything for Delphine?", "next": "hers", "if": { "all": [ { "not": { "townie": "delphine" } }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "Could we borrow a magnifying glass?", "next": "glass", "if": { "all": [ { "actAtLeast": 3 }, { "not": { "partyHasItem": "loupe" } } ] }, "effects": [ { "op": "giveItem", "item": "loupe" } ] },
+        { "label": "Somebody walked off with your glass.", "next": "glass_again", "if": { "all": [ { "actAtLeast": 3 }, { "partyHasItem": "loupe" }, { "not": { "hasItem": "loupe" } } ] }, "effects": [ { "op": "takeItem", "item": "loupe" }, { "op": "giveItem", "item": "loupe" } ] },
+        { "label": "We brought your glass back.", "next": "glass_back", "if": { "all": [ { "actAtLeast": 3 }, { "hasItem": "loupe" } ] }, "effects": [ { "op": "takeItem", "item": "loupe" } ] },
         { "label": "We'll let you work.", "next": null }
       ],
       "present": [ { "id": "rope_burn", "next": "salve" } ]
@@ -155,8 +158,42 @@
         { "label": "You wanted to see me.", "next": "knew", "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] } },
         { "label": "Do you have anything for Delphine?", "next": "hers", "if": { "all": [ { "not": { "townie": "delphine" } }, { "not": { "flag": "charm_given" } } ] } },
         { "label": "Who do you sell to?", "next": "both" },
+        { "label": "Could we borrow a magnifying glass?", "next": "glass", "if": { "all": [ { "actAtLeast": 3 }, { "not": { "partyHasItem": "loupe" } } ] }, "effects": [ { "op": "giveItem", "item": "loupe" } ] },
+        { "label": "Somebody walked off with your glass.", "next": "glass_again", "if": { "all": [ { "actAtLeast": 3 }, { "partyHasItem": "loupe" }, { "not": { "hasItem": "loupe" } } ] }, "effects": [ { "op": "takeItem", "item": "loupe" }, { "op": "giveItem", "item": "loupe" } ] },
+        { "label": "We brought your glass back.", "next": "glass_back", "if": { "all": [ { "actAtLeast": 3 }, { "hasItem": "loupe" } ] }, "effects": [ { "op": "takeItem", "item": "loupe" } ] },
         { "label": "Soap. Yes, ma'am.", "next": null }
       ]
+    },
+    "glass": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"A magnifying glass is for stamps.\" She goes in the drawer and comes out with a jeweler's loupe on a brown ribbon. \"Some months, people leave me a ring instead. I write down what it looks like up close. Then they know it's the same one going home.\"",
+      "reads": {
+        "maisie": { "text": "There's a page for every ring. Nearly all of them are crossed out, and she's written the date they went home." },
+        "trey": { "text": "I know two of those rings. I never knew they'd been anywhere." }
+      },
+      "choices": [
+        { "label": "When do you need it back?", "next": "glass_when" },
+        { "label": "Thank you, Odalie.", "next": null }
+      ]
+    },
+    "glass_when": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"There's no ring in the drawer this week. Bring it back when you're through. If you forget, I know where one of you works.\"",
+      "choices": [ { "label": "Thank you, Odalie.", "next": null } ]
+    },
+    "glass_again": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"Somebody always does. I buy them two at a time.\" She goes in the drawer again. \"When the other one turns up, put it through the mail slot.\"",
+      "choices": [ { "label": "Thank you, Odalie.", "next": null } ]
+    },
+    "glass_back": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "She breathes on it, wipes it on her sleeve, and looks you over through it with one enormous eye. \"Did you see what you wanted to?\" Then she puts her hand up. \"No. I don't tell, and I don't ask.\"",
+      "choices": [ { "label": "Thank you, Odalie.", "next": null } ]
     }
   }
 }

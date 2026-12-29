@@ -76,5 +76,12 @@ export const DEBUG_PRESETS = [
     chapter: 'Free Hope',
     name: 'Free Hope (the page still in the monument)',
     payload: { act: 3, locationId: 'free_hope', flags: { hired: true, gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, mark_seen: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Eye',
+    name: 'The eye the sun likes better (Odalie in back)',
+    payload: { act: 3, locationId: 'botanica_back', flags: { hired: true, gideon_met: true, tolliver_met: true, tray_seen: true, odalie_back: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true } }
   }
 ];

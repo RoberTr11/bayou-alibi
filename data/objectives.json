@@ -146,5 +146,12 @@
     "hint": "It's off the Square, down the footpath by the old oak. Rev. Hattie Moss is in the churchyard. If you've found anything with old names on it, show it to her.",
     "done": { "flag": "free_hope_seen" }
   },
+  {
+    "id": "window",
+    "if": { "actAtLeast": 3 },
+    "text": "There's a picture in the bank window, from back in March. Go and have a good look at it.",
+    "hint": "It's in the Square, and Maisie wrote the caption, so let her look too. The sheriff still has Gideon's bag in his tray. Odalie keeps a glass in her back room for looking at small things, and somebody would have to be on the phone. If nobody has been in back yet, start with Delphine's apron.",
+    "done": { "flag": "window_seen" }
+  },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

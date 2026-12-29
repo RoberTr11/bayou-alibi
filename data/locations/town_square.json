@@ -233,7 +233,24 @@
       "name": "Bank window",
       "rect": [ 420, 160, 90, 96 ],
       "approach": [ 466, 292 ],
+      "fresh": { "all": [ { "townie": "maisie" }, { "actAtLeast": 3 }, { "not": { "clue": "bank_eyes" } } ] },
       "look": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "actAtLeast": 3 }, { "not": { "clue": "bank_eyes" } } ] },
+          "say": "Ribbon cutting, March. I wrote the caption, so I only ever looked at the names. This time I'm looking at the picture.",
+          "effects": [ { "op": "clue", "clue": "bank_eyes" }, { "op": "flag", "flag": "window_seen" } ]
+        },
+        {
+          "if": { "actAtLeast": 3 },
+          "say": {
+            "default": "Tolliver Savings and Loan. The ribbon cutting is still in the window, with a Founders' Day bow on the frame.",
+            "remy": "That cane has red eyes. I said it cost more than my truck. I've had the truck looked at since, and I was being kind to the truck.",
+            "maisie": "Ribbon cutting, March. I've got what I need out of it. I'd still like my caption back.",
+            "trey": "Nine people in that picture, and eight of them are looking at him to see when to smile.",
+            "delphine": "The alligator came out well. In the picture, the sun likes both its eyes the same."
+          },
+          "effects": [ { "op": "flag", "flag": "window_seen" } ]
+        },
         {
           "say": {
             "default": "Tolliver Savings and Loan. In the window, a photo of the man himself cutting a ribbon, one hand on that silver alligator cane.",
@@ -467,7 +484,8 @@
           "say": {
             "default": "White linen, a cigar, and three steps. He's rehearsing being helped up them.",
             "remy": "His shoes are worn the same on both sides. I look at boots all day. You get so you notice.",
-            "trey": "He's been up there three times. The first time, I'd have held the door for him."
+            "trey": "He's been up there three times. The first time, I'd have held the door for him.",
+            "delphine": "The alligator still has two red eyes. The sun still only likes the one."
           }
         },
         {

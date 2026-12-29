@@ -123,6 +123,7 @@ export function paintItem(icon) {
   if (icon === 'shell') k.line(8, 2, 16, 11, '#f2dfaa', 2).line(25, 2, 17, 11, '#f2dfaa', 2).oval(16, 19, 11, 9, '#96693e').oval(18, 18, 8, 6, '#c08e56').oval(19, 18, 4, 3, '#6e4a2e').poly('#e0b97e', [5, 20], [10, 14], [12, 26]);
   if (icon === 'hive') k.box(5, 11, 22, 17, '#fff4d6').box(5, 19, 22, 1, '#a39f96').box(3, 8, 26, 4, '#a39f96').box(12, 25, 8, 2, '#2a1c14').box(24, 4, 2, 2, '#c9a24b').box(7, 3, 2, 2, '#c9a24b');
   if (icon === 'jar') k.box(8, 9, 16, 19, '#93b5d1').box(10, 15, 12, 12, '#c9a24b').box(7, 5, 18, 5, '#c4472e').box(10, 11, 2, 14, '#fff4d6');
+  if (icon === 'loupe') k.line(20, 9, 28, 3, '#6e4a2e', 2).line(28, 3, 29, 13, '#6e4a2e', 2).oval(14, 18, 11, 11, '#a39f96').oval(14, 18, 9, 9, '#3b3b3f').oval(14, 18, 7, 7, '#93b5d1').box(10, 13, 3, 5, '#fff4d6').box(18, 21, 2, 2, '#fff4d6');
   snap(ctx, 32, 32, 0);
   return c;
 }

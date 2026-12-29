@@ -128,5 +128,11 @@
     "title": "The same eight",
     "text": "On the Saturday, eight people paid for the Low Ground. On the Sunday, the same eight met on it. A notary kept one book and a church kept the other. The names are the same, in the same order, and so are the seven X's.",
     "act": 3
+  },
+  "two_in_march": {
+    "links": [ "cut_garnet", "bank_eyes" ],
+    "title": "Two, in March",
+    "text": "In March that alligator had two eyes, the same red. In the sheriff's tray there's one red stone, cut like a garnet, with old silver along the edge. Somebody ought to see how the alligator looks in the sun these days.",
+    "act": 3
   }
 }
