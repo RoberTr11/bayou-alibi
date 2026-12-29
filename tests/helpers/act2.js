@@ -126,8 +126,7 @@ function charm(g, x) {
     x.act('delphine', 'odalie', 'talk'); x.say('delphine', 'Wipe your feet.');
   }
   if (!holder()) { x.at('delphine', 'botanica_back', 'odalie', 'talk'); x.say('delphine', 'You wanted to see me.', 'I thought I was hiding it.'); x.leave('delphine'); }
-  const h = holder();
-  assert.ok(h, 'nobody can get the ghost_ear');
+  const h = holder(); assert.ok(h, 'nobody can get the ghost_ear');
   if (h === 'delphine') return;
   x.go('delphine', 'dixie_drive_in'); x.go(h, 'dixie_drive_in');
   assert.ok(g.as(h, EV.ITEM_GIVE, { townieId: 'delphine', itemId: 'ghost_ear' }).ok, 'the charm goes back to Delphine');
@@ -161,6 +160,7 @@ const STEPS = {
     assert.ok(x.did('back_room_done'), 'somebody should see the back room');
     x.at('maisie', 'parish_jail', 'gideon', 'talk'); x.talkOut('maisie');
   },
+  tailgate(g, x) { if (!x.did('jury_signed') && !x.did('tailgate_sat')) { x.at('trey', 'dixie_drive_in', 'sheriff_mouton', 'talk'); x.say('trey', 'Are you all right, Sheriff?', 'Is Gideon all right?', "What's the seventeenth?", 'What was she like?', 'What do you think happened?', 'Did you see her go?', 'And Gideon?', 'Goodnight, Sheriff.'); assert.ok(x.did('tailgate_sat'), 'somebody should sit with the sheriff'); } },
   leftovers(g, x) { // Act 1's own cards can still be made
     x.need('planks', () => x.at('remy', 'old_landing', 'pier_boards', 'look'));
     x.need('josie_echo', () => x.at('delphine', 'dixie_drive_in', 'speaker_pole', 'look'));
@@ -215,8 +215,8 @@ const STEPS = {
     if (x.did('jury_signed')) return;
     if (!x.pinned('heard_wendell') && !g.party.townies.trey.notes.includes('heard_wendell')) x.hear('heard_wendell');
     x.at('trey', 'police_jury', 'wendell', 'talk');
-    x.say('trey', 'We want to speak on Thursday.', 'Pick up the pencil.', 'Sign it. Thursday night.');
-    g.skipFilms();
+    x.say('trey', 'We want to speak on Thursday.', 'Pick up the pencil.', 'Sign it. Thursday night.'); g.skipFilms();
+    x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); assert.match(g.view('trey').talk.key, /desk_/, 'the back room should stay with him'); x.leave('trey');
   },
   jury(g, x, { last }) {
     if (x.did('jury_lost')) return;

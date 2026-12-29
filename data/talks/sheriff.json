@@ -1,7 +1,14 @@
 {
   "id": "sheriff",
+  "while": { "any": [ { "not": { "flag": "back_room_done" } }, { "flag": "jury_signed" } ] },
   "start": "brush",
-  "starts": [ { "if": { "actAtLeast": 2 }, "node": "wednesday" }, { "if": { "flag": "gideon_open" }, "node": "after" }, { "if": { "flag": "hired" }, "node": "story" } ],
+  "starts": [
+    { "if": { "flag": "back_room_interrupted" }, "node": "desk_stopped" },
+    { "if": { "flag": "back_room_done" }, "node": "desk_coffee" },
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
+    { "if": { "flag": "gideon_open" }, "node": "after" },
+    { "if": { "flag": "hired" }, "node": "story" }
+  ],
   "nodes": {
     "brush": {
       "speaker": "sheriff_mouton",
@@ -113,6 +120,26 @@
       "mood": "sad",
       "text": "\"I'm thinking. Don't rush me. It isn't something I do in front of people.\"",
       "choices": [ { "label": "We'll let you think.", "next": null } ]
+    },
+    "desk_stopped": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"I took the back room key off my ring. It's on the nail, there, where anybody can see it.\" He squares up some papers that are square already. \"I got stopped. I don't know that I'd have stopped.\" Then: \"Go home, kids.\"",
+      "reads": {
+        "maisie": { "text": "He looked at my notebook when he said it. He didn't ask me to close it." }
+      },
+      "choices": [ { "label": "Goodbye.", "next": null } ]
+    },
+    "desk_coffee": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"I took him a cup of the good coffee. He gave it back. Said I looked like I needed it.\" It's on the desk in front of him, full, with a skin on it. \"Go home, kids.\"",
+      "reads": {
+        "trey": { "text": "He's talking to us and watching the wall. Anywhere but the cell." }
+      },
+      "choices": [ { "label": "Goodbye.", "next": null } ]
     },
     "wednesday": {
       "speaker": "sheriff_mouton",

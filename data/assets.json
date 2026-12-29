@@ -885,6 +885,24 @@
       "note": "Drive-In, from Act 2: a card on the carnival truck. The shut state is empty"
     },
     {
+      "id": "prop/tailgate_truck_open",
+      "kind": "prop",
+      "file": "prop/tailgate_truck_open.png",
+      "size": [ 162, 66 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Drive-In, Wednesday evening: the sheriff's own blue pickup, facing left, tailgate down at the right, two unopened bottles on it. No star, no lettering. The shut state is empty"
+    },
+    {
+      "id": "sheet/sheriff_tailgate",
+      "kind": "sheet",
+      "file": "sheet/sheriff_tailgate.png",
+      "size": [ 192, 96 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "sheriff mouton sitting on a tailgate, boots off the ground: 3 frames of 64x96, facing right, all the same"
+    },
+    {
       "id": "bg/free_hope",
       "kind": "backdrop",
       "file": "bg/free_hope.png",

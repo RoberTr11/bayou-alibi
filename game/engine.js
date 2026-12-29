@@ -86,7 +86,7 @@ export function createEngine(content, io) {
   };
 
   function flush(party) {
-    tidyTalks(party);
+    tidyTalks(g, party);
     countVote(g, party);
     settleCutscene(g, party);
     for (const p of connected(party)) io.send(p.token, EV.VIEW, viewFor(g, party, p));

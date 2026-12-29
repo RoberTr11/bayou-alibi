@@ -25,6 +25,8 @@ function figure(k, s, pose, ox, base) {
     const d = [0, 4, -4][pose];
     box(cx - 6 + d, base - 13, 4, 11, s.skin); box(cx + 3 - d, base - 13, 4, 11, s.skin);
     box(cx - 7 + d, base - 3, 7, 3, outline); box(cx + 2 - d, base - 3, 7, 3, outline);
+  } else if (s.sits) { // on a tailgate, boots off the ground
+    box(cx - 7, hip - 3, 19, 8, s.legs); box(cx + 5, hip + 3, 7, 15, mix(s.legs, -24)); box(cx + 4, hip + 17, 11, 4, outline);
   } else {
     const d = [0, 6, -5][pose];
     k.poly(mix(s.legs, -24), [cx - 7, hip - 2], [cx + 1, hip - 2], [cx + 1 - d, base - 2], [cx - 6 - d, base - 2]);

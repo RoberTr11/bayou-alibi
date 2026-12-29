@@ -166,11 +166,17 @@ test('no amount of random clicking can lock Act 2, or lose anything in it, from 
   const length = [1, 2, 3, 4].map((n) => abandon(wednesday(n), Infinity));
   const midway = new Set(); // scenes the monkey was dropped into
   const alone = new Set(); // what the monkey then did by itself
-  for (let seed = 1; seed <= RUNS; seed++) {
+  // It only signs the agenda by itself if it is dropped close to the pencil. The first RUNS always happen, spread over the
+  // whole act. If a scene is still missing, more follow, dropped into the gaps between them.
+  const SCENES = ['ladder', 'cards', 'davit', 'safe', 'wendell', 'police_jury'];
+  const FLAGS = ['village_rude', 'odalie_back', 'jury_signed', 'jury_lost'];
+  const missing = () => !SCENES.every((s) => midway.has(s)) || !FLAGS.every((f) => alone.has(f));
+  for (let seed = 1; seed <= RUNS || (missing() && seed <= RUNS * 6); seed++) {
     const rand = mulberry(seed);
     const offers = Object.fromEntries(TOWNIE_IDS.map((t) => [t, OFFER_CHOICES[Math.floor(rand() * 4)]]));
     const g = wednesday(1 + (seed % 4));
-    const clicks = Math.floor((length[seed % 4] * seed) / RUNS);
+    const lap = Math.floor((seed - 1) / RUNS);
+    const clicks = Math.floor((length[seed % 4] * (seed - lap * RUNS - lap / 6)) / RUNS);
     try {
       abandon(g, clicks, { offers });
       const before = new Set(Object.keys(g.party.flags));
@@ -181,8 +187,8 @@ test('no amount of random clicking can lock Act 2, or lose anything in it, from 
       playAct2(g, { offers });
     } catch (e) { e.message = `seed ${seed} after ${clicks} clicks: ${e.message}`; throw e; }
   }
-  for (const scene of ['ladder', 'cards', 'davit', 'safe', 'wendell', 'police_jury']) assert.ok(midway.has(scene), `the monkey must be let loose in the middle of ${scene}`);
-  for (const f of ['village_rude', 'odalie_back', 'jury_signed', 'jury_lost']) assert.ok(alone.has(f), `the monkey must reach ${f} by itself`);
+  for (const scene of SCENES) assert.ok(midway.has(scene), `the monkey must be let loose in the middle of ${scene}`);
+  for (const f of FLAGS) assert.ok(alone.has(f), `the monkey must reach ${f} by itself`);
 });
 
 test('a mess made in Act 1 cannot lock Act 2 either: it only costs what Act 1 tells once', () => {
@@ -216,7 +222,7 @@ test('take out any key piece of Act 2, and the walkthrough notices', () => {
   const pieces = [
     ...clues.map((id) => ['clue', id]),
     ['item', 'ghost_ear'], ['hold', 'cards'], ['hold', 'davit'], ['hold', 'ladder'],
-    ...['apron_on', 'odalie_back', 'village_paid', 'village_ice', 'village_invited', 'plate_out', 'village_ate', 'village_washed', 'banner_clean', 'back_room_done', 'jury_signed', 'jury_lost', 'episode_over'].map((f) => ['flag', f]),
+    ...['apron_on', 'odalie_back', 'village_paid', 'village_ice', 'village_invited', 'plate_out', 'village_ate', 'village_washed', 'banner_clean', 'back_room_done', 'tailgate_sat', 'jury_signed', 'jury_lost', 'episode_over'].map((f) => ['flag', f]),
     ['script', 'jury_vote'], ['vote', 'act2_walker'], ['script', 'headline_friday'],
   ];
   for (const [key, id] of pieces) {

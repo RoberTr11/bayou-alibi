@@ -19,6 +19,7 @@
       "use": [
         { "if": { "not": { "flag": "hired" } }, "say": "You have nobody to call." },
         {
+          "if": { "any": [ { "not": { "flag": "back_room_done" } }, { "flag": "jury_signed" } ] },
           "say": {
             "default": "A quarter. The desk phone rings. The sheriff turns his back to answer it. Don't move.",
             "remy": "'Uh. Hello. This is... a man.' It's working. Somebody hurry.",
@@ -27,7 +28,8 @@
             "delphine": "I am just breathing. He keeps saying 'who is this' and getting nervous."
           },
           "effects": [ { "op": "hold", "hold": "sheriff_phone" } ]
-        }
+        },
+        { "say": "A quarter. The desk phone rings and rings. Nobody turns his back on anything." }
       ]
     },
     {
@@ -73,6 +75,10 @@
       "approach": [ 450, 286 ],
       "look": [
         {
+          "if": { "flag": "back_room_done" },
+          "say": { "default": "Frosted glass, and a lamp somebody left on. Nobody is in there now." }
+        },
+        {
           "if": { "actAtLeast": 2 },
           "say": { "default": "Frosted glass. Silhouettes of a lamp, the sheriff, and Gideon's bulk inside." }
         },
@@ -114,7 +120,10 @@
       "name": "Evidence tray",
       "rect": [ 236, 218, 62, 30 ],
       "approach": [ 262, 286 ],
-      "look": [ { "say": { "default": "A wire tray on the sheriff's desk, right by his elbow. He can see you looking." } } ],
+      "look": [
+        { "if": { "all": [ { "flag": "back_room_done" }, { "not": { "flag": "jury_signed" } } ] }, "say": { "default": "A wire tray on the sheriff's desk. He has stood a full cup of coffee on top of it. He would know." } },
+        { "say": { "default": "A wire tray on the sheriff's desk, right by his elbow. He can see you looking." } }
+      ],
       "use": [
         {
           "if": { "all": [ { "held": "sheriff_phone" }, { "not": { "flag": "tray_seen" } } ] },
@@ -126,6 +135,21 @@
         },
         { "if": { "flag": "tray_seen" }, "say": "One dry wallet. One bag of bottle caps and a red bead. You have seen it." },
         { "who": "sheriff_mouton", "say": "\"Something you need, hon?\" He sets his hat on top of the tray." }
+      ]
+    },
+    {
+      "id": "desk_chair",
+      "name": "The sheriff's chair",
+      "rect": [ 356, 206, 36, 60 ],
+      "approach": [ 372, 292 ],
+      "if": { "all": [ { "flag": "back_room_done" }, { "not": { "flag": "jury_signed" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Empty, and pushed in. On the desk calendar the seventeenth is crossed out in ink. Everything else in July is in pencil.",
+            "trey": "He won't be home, either. Every seventeenth of July there's a blue pickup out on row nine. People drive around the long way."
+          }
+        }
       ]
     },
     {
@@ -158,6 +182,7 @@
       "pos": [ 372, 284 ],
       "approach": [ 340, 300 ],
       "facing": "left",
+      "if": { "any": [ { "not": { "flag": "back_room_done" } }, { "flag": "jury_signed" } ] },
       "fresh": { "all": [ { "deduced": "wallet_planted" }, { "not": { "flag": "gideon_open" } } ] },
       "look": [
         {

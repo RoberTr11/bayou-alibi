@@ -137,9 +137,10 @@ export const talkHandlers = {
   },
 };
 
-// The floor never belongs to an empty chair.
-export function tidyTalks(party) {
+// The floor never belongs to an empty chair, and nobody goes on talking to a person who has left (`while`).
+export function tidyTalks(g, party) {
   for (const talk of Object.values(party.talks)) {
+    if (!passes(party, talk.floor, g.content.talks[talk.id].while)) { delete party.talks[talk.loc]; continue; }
     const here = connected(party).filter((p) => p.townieId && party.townies[p.townieId].locationId === talk.loc);
     if (here.length === 0) delete party.talks[talk.loc];
     else if (!here.some((p) => p.townieId === talk.floor)) talk.floor = here[0].townieId;

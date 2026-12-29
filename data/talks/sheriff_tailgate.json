@@ -1,0 +1,129 @@
+{
+  "id": "sheriff_tailgate",
+  "while": { "not": { "flag": "jury_signed" } },
+  "start": "row_nine",
+  "starts": [ { "if": { "flag": "tailgate_sat" }, "node": "again" } ],
+  "nodes": {
+    "row_nine": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "It's his own truck, not the parish's. He's on the tailgate with two bottles of root beer beside him, and neither one is open. \"Lot's closed,\" he says. He looks up at the screen. \"I guess it's always closed.\"",
+      "reads": {
+        "remy": { "text": "Two bottles, one opener. The ice they came in is a puddle under the bumper." }
+      },
+      "choices": [
+        { "label": "Are you all right, Sheriff?", "next": "day" },
+        { "label": "We'll leave you be.", "next": null }
+      ]
+    },
+    "day": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"I take the seventeenth off. Every year. I don't fish. I don't go anyplace.\" He turns one of the bottles a quarter turn. \"This year I went in. I had a man to talk to.\"",
+      "reads": {
+        "remy": { "text": "His sleeves are still rolled. One of them is wet to the elbow." }
+      },
+      "choices": [
+        { "if": { "flag": "back_room_interrupted" }, "label": "Is Gideon all right?", "next": "stopped" },
+        { "if": { "not": { "flag": "back_room_interrupted" } }, "label": "Is Gideon all right?", "next": "bandage" },
+        { "label": "What's the seventeenth?", "next": "josie" },
+        { "label": "We'll leave you be.", "next": null }
+      ]
+    },
+    "stopped": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"I was fixing to ask him again. Then one thing after another went off out front, and I was standing there with my hand up.\" He looks at the hand. \"So I put it down.\"",
+      "reads": {
+        "delphine": { "text": "He keeps closing that hand and opening it, like it's asleep." }
+      },
+      "choices": [
+        { "label": "What's the seventeenth?", "next": "josie" },
+        { "label": "We'll leave you be.", "next": null }
+      ]
+    },
+    "bandage": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"He's got a bandage. I put it on him myself.\" He moves a bottle an inch, and moves it back. \"He bent down so I could reach. He said thank you.\"",
+      "reads": {
+        "remy": { "text": "There's nothing wrong with his knuckles. It's the flat of his hand he keeps wiping on his knee." }
+      },
+      "choices": [
+        { "label": "What's the seventeenth?", "next": "josie" },
+        { "label": "We'll leave you be.", "next": null }
+      ]
+    },
+    "josie": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"My brother's girl. Thirteen years tonight.\" He nods at the speaker pole. \"They all sat along here, that bunch, row nine. That one hums. Josie used to say it was trying to remember the song.\"",
+      "onEnter": [ { "op": "flag", "flag": "tailgate_sat" } ],
+      "reads": {
+        "delphine": { "text": "There's somebody one space over, up on the hood of a car, and there isn't any car. He's keeping his voice down." },
+        "trey": { "text": "Mama stays in on the seventeenth, so she won't run into him and have to say it." }
+      },
+      "choices": [
+        { "label": "What was she like?", "next": "like" },
+        { "label": "What do you think happened?", "next": "sure" },
+        { "label": "Goodnight, Sheriff.", "next": null }
+      ]
+    },
+    "like": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"Quick. She did my taxes when she was fifteen. Found me forty dollars.\" It's nearly a smile. \"I'm the tax collector now. I still do them the way she showed me.\"",
+      "choices": [
+        { "label": "What do you think happened?", "next": "sure" },
+        { "label": "Goodnight, Sheriff.", "next": null }
+      ]
+    },
+    "sure": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "hard",
+      "text": "\"I don't think. I know. A carnival went out by that road, and in the morning there was a bed nobody'd slept in. Somebody talked to her. Somebody took her.\" He's looking at the big yellow truck. \"And they come back here and park on row nine.\"",
+      "choices": [
+        { "label": "Did you see her go?", "next": "saw" },
+        { "label": "What was she like?", "next": "like" },
+        { "label": "Goodnight, Sheriff.", "next": null }
+      ]
+    },
+    "saw": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"I was out on the Plant road with a wreck. Nobody saw her go. I knocked on every door there was.\" A moth goes around the pole, and he watches it go around again. \"I didn't have to see it.\"",
+      "reads": {
+        "maisie": { "text": "He told me he knocked on every door. He didn't tell me what anybody said." }
+      },
+      "choices": [
+        { "label": "And Gideon?", "next": "wallet" },
+        { "label": "Goodnight, Sheriff.", "next": null }
+      ]
+    },
+    "wallet": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"I took that wallet out again before I left. It's still dry.\" He sets a bottle back down in the ring it came out of. \"Somebody did it. You understand me? Somebody always did it.\" Then, after a while: \"Go home, kids.\"",
+      "choices": [ { "label": "Goodnight, Sheriff.", "next": null } ]
+    },
+    "again": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "He's still there. So are both bottles. \"It's a free country,\" he says, and moves over some.",
+      "choices": [
+        { "if": { "flag": "back_room_interrupted" }, "label": "Is Gideon all right?", "next": "stopped" },
+        { "if": { "not": { "flag": "back_room_interrupted" } }, "label": "Is Gideon all right?", "next": "bandage" },
+        { "label": "What was she like?", "next": "like" },
+        { "label": "What do you think happened?", "next": "sure" },
+        { "label": "Goodnight, Sheriff.", "next": null }
+      ]
+    }
+  }
+}

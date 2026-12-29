@@ -39,6 +39,7 @@
   "sprites": {
     "zelda": { "hair": "#5a1f1f", "skin": "#e0b97e", "top": "#8f2f27", "legs": "#1d2a4a", "hat": "scarf", "skirt": true },
     "sheriff_mouton": { "hair": "#a39f96", "skin": "#e0b97e", "top": "#96693e", "legs": "#4a3020", "hat": "sheriff", "wide": true },
+    "sheriff_tailgate": { "hair": "#a39f96", "skin": "#e0b97e", "top": "#96693e", "legs": "#4a3020", "hat": "sheriff", "wide": true, "sits": true },
     "gideon": { "hair": "#2a1c14", "skin": "#e0b97e", "top": "#5a7fae", "legs": "#3b3b3f", "giant": true },
     "tolliver": {
       "hair": "#d8d2c4",

@@ -90,6 +90,7 @@ for (const [id, loc] of Object.entries(c.locations)) {
 for (const [id, talk] of Object.entries(c.talks)) {
   const reach = new Set([talk.start, ...(talk.starts ?? []).map((s) => s.node)]);
   (talk.starts ?? []).forEach((s) => cond(`talks/${id}.starts`, s.if));
+  cond(`talks/${id}.while`, talk.while);
   const go = (w, next) => { if (next) { reach.add(next); if (!talk.nodes[next]) err(w, `next "${next}" does not exist`); } };
   for (const [n, node] of Object.entries(talk.nodes)) {
     const w = `talks/${id}.${n}`;

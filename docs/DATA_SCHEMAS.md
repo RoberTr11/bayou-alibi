@@ -47,7 +47,7 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
 `{ id: { links: [a, b], title, text, effects?, needed?, act } }`. Links two clues, or a clue and an earlier deduction. When any two of several notes prove the same thing, write `linksAny: [a, b, c, ...]` instead of `links`: one card, whichever two they tie. Keep its text true for every pair. `needed` marks the ones the story cannot go on without. Aim for one needed link per two optional ones.
 
 ## `talks/<id>.json`
-`start`, `starts?: [{ if, node }]` (first match wins), `only?` (a townie; the rest see `outside`), `nodes`.
+`start`, `starts?: [{ if, node }]` (first match wins), `only?` (a townie; the rest see `outside`), `while?` (a condition: the conversation closes by itself, for everybody, once it stops being true), `nodes`.
 - **Conversation node:** `speaker`, `name`, `text`, `mood?` (`calm`, `hard`, `sad`), `reads?`, `onEnter?`, `choices`, `present?`, `wrong?`, `mustFinish?`, `outside?`.
 - **Read:** `reads: { remy: { text, clue?, item? } }`. One or two per line, never four. A read is what that person would notice.
 - **Choice:** `label`, `next` (`null` ends it), `if?`, `once?`, `effects?`. At least one must always be there.
