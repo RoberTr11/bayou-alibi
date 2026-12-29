@@ -24,5 +24,34 @@ One card, one session, one commit. The engine is built, so most cards are writin
 | [E2.9](E2.9.md) | The heist | A |
 | [E2.10](E2.10.md) | The Police Jury | M |
 | [E2.11](E2.11.md) | Walkthrough and monkey for Act 2 | A |
+| [E3.1](E3.1.md) | Open Act 3 | M |
+| [E3.2](E3.2.md) | Claire and the VHS | A (writing) |
+| [E3.3](E3.3.md) | Make Him Run | A |
+| [E3.4](E3.4.md) | The wrong apostrophe | M |
+| [E3.5](E3.5.md) | Free Hope | A (writing) |
+| [E3.6](E3.6.md) | The eye the sun likes better | M |
+| [E3.7](E3.7.md) | The Mayor's headache | M |
+| [E3.8](E3.8.md) | The Route Book | A |
+| [E3.9](E3.9.md) | The trial | A |
+| [E3.10](E3.10.md) | A river for four | A (engine; changes the contract, ask Robert) |
+| [E3.11](E3.11.md) | Last Call on the Bend | A (writing) |
+| [E3.12](E3.12.md) | Freedmen's Bar | A (writing) |
+| [E3.13](E3.13.md) | Dusk | A (writing) |
+| [E3.14](E3.14.md) | Walkthrough and monkey for Act 3 | A |
+| [E3.15](E3.15.md) | Release | S (human) |
 
-**Act 3** gets its cards when Act 2 has been played by real people. The plan: Claire and the VHS; Make Him Run; the page behind the apostrophe; the Route Book; the trial; the river chase (a new engine piece: four views of one river, tier A); the dusk and the epilogue; release.
+**Order.** E3.1 first. E3.2 to E3.8 in any order, except that E3.5 needs the page from E3.4. E3.10 depends on nothing after E3.1, so it can be built early. Then E3.9, E3.11, E3.12, E3.13 and E3.14, in that order.
+
+## Act 3, settled for every card
+Written in December 2026, from the design and from what Acts 1 and 2 really left in `data/`. **(proposed)** is waiting for Robert.
+
+- **Nothing on Friday is compulsory (proposed).** `ENDGAME` 5.1 gives the trial four pieces of evidence, and section 6 has an ending for parties that never found them. Both are true if the town can finish what the party started. So every statement at the trial has a piece that breaks it, and a person who stands up when nobody has that piece. The table is in E3.9.
+- **Friday is one open day.** All of Act 2 stays open too. Writing yourselves into Saturday closes it for good, and says so.
+- **Two results, kept apart (proposed).** The case has three endings (`won_gold`, `won_silver`, neither). Josie has three (`josie_called`, `josie_book`, neither). Gold needs her call. Nothing else ties them together.
+- **"The Offers settled"** means nobody is still keeping quiet when the trial starts. Refused, confessed and never answered all count as settled.
+- **The river waits (proposed).** No three-second snags. See E3.10.
+- **The Act 2 cleanup** is in `docs/HANDOFF_ACT3.md`. Its item 3, what the Offers cost, comes before E3.1.
+- **Room to paint:** `scenesTown.js` and `scenesDark.js` are full. Props go in `scenesProps.js`, and new places in a new file.
+- **Lost in Act 1:** `rope_burn`, `pedestal_call`, `chisel_man`. A party may not have them. Never need them.
+- **Paid for:** `winch_counter`, `heard_wendell`, `untouched_plate`, `ghost_remembers`. Somebody may be keeping one back until the trial. Never need them either.
+- **Every card** adds its step to `tests/helpers/act3.js`, gives new clues and deductions `"act": 3`, and writes what it invents into `docs/FACTS.md`.
