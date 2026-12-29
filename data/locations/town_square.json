@@ -17,7 +17,8 @@
     "from_clinic": [ 58, 300 ],
     "from_plant_row": [ 680, 300 ],
     "from_indian_village": [ 407, 300 ],
-    "from_carnival_lot": [ 255, 300 ]
+    "from_carnival_lot": [ 255, 300 ],
+    "from_botanica": [ 953, 300 ]
   },
   "exits": [
     {
@@ -73,6 +74,15 @@
       "spawn": "default",
       "if": { "actAtLeast": 2 },
       "locked": "A sawhorse across the lane, and a deputy sitting on it. The sheriff is still going through the carnival. Maybe tomorrow."
+    },
+    {
+      "id": "to_botanica",
+      "label": "Botanica",
+      "rect": [ 940, 214, 26, 56 ],
+      "to": "botanica",
+      "spawn": "default",
+      "if": { "actAtLeast": 2 },
+      "locked": "A card in the door: MAMA ODALIE KNOWS YOU CAME BY. COME BACK WEDNESDAY."
     },
     { "id": "to_cemetery", "label": "Cemetery", "rect": [ 1244, 272, 36, 80 ], "to": "cemetery", "spawn": "from_town_square" }
   ],

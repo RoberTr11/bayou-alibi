@@ -1,0 +1,201 @@
+{
+  "id": "botanica",
+  "name": "Mama Odalie's Botanica",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/botanica",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 616, 272 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 226, 166 ],
+  "props": [
+    { "key": "shop_apron", "x": 410, "y": 100, "w": 32, "h": 74, "openWhen": "shop_apron" },
+    { "key": "honor_box", "x": 352, "y": 182, "w": 44, "h": 28, "openWhen": "honor_box" }
+  ],
+  "spawns": { "default": [ 76, 316 ], "from_botanica_back": [ 572, 300 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 108, 38, 156 ], "to": "town_square", "spawn": "from_botanica" },
+    {
+      "id": "to_botanica_back",
+      "label": "Back room",
+      "rect": [ 556, 150, 56, 112 ],
+      "to": "botanica_back",
+      "spawn": "default",
+      "if": { "flag": "odalie_back" },
+      "locked": "A bead curtain, and a sign: EMPLOYEES ONLY. Mama Odalie doesn't look up. \"People who work here can go through. I don't see anybody dressed for it.\""
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "tourist_rack",
+      "name": "Charm rack",
+      "rect": [ 60, 128, 72, 134 ],
+      "approach": [ 98, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "GHOST-EAR CHARMS, $3.99. HEAR FROM THE OTHER SIDE. A plastic shell on a pink string. According to the sticker, the other side is Taiwan.",
+            "remy": "The rack squeaks when you turn it. She could fix that with one drop of oil. She doesn't want to.",
+            "maisie": "'Hear from the other side.' It never says you'll hear anything back. Somebody wrote that very carefully.",
+            "trey": "She put the rack by the door and the soap at the back. You have to walk past the nonsense to get to the good stuff. That's just retail.",
+            "delphine": "I price these. I put one up to my ear once, to be fair to it. It sounds like a plastic shell."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Three ninety-nine is a lot for a shell that has never met the sea.", "trey": "I know what she pays for these. I am not paying what she charges for these." } } ]
+    },
+    {
+      "id": "candle_shelf",
+      "name": "Candle shelf",
+      "rect": [ 150, 78, 72, 184 ],
+      "approach": [ 186, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "LUCK, $2. LOVE, $3. MONEY, $5, PAY FIRST. The town comes in for these and giggles. Every one of them is the same candle.",
+            "remy": "Good wax, though. We keep two on the boat for when the generator quits.",
+            "maisie": "The sign for LOVE says NO REFUNDS. She has underlined it since Christmas.",
+            "trey": "Tuesday before the bank opens, she sells out of MONEY. You could set your watch by it.",
+            "delphine": "They laugh on the way in. I see what they buy. It isn't a joke by the time they get to the counter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "remedy_shelf",
+      "name": "Soap and salve",
+      "rect": [ 232, 78, 56, 184 ],
+      "approach": [ 260, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Soap, camphor, cough syrup, salve in flat tins. There isn't any thunder on these labels. They say what's in them, and how much, and when to go see somebody.",
+            "remy": "That's the rope salve. Every deckhand on this river has a tin of it. There's one in my truck.",
+            "maisie": "Every label is dated, in the same small hand. The front of this shop is a show. This shelf isn't.",
+            "trey": "The tins are lined up like soldiers, except for one spot with two gone. She restocks on Saturday. Those went this week.",
+            "delphine": "This is the part I'm good at. Nobody ever asks me about this part."
+          }
+        }
+      ]
+    },
+    {
+      "id": "small_shelf",
+      "name": "A small shelf",
+      "rect": [ 306, 88, 56, 58 ],
+      "approach": [ 316, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A little shelf, up high, with a clean cloth on it, a glass of water and some flowers out of somebody's yard. It's the only thing in the shop without a price tag.",
+            "maisie": "I have a lot of questions, and this isn't the place for one of them.",
+            "trey": "She lowers her voice when she's near that. I noticed I did, too.",
+            "delphine": "That's hers. It isn't for the shop. I dust all around it, and I say excuse me."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It isn't yours to touch. Nobody had to put up a sign." } } ],
+      "take": [ { "say": { "default": "No." } } ]
+    },
+    {
+      "id": "shop_apron",
+      "name": "Green apron",
+      "rect": [ 410, 100, 32, 74 ],
+      "approach": [ 400, 288 ],
+      "if": { "not": { "flag": "apron_on" } },
+      "fresh": { "townie": "delphine" },
+      "look": [
+        {
+          "say": {
+            "default": "A green canvas apron on a hook. DELPHINE is stitched on the pocket, and somebody took their time over it. It's folded so the name doesn't show.",
+            "remy": "The strings are hardly creased. She doesn't leave it tied for long.",
+            "trey": "I've been coming next door to work for three years. I have never once seen her in that.",
+            "delphine": "That's mine. When the bell rings, I take it off and fold it so the name doesn't show. She's never said a word about it."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "townie": "delphine" },
+          "say": "You put it on, name side out, and stand where the whole Square can see you through the glass. Somebody on the sidewalk stops. You wave. After a second, they wave back.",
+          "effects": [ { "op": "flag", "flag": "apron_on" } ]
+        },
+        { "say": { "default": "It has Delphine's name on it. That's for her to put on, or not." } }
+      ],
+      "take": [ { "say": { "default": "It has a name on it, and a hook. It's doing fine where it is.", "delphine": "It isn't for carrying around. It's for wearing." } } ]
+    },
+    {
+      "id": "shop_counter",
+      "name": "Counter",
+      "rect": [ 306, 206, 138, 56 ],
+      "approach": [ 340, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A crystal skull, and a jar marked EYES. The eyes are pickled onions. Behind all of it is a very good cash register.",
+            "remy": "There's a foot switch under the counter. Step on it, and the skull lights up. I found it by accident. Twice.",
+            "maisie": "MAMA ODALIE KNOWS. There's a stack of the Picayune under the counter, going back to spring. So that's how.",
+            "trey": "That's a National, brass, and she's never let it get dusty. You can fake a skull. You can't fake that.",
+            "delphine": "The skull's name is Gerald. I didn't name him. He came with a tag."
+          }
+        }
+      ]
+    },
+    {
+      "id": "honor_box",
+      "name": "Cigar box",
+      "rect": [ 352, 182, 44, 28 ],
+      "approach": [ 372, 290 ],
+      "if": { "flag": "odalie_back" },
+      "look": [
+        {
+          "say": {
+            "default": "A cigar box where the register drawer was, and a card: TAKE IT. PAY FOR IT. I'LL KNOW. It's eleven dollars over.",
+            "maisie": "Three sentences, and the last one is doing all the work.",
+            "trey": "Eleven dollars over. I've got a lock, a mirror and a dog, and I have never once been over."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "You put in a quarter. You didn't take anything. It just seemed safer." } } ],
+      "take": [ { "say": { "default": "She'd know." } } ]
+    },
+    {
+      "id": "bait_cooler",
+      "name": "Bait cooler",
+      "rect": [ 470, 186, 74, 76 ],
+      "approach": [ 506, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A bait cooler, humming, between the incense and the bath salts. NIGHT CRAWLERS. SHINERS. DO NOT ASK MAMA ODALIE ABOUT THE SHINERS, ASK TREY.",
+            "remy": "That compressor's on its last summer. I'll look at it. Nobody tell Trey it was free.",
+            "maisie": "Two shops, one cooler, and one handwriting. Trey wrote the sign, and she corrected it.",
+            "trey": "Mine quit in May. She said use hers. The rent is a dozen crickets a week, and I have never asked what for.",
+            "delphine": "It's for a lizard. She has a lizard. Trey has a whole theory, and I like it better, so I've left it alone."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "odalie",
+      "name": "Mama Odalie",
+      "sprite": "odalie",
+      "pos": [ 460, 292 ],
+      "approach": [ 424, 308 ],
+      "facing": "left",
+      "if": { "not": { "flag": "odalie_back" } },
+      "fresh": { "flag": "apron_on" },
+      "look": [
+        {
+          "say": {
+            "default": "Bracelets to the elbow, and a shawl, in July, with the air conditioner on. She's watching you in a mirror you hadn't noticed.",
+            "maisie": "She has a pencil behind her ear. It doesn't go with the rest of it. I think it's the only part that's hers.",
+            "trey": "She knew what I came in for before I did. I came in for ice, and I've got soap.",
+            "delphine": "That's my boss. She's got three minutes of this in her, and then her feet hurt."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "odalie" } ] } ]
+    }
+  ]
+}

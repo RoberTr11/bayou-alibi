@@ -1,0 +1,149 @@
+{
+  "id": "odalie_back",
+  "start": "hello",
+  "starts": [
+    { "if": { "all": [ { "flag": "door_heard" }, { "not": { "flag": "door_told" } }, { "here": "delphine" } ] }, "node": "door" },
+    { "if": { "flag": "salve_told" }, "node": "after" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"Sit. That one's got a glued leg, so sit like you were raised right.\" It's a dry, quick, ordinary voice, and it's been to night school. \"It's only Odalie, back here. Mama's for the front. What do you need?\"",
+      "reads": {
+        "maisie": { "text": "Out front she says \"Mama Odalie knows.\" Back here she asks." },
+        "delphine": { "text": "They're seeing her. I wasn't sure she'd let them." }
+      },
+      "choices": [
+        { "label": "Who do you sell to?", "next": "both" },
+        { "label": "Did anybody come in on Monday?", "next": "monday" },
+        { "label": "You wanted to see me.", "next": "knew", "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "Do you have anything for Delphine?", "next": "hers", "if": { "all": [ { "not": { "townie": "delphine" } }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "rope_burn", "next": "salve" } ]
+    },
+    "both": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"Everybody. The Row comes in for their hands, and the Plant comes in for their nerves. And there's ladies who cross the street from that child at noon and come round my back door at nine.\" She hits a key. \"I sell to them, too. Their money never crossed the street.\"",
+      "reads": {
+        "remy": { "text": "For their hands. That's the rope salve. There's nothing else on this river that touches a burn like that." },
+        "delphine": { "text": "She charges those ladies extra. She's never told me, but I do the labels." }
+      },
+      "choices": [
+        { "label": "Did anybody come in on Monday?", "next": "monday" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "rope_burn", "next": "salve" } ]
+    },
+    "monday": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"Somebody did, before I'd opened. I don't tell who buys what. It's the one thing in this shop that isn't for sale.\" She looks at you over her glasses for some time. \"Now, if you walked in here already knowing where it hurts, that wouldn't be me telling.\"",
+      "reads": { "trey": { "text": "She's left the door open about an inch. She wants us to do the pushing." } },
+      "wrong": [ "\"That's a shame. I haven't got anything for that.\"", "\"No, baby. Where does it hurt? On a person.\"" ],
+      "choices": [
+        { "label": "Who do you sell to?", "next": "both" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "rope_burn", "next": "salve" } ]
+    },
+    "salve": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"Both hands.\" She takes her glasses off. \"Monday, seven in the morning, and I'm in my robe. Lyle Pruitt. Two tins of rope salve, exact change, out of his left hand. I looked at those hands. I always look. There wasn't a mark on them.\"",
+      "onEnter": [ { "op": "clue", "clue": "salve_tins", "to": "here" }, { "op": "flag", "flag": "salve_told" } ],
+      "reads": { "maisie": { "text": "She has never told anybody that kind of thing before. She's putting her glasses back on so that she'll have something to do." } },
+      "choices": [
+        { "label": "Why didn't he go to Doc?", "next": "doc" },
+        { "label": "Aren't you worried they'll find out?", "next": "note" },
+        { "label": "Thank you, Odalie.", "next": null }
+      ]
+    },
+    "doc": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"Doc writes things down. I don't, and everybody knows it. The salve's a dollar ten.\" She taps the light bill square. \"The rest of what they pay me for is that.\"",
+      "reads": { "trey": { "text": "And she just gave us some for free." } },
+      "choices": [
+        { "label": "Aren't you worried they'll find out?", "next": "note" },
+        { "label": "Thank you, Odalie.", "next": null }
+      ]
+    },
+    "note": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"That man holds paper on half this town. He doesn't hold any on me. I paid this building off in 1971, and I carried the last of it over to his bank myself, in a hat.\" She thinks about it. \"It was a very good hat.\"",
+      "reads": { "trey": { "text": "My shop's next door to hers, and it's on his lot. I'm going to have to buy a hat." } },
+      "choices": [
+        { "label": "Why didn't he go to Doc?", "next": "doc" },
+        { "label": "Thank you, Odalie.", "next": null }
+      ]
+    },
+    "hers": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"I do. She can ask me for it.\" She doesn't say it unkindly. \"That girl spends all day passing on other people's messages. She can come and get one of her own.\"",
+      "choices": [
+        { "label": "Did anybody come in on Monday?", "next": "monday" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "rope_burn", "next": "salve" } ]
+    },
+    "knew": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "mood": "sad",
+      "text": "\"Your first day, you held that back door open, and you waited for somebody to come through it. And you said, take your time.\" She has stopped adding. \"I'd buried my husband that spring. He never could stand to be rushed through a door.\"",
+      "reads": { "delphine": { "text": "Two years. I thought she'd hired me for the herbs." } },
+      "choices": [
+        { "label": "You never said anything.", "next": "charm", "effects": [ { "op": "giveItem", "item": "ghost_ear" }, { "op": "flag", "flag": "charm_given" } ] },
+        { "label": "I thought I was hiding it.", "next": "charm", "effects": [ { "op": "giveItem", "item": "ghost_ear" }, { "op": "flag", "flag": "charm_given" } ] }
+      ]
+    },
+    "charm": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"I figured you'd get around to it.\" She puts a snail shell in Delphine's hand, on a piece of kitchen string. \"The ones out front are four dollars a gross. I made this one. It isn't for hearing them, baby. You do that fine. It's for when they all talk at once. Hold on to it, and pick one.\"",
+      "reads": { "delphine": { "text": "It's warm. She's had it in her pocket. I wonder how many days she's had it in her pocket." } },
+      "choices": [
+        { "label": "Does it work?", "next": "works" },
+        { "label": "Thank you, Odalie.", "next": null }
+      ]
+    },
+    "works": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"It's a shell and a string. You're the part that works.\" She goes back to her column. \"Start with my chair, there. Then try it someplace a whole crowd's been through, and nobody wiped their feet.\"",
+      "reads": { "remy": { "text": "Nobody wiped their feet. I know a step like that, behind the carnival." } },
+      "choices": [ { "label": "Thank you, Odalie.", "next": null } ]
+    },
+    "door": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "mood": "sad",
+      "text": "\"It does stick,\" she says, before anybody has sat down. \"I heard you. It's a small room.\" She moves her pencil from one side of the bill to the other. \"He was going to plane that door for eleven years. You tell him I know he meant to.\"",
+      "onEnter": [ { "op": "flag", "flag": "door_told" } ],
+      "reads": { "delphine": { "text": "I don't have to tell him. He's leaning on the frame, looking at the plane." } },
+      "choices": [
+        { "label": "Who do you sell to?", "next": "both" },
+        { "label": "Did anybody come in on Monday?", "next": "monday", "if": { "not": { "flag": "salve_told" } } },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "rope_burn", "next": "salve" } ]
+    },
+    "after": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "\"If anybody asks, you came in for soap.\" There's a bar of it in front of you, wrapped. \"That's a dollar.\"",
+      "choices": [
+        { "label": "Tell the others about Monday.", "next": "salve" },
+        { "label": "You wanted to see me.", "next": "knew", "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "Do you have anything for Delphine?", "next": "hers", "if": { "all": [ { "not": { "townie": "delphine" } }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "Who do you sell to?", "next": "both" },
+        { "label": "Soap. Yes, ma'am.", "next": null }
+      ]
+    }
+  }
+}

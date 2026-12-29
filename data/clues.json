@@ -198,6 +198,16 @@
     "text": "Behind the tent, Zelda Pike answers what you ask her. Ask about the last time she played this town, and she pours coffee into a cup that's already full. She never once looks at the cup.",
     "act": 2
   },
+  "salve_tins": {
+    "title": "Two tins of salve",
+    "text": "Monday, seven in the morning, before the botanica opened. Lyle Pruitt bought two tins of the salve deckhands use for rope burn. Exact change, out of his left hand. Odalie looked at both his hands. There wasn't a mark on them.",
+    "act": 2
+  },
+  "step_echo": {
+    "title": "\"Nothing against you\"",
+    "text": "An echo on the step of Gideon's wagon, under all the deputies. One big man, by himself, breathing hard. The step creaks. Then, low, to an empty bunk: \"Nothing against you.\" It creaks again on the way down, quicker.",
+    "act": 2
+  },
   "ghost_remembers": {
     "title": "What the ghost remembers",
     "text": "Placeholder. A later card writes this note. (E2.9)",

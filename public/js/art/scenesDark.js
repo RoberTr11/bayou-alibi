@@ -1,4 +1,4 @@
-// Placeholder paintings: the jail, the cemetery, the old landing and the carnival lot, front and back.
+// Placeholder paintings: the jail, the cemetery, the old landing, the carnival lot and the botanica, front and back.
 import { rng } from './kit.js';
 
 export function parish_jail(k, w) {
@@ -184,4 +184,65 @@ export function carnival_back(k, w) {
   k.box(598, 120, 172, 118, '#a39f96').oval(598, 179, 14, 59, '#a39f96').oval(770, 179, 14, 59, '#a39f96').box(596, 166, 176, 72, '#d8d2c4').box(588, 196, 192, 4, '#5a7fae').oval(684, 240, 16, 16, '#0b1214').oval(684, 240, 7, 7, '#6b6a68').box(612, 142, 48, 34, '#6b6a68').box(615, 145, 42, 28, '#f2dfaa').box(615, 145, 9, 28, '#c4472e').box(648, 145, 9, 28, '#c4472e');
   k.box(722, 138, 36, 102, '#6b6a68').box(725, 141, 30, 99, '#4a3020').glow(740, 176, 26, '#f2dfaa', 0.6).box(720, 246, 40, 8, '#96693e');
   for (const x of [600, 620, 640]) k.box(x, 250, 12, 12, '#c9a24b').oval(x + 6, 246, 8, 6, '#5f8f5e').oval(x + 4, 243, 3, 3, '#c4472e').oval(x + 9, 245, 2, 2, '#e8795a');
+}
+
+// Front of house: a show, with a good shop hidden in it.
+export function botanica(k, w) {
+  k.fade(0, 0, w, 262, '#5a1f1f', '#8f2f27', '#6e4a2e').box(0, 0, w, 12, '#2a1c14').box(0, 256, w, 8, '#2a1c14').planks(0, 262, w, 98, '#6e4a2e', '#4a3020', 91).oval(300, 318, 170, 24, '#1d2a4a').oval(300, 318, 156, 19, '#2f4a7a');
+  for (let i = 0; i < 9; i++) k.poly(i % 2 ? '#c9a24b' : '#e0527a', [i * 72, 12], [i * 72 + 72, 12], [i * 72 + 36, 34]);
+  k.box(0, 108, 38, 156, '#4a3020').box(0, 114, 32, 148, '#93b5d1').box(0, 214, 32, 48, '#c08e56');
+  // charm rack: pink plastic
+  k.box(94, 128, 4, 134, '#a39f96').box(76, 256, 40, 6, '#6b6a68').box(62, 128, 68, 18, '#fff4d6').text('$3.99', 96, 141, 12, '#c4472e', 'center');
+  for (let row = 0; row < 4; row++) { const y = 152 + row * 24; k.box(64, y, 64, 2, '#a39f96'); for (let i = 0; i < 6; i++) k.box(68 + i * 11, y, 1, 7, '#e0527a').oval(68 + i * 11, y + 11, 4, 5, '#e0527a').oval(69 + i * 11, y + 10, 2, 2, '#fff4d6'); }
+  // candles, all the same candle; then the shelf that is not a show
+  for (const [x, sw] of [[150, 72], [232, 56]]) { k.box(x, 78, sw, 184, '#2a1c14'); for (let y = 118; y < 262; y += 36) k.box(x + 3, y, sw - 6, 4, '#96693e'); }
+  for (let row = 0; row < 4; row++) for (let i = 0; i < 6; i++) k.box(156 + i * 11, 98 + row * 36, 8, 20, ['#c4472e', '#c9a24b', '#5f8f5e', '#5a7fae'][(row + (i >> 1)) % 4]).box(159 + i * 11, 95 + row * 36, 2, 3, '#fff4d6');
+  k.glow(186, 104, 60, '#f2dfaa', 0.3).box(156, 82, 60, 11, '#fff4d6').text('LUCK $2', 186, 91, 9, '#8f2f27', 'center');
+  for (let i = 0; i < 5; i++) k.box(237 + i * 10, 106, 8, 12, '#fff4d6').box(237 + i * 10, 134, 7, 20, '#6e4a2e').box(238 + i * 10, 142, 5, 6, '#fff4d6').box(237 + i * 10, 214, 8, 12, '#8fb27a');
+  for (let i = 0; i < 5; i++) if (i !== 2 && i !== 3) k.box(236 + i * 10, 184, 9, 3, '#a39f96').box(236 + i * 10, 187, 9, 3, '#6b6a68');
+  // a small plain shelf: a cloth, a glass of water, yard flowers. No symbols here, on purpose
+  k.box(306, 134, 56, 5, '#c08e56').box(310, 132, 48, 8, '#fff4d6').box(318, 118, 9, 14, '#93b5d1').box(340, 122, 9, 10, '#d8d2c4').line(344, 122, 340, 108, '#3f6b4f', 2).line(345, 122, 350, 106, '#3f6b4f', 2).oval(340, 106, 4, 4, '#f2dfaa').oval(350, 104, 4, 4, '#e8795a');
+  // counter: skull, alligator in a hat, jar, a brass register
+  k.box(306, 206, 138, 7, '#c08e56').box(310, 213, 130, 49, '#4a3020').box(316, 219, 54, 36, '#6e4a2e').box(380, 219, 54, 36, '#6e4a2e');
+  k.glow(322, 196, 24, '#c3d19a', 0.6).oval(322, 196, 8, 8, '#d8d2c4').box(318, 202, 9, 4, '#d8d2c4').oval(319, 197, 2, 2, '#14232a').oval(325, 197, 2, 2, '#14232a').box(336, 190, 12, 16, '#c3d19a').oval(340, 198, 2, 2, '#fff4d6').oval(344, 202, 2, 2, '#fff4d6');
+  k.box(398, 178, 38, 28, '#c9a24b').box(402, 170, 30, 10, '#b8903f').box(406, 172, 22, 6, '#fff4d6').box(402, 200, 30, 3, '#6e4a2e');
+  for (let i = 0; i < 12; i++) k.oval(404 + (i % 6) * 5, 186 + (i > 5 ? 7 : 0), 1.6, 1.6, '#fff4d6');
+  k.box(410, 98, 32, 4, '#4a3020').box(424, 100, 4, 7, '#a39f96');
+  // Trey's cooler, and a mirror over it
+  k.oval(506, 132, 19, 23, '#c9a24b').oval(506, 132, 15, 19, '#93b5d1').box(470, 186, 74, 76, '#d8d2c4').box(470, 186, 74, 9, '#a39f96').box(474, 206, 66, 24, '#2b4a45').text('LIVE BAIT', 507, 222, 10, '#f2dfaa', 'center').box(474, 246, 66, 2, '#a39f96').box(474, 251, 66, 2, '#a39f96');
+  // beads
+  k.box(552, 146, 64, 116, '#2a1c14').box(556, 150, 56, 112, '#c08e56').box(554, 128, 60, 14, '#fff4d6').text('EMPLOYEES', 584, 138, 9, '#8f2f27', 'center');
+  for (let i = 0; i < 10; i++) for (let y = 150; y < 260; y += 7) k.oval(559 + i * 5.6, y + (i % 2) * 3, 2, 2.6, ['#c4472e', '#c9a24b', '#3f6b4f'][(i + (y / 7 | 0)) % 3]);
+}
+
+export function shop_apron(k, open) {
+  if (open) k.poly('#3f6b4f', [12, 6], [20, 6], [25, 24], [27, 70], [5, 70], [7, 24]).poly('#5f8f5e', [16, 8], [20, 8], [24, 26], [25, 68], [16, 68]).line(12, 8, 16, 2, '#2b4a45', 2).line(20, 8, 16, 2, '#2b4a45', 2).box(5, 40, 22, 2, '#2b4a45');
+}
+
+export function honor_box(k, open) {
+  if (open) k.box(2, 14, 40, 13, '#6e4a2e').box(2, 14, 40, 3, '#c9a24b').box(12, 0, 24, 14, '#fff4d6').box(15, 3, 18, 1, '#6b6a68').box(15, 6, 14, 1, '#6b6a68').box(15, 9, 16, 1, '#8f2f27').box(6, 12, 8, 3, '#8fb27a');
+}
+
+// Behind the beads: where she works. Nothing from the front comes back here.
+export function botanica_back(k, w) {
+  k.fade(0, 0, w, 262, '#8fb27a', '#c3d19a', '#f2dfaa').box(0, 0, w, 10, '#6e4a2e').box(0, 184, w, 78, '#d8d2c4').box(0, 182, w, 4, '#a39f96').box(0, 256, w, 8, '#6b6a68').box(0, 262, w, 98, '#c08e56');
+  for (let row = 0; row < 5; row++) for (let x = (row % 2) * 32 - 16; x < w; x += 64) k.box(x, 264 + row * 20, 32, 20, '#e0b97e');
+  k.box(0, 108, 38, 156, '#6e4a2e').box(0, 114, 32, 148, '#5a1f1f');
+  for (let i = 0; i < 6; i++) for (let y = 116; y < 260; y += 7) k.oval(3 + i * 5.4, y + (i % 2) * 3, 2, 2.6, i % 2 ? '#c9a24b' : '#c4472e');
+  // the letter, in the good frame. Only lines
+  k.box(66, 84, 48, 60, '#c9a24b').box(70, 88, 40, 52, '#4a3020').box(74, 92, 32, 44, '#fff4d6').box(78, 98, 14, 2, '#6b6a68').box(78, 108, 24, 1, '#6b6a68').box(78, 113, 18, 1, '#6b6a68').box(88, 126, 14, 1, '#2f4a7a');
+  // work table: scale, mortar, manual, leaves on newspaper
+  k.box(130, 220, 128, 7, '#96693e').box(136, 227, 6, 35, '#6e4a2e').box(246, 227, 6, 35, '#6e4a2e').box(158, 192, 3, 28, '#c9a24b').box(142, 194, 35, 2, '#c9a24b').line(144, 196, 144, 206, '#b8903f').line(175, 196, 175, 208, '#b8903f').oval(144, 207, 7, 2, '#c9a24b').oval(175, 209, 7, 2, '#c9a24b').box(150, 217, 19, 3, '#b8903f');
+  k.poly('#a39f96', [186, 206], [202, 206], [199, 220], [189, 220]).line(196, 206, 204, 196, '#6b6a68', 3).box(180, 215, 5, 5, '#8f2f27').box(208, 217, 46, 3, '#fff4d6');
+  for (let i = 0; i < 8; i++) k.oval(212 + i * 5, 215 - (i % 2) * 2, 3, 1.8, i % 2 ? '#5f8f5e' : '#3f6b4f');
+  for (let i = 0; i < 5; i++) k.line(140 + i * 25, 96, 140 + i * 25, 106, '#e0b97e').poly(i % 2 ? '#5f8f5e' : '#3f6b4f', [136 + i * 25, 106], [144 + i * 25, 106], [149 + i * 25, 134], [131 + i * 25, 134]);
+  k.box(132, 94, 124, 3, '#6e4a2e');
+  // paper sacks. The initials are only marks
+  for (const y of [132, 176]) { k.box(276, y, 92, 5, '#96693e'); for (let i = 0; i < 6; i++) { const h = 24 + ((i * 7 + y) % 5) * 2; k.box(279 + i * 15, y - h, 13, h, '#c08e56').box(279 + i * 15, y - h, 13, 5, '#96693e').box(283 + i * 15, y - h + 11, 5, 2, '#4a3020'); } }
+  // the other chair, tissues, her table with the light bill and an adding machine
+  k.glow(456, 176, 80, '#fff4d6', 0.6).box(396, 192, 7, 70, '#6e4a2e').box(396, 192, 30, 30, '#5a7fae').box(396, 226, 44, 8, '#6e4a2e').box(434, 212, 6, 50, '#6e4a2e').box(400, 212, 40, 4, '#96693e');
+  k.box(450, 218, 86, 6, '#c08e56').box(456, 224, 5, 38, '#96693e').box(526, 224, 5, 38, '#96693e').box(452, 210, 15, 8, '#93b5d1').box(456, 205, 7, 6, '#fff4d6').box(472, 215, 22, 3, '#fff4d6').box(500, 204, 24, 14, '#6b6a68').box(506, 194, 12, 11, '#fff4d6').box(503, 208, 17, 6, '#d8d2c4');
+  k.box(454, 150, 3, 14, '#3b3b3f').line(456, 10, 456, 150, '#3b3b3f').poly('#3f6b4f', [440, 172], [450, 158], [462, 158], [472, 172]).oval(456, 172, 6, 3, '#fff4d6');
+  // back door: a sock on the bell, a plane on the sill
+  k.box(552, 118, 60, 144, '#6e4a2e').box(556, 122, 52, 140, '#2f4a7a').box(562, 130, 40, 44, '#93b5d1').box(581, 130, 2, 44, '#2f4a7a').box(600, 200, 4, 7, '#c9a24b').box(552, 256, 60, 6, '#a39f96').line(566, 106, 566, 118, '#3b3b3f', 2).box(561, 108, 10, 18, '#fff4d6').box(561, 122, 15, 6, '#fff4d6').box(561, 110, 10, 2, '#c4472e').box(560, 172, 44, 5, '#96693e').box(574, 166, 22, 6, '#6b6a68').box(588, 160, 5, 7, '#6e4a2e');
 }

@@ -57,6 +57,7 @@
     "earline": { "hair": "#d8d2c4", "skin": "#c28a68", "top": "#c3d19a", "legs": "#5a7fae", "skirt": true, "glasses": true },
     "celestine": { "hair": "#a39f96", "skin": "#c28a68", "top": "#2f4a7a", "legs": "#6b6a68", "skirt": true, "glasses": true },
     "dale": { "hair": "#0b1214", "skin": "#c28a68", "top": "#96693e", "legs": "#2f4a7a" },
+    "odalie": { "hair": "#3b3b3f", "skin": "#6e4a2e", "top": "#8f2f27", "legs": "#1f3a3f", "skirt": true, "wide": true, "glasses": true },
     "sarge": { "hair": "#6b6a68", "skin": "#5c3a2c", "top": "#3f6b4f", "legs": "#2b4a45", "cane": "#96693e" },
     "general": { "hair": "#c3d19a", "skin": "#c3d19a", "top": "#3f6b4f", "legs": "#2b4a45", "ghost": true, "wide": true },
     "green_ghost": { "hair": "#8fb27a", "skin": "#c3d19a", "top": "#5f8f5e", "legs": "#3f6b4f", "ghost": true, "glasses": true }

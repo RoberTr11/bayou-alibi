@@ -1,0 +1,51 @@
+{
+  "id": "odalie",
+  "start": "hello",
+  "starts": [ { "if": { "flag": "apron_on" }, "node": "works_here" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "odalie",
+      "name": "Mama Odalie",
+      "text": "\"Mama Odalie has been expecting you.\" It comes up from somewhere under the floorboards. The skull lights up. Then, in a different voice: \"Shut the door, baby. I'm not cooling the whole Square.\"",
+      "reads": {
+        "trey": { "text": "That's a customer voice. I've got one. Mine doesn't come with a skull." },
+        "remy": { "text": "She was expecting us because the bell's wired to a light behind the register. It's neat work." }
+      },
+      "choices": [
+        { "label": "What do you sell?", "next": "sells" },
+        { "label": "We need to ask you about Sunday.", "next": "ask" },
+        { "label": "We're just looking.", "next": null }
+      ]
+    },
+    "sells": {
+      "speaker": "odalie",
+      "name": "Mama Odalie",
+      "text": "\"What were you hoping for? Luck is two dollars. Love is three. Revenge is on back order.\" She leans in, and all the bracelets come with her. \"The soap works. Nobody ever asks me about the soap.\"",
+      "reads": { "maisie": { "text": "She hasn't told us one thing that isn't true. She's only told it in a cape." } },
+      "choices": [
+        { "label": "We need to ask you about Sunday.", "next": "ask" },
+        { "label": "We're just looking.", "next": null }
+      ]
+    },
+    "ask": {
+      "speaker": "odalie",
+      "name": "Mama Odalie",
+      "text": "\"Out here, I sell candles. I do my talking in back, and the back's for people who work here.\" She straightens a green apron on its hook, so you can nearly read the pocket. She doesn't look at anybody in particular.",
+      "reads": { "delphine": { "text": "That's my apron. Two years, and she has never said one word about it. She still isn't saying it." } },
+      "choices": [
+        { "label": "What do you sell?", "next": "sells" },
+        { "label": "We'll think about it.", "next": null }
+      ]
+    },
+    "works_here": {
+      "speaker": "odalie",
+      "name": "Mama Odalie",
+      "text": "\"Well,\" says Mama Odalie. She forgets to do the voice. \"Look who works here.\" She lifts the drawer out of the register, puts a cigar box where it was, and starts taking off her bracelets. \"Come on back. Wipe your feet.\"",
+      "reads": {
+        "delphine": { "text": "She stitched my name on that the week I started. I thought she hadn't noticed how I hung it up." },
+        "trey": { "text": "She's leaving the shop open with nobody in it. She's got this whole town believing she'd know." }
+      },
+      "choices": [ { "label": "Wipe your feet.", "next": null, "effects": [ { "op": "flag", "flag": "odalie_back" } ] } ]
+    }
+  }
+}

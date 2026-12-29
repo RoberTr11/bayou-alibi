@@ -92,6 +92,18 @@
     "text": "She heard boots on that step and gave them the name she was hoping for. The print is an eleven. Gideon takes a seventeen. Somebody else went up there in the dark and came right back down.",
     "act": 2
   },
+  "monday_salve": {
+    "links": [ "rope_burn", "salve_tins" ],
+    "title": "Sore by Monday",
+    "text": "By seven on Monday morning somebody needed salve for rope burn, and it wasn't the man who bought it. On Tuesday Tolliver shook hands with both palms raw. He says he spent Sunday night at a supper table. There's no rope in supper.",
+    "act": 2
+  },
+  "said_sorry": {
+    "links": [ "dry_wallet", "step_echo" ],
+    "title": "It wasn't his idea",
+    "text": "A dry wallet in a wet wagon, and a big man on the step telling an empty bunk it was nothing personal. Somebody sent him up there. People don't apologize for their own ideas.",
+    "act": 2
+  },
   "nobody_saw": {
     "linksAny": [ "heard_ma", "heard_tad", "heard_doc", "heard_wendell" ],
     "title": "Nobody saw him",

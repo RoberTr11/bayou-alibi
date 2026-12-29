@@ -774,7 +774,43 @@
       "size": [ 640, 360 ],
       "episode": "E2",
       "status": "graybox",
-      "note": "Shelves, bait cooler, back room"
+      "note": "Front only: charm rack, candle shelf, soap and salve, a small plain shelf with flowers (no saint, no symbols), counter with a skull and a brass register, Trey's bait cooler, bead curtain. The apron and the cigar box are props"
+    },
+    {
+      "id": "bg/botanica_back",
+      "kind": "backdrop",
+      "file": "bg/botanica_back.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Her work room: framed letter (not readable), brass scale and drying leaves, paper sacks (no readable initials), table with a light bill, chair with arms, back door with a sock on the bell and a plane on the sill. Nothing from the front"
+    },
+    {
+      "id": "prop/shop_apron_open",
+      "kind": "prop",
+      "file": "prop/shop_apron_open.png",
+      "size": [ 32, 74 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Botanica: green apron on a hook, folded so the name is hidden. The shut state is the bare hook"
+    },
+    {
+      "id": "prop/honor_box_open",
+      "kind": "prop",
+      "file": "prop/honor_box_open.png",
+      "size": [ 44, 28 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Botanica: cigar box with a card, once Odalie is in back. The shut state is empty"
+    },
+    {
+      "id": "item/ghost_ear",
+      "kind": "item",
+      "file": "item/ghost_ear.png",
+      "size": [ 32, 32 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Ghost-Ear Charm: a brown snail shell on kitchen string. Not the pink plastic one from the rack"
     },
     {
       "id": "bg/carnival_lot",

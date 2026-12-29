@@ -23,5 +23,10 @@
   },
   "penetrating_oil": { "name": "Penetrating Oil", "desc": "Frees stuck things. Smells like regret.", "icon": "oil" },
   "working_key": { "name": "Working Key", "desc": "Still ugly. Now it turns. There is a B on the bow.", "icon": "key_clean" },
+  "ghost_ear": {
+    "name": "Ghost-Ear Charm",
+    "desc": "A river snail's shell on kitchen string. Put it to your ear, and you hear a shell. Odalie made it for Delphine, for when they all talk at once.",
+    "icon": "shell"
+  },
   "percy_cards": { "name": "Shoebox of Cards", "desc": "Four hundred trivia cards in a careful hand. The sevens are crossed.", "icon": "cards" }
 }

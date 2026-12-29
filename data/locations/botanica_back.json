@@ -1,0 +1,136 @@
+{
+  "id": "botanica_back",
+  "name": "Behind the Beads",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/botanica_back",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 616, 272 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 226, 152 ],
+  "spawns": { "default": [ 76, 316 ] },
+  "exits": [
+    { "id": "to_botanica", "label": "The shop", "rect": [ 0, 108, 38, 156 ], "to": "botanica", "spawn": "from_botanica_back" }
+  ],
+  "hotspots": [
+    {
+      "id": "framed_letter",
+      "name": "Framed letter",
+      "rect": [ 66, 84, 48, 60 ],
+      "approach": [ 90, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A letter from a college of pharmacy, 1952. \"We regret.\" It doesn't say what they regret. It's in a better frame than anything out front.",
+            "remy": "It's hung on a stud, with two screws. She means for it to stay up.",
+            "maisie": "Two lines, and they couldn't even spell her name. She has corrected it, in pencil, on the glass.",
+            "trey": "Half this town gets its medicine from her anyway. I'd say she got in.",
+            "delphine": "She pointed at it my first day. She said, now you know who trained me."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "It's right where she wants it." } } ]
+    },
+    {
+      "id": "work_table",
+      "name": "Work table",
+      "rect": [ 130, 196, 128, 66 ],
+      "approach": [ 190, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A brass scale, a mortar, a pharmacist's manual with the spine gone. Leaves drying on newspaper. It smells like a kitchen where somebody can cook.",
+            "remy": "That scale's good to a grain. I know, because I leaned on the table, and it told on me.",
+            "maisie": "She's drying mint on my obituaries. I've had worse reviews.",
+            "delphine": "That end's mine. You can tell. It's the end with the mess."
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper_sacks",
+      "name": "Paper sacks",
+      "rect": [ 276, 92, 92, 86 ],
+      "approach": [ 320, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Two shelves of paper sacks, folded over twice and waiting to be picked up. They have initials on them, and no names. She sees you see them, and she moves the lamp.",
+            "maisie": "I could work out about half of those. I'm going to look at the ceiling instead.",
+            "trey": "I could put a face to every one. That's a terrible thing to find out about yourself.",
+            "delphine": "I know whose they are. Some of them cross the street when they see me. I put an extra peppermint in those."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Somebody is counting on that being here after dark." } } ]
+    },
+    {
+      "id": "other_chair",
+      "name": "The other chair",
+      "rect": [ 394, 190, 50, 72 ],
+      "approach": [ 404, 290 ],
+      "fresh": { "all": [ { "townie": "delphine" }, { "hasItem": "ghost_ear" }, { "not": { "flag": "door_heard" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "hasItem": "ghost_ear" }, { "not": { "flag": "door_heard" } } ] },
+          "say": "You hold on to the shell, and you pick one. The rest of them wait their turn. It's a man with a slow sort of voice, and he isn't sad at all. \"He says the back door still sticks in August.\"",
+          "effects": [ { "op": "flag", "flag": "door_heard" } ]
+        },
+        {
+          "say": {
+            "default": "A kitchen chair with arms, pulled up across from hers. There's a box of tissues where you'd reach for it.",
+            "remy": "One leg's been glued. That chair has held up some heavy people.",
+            "maisie": "It faces away from the door. Nobody coming in would see who it was.",
+            "trey": "That's the best seat in town for finding things out. You'd only have to promise never to use any of it.",
+            "delphine": "Everybody who ever cried in this town did it in that chair. They're all still talking at once. I can't pick out a word."
+          }
+        }
+      ]
+    },
+    {
+      "id": "back_door",
+      "name": "Back door",
+      "rect": [ 552, 118, 60, 144 ],
+      "approach": [ 584, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A back door with a bell on it, and a sock over the bell. The step outside is worn down lower than the one in front.",
+            "remy": "It's swelled up in the frame. A plane and ten minutes would do it. There's a plane right there on the sill, and there's dust on it.",
+            "maisie": "She must have put that sock there for somebody. It's been washed.",
+            "trey": "The front door's for the show. This is the one with the customers.",
+            "delphine": "They come this way so that nobody sees. I always say hello. I say it quietly."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It sticks. Anyhow, that one is for people who don't want to be seen, and you've come in the front." } } ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "odalie",
+      "name": "Mama Odalie",
+      "sprite": "odalie",
+      "pos": [ 496, 290 ],
+      "approach": [ 456, 306 ],
+      "facing": "left",
+      "if": { "flag": "odalie_back" },
+      "fresh": {
+        "any": [
+          { "all": [ { "clue": "rope_burn" }, { "not": { "flag": "salve_told" } } ] },
+          { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] },
+          { "all": [ { "townie": "delphine" }, { "flag": "door_heard" }, { "not": { "flag": "door_told" } } ] }
+        ]
+      },
+      "look": [
+        {
+          "say": {
+            "default": "The bracelets are in a soup bowl. She has house shoes on, and reading glasses, and she's going down a light bill with a pencil like it owes her money.",
+            "trey": "She's adding that column upside down while she talks to us. I've never felt so outclassed.",
+            "delphine": "This is who I work for. I've been wanting you all to meet her."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "odalie_back" } ] } ]
+    }
+  ]
+}

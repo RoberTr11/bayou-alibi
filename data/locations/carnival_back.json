@@ -52,12 +52,22 @@
       "name": "Wagon step",
       "rect": [ 306, 228, 68, 34 ],
       "approach": [ 342, 290 ],
-      "fresh": { "all": [ { "townie": "remy" }, { "not": { "clue": "wagon_step" } } ] },
+      "fresh": {
+        "any": [
+          { "all": [ { "townie": "remy" }, { "not": { "clue": "wagon_step" } } ] },
+          { "all": [ { "townie": "delphine" }, { "hasItem": "ghost_ear" }, { "not": { "clue": "step_echo" } } ] }
+        ]
+      },
       "look": [
         {
           "if": { "all": [ { "townie": "remy" }, { "not": { "clue": "wagon_step" } } ] },
           "say": "Everybody's mud, and under it, one that isn't mud. That went on wet, and it set up like plaster. And his other boots are right there under the bunk. Look at the size of those.",
           "effects": [ { "op": "clue", "clue": "wagon_step" } ]
+        },
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "hasItem": "ghost_ear" }, { "not": { "clue": "step_echo" } } ] },
+          "say": "Hold on to it, and pick one. Not the deputies. Not the one with the bucket. Under them, there's somebody who came up here alone, and he's talking to nobody.",
+          "effects": [ { "op": "clue", "clue": "step_echo" } ]
         },
         {
           "say": {
