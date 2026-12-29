@@ -2,6 +2,7 @@
 import { ERR, EV } from '../shared/protocol.js';
 import { fail, ok, townieOf, connected, packOf } from './state.js';
 import { applyEffects } from './effects.js';
+import { canPin, blockedMessage } from './offers.js';
 
 const nameOf = (g, id) => g.content.townies[id].name.split(' ')[0];
 
@@ -27,9 +28,12 @@ function resolve(g, party) {
 
 export const boardHandlers = {
   [EV.CLUE_PIN](g, party, player, { clueId, via }) {
-    const t = packOf(party, player).find((x) => x.notes.includes(clueId));
-    if (!t) return fail(ERR.NO_ITEM);
+    const holders = packOf(party, player).filter((x) => x.notes.includes(clueId));
+    if (holders.length === 0) return fail(ERR.NO_ITEM);
     if (party.board.pins.some((p) => p.id === clueId)) return ok();
+    // A note somebody was paid to hold back stays in that townie's pocket. A friend who found it too may still pin it.
+    const t = holders.find((x) => canPin(party, x.id, clueId));
+    if (!t) return fail(ERR.LOCKED, blockedMessage);
     if (via === 'hand' && t.locationId !== g.content.game.boardLocation) return fail(ERR.NOT_HERE, 'The board is at the Dixie Drive-In.');
     party.board.pins.push({ id: clueId, by: t.id, cb: via === 'cb' });
     if (via === 'cb') party.flags.cb_used = true; // channel 19 has other listeners

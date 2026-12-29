@@ -22,6 +22,7 @@ A handler returns `ok(data)` or `fail(ERR.X, 'Words a player can read.')`. A fai
 | `game/talk.js` | conversations, testimony, reads, the floor |
 | `game/board.js` | pins, links, deductions, ballots |
 | `game/script.js` | films |
+| `game/offers.js` | Tolliver's private offers: `party.offers`, the pin guard, confessing |
 | `game/effects.js` | every `op` the data can use |
 | `game/content.js` | indexes data; `publicContent` decides what browsers may download |
 | `server/net.js` | sockets, seats, timers, snapshots. No rules |

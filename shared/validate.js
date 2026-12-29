@@ -1,5 +1,5 @@
 // Payload validation for every client -> server event. The engine calls validatePayload() first.
-import { EV, LIMITS, TOWNIE_IDS, VERBS, EMOTES } from './protocol.js';
+import { EV, LIMITS, TOWNIE_IDS, VERBS, EMOTES, OFFER_CHOICES } from './protocol.js';
 
 const bad = (message) => ({ ok: false, code: 'BAD_PAYLOAD', message });
 const good = (value) => ({ ok: true, value });
@@ -64,6 +64,7 @@ const validators = {
   [EV.TALK_PRESENT]: id('id'),
   [EV.CLUE_PIN]: (p) => (isId(p.clueId) && ['hand', 'cb'].includes(p.via) ? good({ clueId: p.clueId, via: p.via }) : bad('clueId, via')),
   [EV.BOARD_LINK]: (p) => (isId(p.a) && isId(p.b) && p.a !== p.b ? good({ a: p.a, b: p.b }) : bad('a, b')),
+  [EV.OFFER_CHOOSE]: (p) => (OFFER_CHOICES.includes(p.choice) ? good({ choice: p.choice }) : bad('choice')),
   [EV.VOTE_CAST]: id('option'),
   [EV.SCRIPT_DONE]: (p) => (isId(p.scriptId) && isIndex(p.beat) ? good({ scriptId: p.scriptId, beat: p.beat }) : bad('scriptId and beat')),
   [EV.CHAT_SAY]: (p) => {

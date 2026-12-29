@@ -16,6 +16,7 @@
 | `clue:pin` | `{clueId, via: "hand"\|"cb"}` |
 | `board:link` / `board:second` / `board:drop` | `{a, b}` / `{}` / `{}` |
 | `vote:cast` / `vote:close` | `{option}` / `{}` |
+| `offer:choose` | `{choice: "take"\|"refuse"\|"wait"\|"confess"}`, acks `{ok, reply}` |
 | `script:done` / `script:skip` | `{scriptId, beat}` / `{}` |
 | `hint:ask`, `chat:say`, `emote:play`, `ping:place` | `{}`, `{text, radio?}`, `{emote}`, `{x, y}` |
 

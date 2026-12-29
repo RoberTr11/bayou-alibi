@@ -129,6 +129,23 @@ for (const [id, d] of Object.entries(c.deductions)) {
 }
 c.objectives.forEach((o) => { cond(`objectives/${o.id}`, o.if); cond(`objectives/${o.id}`, o.done); if (!o.hint) err(`objectives/${o.id}`, 'needs a hint'); });
 for (const [id, it] of Object.entries(c.items)) for (const r of it.combine ?? []) for (const x of [r.with, r.gives]) if (!c.items[x]) err(`items/${id}`, `unknown item "${x}"`);
+// The Offers: every townie has one, both clues exist, and no needed deduction can depend on a withheld note.
+const withheld = new Set();
+for (const id of TOWNIE_IDS) {
+  const o = c.offers[id];
+  const w = `offers/${id}`;
+  if (!o) { err('offers', `no offer for "${id}"`); continue; }
+  for (const k of ['clue', 'confess']) {
+    if (!c.clues[o[k]]) err(w, `unknown clue "${o[k]}" in "${k}"`);
+    else learned.add(o[k]);
+  }
+  withheld.add(o.clue);
+  if (o.confess !== `offer_${id}`) err(w, `"confess" must be "offer_${id}"`);
+  if (!Array.isArray(o.pitch) || o.pitch.length === 0 || !o.pitch.every((t) => typeof t === 'string' && t)) err(w, 'pitch must be a list of lines');
+  for (const r of ['take', 'refuse', 'wait', 'confess']) if (typeof o.replies?.[r] !== 'string' || !o.replies[r]) err(w, `replies.${r} needs text`);
+}
+for (const id of Object.keys(c.offers)) if (!TOWNIE_IDS.includes(id)) err('offers', `offer for unknown townie "${id}"`);
+for (const [id, d] of Object.entries(c.deductions)) if (d.needed && d.links.some((l) => withheld.has(l))) err(`deductions/${id}`, 'is needed, so it cannot depend on a note a townie can be paid to withhold');
 for (const [id, k] of Object.entries(c.clues)) { if (!learned.has(id)) err(`clues/${id}`, 'nobody can ever learn this'); if (k.taps && !c.game.taps[k.taps]) err(`clues/${id}`, `unknown tap pattern "${k.taps}"`); }
 for (const [f, w] of flagsRead) if (!flagsSet.has(f)) err(w, `reads flag "${f}" that nothing ever sets`);
 for (const [h, w] of holdsRead) if (!holdsMade.has(h)) err(w, `needs hold "${h}" that nothing ever makes`);

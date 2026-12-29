@@ -9,6 +9,7 @@ import { worldHandlers } from './world.js';
 import { talkHandlers, start as startTalk, tidyTalks } from './talk.js';
 import { boardHandlers, voteHandlers, startVote, countVote } from './board.js';
 import { scriptHandlers, startScript, settleCutscene, beatFor, audience } from './script.js';
+import { offerHandlers } from './offers.js';
 import { viewFor, currentObjective } from './view.js';
 
 const partyHandlers = {
@@ -49,7 +50,7 @@ const partyHandlers = {
   },
 };
 
-const HANDLERS = { ...partyHandlers, ...worldHandlers, ...talkHandlers, ...boardHandlers, ...voteHandlers, ...scriptHandlers };
+const HANDLERS = { ...partyHandlers, ...worldHandlers, ...talkHandlers, ...boardHandlers, ...voteHandlers, ...scriptHandlers, ...offerHandlers };
 const LOBBY_OK = new Set([EV.PARTY_START, EV.TOWNIE_TAKE]);
 // While a film plays for you, the world waits. These still work.
 const FILM_OK = new Set([EV.SCRIPT_DONE, EV.SCRIPT_SKIP, EV.CHAT_SAY, EV.EMOTE_PLAY, EV.TOWNIE_TAKE]);

@@ -22,6 +22,7 @@ function check(file, edit) {
 }
 
 const CASES = [
+  ['an offer that holds back a note that does not exist', 'offers.json', (s) => s.replace('"winch_counter"', '"winch_cnter"'), /unknown clue "winch_cnter"/],
   ['a typo in a clue id', 'talks/zelda.json', (s) => s.replace('"open_wagon"', '"open_wagn"'), /unknown clue "open_wagn"/],
   ['a conversation that leads nowhere', 'talks/zelda.json', (s) => s.replace('"next": "deal"', '"next": "daal"'), /"daal" does not exist/],
   ['a flag nobody sets', 'locations/town_square.json', (s) => s.replaceAll('"gideon_met"', '"gideon_mt"'), /that nothing ever sets/],

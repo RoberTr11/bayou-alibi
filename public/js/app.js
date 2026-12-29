@@ -6,6 +6,7 @@ import { hud } from './ui/hud.js';
 import { talkPanel } from './ui/talk.js';
 import { notebook } from './ui/notebook.js';
 import { filmPlayer } from './ui/film.js';
+import { offerPanel } from './ui/offer.js';
 import { createWorld } from './world/world.js';
 import { useContent } from './art/faces.js';
 import { saveSnapshot } from './net/session.js';
@@ -26,6 +27,7 @@ export function startApp(net, content) {
   const front = lobby(app, host);
   app.film = filmPlayer(app);
   app.notebook = notebook(app);
+  app.offer = offerPanel(app);
   let table = null; // built when play starts
   let ended = false;
 
@@ -55,6 +57,7 @@ export function startApp(net, content) {
     else { table.talk.reset(); table.hud.drawDock(v); }
     if (Boolean(v.talk) !== table.talking) { table.talking = Boolean(v.talk); app.world.resize(); app.closeMenu(); }
     app.notebook.sync(v, before);
+    app.offer.sync(v);
     if (v.ending && !v.film && !ended) { ended = true; app.notebook.finale(v.ending); }
   }
 

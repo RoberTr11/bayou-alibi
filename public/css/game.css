@@ -90,3 +90,6 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
 .code { font: 700 44px/1 "Courier New", monospace; letter-spacing: .18em; color: var(--brass); user-select: all; }
 @media (min-width: 900px) { #talk { grid-template-columns: 132px 1fr; } #talk .face { width: 132px; } #talk .line { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+
+#offer-tabs { position: fixed; z-index: 15; right: 8px; top: calc(64px + env(safe-area-inset-top)); display: grid; gap: 6px; }
+.offer { display: grid; gap: 10px; } .offer .face { width: 96px; border-radius: 8px; border: 2px solid var(--edge); } .offer p { margin: 0; line-height: 1.4; }

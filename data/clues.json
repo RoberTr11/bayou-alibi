@@ -80,7 +80,11 @@
     "text": "Nine o'clock Sunday. Doc Boudreaux: \"He never left. We heard that poor man's cane going right over our heads all through supper.\"",
     "act": 1
   },
-  "nineteen_leaks": { "title": "Channel 19 has ears", "text": "Tolliver knew something you had only ever said over the CB.", "act": 1 },
+  "nineteen_leaks": {
+    "title": "Channel 19 has ears",
+    "text": "Tolliver knew something you had only ever said over the CB.",
+    "act": 1
+  },
   "percy_nook": {
     "title": "Percy's hiding place",
     "text": "A folding chair, a lantern and a shoebox of trivia cards inside the Beaumont crypt. The school ID says P. LANDRY.",
@@ -91,5 +95,49 @@
     "text": "Nine o'clock Sunday. Percy heard a cane behind him on the old pier. It limped. Then he ran, and it stopped limping.",
     "taps": "pier",
     "act": 1
+  },
+  "winch_counter": {
+    "title": "The winch counter",
+    "text": "Placeholder. A later card writes this note. (E2.4)",
+    "act": 2,
+    "stub": true
+  },
+  "wendell_heard": {
+    "title": "Wendell heard him",
+    "text": "Placeholder. A later card writes this note. (E2.7)",
+    "act": 2,
+    "stub": true
+  },
+  "untouched_plate": {
+    "title": "The untouched plate",
+    "text": "Placeholder. A later card writes this note. (E2.7)",
+    "act": 2,
+    "stub": true
+  },
+  "ghost_remembers": {
+    "title": "What the ghost remembers",
+    "text": "Placeholder. A later card writes this note. (E2.9)",
+    "act": 2,
+    "stub": true
+  },
+  "offer_remy": {
+    "title": "Offer made to Remy",
+    "text": "Tolliver offered to pay off Remy's mother's house. He asked Remy to keep the winch counter off the board until Sunday. Remy said yes.",
+    "act": 2
+  },
+  "offer_maisie": {
+    "title": "Offer made to Maisie",
+    "text": "Tolliver offered Maisie a desk at the Baton Rouge paper. He asked her to keep one witness interview in her notebook until Sunday. She said yes.",
+    "act": 2
+  },
+  "offer_trey": {
+    "title": "Offer made to Trey",
+    "text": "Tolliver offered Trey the bait shop lot for one dollar. He asked him to keep the untouched plate off the board until Sunday. Trey said yes.",
+    "act": 2
+  },
+  "offer_delphine": {
+    "title": "Offer made to Delphine",
+    "text": "Tolliver offered Delphine a specialist who would not laugh, and a train ticket. He asked her to keep what the ghost remembers next to herself until Sunday. She said yes.",
+    "act": 2
   }
 }

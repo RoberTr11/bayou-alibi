@@ -6,6 +6,7 @@ import { passes, slotsUsed } from './effects.js';
 import { visibleTargets } from './world.js';
 import { openChoices } from './talk.js';
 import { audience } from './script.js';
+import { offerView } from './offers.js';
 
 const clueCard = (g, id) => {
   const { title, text, taps } = g.content.clues[id];
@@ -95,6 +96,7 @@ export function viewFor(g, party, player) {
     objective: objective && { id: objective.id, text: objective.text, hint: party.hints[objective.id] ? objective.hint : null },
     talk: talkView(g, party, player, t),
     vote: voteView(g, party, player),
+    offer: offerView(g, party, player),
     film: party.cutscene ? { mine: audience(g, party).includes(player), skips: party.cutscene.skips.length } : null,
     ending: party.flags.episode_over ? { ...g.content.game.ending, found: party.board.deductions.length, total: Object.keys(g.content.deductions).length } : null,
   };

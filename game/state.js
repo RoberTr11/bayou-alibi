@@ -17,7 +17,7 @@ export function createParty(content, { code, now }) {
     v: SNAPSHOT_VERSION, code, status: 'LOBBY', createdAt: now, hostPid: null, act: 1,
     players: {}, townies, flags: {}, states: {}, visited: [start], once: [],
     board: { pins: [], deductions: [], proposal: null, coldPid: null },
-    talks: {}, vote: null, cutscene: null, queue: [], hints: {},
+    talks: {}, offers: {}, vote: null, cutscene: null, queue: [], hints: {},
   };
 }
 
@@ -115,6 +115,7 @@ export function hydrate(content, snapshot) {
   }
   party.board.pins = party.board.pins.filter((p) => content.clues[p.id]);
   party.talks = {};
+  party.offers = Object.fromEntries(Object.entries(party.offers ?? {}).filter(([id]) => TOWNIE_IDS.includes(id) && content.offers[id]));
   for (const p of playerList(party)) p.connected = false;
   return party;
 }

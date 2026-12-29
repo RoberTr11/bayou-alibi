@@ -1,7 +1,7 @@
 // Turns raw JSON (from disk or from the demo bundle) into indexed, frozen content.
 import { buildGrid } from '../shared/pathfinding.js';
 
-export const PARTS = ['game', 'townies', 'items', 'clues', 'deductions', 'votes', 'objectives'];
+export const PARTS = ['game', 'townies', 'items', 'clues', 'deductions', 'votes', 'objectives', 'offers'];
 export const FOLDERS = ['locations', 'talks', 'scripts'];
 
 export function buildContent(raw) {

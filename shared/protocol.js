@@ -39,6 +39,7 @@ export const EV = Object.freeze({
   BOARD_LINK: 'board:link',
   BOARD_SECOND: 'board:second',
   BOARD_DROP: 'board:drop',
+  OFFER_CHOOSE: 'offer:choose',
   VOTE_CAST: 'vote:cast',
   VOTE_CLOSE: 'vote:close',
   SCRIPT_DONE: 'script:done',
@@ -84,6 +85,7 @@ export const LIMITS = Object.freeze({
 export const TOWNIE_IDS = Object.freeze(['remy', 'maisie', 'trey', 'delphine']);
 export const FACINGS = Object.freeze(['left', 'right', 'up', 'down']);
 export const VERBS = Object.freeze(['look', 'use', 'talk', 'take']);
+export const OFFER_CHOICES = Object.freeze(['take', 'refuse', 'wait', 'confess']);
 export const EMOTES = Object.freeze(['wave', 'laugh', 'shrug', 'point', 'scared', 'cheer']);
 
 // Allowed effect ops in data files (docs/DATA_SCHEMAS.md). Unknown ops fail validate-data.
