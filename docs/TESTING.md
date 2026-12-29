@@ -1,6 +1,6 @@
 # TESTING
 
-`npm run check` runs everything in a few seconds. Green before every commit.
+`npm run check` runs everything in about half a minute. Most of that is `tests/act2.test.js`; while you work, run one file with `node --test tests/<name>.test.js`. Green before every commit.
 
 | Part | Proves |
 |---|---|
@@ -8,6 +8,7 @@
 | `scripts/validate-data.js` | every id, node, exit and approach point exists; no dead ends; no clue nobody can learn |
 | `tools/art/asset-report.js` | the art list matches the files |
 | `tests/act1.test.js` | Act 1 can be finished by 1, 2, 3 and 4 players, and from 80 randomly wrecked games |
+| `tests/act2.test.js` | everything in Act 2 can be found by 1 to 4 players, with all 256 combinations of Offers, and after wrecking from any click; take out a key piece and it fails |
 | `tests/rules.test.js` | private notes, holds, links, testimony, ballots, dropouts, secrets |
 | `tests/net.test.js` | the real server and sockets: join, late join, rejoin, floods, restore |
 | `tests/data.test.js` | the data checker catches real mistakes |
@@ -26,6 +27,7 @@ g.view('trey');                                   // exactly what Trey's browser
 
 - `w.go()` goes through the Square until a place has been visited. For a room behind another place, use `w.exit(townie, exitId)` the first time.
 - `w.talkOut()` takes the first choice every time, so it never ends if two nodes point at each other. Pass it a `pick`.
+- For Act 2, `playAct2(g, { until: 'clinic' })` from `tests/helpers/act2.js` plays up to the end of a step and hands back a guide. Its `x.at(townie, place, target, verb)` finds its own way, rooms behind rooms included. **New Act 2 content gets a line in `STEPS` there.**
 - `tests/heist.test.js` shows how to play an Act 2 scene on foot with one to four players.
 
 ## The two rules
