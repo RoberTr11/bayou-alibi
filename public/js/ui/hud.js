@@ -2,7 +2,7 @@
 import { EV } from '/shared/protocol.js';
 import { el, swap, sheet, toast, clearToasts } from './dom.js';
 import { face, icon } from '../art/faces.js';
-import { isMuted, setMuted } from '../audio/synth.js';
+import { settings, saveSettings, applySettings } from '../settings.js';
 
 const VERB = { look: 'Look', use: 'Use', talk: 'Talk', take: 'Take' };
 
@@ -37,7 +37,7 @@ export function hud(app, bar, dock, stage) {
         el('button', { class: app.world.showNames ? 'on' : '', 'aria-pressed': String(app.world.showNames), onclick: () => { app.world.showNames = !app.world.showNames; drawDock(app.view); } }, 'Names'),
         v.players.length > 1 && el('button', { onclick: () => { app.world.armPing(); toast('Point', 'Tap a spot. Everyone here will see it.'); } }, 'Point'),
         v.players.length > 1 && el('button', { onclick: openChat }, 'Chat'),
-        el('button', { 'aria-pressed': String(isMuted()), onclick: () => { setMuted(!isMuted()); drawDock(app.view); } }, isMuted() ? 'Sound off' : 'Sound on')),
+        el('button', { onclick: openSettings }, 'Settings')),
       el('div', { id: 'pockets' }, slots, pocketLabel),
       held && el('.held', {}, el('b', {}, app.content.items[held].name), ' ', app.content.items[held].desc, el('br'), el('span.dim', {}, 'Now tap a thing, a friend, or another item. Tap it again to put it away.')));
   }
@@ -110,6 +110,35 @@ export function hud(app, bar, dock, stage) {
     document.body.append(s);
     input.focus();
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') say(false); });
+  }
+
+  function openSettings(app) {
+    const close = () => s.remove();
+    const s = sheet('Settings', close);
+    const box = s.firstElementChild;
+    const content = el('div', {});
+    box.append(content);
+    document.body.append(s);
+    const render = () => swap(content,
+      el('h3', {}, 'Text size'),
+      el('.row', {}, ['S', 'M', 'L'].map((v) => el('button', {
+        class: settings.size === v ? 'on' : '',
+        'aria-pressed': String(settings.size === v),
+        onclick: () => { settings.size = v; saveSettings(); applySettings(); render(); }
+      }, v))),
+      el('h3', {}, 'Conversation text'),
+      el('button', {
+        'aria-pressed': String(settings.instant),
+        onclick: () => { settings.instant = !settings.instant; saveSettings(); applySettings(); render(); }
+      }, settings.instant ? 'Instant text' : 'Typewriter'),
+      el('h3', {}, 'Sound'),
+      el('button', {
+        'aria-pressed': String(!settings.sound),
+        onclick: () => { settings.sound = !settings.sound; saveSettings(); applySettings(); render(); }
+      }, settings.sound ? 'Sound on' : 'Sound off'),
+    );
+    render();
+    s.querySelector('button')?.focus({ preventScroll: true });
   }
 
   return { holding: () => held, drawBar, drawDock, openMenu, openTownie, closeMenu };

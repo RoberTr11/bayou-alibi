@@ -12,7 +12,9 @@ export function talkPanel(app, dock) {
 
   function type(node, text, pitch) {
     clearInterval(typing);
-    shown = matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length : 0;
+    const instant = matchMedia('(prefers-reduced-motion: reduce)').matches || app.settings.instant;
+    if (instant) { node.textContent = text; shown = text.length; return; }
+    shown = 0;
     const step = () => {
       shown = Math.min(text.length, shown + 2);
       node.textContent = text.slice(0, shown);

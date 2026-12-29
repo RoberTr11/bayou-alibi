@@ -4,8 +4,9 @@
   --you: var(--brass);
 }
 * { box-sizing: border-box; margin: 0; }
+html { font-size: 16px; }
 html, body { height: 100%; background: var(--ink); color: var(--text); overflow: hidden; overscroll-behavior: none; }
-body { font: 16px/1.4 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { font-size: inherit; line-height: 1.4; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; }
 button { background: var(--panel2); border: 2px solid var(--edge); border-radius: 8px; padding: 9px 13px; min-height: 44px; cursor: pointer; text-align: left; }
 button:hover:not(:disabled) { border-color: var(--brass); }

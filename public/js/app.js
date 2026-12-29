@@ -10,11 +10,14 @@ import { createWorld } from './world/world.js';
 import { useContent } from './art/faces.js';
 import { saveSnapshot } from './net/session.js';
 import { sfx } from './audio/synth.js';
+import { settings, loadSettings, applySettings } from './settings.js';
 
 export function startApp(net, content) {
   useContent(content);
   const host = $('#app');
-  const app = { net, content, view: null, offset: 0, now: () => Date.now() + app.offset };
+  loadSettings();          // comfort settings from localStorage, applied before anything draws
+  applySettings();
+  const app = { net, content, view: null, offset: 0, now: () => Date.now() + app.offset, settings };
   app.send = async (event, payload, quiet) => {
     const r = await net.emit(event, payload);
     if (!r.ok && !quiet && r.message) toast('', r.message, { bad: true });
