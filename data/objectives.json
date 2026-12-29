@@ -65,5 +65,12 @@
     "hint": "Pick a suspect. It is allowed to be wrong.",
     "done": { "flag": "act1_cane_done" }
   },
+  {
+    "id": "mail",
+    "if": { "actAtLeast": 2 },
+    "text": "Read your mail.",
+    "hint": "Check the envelopes delivered to your room.",
+    "done": { "flag": "never" }
+  },
   { "id": "end", "text": "Read your mail.", "hint": "That is the end of Episode 1.", "done": { "flag": "never" } }
 ]

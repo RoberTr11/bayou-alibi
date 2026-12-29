@@ -1,7 +1,7 @@
 {
   "id": "sheriff",
   "start": "brush",
-  "starts": [ { "if": { "flag": "gideon_open" }, "node": "after" }, { "if": { "flag": "hired" }, "node": "story" } ],
+  "starts": [ { "if": { "actAtLeast": 2 }, "node": "wednesday" }, { "if": { "flag": "gideon_open" }, "node": "after" }, { "if": { "flag": "hired" }, "node": "story" } ],
   "nodes": {
     "brush": {
       "speaker": "sheriff_mouton",
@@ -113,6 +113,12 @@
       "mood": "sad",
       "text": "\"I'm thinking. Don't rush me. It isn't something I do in front of people.\"",
       "choices": [ { "label": "We'll let you think.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"Wednesday. Go home, kids.\"",
+      "choices": [ { "label": "Goodbye.", "next": null } ]
     }
   }
 }

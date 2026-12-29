@@ -131,5 +131,6 @@ export function playAct1(g, { vote = 'sarge', until } = {}) {
   }
   if (g.party.vote?.result) g.as(lead, EV.VOTE_CLOSE);
   g.skipFilms();
-  assert.ok(did('episode_over'), 'Act 1 should end');
+  assert.ok(g.party.act >= 2, 'Act 1 should end');
 }
+

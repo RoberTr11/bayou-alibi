@@ -1,7 +1,10 @@
 {
   "id": "zelda",
   "start": "hello",
-  "starts": [ { "if": { "flag": "hired" }, "node": "again" } ],
+  "starts": [
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
+    { "if": { "flag": "hired" }, "node": "again" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "zelda",
@@ -67,6 +70,12 @@
       "text": "Once. A long time ago, with another show. It's a cheap lot.",
       "reads": { "delphine": { "text": "It is not the cheap lot. She is standing exactly where row nine starts." } },
       "choices": [ { "label": "Right.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "text": "Wednesday. The stars are repositioning themselves for lunch.",
+      "choices": [ { "label": "See you.", "next": null } ]
     }
   }
 }

@@ -1,7 +1,14 @@
 {
   "id": "sarge",
   "start": "hello",
-  "starts": [ { "if": { "flag": "sarge_met" }, "node": "again" } ],
+  "starts": [
+    { "if": { "flag": "act1_cane_sarge" }, "node": "wed_sarge" },
+    { "if": { "flag": "act1_cane_tad" }, "node": "wed_tad" },
+    { "if": { "flag": "act1_cane_tolliver" }, "node": "wed_tolliver" },
+    { "if": { "flag": "act1_cane_stranger" }, "node": "wed_stranger" },
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
+    { "if": { "flag": "sarge_met" }, "node": "again" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "sarge",
@@ -40,6 +47,36 @@
       "speaker": "sarge",
       "name": "Sarge Tillery",
       "text": "Still here. So is the river.",
+      "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    },
+    "wed_sarge": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "They put my name in the paper. I told Deputy Hebert he was a fool, and now the whole county knows.",
+      "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    },
+    "wed_tad": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Tad's stick in the paper. He'll be insufferable at the monument.",
+      "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    },
+    "wed_tolliver": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Tolliver in the paper. Nobody names him without looking over their shoulder.",
+      "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    },
+    "wed_stranger": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "A second cane. Someone else walking around in the dark.",
+      "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Wednesday. The river doesn't care what day it is.",
       "choices": [ { "label": "See you, Sarge.", "next": null } ]
     }
   }

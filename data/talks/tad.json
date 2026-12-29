@@ -1,7 +1,14 @@
 {
   "id": "tad",
   "start": "hello",
-  "starts": [ { "if": { "flag": "tad_met" }, "node": "again" } ],
+  "starts": [
+    { "if": { "flag": "act1_cane_sarge" }, "node": "wed_sarge" },
+    { "if": { "flag": "act1_cane_tad" }, "node": "wed_tad" },
+    { "if": { "flag": "act1_cane_tolliver" }, "node": "wed_tolliver" },
+    { "if": { "flag": "act1_cane_stranger" }, "node": "wed_stranger" },
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
+    { "if": { "flag": "tad_met" }, "node": "again" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "tad",
@@ -35,6 +42,36 @@
       "name": "Tad Beaumont-Clarke",
       "text": "Do stand to one side. You are in the General's light.",
       "choices": [ { "label": "Our mistake.", "next": null } ]
+    },
+    "wed_sarge": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Sarge's stick? Absurd. Mine has a silver top.",
+      "choices": [ { "label": "Good day.", "next": null } ]
+    },
+    "wed_tad": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "The paper acknowledges quality at last. Too bad about the spelling.",
+      "choices": [ { "label": "Good day.", "next": null } ]
+    },
+    "wed_tolliver": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Tolliver. He owns the press, and yet my picture is larger.",
+      "choices": [ { "label": "Good day.", "next": null } ]
+    },
+    "wed_stranger": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "A nameless stick? Vulgar.",
+      "choices": [ { "label": "Good day.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "Wednesday. The humidity is historically offensive.",
+      "choices": [ { "label": "Good day.", "next": null } ]
     }
   }
 }

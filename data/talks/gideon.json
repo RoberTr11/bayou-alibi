@@ -1,7 +1,10 @@
 {
   "id": "gideon",
   "start": "hello",
-  "starts": [ { "if": { "flag": "gideon_met" }, "node": "again" } ],
+  "starts": [
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
+    { "if": { "flag": "gideon_met" }, "node": "again" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "gideon",
@@ -57,6 +60,12 @@
       "name": "Gideon",
       "text": "I am all right. Did you tell him? About Vermont?",
       "choices": [ { "label": "We're getting there.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "Wednesday. Still here, and the coffee's colder.",
+      "choices": [ { "label": "We'll be back.", "next": null } ]
     }
   }
 }

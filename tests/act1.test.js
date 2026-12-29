@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { localGame } from './helpers/local.js';
-import { playAct1, STAGES } from './helpers/act1.js';
+import { playAct1, STAGES, guide } from './helpers/act1.js';
 import { EV, TOWNIE_IDS, VERBS } from '../shared/protocol.js';
 import { hydrate, serialize } from '../game/state.js';
 
@@ -10,7 +10,7 @@ for (const n of [1, 2, 3, 4]) {
     const g = localGame(TOWNIE_IDS.slice(0, n));
     playAct1(g);
     assert.equal(g.party.flags.act1_cane_sarge, true);
-    assert.ok(g.view(TOWNIE_IDS[0]).ending);
+    assert.ok(g.party.act >= 2);
   });
 }
 
@@ -91,3 +91,20 @@ test('a save taken mid-act restores to a finishable game', () => {
   for (const p of Object.values(g.party.players)) g.engine.connect(g.party, p.token);
   playAct1(g);
 });
+
+test('four different Act 1 headlines produce four different Sarge lines in Act 2', () => {
+  const lines = new Set();
+  for (const vote of ['sarge', 'tad', 'tolliver', 'stranger']) {
+    const g = localGame(['remy']);
+    playAct1(g, { vote });
+    const w = guide(g);
+    w.go('remy', 'old_landing');
+    w.act('remy', 'sarge', 'talk');
+    const view = g.view('remy');
+    assert.ok(view.talk, 'talk should be active');
+    lines.add(view.talk.text);
+  }
+  assert.equal(lines.size, 4, 'four different headlines must produce four different Sarge lines');
+});
+
+

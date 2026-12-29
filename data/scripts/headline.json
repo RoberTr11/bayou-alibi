@@ -42,7 +42,8 @@
           }
         }
       ],
-      "onComplete": [ { "op": "flag", "flag": "episode_over" } ]
+      "onComplete": [ { "op": "advanceAct", "act": 2 }, { "op": "startScript", "script": "act2_open" } ]
     }
   ]
 }
+

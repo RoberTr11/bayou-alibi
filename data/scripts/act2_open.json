@@ -1,0 +1,11 @@
+{
+  "id": "act2_open",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "night_porch", "ms": 1200 },
+        { "op": "caption", "text": "Wednesday, July 17, 1991.", "ms": 3600 }
+      ]
+    }
+  ]
+}

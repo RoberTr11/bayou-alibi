@@ -6,6 +6,7 @@
   "starts": [
     { "if": { "flag": "shard_1" }, "node": "after" },
     { "if": { "partyHasItem": "percy_cards" }, "node": "jog" },
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
     { "if": { "flag": "ghost_met" }, "node": "again" }
   ],
   "nodes": {
@@ -101,6 +102,12 @@
       "name": "Green Ghost",
       "text": "Tap. Tap-tap. And then it ran. Fun fact: a person with a limp can't do that. ...That one isn't a fun fact, is it.",
       "choices": [ { "label": "No. But it helps.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "text": "Wednesday! Fun fact: time is accelerating.",
+      "choices": [ { "label": "See you.", "next": null } ]
     }
   }
 }

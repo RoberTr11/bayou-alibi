@@ -1,6 +1,13 @@
 {
   "id": "tolliver",
   "start": "arrive",
+  "starts": [
+    { "if": { "flag": "act1_cane_sarge" }, "node": "wed_sarge" },
+    { "if": { "flag": "act1_cane_tad" }, "node": "wed_tad" },
+    { "if": { "flag": "act1_cane_tolliver" }, "node": "wed_tolliver" },
+    { "if": { "flag": "act1_cane_stranger" }, "node": "wed_stranger" },
+    { "if": { "actAtLeast": 2 }, "node": "wednesday" }
+  ],
   "nodes": {
     "arrive": {
       "speaker": "tolliver",
@@ -79,6 +86,36 @@
       "onEnter": [ { "op": "flag", "flag": "tolliver_met" } ],
       "mustFinish": true,
       "choices": [ { "label": "Go.", "next": null } ]
+    },
+    "wed_sarge": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"Sarge. Give the old man a dollar and he writes history.\"",
+      "choices": [ { "label": "Goodbye.", "next": null } ]
+    },
+    "wed_tad": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"Tad. The Beaumonts always did want an audience.\"",
+      "choices": [ { "label": "Goodbye.", "next": null } ]
+    },
+    "wed_tolliver": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"Denies everything, as usual. Good paper.\"",
+      "choices": [ { "label": "Goodbye.", "next": null } ]
+    },
+    "wed_stranger": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"A stranger. People will believe anything if it's in columns.\"",
+      "choices": [ { "label": "Goodbye.", "next": null } ]
+    },
+    "wednesday": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"Wednesday. Business continues.\"",
+      "choices": [ { "label": "Goodbye.", "next": null } ]
     }
   }
 }
