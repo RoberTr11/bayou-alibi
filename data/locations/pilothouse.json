@@ -1,0 +1,147 @@
+{
+  "id": "pilothouse",
+  "name": "Lucky Delta Lady: Pilothouse",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/pilothouse",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 616, 272 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 274, 190 ],
+  "spawns": { "default": [ 90, 312 ] },
+  "exits": [
+    {
+      "id": "to_delta_lady_deck",
+      "label": "Out the window",
+      "rect": [ 18, 88, 92, 172 ],
+      "to": "delta_lady_deck",
+      "spawn": "from_pilothouse"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "river_view",
+      "name": "Front window",
+      "rect": [ 142, 70, 138, 76 ],
+      "approach": [ 200, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "The whole bend, from up here. The old pier, the trestle, the gap in the rail where the skiff goes down. You'd see anybody who went to the water. Somebody would have to be up here, looking.",
+            "remy": "Best seat on the river. There's dust on the stool.",
+            "maisie": "You could write up the whole town from here, and nobody would have to invite you.",
+            "trey": "I can see my shop. I can see somebody trying the door. I'll be right with you, Mr. Leon.",
+            "delphine": "Nobody was up here on Sunday. I asked."
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "name": "Ma's safe",
+      "rect": [ 188, 186, 76, 76 ],
+      "approach": [ 226, 290 ],
+      "fresh": { "all": [ { "townie": "delphine" }, { "not": { "flag": "safe_open" } } ] },
+      "look": [
+        { "if": { "flag": "safe_open" }, "say": { "default": "Shut again, with the dial right where she left it. You'd never know. She might." } },
+        {
+          "say": {
+            "default": "A squat black safe with a dial on it. It's older than anybody who'd tell you the number.",
+            "remy": "I could have it off its hinges in an hour. They'd hear me in Baton Rouge.",
+            "maisie": "There's a card taped to the front. It says NO.",
+            "trey": "Ma says one person living knows that number. I heard her say it. Then she looked at Junior and said, 'It isn't you, baby.'",
+            "delphine": "There's a line. Everybody who ever opened it is still standing here."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "flag": "safe_open" }, "say": { "default": "You have what you came for. The rest of those tapes belong to other people's bad nights." } },
+        {
+          "if": { "not": { "townie": "delphine" } },
+          "say": {
+            "default": "You'd have to know the number, or know somebody who does. Delphine knows a lot of people who aren't here.",
+            "remy": "I could make it open. I couldn't make it shut again. This one's for Del."
+          }
+        },
+        { "if": { "all": [ { "held": "cards" }, { "held": "davit" } ] }, "effects": [ { "op": "startTalk", "talk": "safe" } ] },
+        {
+          "if": { "all": [ { "not": { "held": "cards" } }, { "flag": "cards_dealt" } ] },
+          "say": { "default": "It's gone quiet downstairs. \"He's only looking for the rest of the deck, Mama,\" says Junior, through the floor. Bless him. Somebody get Trey back in that chair." }
+        },
+        {
+          "if": { "not": { "held": "cards" } },
+          "say": { "default": "You can hear Ma stirring her coffee from up here. So she'd hear a dial. Somebody ought to be down there being bad at cards." }
+        },
+        {
+          "say": { "default": "The skiff isn't in front of the window anymore, and anybody on deck can see right in. You stand very still, and try to look like a curtain. Somebody get Remy back on that winch." }
+        }
+      ]
+    },
+    {
+      "id": "tape_machine",
+      "name": "Tape machine",
+      "rect": [ 292, 166, 88, 44 ],
+      "approach": [ 336, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A tape machine the size of a suitcase. A thin wire comes up through the floor and goes in the back. When the lamp over the card table goes on, so does this.",
+            "remy": "She wired it to the lamp herself. It's ugly, and it's never going to fail.",
+            "maisie": "Mine fits in a pocket. Hers has a cushion. I think it's possible I've been doing this wrong.",
+            "trey": "Every fool thing anybody ever said at that table went up this wire. I'm trying to remember if I ever sat at that table.",
+            "delphine": "It's a machine for keeping people after they've gone home. I know how that is."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "There's nothing in it. She doesn't leave them lying around." } } ]
+    },
+    {
+      "id": "blank_tapes",
+      "name": "Shelf of tapes",
+      "rect": [ 298, 82, 84, 50 ],
+      "approach": [ 344, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Blank cassettes, still in the wrapper, bought by the dozen. The full ones must live somewhere with a lock.",
+            "maisie": "Ninety-minute tapes. My editor buys me sixties and tells me to talk faster.",
+            "trey": "That's a lot of blanks. She's planning on people being foolish for years."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Ma counts bottles. She'd count these." } } ]
+    },
+    {
+      "id": "ships_wheel",
+      "name": "Ship's wheel",
+      "rect": [ 404, 134, 112, 126 ],
+      "approach": [ 460, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A wheel as tall as you are, and a captain's hat hung on it. Inside the hat, in ballpoint, it says JUNIOR.",
+            "remy": "Somebody oils the hub and dusts the spokes. She hasn't left that bank in years, and somebody's keeping her ready.",
+            "trey": "That hat's been brushed. I'm not going to say a word to him about it.",
+            "delphine": "He comes up here when it's quiet, and he goes all the way to New Orleans."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It moves an inch, and the whole boat sighs. You put the inch back." } } ]
+    },
+    {
+      "id": "stair_door",
+      "name": "Stairs down",
+      "rect": [ 548, 122, 62, 140 ],
+      "approach": [ 578, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "The stairs down to the saloon. At the bottom there's a door, and the back of a brand new padlock.",
+            "remy": "All that money on the padlock, and she never shut the window."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Locked, from the other side. The window's quicker, and nobody will ask you how you got here." } } ]
+    }
+  ],
+  "npcs": []
+}

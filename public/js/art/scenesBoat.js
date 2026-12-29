@@ -1,4 +1,4 @@
-// Placeholder paintings: the Lucky Delta Lady (saloon and top deck) and the Indian Village (front and back porch).
+// Placeholder paintings: the Lucky Delta Lady (saloon, top deck and pilothouse) and the Indian Village (front and back porch).
 import { rng } from './kit.js';
 
 export function delta_lady_saloon(k, w) {
@@ -24,6 +24,8 @@ export function delta_lady_saloon(k, w) {
   k.box(338, 96, 64, 44, '#a39f96').box(338, 96, 64, 4, '#d8d2c4').box(390, 104, 7, 7, '#3b3b3f');
   for (let i = 0; i < 6; i++) k.box(344, 105 + i * 5, 40, 2, '#3b3b3f');
   k.line(370, 140, 366, 180, '#93b5d1').box(350, 196, 40, 44, '#c4472e').box(344, 236, 52, 10, '#8f2f27').box(348, 246, 4, 18, '#2a1c14').box(388, 246, 4, 18, '#2a1c14').text('MA', 370, 222, 11, '#f2dfaa', 'center');
+  // deck plan in a frame. The pencil on it is never legible here: only Maisie reads it
+  k.box(556, 62, 66, 44, '#c9a24b').box(559, 65, 60, 38, '#f2dfaa').poly('#93b5d1', [563, 84], [576, 74], [606, 74], [614, 78], [614, 90], [606, 94], [576, 94]).box(580, 79, 20, 10, '#fff4d6').box(604, 77, 7, 14, '#c4472e').box(566, 98, 40, 1, '#a39f96').oval(588, 96, 3, 2, '#c9a24b');
   // card table, lamp, six chairs, and the wire
   k.glow(502, 160, 170, '#f2dfaa', 0.55).line(502, 24, 502, 110, '#0b1214', 2).poly('#3f6b4f', [470, 132], [488, 108], [516, 108], [534, 132]).oval(502, 132, 32, 4, '#fff4d6');
   for (const x of [436, 480, 524, 562]) k.box(x - 9, 186, 20, 32, '#2a1c14').box(x - 6, 190, 14, 24, '#6e4a2e');
@@ -85,12 +87,53 @@ export function delta_lady_deck(k, w) {
   for (let i = 0; i < 5; i++) k.oval(583 + i * 7, 160 - i * 12, 5 + i * 2.4, 4 + i * 1.6, i % 2 ? '#d8d2c4' : '#fff4d6');
   // the marks: small, even, close together, up and back
   for (let x = 476; x <= 686; x += 14) k.oval(x, 280, 2, 1.4, '#2a1c14').oval(x + 5, 290, 2, 1.4, '#2a1c14');
+  // the pilothouse, up on legs over the river side, window propped open
+  k.box(1184, 104, 6, 160, '#d8d2c4').box(1262, 104, 6, 160, '#d8d2c4').box(1172, 24, 104, 80, '#fff4d6').box(1164, 14, 116, 11, '#8f2f27').box(1172, 98, 104, 6, '#a39f96');
+  for (let y = 78; y < 98; y += 7) k.box(1172, y, 104, 1, '#d8d2c4');
+  k.box(1188, 36, 72, 38, '#6b6a68').box(1191, 39, 66, 32, '#14232a').poly('#93b5d1', [1191, 39], [1257, 39], [1262, 53], [1186, 53]).line(1200, 70, 1200, 53, '#d8d2c4', 2);
   // davit, winch, skiff on the river side. The counter is never legible here: only Remy reads it
   k.box(1126, 118, 8, 146, '#3b3b3f').line(1130, 122, 1176, 104, '#3b3b3f', 7).line(1176, 104, 1206, 118, '#3b3b3f', 7).line(1206, 118, 1206, 190, '#e0b97e', 2);
   k.line(1206, 160, 1166, 192, '#e0b97e', 1).line(1206, 160, 1244, 192, '#e0b97e', 1);
   k.poly('#5f8f5e', [1148, 190], [1262, 190], [1246, 214], [1162, 214]).box(1146, 187, 118, 5, '#c3d19a').line(1160, 188, 1238, 180, '#c08e56', 3).line(1172, 188, 1250, 181, '#c08e56', 3);
   k.box(1060, 236, 48, 28, '#3b3b3f').oval(1080, 224, 20, 18, '#6b6a68').oval(1080, 224, 13, 12, '#e0b97e').oval(1080, 224, 5, 5, '#2a1c14').line(1080, 224, 1058, 206, '#2a1c14', 4).box(1052, 200, 7, 10, '#c4472e').line(1092, 212, 1130, 124, '#e0b97e', 2);
   k.box(1094, 238, 18, 11, '#c9a24b').box(1096, 240, 14, 7, '#0b1214').box(1098, 242, 2, 3, '#a39f96').box(1102, 242, 2, 3, '#a39f96').box(1106, 242, 2, 3, '#a39f96').line(1066, 240, 1064, 250, '#d8d2c4').box(1058, 249, 14, 12, '#fff4d6').box(1060, 252, 10, 1, '#6b6a68').box(1060, 255, 10, 1, '#6b6a68');
+}
+
+// Ma's best secret: one window, one safe, and a machine that listens to the card table.
+export function pilothouse(k, w) {
+  k.fade(0, 0, w, 262, '#96693e', '#6e4a2e', '#4a3020');
+  for (let x = 0; x < w; x += 20) k.box(x, 0, 1, 262, '#4a3020');
+  k.box(0, 0, w, 20, '#4a3020').box(0, 18, w, 4, '#c9a24b').box(0, 256, w, 8, '#2a1c14');
+  k.planks(0, 262, w, 98, '#96693e', '#4a3020', 19);
+  // side window, propped open, with the way out under it
+  k.box(12, 82, 104, 182, '#4a3020').fade(20, 90, 88, 116, '#93b5d1', '#d8d2c4', '#8fb27a').box(20, 176, 88, 30, '#5a7fae').poly('#d8d2c4', [20, 90], [108, 90], [116, 112], [12, 112]).line(34, 206, 34, 112, '#a39f96', 3).oval(34, 110, 4, 6, '#d8d2c4');
+  k.box(20, 206, 88, 6, '#c08e56').box(30, 230, 68, 30, '#6e4a2e').box(26, 226, 76, 6, '#c08e56');
+  // front window: river, trestle, the old pier
+  k.box(134, 62, 154, 92, '#4a3020').fade(142, 70, 138, 40, '#5a7fae', '#d8d2c4');
+  for (let i = 0; i < 14; i++) k.oval(151 + i * 9, 107, 8, 4 + (i * 5) % 4, i % 3 ? '#3f6b4f' : '#2b4a45');
+  k.fade(142, 110, 138, 36, '#5a7fae', '#2f4a7a');
+  k.box(204, 116, 58, 4, '#c08e56');
+  for (const x of [208, 218, 228, 238, 248, 258]) k.box(x, 114, 2, 13, '#4a3020');
+  k.box(250, 100, 30, 3, '#2a1c14').box(256, 100, 2, 16, '#2a1c14').box(272, 100, 2, 16, '#2a1c14').box(209, 70, 4, 76, '#4a3020').box(134, 150, 154, 5, '#c08e56');
+  // the safe
+  k.box(186, 184, 80, 78, '#0b1214').box(190, 188, 72, 70, '#3b3b3f').box(196, 194, 60, 58, '#14232a').oval(226, 224, 14, 14, '#a39f96').oval(226, 224, 10, 10, '#3b3b3f').box(225, 212, 2, 7, '#fff4d6').box(244, 220, 9, 4, '#c9a24b').box(192, 260, 10, 6, '#0b1214').box(250, 260, 10, 6, '#0b1214');
+  k.box(200, 196, 20, 11, '#fff4d6').text('NO', 210, 205, 8, '#8f2f27', 'center');
+  // shelf of blanks, tape machine on a table, the wire
+  k.box(296, 130, 88, 5, '#c08e56');
+  for (let i = 0; i < 11; i++) for (const y of [84, 107]) k.box(299 + i * 7.5, y, 6, 21, '#d8d2c4').box(300 + i * 7.5, y + 4, 4, 9, ['#5a7fae', '#8f2f27', '#c9a24b'][(i + y) % 3]);
+  k.box(284, 208, 104, 7, '#c08e56').box(290, 215, 6, 47, '#4a3020').box(376, 215, 6, 47, '#4a3020').box(296, 204, 80, 5, '#8f2f27');
+  k.box(292, 168, 88, 36, '#3b3b3f').box(295, 171, 82, 22, '#a39f96').box(312, 174, 44, 16, '#0b1214').oval(323, 182, 5, 5, '#d8d2c4').oval(345, 182, 5, 5, '#d8d2c4').box(364, 175, 9, 9, '#f2dfaa').line(368, 183, 371, 177, '#8f2f27');
+  for (let i = 0; i < 5; i++) k.box(300 + i * 12, 196, 9, 5, i ? '#d8d2c4' : '#c4472e');
+  k.line(380, 196, 392, 206, '#0b1214').line(392, 206, 392, 266, '#0b1214');
+  // ship's wheel, and a hat that gets brushed
+  for (let i = 0; i < 8; i++) { const a = (Math.PI * i) / 4; k.line(460, 196, 460 + Math.cos(a) * 58, 196 + Math.sin(a) * 58, '#6e4a2e', 5); }
+  k.ctx.strokeStyle = '#c08e56'; k.ctx.lineWidth = 7; k.ctx.beginPath(); k.ctx.arc(460, 196, 42, 0, Math.PI * 2); k.ctx.stroke();
+  k.oval(460, 196, 11, 11, '#c9a24b').oval(460, 196, 5, 5, '#6e4a2e').box(454, 236, 12, 28, '#4a3020');
+  k.poly('#fff4d6', [474, 142], [480, 130], [510, 130], [516, 142]).box(476, 142, 38, 6, '#1d2a4a').box(492, 136, 6, 6, '#c9a24b').box(472, 148, 30, 3, '#0b1214');
+  // the stairs down
+  k.box(540, 114, 78, 150, '#2a1c14').box(548, 122, 62, 140, '#0b1214').text('DOWN', 579, 110, 9, '#f2dfaa', 'center');
+  for (let i = 0; i < 6; i++) k.box(552 + i * 4, 250 - i * 12, 54 - i * 8, 4, '#96693e');
+  k.line(552, 180, 578, 236, '#c9a24b', 3).glow(60, 150, 130, '#fff4d6', 0.25);
 }
 
 // Front of house: the town's idea of these people. The hat came out of a catalog.

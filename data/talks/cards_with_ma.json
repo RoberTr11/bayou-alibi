@@ -1,0 +1,122 @@
+{
+  "id": "cards_with_ma",
+  "start": "hello",
+  "starts": [
+    { "if": { "held": "cards" }, "node": "watch" },
+    { "if": { "flag": "safe_open" }, "node": "after" },
+    { "if": { "flag": "cards_dealt" }, "node": "again" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"Thursday's for family. You can stay if you lose.\" Ma has turned her chair around to face the table. Her son Junior deals himself a hand, looks at it, and writes it down.",
+      "reads": {
+        "maisie": {
+          "text": "There's a pencil line on that deck plan. It's Boo's rounds, with the times. The line stops a good while at the gangway, by a thumbprint in mustard. That's the bank side."
+        },
+        "trey": { "text": "They're both looking at the cards. I could keep it that way. I'd only have to be terrible." }
+      },
+      "choices": [
+        {
+          "label": "Deal me in.",
+          "next": "deal",
+          "if": { "townie": "trey" },
+          "effects": [ { "op": "hold", "hold": "cards" }, { "op": "flag", "flag": "cards_dealt" } ]
+        },
+        { "label": "Got room for one more?", "next": "chair", "if": { "not": { "townie": "trey" } } },
+        { "label": "Does anybody keep score?", "next": "record" },
+        { "label": "Another time.", "next": null }
+      ]
+    },
+    "chair": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"Not for you. You'd think about it.\" She taps the empty chair. \"Send me Trey Washington. That boy tells you his hand while he's picking it up.\"",
+      "choices": [
+        { "label": "Does anybody keep score?", "next": "record" },
+        { "label": "We'll get Trey.", "next": null }
+      ]
+    },
+    "record": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"I do. Every game I ever ran. You never know who'll want reminding.\" She moves the lamp a quarter of an inch. \"Mama's got a whole safe of...\" says Junior. \"Eat your sandwich,\" says Ma.",
+      "reads": {
+        "remy": { "text": "He looked up when he said \"safe.\" Up, and toward the river side." },
+        "maisie": { "text": "She doesn't write anything down. She only ever moves that lamp." }
+      },
+      "choices": [ { "label": "About this game.", "next": "hello" }, { "label": "Another time.", "next": null } ]
+    },
+    "deal": {
+      "speaker": "trey",
+      "name": "Trey",
+      "text": "Trey shuffles. Eleven cards get away from him, and one lands in Ma's coffee. \"Is that a four or a nine?\" says Junior, very politely. Ma can't take her eyes off it.",
+      "reads": {
+        "maisie": { "text": "The deck plan has Boo's rounds on it, in pencil. The line stops a good while at the gangway, on the bank side. There's mustard on it." },
+        "trey": { "text": "As long as I stay in this chair, nobody in here is going to look at anything else." }
+      },
+      "choices": [
+        { "label": "Deal another hand.", "next": "six" },
+        { "label": "Keep dealing, and hush.", "next": null }
+      ]
+    },
+    "six": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"Son, you dealt me six cards.\" \"Yes, ma'am.\" \"I get five.\" \"Yes, ma'am. The other one's for your trouble.\" Ma Gaudet laughs. It sounds like a drawer nobody has opened in years.",
+      "reads": { "trey": { "text": "I made Ma Gaudet laugh. I can't tell a soul why I was doing it." } },
+      "choices": [
+        { "label": "Deal another hand.", "next": "jacks" },
+        { "label": "Keep dealing, and hush.", "next": null }
+      ]
+    },
+    "jacks": {
+      "speaker": "junior",
+      "name": "Junior Gaudet",
+      "text": "\"I've got two jacks of spades.\" He isn't complaining. He writes it down. \"Does that count for me, or against me?\"",
+      "reads": { "trey": { "text": "That's the best hand I ever dealt anybody, and I couldn't do it again if you paid me." } },
+      "choices": [
+        { "label": "Deal another hand.", "next": "deal" },
+        { "label": "Keep dealing, and hush.", "next": null }
+      ]
+    },
+    "watch": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"Sit or stand, but don't hover. I'm winning.\" In front of Trey there's a heap of cards that used to be a deck.",
+      "reads": {
+        "maisie": {
+          "text": "There's a pencil line on that deck plan. It's Boo's rounds, with the times. The line stops a good while at the gangway, by a thumbprint in mustard. That's the bank side."
+        }
+      },
+      "choices": [
+        { "label": "Deal another hand.", "next": "six", "if": { "townie": "trey" } },
+        { "label": "We'll be quiet.", "next": null }
+      ]
+    },
+    "again": {
+      "speaker": "junior",
+      "name": "Junior Gaudet",
+      "text": "\"He was washing his hands, Mama,\" says Junior. \"He does it for luck.\" \"Whose?\" says Ma. She hasn't gotten up. Nobody has touched Trey's cards.",
+      "reads": {
+        "maisie": { "text": "That deck plan has Boo's rounds on it, in pencil. The line stops a good while at the gangway, on the bank side. There's mustard on it." },
+        "trey": { "text": "Junior just covered for me. I don't think he knows what for. I think he likes the company." }
+      },
+      "choices": [
+        { "label": "Deal me back in.", "next": "deal", "if": { "townie": "trey" }, "effects": [ { "op": "hold", "hold": "cards" } ] },
+        { "label": "He'll be right back.", "next": null, "if": { "not": { "townie": "trey" } } },
+        { "label": "Another time.", "next": null }
+      ]
+    },
+    "after": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"That Washington boy owes me four dollars and a deck of cards.\" She has the chair out for him already. \"Thursdays. You tell him.\"",
+      "choices": [
+        { "label": "Deal me back in.", "next": "deal", "if": { "townie": "trey" }, "effects": [ { "op": "hold", "hold": "cards" } ] },
+        { "label": "Yes, ma'am.", "next": null }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "davit",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "Greased, and lately. Hardly makes a sound. Nothing else on this boat gets greased. It'd take that skiff up to the pilothouse window as easy as down to the water.",
+      "choices": [
+        { "label": "Take the skiff up.", "next": "when", "if": { "townie": "remy" } },
+        { "label": "Leave it alone.", "next": null }
+      ]
+    },
+    "when": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "Boo Gaudet walks this boat all day, around and around. You can hear his shoes. When do we go?",
+      "reads": { "trey": { "text": "Somebody on this boat has that written down. On this boat somebody always does." } },
+      "choices": [
+        { "label": "When he's up at the bow.", "next": "bow", "if": { "townie": "remy" } },
+        { "label": "When he's back by the wheel.", "next": "wheel", "if": { "townie": "remy" } },
+        {
+          "label": "When he sits down at the gangway.",
+          "next": "up",
+          "if": { "townie": "remy" },
+          "effects": [ { "op": "hold", "hold": "davit" }, { "op": "flag", "flag": "boo_clear" } ]
+        },
+        { "label": "Not yet.", "next": null }
+      ]
+    },
+    "bow": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "One turn of the handle. \"Nice day,\" says Boo, right behind you. \"Checking the grease,\" says Remy. Boo checks it, too. He says it's good grease, and he walks on.",
+      "choices": [ { "label": "Try again.", "next": "when" } ]
+    },
+    "wheel": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "One turn of the handle. \"Lose something?\" says Boo, coming around the corner. \"My hat,\" says Remy. Boo helps look for it. He's very thorough. It takes him ten minutes to try Remy's head.",
+      "choices": [ { "label": "Try again.", "next": "when" } ]
+    },
+    "up": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "On the bank side a chair creaks, and a lunch sack opens. Remy leans on the handle. The skiff goes up past the rail and stops in front of the window, and nobody on the boat turns around.",
+      "reads": {
+        "remy": { "text": "The counter didn't move. It only counts the trips that go down to the water." },
+        "delphine": { "text": "Everybody on this boat is looking at something, and it isn't the river." }
+      },
+      "choices": [ { "label": "Hold it right there.", "next": null } ]
+    }
+  }
+}

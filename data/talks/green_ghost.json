@@ -4,9 +4,11 @@
   "outside": "Delphine is talking to nobody, in front of a tombstone. She laughs at something. Ask her what.",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 2 }, { "flag": "ghost_remembered" } ] }, "node": "quiet" },
+    { "if": { "all": [ { "actAtLeast": 2 }, { "flag": "shard_1" }, { "flag": "percy_told" } ] }, "node": "evening" },
+    { "if": { "all": [ { "actAtLeast": 2 }, { "flag": "shard_1" } ] }, "node": "wednesday" },
     { "if": { "flag": "shard_1" }, "node": "after" },
     { "if": { "partyHasItem": "percy_cards" }, "node": "jog" },
-    { "if": { "actAtLeast": 2 }, "node": "wednesday" },
     { "if": { "flag": "ghost_met" }, "node": "again" }
   ],
   "nodes": {
@@ -106,8 +108,71 @@
     "wednesday": {
       "speaker": "green_ghost",
       "name": "Green Ghost",
-      "text": "Wednesday! Fun fact: time is accelerating.",
-      "choices": [ { "label": "See you.", "next": null } ]
+      "text": "You came back! Fun fact: time is accelerating. Fun fact: I've remembered something. ...I don't think it's a fun one.",
+      "choices": [ { "label": "Tell me.", "next": "paper" }, { "label": "Not yet.", "next": null } ]
+    },
+    "evening": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Good evening. Fun f... No. I've remembered something, and I'd like to get it in order. May I?",
+      "reads": { "delphine": { "text": "He used to start in the middle and run at it." } },
+      "choices": [ { "label": "Take your time.", "next": "paper" }, { "label": "Not yet.", "next": null } ]
+    },
+    "paper": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "I had a paper. I took it to a man, on a Friday, before I showed it to anybody else. I thought he ought to have the chance to put it right. One should give people the chance.",
+      "outside": "Delphine is listening to nobody. She has sat down on the grass to do it.",
+      "choices": [ { "label": "What did he say?", "next": "invited" } ]
+    },
+    "invited": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "\"Sunday week, nine o'clock, the old pier. Come alone. We'll fix it quietly.\" He was very kind about it. I can hear him. I can't see him. It was nine days. I counted them. I was looking forward to it.",
+      "onEnter": [ { "op": "clue", "clue": "ghost_remembers", "to": "delphine" }, { "op": "flag", "flag": "ghost_remembered" } ],
+      "outside": "Delphine has stopped nodding. Whatever she's hearing, she's hearing all of it.",
+      "choices": [
+        { "label": "And you went.", "next": "on_time", "if": { "flag": "percy_told" } },
+        { "label": "And you went.", "next": "funeral", "if": { "not": { "flag": "percy_told" } } }
+      ]
+    },
+    "on_time": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "I was on time. I should like that noted. I had ironed a shirt.",
+      "reads": { "delphine": { "text": "He's standing up straighter. He looks like the picture on the school ID. I liked him better slouching." } },
+      "outside": "Delphine writes something down, for somebody who wants it written down.",
+      "choices": [ { "label": "It's noted.", "next": null } ]
+    },
+    "funeral": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Then it was me. The one they pulled out of the river. I've been telling jokes at my own funeral. ...You knew that. You might have said.",
+      "reads": { "delphine": { "text": "He isn't angry. He's being polite to me. That's worse." } },
+      "outside": "Delphine starts to say something, and doesn't.",
+      "choices": [ { "label": "I should have. I'm sorry.", "next": "sorry" }, { "label": "You were so happy.", "next": "sorry" } ]
+    },
+    "sorry": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Yes. I expect I was. ...Thank you for coming out. It's a long walk, in this heat.",
+      "outside": "Delphine says good night to nobody, the way you'd say it to a teacher.",
+      "choices": [ { "label": "Good night.", "next": null } ]
+    },
+    "quiet": {
+      "speaker": "green_ghost",
+      "name": "Green Ghost",
+      "mood": "sad",
+      "text": "Good evening. I was going to tell you one about Vermont. ...It'll keep.",
+      "reads": { "delphine": { "text": "He hasn't said \"fun fact\" once. I keep leaving him room for it." } },
+      "outside": "Delphine is standing with nobody, and neither of them is saying much.",
+      "choices": [ { "label": "Tell me again what the man said.", "next": "invited" }, { "label": "I'll come back.", "next": null } ]
     }
   }
 }

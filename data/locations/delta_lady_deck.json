@@ -7,7 +7,7 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 1256, 272 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 262, 190 ],
-  "spawns": { "default": [ 70, 316 ] },
+  "spawns": { "default": [ 70, 316 ], "from_pilothouse": [ 1200, 306 ] },
   "exits": [
     {
       "id": "to_delta_lady_saloon",
@@ -15,6 +15,15 @@
       "rect": [ 0, 266, 40, 86 ],
       "to": "delta_lady_saloon",
       "spawn": "from_deck"
+    },
+    {
+      "id": "to_pilothouse",
+      "label": "Up in the skiff",
+      "rect": [ 1146, 180, 118, 40 ],
+      "to": "pilothouse",
+      "spawn": "default",
+      "if": { "all": [ { "held": "cards" }, { "held": "davit" } ] },
+      "locked": "It's a long way up to that window. You'd want Remy on the winch, and you'd want Ma Gaudet looking at something else. Trey, for instance."
     }
   ],
   "hotspots": [
@@ -127,12 +136,36 @@
       ],
       "use": [
         {
+          "if": { "all": [ { "townie": "remy" }, { "flag": "boo_clear" }, { "held": "cards" } ] },
+          "say": "Going up. You just hold on to the sides, and I'll hold on to this.",
+          "effects": [ { "op": "hold", "hold": "davit" } ]
+        },
+        {
+          "if": { "all": [ { "townie": "remy" }, { "flag": "boo_clear" } ] },
+          "say": "Going up. It's awful quiet in the saloon, though. Trey had better be dropping something.",
+          "effects": [ { "op": "hold", "hold": "davit" } ]
+        },
+        { "if": { "townie": "remy" }, "effects": [ { "op": "startTalk", "talk": "davit" } ] },
+        { "say": { "default": "The handle turns with one finger. The counter twitches, so you stop. Remy speaks winch." } }
+      ]
+    },
+    {
+      "id": "pilothouse_window",
+      "name": "Pilothouse window",
+      "rect": [ 1172, 26, 104, 72 ],
+      "approach": [ 1216, 292 ],
+      "look": [
+        {
           "say": {
-            "default": "The handle turns with one finger. The counter twitches, so you stop.",
-            "remy": "Greased, and lately. Hardly makes a sound. Nothing else on this boat gets greased."
+            "default": "The pilothouse, up on its legs, out over the river side. The window is propped open with a soup spoon. There's no ladder.",
+            "remy": "Eleven feet. That skiff would reach, with me on the winch. It'd hide the window, too, as long as it hung there.",
+            "maisie": "Boo walks this deck. I'd want to know when he stops walking it.",
+            "trey": "If anybody goes up there, somebody had better keep Ma busy. I can lose at cards. I've been told it's upsetting to watch.",
+            "delphine": "Somebody was counting up there. Out loud, and not very long ago."
           }
         }
-      ]
+      ],
+      "use": [ { "say": { "default": "You'd need a ladder, or a boat that goes up." } } ]
     }
   ],
   "npcs": []

@@ -1,0 +1,77 @@
+{
+  "id": "safe",
+  "only": "delphine",
+  "outside": "Delphine has her ear against a safe, and she's nodding at it. Ask her who it is.",
+  "start": "crowd",
+  "starts": [ { "if": { "flag": "safe_heard" }, "node": "last" } ],
+  "nodes": {
+    "crowd": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "Everybody who ever opened this safe is still standing in front of it, with their back to the door. They're all talking at once. I only want the last one.",
+      "choices": [
+        { "label": "Hold the shell, and pick one.", "next": "last", "if": { "all": [ { "townie": "delphine" }, { "hasItem": "ghost_ear" } ] } },
+        { "label": "The man in the good hat.", "next": "hat" },
+        { "label": "The boy on his tiptoes.", "next": "boy" },
+        { "label": "The woman who's counting.", "next": "last" },
+        { "label": "Step back.", "next": null }
+      ]
+    },
+    "hat": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "He's putting in the papers to a farm. It's only until Friday, he says. He says it twice. That was a great many Fridays ago. He isn't the last.",
+      "choices": [ { "label": "Listen again.", "next": "crowd" } ]
+    },
+    "boy": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "It's Junior, about nine years old. Somebody left it open. He looks, and he doesn't touch, and he shuts it so that nobody will get in trouble. He isn't the last.",
+      "choices": [ { "label": "Listen again.", "next": "crowd" } ]
+    },
+    "last": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mood": "sad",
+      "text": "Ma Gaudet, on Monday, by herself. The dial clicks along behind her voice. \"Boo's birthday. Junior's birthday.\" She stops there a while, and she sets a new one. \"And a dollar, for the coffee.\"",
+      "onEnter": [ { "op": "flag", "flag": "safe_heard" } ],
+      "reads": { "delphine": { "text": "Somebody paid her a whole dollar for one coffee. I don't think she's spent it." } },
+      "outside": "Delphine has stopped nodding. She's holding up fingers, one number at a time.",
+      "choices": [
+        { "label": "Turn the dial.", "next": "open", "if": { "all": [ { "held": "cards" }, { "held": "davit" } ] } },
+        { "label": "It's gone quiet downstairs.", "next": "no_cards", "if": { "not": { "held": "cards" } } },
+        { "label": "The skiff is gone.", "next": "no_skiff", "if": { "not": { "held": "davit" } } },
+        { "label": "Step back.", "next": null }
+      ]
+    },
+    "no_cards": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "\"Where'd he go?\" says Ma, right under your feet. \"He's counting the deck, Mama,\" says Junior. \"He got to sixty.\" A chair creaks, and stays where it is. She'd hear a dial, though.",
+      "outside": "Delphine has one hand flat on the safe and one finger on her lips. Nobody is dealing any cards down there.",
+      "choices": [ { "label": "Wait for Trey.", "next": "last" } ]
+    },
+    "no_skiff": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "The skiff goes down past the window like an elevator. \"Lobby,\" says Delphine, to the safe. Now anybody on deck can see right in, so she puts on Junior's hat and is Junior for a while.",
+      "outside": "The skiff has gone from the window. Delphine is wearing a captain's hat and standing very still.",
+      "choices": [ { "label": "Wait for Remy.", "next": "last" } ]
+    },
+    "open": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "The boat leans left, so the door comes open by itself. Cassettes, in rows, with a name on every one. The one in front only says SUNDAY. You put it in the machine, and turn it down until it's nearly nothing.",
+      "onEnter": [ { "op": "clue", "clue": "boat_tape", "to": "here" }, { "op": "flag", "flag": "safe_open" } ],
+      "outside": "The safe is open. Delphine has a cassette in the machine, turned down low.",
+      "choices": [ { "label": "Leave it how you found it.", "next": "tidy" } ]
+    },
+    "tidy": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "text": "SUNDAY goes in your pocket, and a blank goes in its place. The dial goes back on the dollar. Under the floor somebody says, \"Gin!\" and somebody else says, \"We're not playing gin.\"",
+      "outside": "Delphine shuts the safe with one finger. She says thank you to it.",
+      "choices": [ { "label": "Out the way we came.", "next": null } ]
+    }
+  }
+}

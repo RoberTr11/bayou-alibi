@@ -127,7 +127,12 @@
       "approach": [ 406, 304 ],
       "facing": "left",
       "if": { "townie": "delphine" },
-      "fresh": { "not": { "flag": "ghost_met" } },
+      "fresh": {
+        "any": [
+          { "not": { "flag": "ghost_met" } },
+          { "all": [ { "actAtLeast": 2 }, { "flag": "shard_1" }, { "not": { "flag": "ghost_remembered" } } ] }
+        ]
+      },
       "look": [ { "say": { "default": "A ghost.", "delphine": "A ghost. A dorky one. In a cardigan." } } ],
       "talk": [ { "effects": [ { "op": "startTalk", "talk": "green_ghost" } ] } ]
     }

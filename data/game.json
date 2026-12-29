@@ -53,6 +53,7 @@
     "pruitt": { "hair": "#2a1c14", "skin": "#c28a68", "top": "#3b3b3f", "legs": "#14232a", "hat": "cap" },
     "tad": { "hair": "#c08e56", "skin": "#fff4d6", "top": "#93b5d1", "legs": "#d8d2c4", "cravat": true },
     "ma": { "hair": "#a39f96", "skin": "#e8b088", "top": "#5a1f1f", "legs": "#2a1c14", "skirt": true, "wide": true },
+    "junior": { "hair": "#96693e", "skin": "#e8b088", "top": "#2f4a7a", "legs": "#3b3b3f", "hat": "cap", "wide": true },
     "wendell": { "hair": "#96693e", "skin": "#e8b088", "top": "#5a7fae", "legs": "#4a3020", "wide": true },
     "earline": { "hair": "#d8d2c4", "skin": "#c28a68", "top": "#c3d19a", "legs": "#5a7fae", "skirt": true, "glasses": true },
     "celestine": { "hair": "#a39f96", "skin": "#c28a68", "top": "#2f4a7a", "legs": "#6b6a68", "skirt": true, "glasses": true },

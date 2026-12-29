@@ -64,6 +64,23 @@
             "delphine": "Nobody died here. Somebody lost a farm, though, and he is still sore about it."
           }
         }
+      ],
+      "use": [ { "effects": [ { "op": "startTalk", "talk": "cards_with_ma" } ] } ]
+    },
+    {
+      "id": "deck_plan",
+      "name": "Deck plan",
+      "rect": [ 556, 62, 66, 44 ],
+      "approach": [ 566, 300 ],
+      "look": [
+        {
+          "say": {
+            "default": "A plan of the boat in a frame, bow to paddlewheel. The glass has a lot of thumbs on it.",
+            "remy": "The pilothouse sits up on legs, on the river side. One stair, behind that padlock. One window, over the skiff.",
+            "maisie": "There's pencil on it, under all those thumbs. I'd have to stand around that card table a while to read it without Ma reading me.",
+            "trey": "SUNSHINE EXCURSIONS, PASSENGER AREAS. Somebody has crossed out PASSENGER."
+          }
+        }
       ]
     },
     {
@@ -118,7 +135,33 @@
           }
         }
       ],
-      "talk": [ { "effects": [ { "op": "startTalk", "talk": "ma" } ] } ]
+      "talk": [
+        { "if": { "held": "cards" }, "who": "ma", "say": "\"Hush. I want to see what he does next.\"" },
+        { "effects": [ { "op": "startTalk", "talk": "ma" } ] }
+      ]
+    },
+    {
+      "id": "junior",
+      "name": "Junior Gaudet",
+      "sprite": "junior",
+      "pos": [ 608, 294 ],
+      "approach": [ 572, 308 ],
+      "facing": "left",
+      "look": [
+        {
+          "say": {
+            "default": "A very large man with a very small notebook. He writes down his cards, and then he checks them against the cards.",
+            "remy": "He coils a line right, every time. It must hurt him, living on this boat.",
+            "maisie": "He writes everything down. I've never felt so close to a Gaudet.",
+            "trey": "Junior buys one cup of crickets a week, and he asks for a receipt.",
+            "delphine": "He says thank you to the cards. He says it very quietly, in case it's silly."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "held": "cards" }, "who": "junior", "say": "\"I can't talk. I've got five of something.\"" },
+        { "effects": [ { "op": "startTalk", "talk": "cards_with_ma" } ] }
+      ]
     }
   ]
 }

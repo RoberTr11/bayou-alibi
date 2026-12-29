@@ -666,7 +666,7 @@
       "size": [ 960, 360 ],
       "episode": "E2",
       "status": "graybox",
-      "note": "Seedy card saloon, texas deck above, galley stairs, blackout lantern"
+      "note": "Seedy card saloon, galley stairs, framed deck plan by the card table (its pencil marks never legible)"
     },
     {
       "id": "bg/delta_lady_deck",
@@ -675,7 +675,7 @@
       "size": [ 1280, 360 ],
       "episode": "E2",
       "status": "graybox",
-      "note": "Texas deck: service gangway winch, wet boards, pier lights 200 yards off"
+      "note": "Texas deck: davit winch and skiff on the river side, pilothouse on legs above the skiff with its window propped open, old pier 200 yards off"
     },
     {
       "id": "bg/plant_row",
@@ -766,6 +766,15 @@
       "episode": "E2",
       "status": "graybox",
       "note": "Back porch: plates on the table. The shut state is empty"
+    },
+    {
+      "id": "bg/pilothouse",
+      "kind": "backdrop",
+      "file": "bg/pilothouse.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Lucky Delta Lady, pilothouse: open side window, front window over the river and the old pier, black safe (card says NO), tape machine with a wire through the floor, shelf of blank tapes, ship's wheel with a captain's hat, stair door. No readable names on any tape"
     },
     {
       "id": "bg/botanica",

@@ -110,8 +110,7 @@
     "title": "Sunday supper, on tape",
     "text": "Ma's own tape of Sunday's game. Spoons, rain, and a cane going back and forth overhead. Tap-tap. Pause. Tap. It never once comes late.",
     "taps": "boat",
-    "act": 2,
-    "later": "E2.9"
+    "act": 2
   },
   "heard_ma": {
     "title": "Ma heard him",
@@ -210,9 +209,8 @@
   },
   "ghost_remembers": {
     "title": "What the ghost remembers",
-    "text": "Placeholder. A later card writes this note. (E2.9)",
-    "act": 2,
-    "stub": true
+    "text": "The Green Ghost took a paper to a man, on a Friday, so that he could put it right. The man was very kind about it. \"Sunday week, nine o'clock, the old pier. Come alone. We'll fix it quietly.\" That was nine days' notice. The ghost can hear the voice. He can't see the face.",
+    "act": 2
   },
   "offer_remy": {
     "title": "Offer made to Remy",
