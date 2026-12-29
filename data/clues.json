@@ -133,6 +133,16 @@
     "text": "Sunday, 8:55, the top deck, in the rain. Wendell left a plate by the cabin door. He heard him walking, forty feet off in the dark. He hollered. Nobody hollered back.",
     "act": 2
   },
+  "general_diary": {
+    "title": "A line in the diary",
+    "text": "The General's diary, February 4, 1868, three words of it in cipher. \"Settled with the notary. Two hundred dollars. He puts an old date on the deed.\"",
+    "act": 2
+  },
+  "general_flinch": {
+    "title": "The General and 1867",
+    "text": "General Beaumont's ghost will talk about any year you like. Ask him about 1867 and he looks at his boots. \"Nothing was signed in 1867. Nothing that counted.\"",
+    "act": 2
+  },
   "untouched_plate": {
     "title": "The untouched plate",
     "text": "Placeholder. A later card writes this note. (E2.7)",

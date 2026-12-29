@@ -1,0 +1,52 @@
+{
+  "id": "general",
+  "only": "delphine",
+  "outside": "Delphine is standing up very straight in front of a dirty window. She is not enjoying it.",
+  "start": "hello",
+  "starts": [ { "if": { "clue": "general_flinch" }, "node": "again" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "general",
+      "name": "General Beaumont",
+      "text": "\"You there. Girl. You are looking directly at me. Nobody has done that since the funeral, and it was not a well-attended funeral.\" He is writing on the dusty window with one finger.",
+      "choices": [
+        { "label": "What are you writing, General?", "next": "key" },
+        { "label": "What happened here in 1867?", "next": "flinch" },
+        { "label": "As you were.", "next": null }
+      ]
+    },
+    "key": {
+      "speaker": "general",
+      "name": "General Beaumont",
+      "text": "\"My private hand. I kept my diary in it. No one has ever broken it, because no one has ever asked.\" He draws each mark, and says what it stands for. ▲ is P. △ is O. ▼ is R. ▽ is D. ◆ is N. ◇ is K. ● is E. ○ is A. ■ is T. □ is B. ◐ is Y. ◑ is S.",
+      "outside": "Delphine is watching a dirty window and moving her lips, like somebody learning the alphabet. Ask her.",
+      "choices": [
+        { "label": "What happened here in 1867?", "next": "flinch" },
+        { "label": "Very clever, General.", "next": null }
+      ]
+    },
+    "flinch": {
+      "speaker": "general",
+      "name": "General Beaumont",
+      "mood": "hard",
+      "text": "\"I can give you 1841. I can give you 1891, there was a band.\" He looks at his boots. \"Nothing was signed in 1867. Nothing that counted.\" The frost on the window gets a little thicker.",
+      "reads": { "delphine": { "text": "Ghosts forget things. He hasn't forgotten this. He is stepping around it." } },
+      "outside": "Delphine asks nobody a question. Then she rubs her arms, as if somebody opened an ice box.",
+      "onEnter": [ { "op": "clue", "clue": "general_flinch", "to": "delphine" } ],
+      "choices": [
+        { "label": "Show me your writing, General.", "next": "key" },
+        { "label": "Good day, General.", "next": null }
+      ]
+    },
+    "again": {
+      "speaker": "general",
+      "name": "General Beaumont",
+      "text": "\"You again. Have you come to salute, or merely to loiter?\"",
+      "choices": [
+        { "label": "Show me your writing, General.", "next": "key" },
+        { "label": "Tell me about 1867.", "next": "flinch" },
+        { "label": "Loiter.", "next": null }
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "magnolia_rest",
+  "name": "Magnolia Rest",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/magnolia_rest",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 276 ], [ 936, 276 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 276, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 90, 70 ],
+  "spawns": { "default": [ 70, 316 ], "from_library": [ 452, 300 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 272, 36, 80 ], "to": "town_square", "spawn": "from_magnolia_rest" },
+    { "id": "to_magnolia_library", "label": "Front door", "rect": [ 426, 166, 52, 88 ], "to": "magnolia_library", "spawn": "default" }
+  ],
+  "hotspots": [
+    {
+      "id": "columns",
+      "name": "The columns",
+      "rect": [ 500, 104, 112, 146 ],
+      "approach": [ 556, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "Six white columns, peeling like a sunburn. From the road you would never know.",
+            "remy": "Knock on that one. Hollow. Paint and termites, and the termites are doing the lifting.",
+            "maisie": "The plaque says 'built by General Beaumont in 1838.' He would have been nine. Somebody else built it.",
+            "trey": "Folks get married on these steps. Nobody in my family ever has.",
+            "delphine": "There are handprints in the bricks, under the paint. Small ones. They are not the General's."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lot_signs",
+      "name": "Survey stakes",
+      "rect": [ 56, 196, 142, 66 ],
+      "approach": [ 126, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "Orange ribbon and little signs, all the way to the trees. SOLD. SOLD. SOLD.",
+            "maisie": "Eleven lots, eleven signs, and the same bank at the bottom of every one: Tolliver Savings and Loan.",
+            "trey": "Used to be you could not see the end of Beaumont land. Now it stops at the birdbath."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gift_shop",
+      "name": "Gift shop",
+      "rect": [ 664, 176, 142, 82 ],
+      "approach": [ 736, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "A card in the window: MR. BEAUMONT-CLARKE IS IN THE SQUARE. THE HOUSE IS OPEN. PLEASE DO NOT PITY IT.",
+            "maisie": "The brochure says the house had 'servants.' That is not the word, and whoever typed it knew that.",
+            "trey": "Tea towels with the General on them. Two dollars. One dollar. Free.",
+            "delphine": "Sixty snow globes. It has snowed here twice."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "The honesty box has a button in it. You leave things as they are." } } ]
+    },
+    {
+      "id": "beehives",
+      "name": "Beehives",
+      "rect": [ 836, 206, 96, 54 ],
+      "approach": [ 880, 298 ],
+      "look": [
+        {
+          "say": {
+            "default": "HERITAGE HONEY. Three white hives under the magnolias. The only thing on the place that turns a profit.",
+            "remy": "Good hives. Light enough for one man, if that man did not mind being stung.",
+            "trey": "I am allergic to being near that."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "They hum at you. It is not a friendly hum.", "remy": "Not today, ladies." } } ]
+    },
+    {
+      "id": "porch_draft",
+      "name": "A cold draft",
+      "rect": [ 274, 196, 52, 64 ],
+      "approach": [ 300, 298 ],
+      "if": { "not": { "townie": "delphine" } },
+      "look": [
+        {
+          "say": {
+            "default": "Ninety-six in the shade, and there is frost on this one window. Delphine should see it.",
+            "remy": "No vent. No ice box. Cold as a well. This is a Delphine thing.",
+            "maisie": "The dust on that window is moving. I am going to write that down and then I am going to get Delphine."
+          }
+        }
+      ],
+      "talk": [ { "say": { "default": "You say good afternoon. You feel strongly that you have been outranked." } } ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "general",
+      "name": "General Beaumont",
+      "sprite": "general",
+      "pos": [ 300, 290 ],
+      "approach": [ 342, 304 ],
+      "facing": "right",
+      "if": { "townie": "delphine" },
+      "fresh": { "not": { "clue": "general_flinch" } },
+      "look": [
+        {
+          "say": {
+            "default": "A ghost.",
+            "delphine": "He is inspecting the porch. A hundred years dead, and he still thinks somebody is going to salute."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "general" } ] } ]
+    }
+  ]
+}

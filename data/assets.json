@@ -696,6 +696,15 @@
       "note": "Peeling Greek revival house, sold-off lots, gift shop"
     },
     {
+      "id": "bg/magnolia_library",
+      "kind": "backdrop",
+      "file": "bg/magnolia_library.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Library: diary on a stand, the General in oils, bookshelves with gaps, a clean piano. No readable marks on the diary"
+    },
+    {
       "id": "bg/indian_village",
       "kind": "backdrop",
       "file": "bg/indian_village.png",

@@ -1,0 +1,89 @@
+{
+  "id": "magnolia_library",
+  "name": "Magnolia Rest: Library",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/magnolia_library",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 90, 52 ],
+  "spawns": { "default": [ 76, 312 ] },
+  "exits": [
+    { "id": "to_magnolia_rest", "label": "Porch", "rect": [ 0, 262, 34, 90 ], "to": "magnolia_rest", "spawn": "from_library" }
+  ],
+  "hotspots": [
+    {
+      "id": "general_diary",
+      "name": "The General's diary",
+      "rect": [ 276, 196, 72, 64 ],
+      "approach": [ 312, 288 ],
+      "fresh": { "all": [ { "townie": "maisie" }, { "not": { "clue": "general_diary" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "A fat brown diary on a stand. Tad's card says: OPEN TO THE PUBLIC. ILLEGIBLE. The marks swim if you look too long. Maisie reads things like this for fun.",
+            "maisie": "Good clear hand, and then in the middle of a line it turns into little shapes. I want a proper look at that.",
+            "delphine": "The ink has gone brown, and the little marks all look alike to me. Maisie has the eyes for it."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "townie": "maisie" }, "effects": [ { "op": "startTalk", "talk": "diary" } ] },
+        {
+          "say": {
+            "default": "You turn a page. It is mostly about a horse. The part that isn't is in some kind of code, and it gives you a headache. Get Maisie.",
+            "trey": "I got as far as the horse. Maisie would get further."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "It has been on that stand for a century. It can stay one more week." } } ]
+    },
+    {
+      "id": "general_portrait",
+      "name": "The General, in oils",
+      "rect": [ 272, 56, 80, 104 ],
+      "approach": [ 370, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "General Augustus Beaumont, painted by somebody he had not paid yet.",
+            "maisie": "The little brass plate says 'Soldier, Statesman, Diarist.' He paid for the plate.",
+            "delphine": "That is only paint. The real one is out on the porch, being important."
+          }
+        }
+      ]
+    },
+    {
+      "id": "piano",
+      "name": "Piano",
+      "rect": [ 430, 186, 134, 76 ],
+      "approach": [ 498, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "The one thing in the house with no dust on it. A lamp, a metronome, and a photograph of a lady laughing.",
+            "remy": "In tune. The roof leaks in four places, and he moved the piano so it wouldn't be under any of them.",
+            "delphine": "No ghost. Just a man who plays to an empty room. I think I would rather have found the ghost."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "One note. It goes through nineteen rooms and comes back.", "trey": "I only know the one song, and it is not for this house." } } ]
+    },
+    {
+      "id": "bookshelves",
+      "name": "Bookshelves",
+      "rect": [ 78, 72, 150, 180 ],
+      "approach": [ 154, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Four thousand books. Pale squares on the wallpaper where the good paintings used to be.",
+            "maisie": "There is a gap for every bad year. The dictionaries went in 1986.",
+            "trey": "Ledgers, bottom shelf. People, by first name, with prices. He keeps those turned to the wall. He ought to turn them around."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": []
+}

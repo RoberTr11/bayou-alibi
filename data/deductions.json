@@ -44,6 +44,12 @@
     "text": "Tolliver goes tap, pause, tap-tap. The cane over the supper table goes tap-tap, pause, tap. The whole table listened to it all through supper, and it was somebody else's walk.",
     "act": 2
   },
+  "bought_date": {
+    "links": [ "general_diary", "general_flinch" ],
+    "title": "Somebody bought a date",
+    "text": "He says nothing that counted was signed in 1867. Early in 1868 he paid a notary two hundred dollars to put an old date on a deed. Nobody pays that much for a date that is already true.",
+    "act": 2
+  },
   "nobody_saw": {
     "linksAny": [ "heard_ma", "heard_tad", "heard_doc", "heard_wendell" ],
     "title": "Nobody saw him",

@@ -1,0 +1,71 @@
+{
+  "id": "diary",
+  "only": "maisie",
+  "outside": "Maisie has her nose an inch from an old book, and she is describing shapes to herself. Ask her what she sees.",
+  "start": "page",
+  "starts": [ { "if": { "clue": "general_diary" }, "node": "solved" } ],
+  "nodes": {
+    "page": {
+      "speaker": "maisie",
+      "name": "Maisie Dupree",
+      "text": "February 4, 1868. \"Settled with the ◆△■○▼◐. Two hundred dollars. He puts an old ▽○■● on the ▽●●▽.\" Then plain ink again, and a page and a half about his horse. Three words he didn't want read. Somebody around here must know what the marks stand for.",
+      "choices": [
+        { "label": "Work on the first word.", "next": "first" },
+        { "label": "Close the book for now.", "next": null }
+      ]
+    },
+    "first": {
+      "speaker": "maisie",
+      "name": "Maisie Dupree",
+      "text": "\"Settled with the ◆△■○▼◐.\" Six marks, no two the same.",
+      "choices": [
+        { "label": "BANKER", "next": "soup" },
+        { "label": "PARSON", "next": "soup" },
+        { "label": "NOTARY", "next": "second" },
+        { "label": "RODENT", "next": "soup" },
+        { "label": "Close the book for now.", "next": null }
+      ]
+    },
+    "second": {
+      "speaker": "maisie",
+      "name": "Maisie Dupree",
+      "text": "That one holds. Next. \"He puts an old ▽○■● on the...\" Four marks.",
+      "choices": [
+        { "label": "ROPE", "next": "soup" },
+        { "label": "DESK", "next": "soup" },
+        { "label": "BOAT", "next": "soup" },
+        { "label": "DATE", "next": "third" },
+        { "label": "Close the book for now.", "next": null }
+      ]
+    },
+    "third": {
+      "speaker": "maisie",
+      "name": "Maisie Dupree",
+      "text": "Last one. \"On the ▽●●▽.\" It is the same backwards.",
+      "choices": [
+        { "label": "NOON", "next": "soup" },
+        { "label": "DEED", "next": "solved" },
+        { "label": "DOOR", "next": "soup" },
+        { "label": "BOOK", "next": "soup" },
+        { "label": "Close the book for now.", "next": null }
+      ]
+    },
+    "soup": {
+      "speaker": "maisie",
+      "name": "Maisie Dupree",
+      "text": "No. Put that in and the rest of it turns to soup. Nobody pays two hundred dollars for soup.",
+      "choices": [
+        { "label": "From the top.", "next": "page" },
+        { "label": "Close the book for now.", "next": null }
+      ]
+    },
+    "solved": {
+      "speaker": "maisie",
+      "name": "Maisie Dupree",
+      "text": "February 4, 1868. \"Settled with the notary. Two hundred dollars. He puts an old date on the deed.\" And then he goes straight on to the horse. The horse had a cough.",
+      "outside": "Maisie has stopped muttering. She reads one line twice, and gets out her own notebook.",
+      "onEnter": [ { "op": "clue", "clue": "general_diary", "to": "maisie" } ],
+      "choices": [ { "label": "Close the book.", "next": null } ]
+    }
+  }
+}

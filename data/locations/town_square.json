@@ -12,7 +12,8 @@
     "from_dixie_drive_in": [ 62, 316 ],
     "from_cemetery": [ 1218, 316 ],
     "from_parish_jail": [ 330, 300 ],
-    "from_old_landing": [ 1010, 300 ]
+    "from_old_landing": [ 1010, 300 ],
+    "from_magnolia_rest": [ 543, 300 ]
   },
   "exits": [
     {
@@ -24,6 +25,15 @@
     },
     { "id": "to_parish_jail", "label": "Jail", "rect": [ 304, 214, 52, 66 ], "to": "parish_jail", "spawn": "default" },
     { "id": "to_old_landing", "label": "Old Landing", "rect": [ 984, 226, 54, 54 ], "to": "old_landing", "spawn": "default" },
+    {
+      "id": "to_magnolia_rest",
+      "label": "Magnolia Rest",
+      "rect": [ 527, 226, 32, 54 ],
+      "to": "magnolia_rest",
+      "spawn": "default",
+      "if": { "actAtLeast": 2 },
+      "locked": "A long drive, a chain across it, and a card: VIEWING BY APPOINTMENT. THERE ARE NO APPOINTMENTS. Maybe tomorrow."
+    },
     { "id": "to_cemetery", "label": "Cemetery", "rect": [ 1244, 272, 36, 80 ], "to": "cemetery", "spawn": "from_town_square" }
   ],
   "hotspots": [
