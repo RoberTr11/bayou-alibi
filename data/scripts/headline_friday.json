@@ -28,7 +28,7 @@
         },
         { "op": "caption", "text": "Underneath, smaller: LOW GROUND VOTE PASSES, 7 TO 0. The notices will be on the doors by dark." }
       ],
-      "onComplete": [ { "op": "flag", "flag": "episode_over" } ]
+      "onComplete": [ { "op": "advanceAct", "act": 3 }, { "op": "startScript", "script": "act3_open" } ]
     }
   ]
 }

@@ -2,6 +2,8 @@
   "id": "wendell",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_wendell" } ] }, "node": "fri_wendell" },
+    { "if": { "actAtLeast": 3 }, "node": "friday" },
     { "if": { "flag": "jury_lost" }, "node": "adjourned" },
     { "if": { "flag": "jury_signed" }, "node": "presiding" },
     { "if": { "clue": "heard_wendell" }, "node": "after" }
@@ -155,6 +157,34 @@
       "text": "The chairs are folded and stacked, and he is still behind the desk. \"Well, it passed!\" he says. \"That's what it was for.\" The gavel is in his hand. He doesn't seem to know it.",
       "reads": { "delphine": { "text": "He wanted us to win. He voted yes, and he wanted us to win." } },
       "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Good night, Wendell.", "next": null } ]
+    },
+    "fri_wendell": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "text": "\"Well! Page one!\" He has the paper folded so that his name is on the inside. \"It was raining. They got that right. I sent a note over to say so.\"",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "reads": {
+        "trey": { "text": "Four elections, and that's the first time I ever saw him hide his own name." }
+      },
+      "choices": [
+        { "label": "Tell us about Sunday again.", "next": "supper" },
+        { "label": "Another time, Wendell.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "text": "\"Seven to nothing! You don't see that every day.\" He looks at the telephone. It isn't ringing. \"Quiet, for a Friday. People must be pleased.\"",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "reads": {
+        "delphine": { "text": "He has picked that phone up twice, to see if it works." }
+      },
+      "choices": [
+        { "label": "Tell us about Sunday again.", "next": "supper" },
+        { "label": "Another time, Wendell.", "next": null }
+      ]
     }
   }
 }

@@ -1,6 +1,9 @@
 {
   "id": "earline",
   "start": "hello",
+  "starts": [
+    { "if": { "actAtLeast": 3 }, "node": "friday" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "earline",
@@ -58,6 +61,16 @@
       "choices": [
         { "label": "Let's talk about something else.", "next": "hello" },
         { "label": "Thank you, Miss Earline.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "earline",
+      "name": "Miss Earline",
+      "text": "\"Seven to nothing. It was all down this street before I had my shoes on.\" She moves her chair over, so there's more shade for you. \"Sit. They haven't voted on the shade.\"",
+      "choices": [
+        { "label": "Who lived in the end house?", "next": "moutons" },
+        { "label": "What is Mr. Aucoin like to live by?", "next": "neighbor" },
+        { "label": "Enjoy your shade.", "next": null }
       ]
     }
   }

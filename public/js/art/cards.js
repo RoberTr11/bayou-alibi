@@ -114,6 +114,16 @@ export const CARDS = {
     k.ctx.restore();
   },
   newspaper_friday(k, t, text) { CARDS.newspaper(k, t, text, 'FRIDAY, JULY 19'); },
+  low_ground(k, t) {
+    k.fade(0, 0, W, 210, '#93b5d1', '#f2dfaa').trees(0, W, 206, 44, '#5f8f5a', 9).box(0, 204, W, 58, '#5f8f5a').box(0, 262, W, 98, '#96693e').box(0, 262, W, 4, '#6e4a2e');
+    ['#c4d19a', '#d8d2c4', '#93b5d1'].forEach((c, i) => {
+      const x = 34 + i * 204;
+      k.box(x, 128, 164, 118, c).poly('#6b6a68', [x - 12, 130], [x + 20, 84], [x + 144, 84], [x + 176, 130]).box(x + 62, 160, 40, 86, '#6e4a2e').box(x + 94, 204, 4, 4, '#c9a24b');
+      k.box(x + 14, 160, 32, 36, '#2f4a7a').box(x + 118, 160, 32, 36, '#2f4a7a').box(x + 46, 246, 72, 8, '#a39f96').box(x + 40, 254, 84, 8, '#a39f96');
+    });
+    const b = Math.sin(t * 3) * 9; // one lady, one broom
+    k.oval(196, 190, 8, 9, '#8a5a3c').poly('#c4472e', [186, 200], [206, 200], [212, 246], [180, 246]).line(200, 208, 214 + b * 0.4, 222, '#8a5a3c', 4).line(212, 200, 218 + b, 258, '#c9a24b', 3).poly('#f2dfaa', [212 + b, 254], [224 + b, 254], [228 + b, 266], [208 + b, 266]);
+  },
   jury_room(k, t) { hall(k); k.glow(318, 150, 60, '#fff4d6', 0.12 + Math.sin(t * 2) * 0.03); heads(k); },
   long_walk(k, t) {
     hall(k);

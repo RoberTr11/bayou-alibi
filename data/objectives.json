@@ -104,5 +104,19 @@
     "hint": "Who was walking on the boat? It is allowed to be wrong.",
     "done": { "flag": "act2_walker_done" }
   },
-  { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "That is the end of Episode 2. The corkboard still takes string.", "done": { "flag": "never" } }
+  {
+    "id": "paper",
+    "if": { "all": [ { "actAtLeast": 2 }, { "not": { "actAtLeast": 3 } } ] },
+    "text": "Friday's paper is out. Walk into the Square.",
+    "hint": "Already standing in it? Go to the Drive-In, and it will be Friday there.",
+    "done": { "actAtLeast": 3 }
+  },
+  {
+    "id": "friday",
+    "if": { "actAtLeast": 3 },
+    "text": "It's Friday, and everybody has read the paper. See what they make of it.",
+    "hint": "Tad is in the Square and Sarge is at the Old Landing. Ma and Wendell will have read it too.",
+    "done": { "flag": "friday_heard" }
+  },
+  { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

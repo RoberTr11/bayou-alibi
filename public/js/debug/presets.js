@@ -41,5 +41,12 @@ export const DEBUG_PRESETS = [
     chapter: 'Open',
     name: 'Act 2 Open (Stranger)',
     payload: { act: 2, locationId: 'town_square', flags: { act1_cane_stranger: true, act1_cane_done: true }, scriptId: 'act2_open' }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Open',
+    name: 'Act 3 Open (Pruitt)',
+    payload: { act: 3, locationId: 'town_square', flags: { hired: true, gideon_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true }, scriptId: 'act3_open' }
   }
 ];

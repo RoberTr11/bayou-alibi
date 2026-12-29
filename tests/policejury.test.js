@@ -171,7 +171,7 @@ test('Maisie breaks a tie, and a tie without her still ends', () => {
   assert.ok(['wendell', 'boo'].includes(b.party.vote.result.winner));
 });
 
-test('each name gets its own paper, then the episode ends and the town stays open', () => {
+test('each name gets its own paper, then it is Friday and the town stays open', () => {
   const seen = new Set();
   for (const { id } of content.votes.act2_walker.options) {
     const { g, w } = ballot(['trey']);
@@ -181,10 +181,10 @@ test('each name gets its own paper, then the episode ends and the town stays ope
     seen.add(cmds[0].text + cmds[1].text);
     assert.equal(g.view('trey').ending, null);
     g.skipFilms();
-    assert.match(g.view('trey').ending.title, /Episode 2/);
-    assert.equal(g.party.act, 2);
+    assert.equal(g.view('trey').ending, null);
+    assert.equal(g.party.act, 3);
     w.act('trey', 'wendell', 'talk');
-    assert.equal(g.view('trey').talk.text, wendell.nodes.adjourned.text);
+    assert.equal(g.view('trey').talk.text, wendell.nodes[id === 'wendell' ? 'fri_wendell' : 'friday'].text);
     say(g, 'trey', 'Tell us about Sunday again.');
   }
   assert.equal(seen.size, 4);
@@ -215,7 +215,7 @@ for (const n of [1, 2, 3, 4]) {
     sign(g, w, 'trey'); g.skipFilms(); next('session');
     accuse(g, w, 'trey'); lose(g, 'trey', 'Ask him to come up here and tell us.'); g.skipFilms(); next('walker');
     for (const p of Object.values(g.party.players)) g.send(p.token, EV.VOTE_CAST, { option: 'pruitt' });
-    assert.ok(g.as('trey', EV.VOTE_CLOSE).ok); g.skipFilms(); next('end');
-    assert.ok(flags(g).episode_over && flags(g).act2_walker_pruitt);
+    assert.ok(g.as('trey', EV.VOTE_CLOSE).ok); g.skipFilms(); next('friday');
+    assert.ok(g.party.act === 3 && flags(g).act2_walker_pruitt);
   });
 }

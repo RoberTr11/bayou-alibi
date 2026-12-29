@@ -2,6 +2,7 @@
   "id": "gideon",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "back_room_done" } ] }, "node": "friday" },
     { "if": { "actAtLeast": 2 }, "node": "wednesday" },
     { "if": { "flag": "gideon_met" }, "node": "again" }
   ],
@@ -81,6 +82,15 @@
       "name": "Gideon",
       "text": "He's a hard man. The bandage is mostly for show. I'll heal.",
       "choices": [ { "label": "We'll be back.", "next": null } ]
+    },
+    "friday": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "The sheriff reads me the paper now. He does all of it. He does the weather. ...I am sorry about the Low Ground.",
+      "choices": [
+        { "if": { "flag": "back_room_interrupted" }, "label": "Are you alright?", "next": "interrupted_talk" },
+        { "if": { "not": { "flag": "back_room_interrupted" } }, "label": "Are you alright?", "next": "uninterrupted_talk" }
+      ]
     }
   }
 }

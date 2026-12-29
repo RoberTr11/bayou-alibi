@@ -669,6 +669,15 @@
       "note": "Film card: the paper, Friday July 19"
     },
     {
+      "id": "card/low_ground",
+      "kind": "card",
+      "file": "card/low_ground.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: three small houses on the Low Ground, morning, and a lady sweeping the steps"
+    },
+    {
       "id": "card/jury_room",
       "kind": "card",
       "file": "card/jury_room.png",

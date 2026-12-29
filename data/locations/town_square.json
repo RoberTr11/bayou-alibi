@@ -21,6 +21,13 @@
     "from_carnival_lot": [ 255, 300 ],
     "from_botanica": [ 953, 300 ]
   },
+  "triggers": [
+    {
+      "id": "friday",
+      "if": { "all": [ { "flag": "act2_walker_done" }, { "flag": "episode_over" }, { "not": { "actAtLeast": 3 } } ] },
+      "effects": [ { "op": "unflag", "flag": "episode_over" }, { "op": "advanceAct", "act": 3 }, { "op": "startScript", "script": "act3_open" } ]
+    }
+  ],
   "exits": [
     {
       "id": "to_dixie_drive_in",
@@ -126,6 +133,10 @@
       "rect": [ 92, 120, 150, 140 ],
       "approach": [ 168, 292 ],
       "look": [
+        {
+          "if": { "actAtLeast": 3 },
+          "say": { "default": "TERMINATOR 2. The R is still up there, by the one screw.", "trey": "It's Friday, and it hasn't dropped. I owe ten bucks to a screw." }
+        },
         {
           "say": { "default": "TERMINATOR 2, except the R is hanging by one screw.", "trey": "Ten bucks says it is TEMINATO by Friday." }
         }

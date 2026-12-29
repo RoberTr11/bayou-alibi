@@ -1,7 +1,10 @@
 {
   "id": "doc",
   "start": "hello",
-  "starts": [ { "if": { "clue": "heard_doc" }, "node": "after" } ],
+  "starts": [
+    { "if": { "actAtLeast": 3 }, "node": "friday" },
+    { "if": { "clue": "heard_doc" }, "node": "after" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "doc_boudreaux",
@@ -110,6 +113,15 @@
       "name": "Doc Boudreaux",
       "text": "\"I went over it again last night. I can hear it as plain as I can hear you. That is all I can do with it. Hear it.\"",
       "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+    },
+    "friday": {
+      "speaker": "doc_boudreaux",
+      "name": "Doc Boudreaux",
+      "text": "\"I went last night. I stood at the back.\" He is rolling a bandage that was rolled already. \"If it's a rash, sit down.\"",
+      "choices": [
+        { "label": "It's about supper on Sunday.", "next": "supper" },
+        { "label": "Never mind.", "next": null }
+      ]
     }
   }
 }

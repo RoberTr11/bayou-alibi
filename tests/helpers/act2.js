@@ -214,8 +214,8 @@ export function playAct2(g, { offers = {}, vote = 'pruitt', last = 'He ran. He c
   x.leaveTalks();
   ballot(g, vote);
   for (const [id, step] of Object.entries(STEPS)) { step(g, x, { offers, vote, last }); if (id === until) return x; }
-  assert.ok(x.did('episode_over'), 'Act 2 should end');
-  for (const [id, d] of Object.entries(g.engine.content.deductions)) {
+  assert.ok(g.party.act >= 3, 'Act 2 should end');
+  for (const [id, d] of Object.entries(g.engine.content.deductions).filter(([, y]) => y.act <= 2)) {
     const excused = (d.links ?? []).some((c) => x.lost(c) || x.withheld(c));
     assert.equal(g.party.board.deductions.includes(id), !excused, `${id} should ${excused ? 'not ' : ''}be on the board`);
   }

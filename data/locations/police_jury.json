@@ -85,6 +85,14 @@
       "approach": [ 312, 290 ],
       "look": [
         {
+          "if": { "flag": "jury_lost" },
+          "say": {
+            "default": "Thursday's agenda. Item one has a check mark. Item two has a check mark. Item one and a half, in pencil, has a small one, and somebody went over it twice.",
+            "remy": "He's down to one pencil. The rest are in the trash, snapped.",
+            "trey": "New bowl of matchbooks. Nobody's touched it."
+          }
+        },
+        {
           "if": { "flag": "jury_signed" },
           "say": { "default": "The agenda. Item one, the pledge. Item one and a half, in pencil: you. Item two, the vote." }
         },

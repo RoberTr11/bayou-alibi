@@ -59,6 +59,7 @@ export function startApp(net, content) {
     if (Boolean(v.talk) !== table.talking) { table.talking = Boolean(v.talk); app.world.resize(); app.closeMenu(); }
     app.notebook.sync(v, before);
     app.offer.sync(v);
+    if (!v.ending) ended = false; // an Episode 2 save opens up again on Friday
     if (v.ending && !v.film && !ended) { ended = true; app.notebook.finale(v.ending); }
   }
 

@@ -1,7 +1,10 @@
 {
   "id": "dale",
   "start": "hello",
-  "starts": [ { "if": { "flag": "supper_told" }, "node": "after" } ],
+  "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "supper_told" } ] }, "node": "friday" },
+    { "if": { "flag": "supper_told" }, "node": "after" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "dale",
@@ -49,6 +52,16 @@
       "speaker": "dale",
       "name": "Dale",
       "text": "\"I'd say it too. I was in that chair there. He's a terrible card player. He holds them where you can see, so it's fair.\" It's the first time he has smiled. \"I'd wear a tie and everything.\"",
+      "choices": [
+        { "label": "You fish the old pier?", "next": "pier" },
+        { "label": "You were in the Gulf.", "next": "gulf" },
+        { "label": "See you, Dale.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "dale",
+      "name": "Dale",
+      "text": "\"I was at the back, last night. I counted the hands.\" He holds up seven fingers and looks at them. \"It doesn't look like that many.\" Then: \"I'd still say where he was. I'd wear a tie.\"",
       "choices": [
         { "label": "You fish the old pier?", "next": "pier" },
         { "label": "You were in the Gulf.", "next": "gulf" },

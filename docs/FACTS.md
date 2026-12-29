@@ -38,7 +38,16 @@ Nothing in Act 2 may say these:
 - **The way in.** (Robert) Somebody hears Wendell out about Sunday, then asks him to speak. Signing sets `jury_signed` and makes it Thursday night. All of Act 2 stays open, before and after.
 - **The loss.** Whatever the party has, a woman in the second row asks how, "not unkindly". `jury_said` keeps their answer: `ran`, `xray`, `ask` or `dunno`. The Low Ground is condemned, seven to nothing. `jury_lost` marks it.
 - **Tolliver** said the party was grieving and that he would not hear a word against them. Pruitt stood behind the last row, and nobody mentioned him.
-- **The second ballot** is `act2_walker`: `tolliver`, `boo`, `wendell` or `pruitt`. (Robert) Friday's paper prints the answer, right or wrong, then `episode_over` shows the end of Episode 2. The act stays 2. Act 3 will start from the end of `headline_friday`.
+- **The second ballot** is `act2_walker`: `tolliver`, `boo`, `wendell` or `pruitt`. (Robert) Friday's paper prints the answer, right or wrong, then `headline_friday` ends by opening Act 3.
+
+## Friday
+- **How it opens.** `headline_friday` sets act 3 and plays `act3_open`. A save that finished Episode 2 before Act 3 existed has `episode_over`; walking into the Square or the Drive-In clears it and does the same. Nothing sets `episode_over` now until E3.13.
+- **Who has read the paper.** Sarge (four answers), Tad, Ma and Wendell (two each). Any one of them sets `friday_heard`, the first goal of the day.
+- **The night before.** Doc and Dale stood at the back. Dale would still say where Gideon was, and would wear a tie. The Jury went to Ma's afterwards and she charged them for the bread. Wendell snapped his pencils.
+- **Sheriff Mouton** reads Gideon the whole paper now, with the weather. He says only "They tell me you spoke well."
+- **The Low Ground** sweeps its front steps. The notices go on the doors by dark.
+- **The sign on the Gem** still has its R. Trey owes a screw ten dollars.
+- **Delphine's ticket** is dated Thursday, but Tolliver no longer says so out loud, because a party can take it later than that.
 
 ## What the Offers cost
 Seen by anybody who looks, once `jury_signed` is set. Nothing shows for a townie who asked for time or never answered. Confessing later turns the gift into the cost.

@@ -3,6 +3,7 @@
   "start": "hello",
   "starts": [
     { "if": { "all": [ { "flag": "banner_clean" }, { "not": { "flag": "banner_thanked" } } ] }, "node": "banner" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "boots_told" } ] }, "node": "friday" },
     { "if": { "flag": "boots_told" }, "node": "after" }
   ],
   "nodes": {
@@ -133,6 +134,17 @@
       "speaker": "zelda",
       "name": "Zelda",
       "text": "\"There's coffee. There's always coffee. Is he eating?\"",
+      "choices": [
+        { "label": "Tell the others about the boots.", "next": "boots" },
+        { "label": "Where is everybody?", "next": "crew" },
+        { "label": "You've played this town before.", "next": "before" },
+        { "label": "We're working on it.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Seven to nothing. I've worked rooms like that.\" The coffee is poured before you sit. \"You get your truck loaded, and you try the next town. Is he eating?\"",
       "choices": [
         { "label": "Tell the others about the boots.", "next": "boots" },
         { "label": "Where is everybody?", "next": "crew" },

@@ -1,0 +1,12 @@
+{
+  "id": "act3_open",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "low_ground", "ms": 1200 },
+        { "op": "caption", "text": "Friday, July 19, 1991.", "ms": 3600 },
+        { "op": "caption", "text": "On the Low Ground, people are out sweeping their front steps. One lady does hers, and then she does the house next door." }
+      ]
+    }
+  ]
+}

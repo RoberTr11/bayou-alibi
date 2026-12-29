@@ -2,6 +2,7 @@
   "id": "celestine_porch",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "supper_told" } ] }, "node": "friday" },
     { "if": { "flag": "supper_told" }, "node": "after" },
     { "if": { "flag": "village_rude" }, "node": "lot" },
     { "if": { "flag": "chair_sat" }, "node": "hat" },
@@ -139,6 +140,16 @@
       "speaker": "celestine",
       "name": "Celestine",
       "text": "\"Coffee's on the stove. You know where the cups are.\"",
+      "choices": [
+        { "label": "Tell it once more, for the others.", "next": "nine" },
+        { "label": "The sign out front says Blue Heron.", "next": "name" },
+        { "label": "Just the coffee.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"I put the big pot on. People drive around, after a vote like that. They'll want someplace to stop.\" She counts the cups. \"You know where yours are.\"",
       "choices": [
         { "label": "Tell it once more, for the others.", "next": "nine" },
         { "label": "The sign out front says Blue Heron.", "next": "name" },

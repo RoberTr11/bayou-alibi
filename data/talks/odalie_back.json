@@ -3,6 +3,7 @@
   "start": "hello",
   "starts": [
     { "if": { "all": [ { "flag": "door_heard" }, { "not": { "flag": "door_told" } }, { "here": "delphine" } ] }, "node": "door" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "salve_told" } ] }, "node": "friday" },
     { "if": { "flag": "salve_told" }, "node": "after" }
   ],
   "nodes": {
@@ -137,6 +138,18 @@
       "speaker": "odalie",
       "name": "Odalie",
       "text": "\"If anybody asks, you came in for soap.\" There's a bar of it in front of you, wrapped. \"That's a dollar.\"",
+      "choices": [
+        { "label": "Tell the others about Monday.", "next": "salve" },
+        { "label": "You wanted to see me.", "next": "knew", "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "Do you have anything for Delphine?", "next": "hers", "if": { "all": [ { "not": { "townie": "delphine" } }, { "not": { "flag": "charm_given" } } ] } },
+        { "label": "Who do you sell to?", "next": "both" },
+        { "label": "Soap. Yes, ma'am.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "odalie",
+      "name": "Odalie",
+      "text": "The telephone has been going since breakfast. \"They want to know what I've got for a vote,\" says Odalie. She licks her pencil. \"I've got soap.\"",
       "choices": [
         { "label": "Tell the others about Monday.", "next": "salve" },
         { "label": "You wanted to see me.", "next": "knew", "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "charm_given" } } ] } },

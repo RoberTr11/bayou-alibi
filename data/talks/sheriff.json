@@ -3,6 +3,9 @@
   "while": { "any": [ { "not": { "flag": "back_room_done" } }, { "flag": "jury_signed" } ] },
   "start": "brush",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "back_room_interrupted" } ] }, "node": "friday_stopped" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "back_room_done" } ] }, "node": "friday_coffee" },
+    { "if": { "actAtLeast": 3 }, "node": "friday" },
     { "if": { "flag": "back_room_interrupted" }, "node": "desk_stopped" },
     { "if": { "flag": "back_room_done" }, "node": "desk_coffee" },
     { "if": { "actAtLeast": 2 }, "node": "wednesday" },
@@ -146,6 +149,39 @@
       "name": "Sheriff Mouton",
       "text": "\"Go home, kids.\"",
       "choices": [ { "label": "Goodbye.", "next": null } ]
+    },
+    "friday_stopped": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"They tell me you spoke well.\" The key is still on its nail. He has shaved, and missed a place. He starts to say something else, and moves the stapler instead. \"Go home, kids.\"",
+      "reads": {
+        "delphine": { "text": "There's something he wants to put down. He keeps picking up other things." }
+      },
+      "choices": [
+        { "label": "Goodbye.", "next": null }
+      ]
+    },
+    "friday_coffee": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"He drank it, this morning. He asked if I'd had any.\" There are two cups on the desk, and they're both empty. \"They tell me you spoke well.\" Then, to the blotter: \"Go home, kids.\"",
+      "reads": {
+        "remy": { "text": "He washed both cups. He set them down with the handles the same way." }
+      },
+      "choices": [
+        { "label": "Goodbye.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"They tell me you spoke well last night.\" He straightens the tray, which is straight. \"Go home, kids.\"",
+      "choices": [
+        { "label": "Goodbye.", "next": null }
+      ]
     }
   }
 }

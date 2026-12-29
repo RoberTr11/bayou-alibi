@@ -35,11 +35,11 @@ for (const n of [1, 2, 3, 4]) {
   test(`${n} player${n > 1 ? 's' : ''} can find everything in Act 2, and finish it`, () => {
     const g = wednesday(n);
     playAct2(g);
-    assert.deepEqual([...g.party.board.deductions].sort(), Object.keys(content.deductions).sort());
+    assert.deepEqual([...g.party.board.deductions].sort(), Object.keys(content.deductions).filter((id) => content.deductions[id].act <= 2).sort());
     for (const [id, c] of Object.entries(content.clues)) if (c.act === 2 && !id.startsWith('offer_')) assert.ok(g.party.board.pins.some((p) => p.id === id), id);
     const { ending, objective } = g.view('trey');
-    assert.equal(ending.found, ending.total);
-    assert.equal(objective.id, 'end');
+    assert.equal(ending, null);
+    assert.equal(objective.id, 'friday');
   });
 }
 
@@ -222,8 +222,8 @@ test('take out any key piece of Act 2, and the walkthrough notices', () => {
   const pieces = [
     ...clues.map((id) => ['clue', id]),
     ['item', 'ghost_ear'], ['hold', 'cards'], ['hold', 'davit'], ['hold', 'ladder'],
-    ...['apron_on', 'odalie_back', 'village_paid', 'village_ice', 'village_invited', 'plate_out', 'village_ate', 'village_washed', 'banner_clean', 'back_room_done', 'tailgate_sat', 'jury_signed', 'jury_lost', 'episode_over'].map((f) => ['flag', f]),
-    ['script', 'jury_vote'], ['vote', 'act2_walker'], ['script', 'headline_friday'],
+    ...['apron_on', 'odalie_back', 'village_paid', 'village_ice', 'village_invited', 'plate_out', 'village_ate', 'village_washed', 'banner_clean', 'back_room_done', 'tailgate_sat', 'jury_signed', 'jury_lost'].map((f) => ['flag', f]),
+    ['script', 'jury_vote'], ['vote', 'act2_walker'], ['script', 'headline_friday'], ['act', 3],
   ];
   for (const [key, id] of pieces) {
     const g = wednesday(4, without(key, id));

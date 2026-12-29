@@ -12,6 +12,13 @@
     { "key": "tailgate_truck", "x": 428, "y": 212, "w": 162, "h": 66, "openWhen": "sheriff_mouton" }
   ],
   "spawns": { "default": [ 180, 310 ], "from_town_square": [ 900, 316 ] },
+  "triggers": [
+    {
+      "id": "friday",
+      "if": { "all": [ { "flag": "act2_walker_done" }, { "flag": "episode_over" }, { "not": { "actAtLeast": 3 } } ] },
+      "effects": [ { "op": "unflag", "flag": "episode_over" }, { "op": "advanceAct", "act": 3 }, { "op": "startScript", "script": "act3_open" } ]
+    }
+  ],
   "exits": [
     {
       "id": "to_town_square",

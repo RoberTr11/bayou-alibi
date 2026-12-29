@@ -1,0 +1,61 @@
+# HANDOFF: one card, one session
+
+Robert runs each card in a new session, to keep it short and focused. This page is what the last session knew that the repo does not say elsewhere. Keep it under two pages. **Replace old news; do not pile it up.**
+
+## Where things stand
+Updated December 29, 2026, after E3.1.
+
+- **Acts 1 and 2** are finished, cleaned up, and stay open all through Friday.
+- **E3.1 is built.** The second ballot leads to Friday's paper, a short film, then act 3. Old Episode 2 saves get in through the Square or the Drive-In.
+- **Next: E3.2,** Claire and the VHS. The order of the rest is in `docs/tasks/INDEX.md`.
+- **E3.10 changes the contract.** Do not start it without Robert's yes.
+- **Assumed, and Robert has not objected:** the rows marked **(proposed)** in `INDEX.md`, "Act 3, settled for every card".
+
+**Open question, not blocking.** A party that puts Tolliver off until Friday can still accept Delphine's train ticket, which is dated Thursday.
+
+## Read only this
+1. `AGENTS.md`, and the two rules files it names.
+2. This page.
+3. Your card, and only the sections it names. Search the long design docs by heading; do not read them through.
+4. `docs/tasks/INDEX.md`, "Act 3, settled for every card".
+5. `docs/ENGINE.md` section 10, Traps.
+6. `docs/FACTS.md`: search it for the people and places in your card.
+
+## What Act 3 already gives you
+- **Walkthrough:** add your step to `STEPS` in `tests/helpers/act3.js`. Tests for E3.1 are in `tests/act3.test.js`; start your own test file.
+- **Goals:** `data/objectives.json`. Yours go after `friday` and before `end`. An unfinished goal blocks every later one, so give it an `if` that expires, or a `done` nobody can miss.
+- **Conversations:** Friday nodes are named `friday` or `fri_<headline>`. If you put an entry above one, keep every choice that leads to something unfound.
+- **Flags to read:** `act2_walker_<tolliver|pruitt|boo|wendell>` (what the paper printed), `friday_heard`, `offer_<townie>_taken`, `offer_<townie>_refused`. Never say aloud who accepted.
+- **`episode_over`** is in old saves only. E3.13 sets it again.
+- **Debug jump:** the preset "Act 3 Open (Pruitt)". Your own jump needs `jury_signed` and `jury_lost`, or it is still Thursday in places.
+- **Painting:** props go in `scenesProps.js`, and must also be added to the `export` line in `scenesDark.js`. Film cards go in `cards.js`. Paint the whole card, or moving parts smear.
+
+## The check
+`npm run check` is the rule. This Git Bash version runs the same checks side by side, in about half the time:
+
+```bash
+R='random clicking'; O='256 combinations|first thing on Wednesday'; L=$(mktemp -d)
+run() { n=$1; shift; "$@" >"$L/$n" 2>&1; echo "$n exit $?"; }
+run rules node scripts/verify-rules.js & run data node scripts/validate-data.js & run art node tools/art/asset-report.js --strict &
+run rest node --test $(ls tests/*.test.js | grep -v act2.test.js) &
+run act2-random node --test --test-name-pattern="$R" tests/act2.test.js &
+run act2-offers node --test --test-name-pattern="$O" tests/act2.test.js &
+run act2-other node --test --test-skip-pattern="$R|$O" tests/act2.test.js &
+wait; echo "logs: $L"
+```
+
+Every line must say `exit 0`. While you work, run only your own test file.
+
+## Look at it
+Start it with `PORT=3917 node server.js` and open `http://127.0.0.1:3917/?debug=1`. Robert's own saved party is under `localhost`, so use `127.0.0.1`. In the console, `bayou.view` is the state, and `bayou.send('debug:jump', { act: 3, locationId, flags })` moves you. Event names are in `shared/protocol.js`: travel is `travel:to`. Stop the server when you are done.
+
+## Before you stop
+1. The full check passes.
+2. New facts are in `docs/FACTS.md`, and a trap that cost you time is in `docs/ENGINE.md` section 10.
+3. "Where things stand" above, and the Episode 3 row in `docs/MILESTONES.md`, are up to date. Fix any later card your work changed.
+4. Report in the format in `.kilocode/rules-code/execution-style.md`. Do not start the next card.
+
+## The prompt
+Change the card number and paste it into a new session:
+
+> Read `AGENTS.md`, then `docs/HANDOFF.md`, then build card E3.2 and nothing else. Follow "Before you stop" in the handoff. If the full check passes, commit to `main`. Do not push. If the card needs a decision from me, ask before you build that part.

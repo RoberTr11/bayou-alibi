@@ -2,6 +2,11 @@
   "id": "sarge",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_tolliver" } ] }, "node": "fri_tolliver" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_pruitt" } ] }, "node": "fri_pruitt" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_boo" } ] }, "node": "fri_boo" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_wendell" } ] }, "node": "fri_wendell" },
+    { "if": { "actAtLeast": 3 }, "node": "friday" },
     { "if": { "flag": "act1_cane_sarge" }, "node": "wed_sarge" },
     { "if": { "flag": "act1_cane_tad" }, "node": "wed_tad" },
     { "if": { "flag": "act1_cane_tolliver" }, "node": "wed_tolliver" },
@@ -78,6 +83,54 @@
       "name": "Sarge Tillery",
       "text": "The river doesn't care what day it is.",
       "choices": [ { "label": "See you, Sarge.", "next": null } ]
+    },
+    "fri_tolliver": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Tolliver on the deck. Well, sure. Everybody's been saying it all week, and now it's in ink.",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "See you, Sarge.", "next": null }
+      ]
+    },
+    "fri_pruitt": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Pruitt. I had to think who that was. He held a door for me once, and I thanked the wind.",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "reads": {
+        "trey": { "text": "He knows every soul who walks past this pier. It bothers him that he had to think." }
+      },
+      "choices": [
+        { "label": "See you, Sarge.", "next": null }
+      ]
+    },
+    "fri_boo": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Boo Gaudet came down here and read it to me. Twice. He does a voice for the headline.",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "See you, Sarge.", "next": null }
+      ]
+    },
+    "fri_wendell": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Wendell Aucoin, standing out in the rain. Somebody should write it down when he comes in out of it.",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "See you, Sarge.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "sarge",
+      "name": "Sarge Tillery",
+      "text": "Seven to nothing. I can see the Low Ground from here. It looks about the same.",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "See you, Sarge.", "next": null }
+      ]
     }
   }
 }

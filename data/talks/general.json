@@ -3,7 +3,10 @@
   "only": "delphine",
   "outside": "Delphine is standing up very straight in front of a dirty window. She is not enjoying it.",
   "start": "hello",
-  "starts": [ { "if": { "clue": "general_flinch" }, "node": "again" } ],
+  "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "clue": "general_flinch" } ] }, "node": "friday" },
+    { "if": { "clue": "general_flinch" }, "node": "again" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "general",
@@ -46,6 +49,16 @@
         { "label": "Show me your writing, General.", "next": "key" },
         { "label": "Tell me about 1867.", "next": "flinch" },
         { "label": "Loiter.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "general",
+      "name": "General Beaumont",
+      "text": "\"They have hung bunting on my statue. It is crooked. I have told four people, and not one of them looked up.\"",
+      "choices": [
+        { "label": "Show me your writing, General.", "next": "key" },
+        { "label": "Tell me about 1867.", "next": "flinch" },
+        { "label": "Good day, General.", "next": null }
       ]
     }
   }

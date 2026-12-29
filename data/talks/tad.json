@@ -2,6 +2,8 @@
   "id": "tad",
   "start": "hello",
   "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_tolliver" } ] }, "node": "fri_tolliver" },
+    { "if": { "actAtLeast": 3 }, "node": "friday" },
     { "if": { "all": [ { "actAtLeast": 2 }, { "clue": "heard_tad" } ] }, "node": "after" },
     { "if": { "flag": "act1_cane_sarge" }, "node": "wed_sarge" },
     { "if": { "flag": "act1_cane_tad" }, "node": "wed_tad" },
@@ -174,6 +176,29 @@
       "name": "Tad Beaumont-Clarke",
       "text": "\"I have been trying to picture him on Sunday night, between the soup and the cards. I keep getting the noise.\"",
       "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+    },
+    "fri_tolliver": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "\"Tolliver on deck. I have been saying so since Monday, to anyone who would stand still. It is a strange thing, to be agreed with. I don't care for it.\"",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "About supper on Sunday.", "next": "supper" },
+        { "label": "Good day.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "tad",
+      "name": "Tad Beaumont-Clarke",
+      "text": "\"I was at that supper, and the paper did not telephone me. I waited until ten. I had a remark prepared.\"",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "reads": {
+        "maisie": { "text": "I did telephone. It was busy. He was probably practicing on somebody." }
+      },
+      "choices": [
+        { "label": "About supper on Sunday.", "next": "supper" },
+        { "label": "Good day.", "next": null }
+      ]
     }
   }
 }

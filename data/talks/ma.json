@@ -1,7 +1,11 @@
 {
   "id": "ma",
   "start": "hello",
-  "starts": [ { "if": { "clue": "heard_ma" }, "node": "after" } ],
+  "starts": [
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "act2_walker_boo" } ] }, "node": "fri_boo" },
+    { "if": { "actAtLeast": 3 }, "node": "friday" },
+    { "if": { "clue": "heard_ma" }, "node": "after" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "ma",
@@ -106,6 +110,26 @@
       "name": "Ma Gaudet",
       "text": "\"I keep going over that supper. I could tell you who took seconds. I could tell you who took a spoon.\"",
       "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+    },
+    "fri_boo": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"He's hung one over my bar.\" She has the front page folded down to the size of a playing card. \"He bought nine. I've found six.\"",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "About supper on Sunday.", "next": "supper" },
+        { "label": "Never mind.", "next": null }
+      ]
+    },
+    "friday": {
+      "speaker": "ma",
+      "name": "Ma Gaudet",
+      "text": "\"The whole Jury came down here after the vote, and every one of them wanted the good table.\" She squares the deck. \"I charged them for the bread.\"",
+      "onEnter": [ { "op": "flag", "flag": "friday_heard" } ],
+      "choices": [
+        { "label": "About supper on Sunday.", "next": "supper" },
+        { "label": "Never mind.", "next": null }
+      ]
     }
   }
 }
