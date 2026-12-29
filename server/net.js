@@ -41,7 +41,7 @@ export function createNet(io, content, epoch) {
     });
   }
 
-  const engine = createEngine(content, { now: () => Date.now(), epoch, schedule, cancel, send, changed: pushSnapshot, debug: process.env.NODE_ENV !== 'production' });
+   const engine = createEngine(content, { now: () => Date.now(), epoch, schedule, cancel, send, changed: pushSnapshot, debug: process.env.DEBUG_MODE === '1' || process.env.NODE_ENV !== 'production' });
 
   function seat(socket, party, token) {
     const old = registry.bind(socket.id, party.code, token);

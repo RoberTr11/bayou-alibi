@@ -13,9 +13,10 @@ export function createDebugDrawer(app) {
     style: 'position: fixed; bottom: 10px; right: 10px; z-index: 9999; background: #1a1a1a; color: #eee; border: 1px solid #444; font-family: monospace; font-size: 12px; padding: 8px; border-radius: 4px; max-width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);'
   });
 
+  const toggleBtn = el('button', { onclick: () => { isOpen = !isOpen; render(); }, style: 'background: #333; color: #eee; border: none; cursor: pointer; padding: 2px 6px;' }, '[+]');
   const header = el('div', { style: 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; border-bottom: 1px solid #444; padding-bottom: 4px;' },
     el('b', {}, 'Debug Drawer'),
-    el('button', { onclick: () => { isOpen = !isOpen; render(); }, style: 'background: #333; color: #eee; border: none; cursor: pointer; padding: 2px 6px;' }, () => isOpen ? '[-]' : '[+]')
+    toggleBtn
   );
 
   function renderJumpTree() {
@@ -116,6 +117,7 @@ export function createDebugDrawer(app) {
   }
 
   function render() {
+    toggleBtn.textContent = isOpen ? '[-]' : '[+]';
     drawer.replaceChildren(header);
     if (!isOpen) {
       document.body.append(drawer);
