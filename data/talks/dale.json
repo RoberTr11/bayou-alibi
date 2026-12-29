@@ -1,0 +1,59 @@
+{
+  "id": "dale",
+  "start": "hello",
+  "starts": [ { "if": { "flag": "supper_told" }, "node": "after" } ],
+  "nodes": {
+    "hello": {
+      "speaker": "dale",
+      "name": "Dale",
+      "text": "\"Hey. Thanks for getting the ice.\" He doesn't stop working on the net. \"I fish nights. I sleep right through that truck.\"",
+      "reads": { "remy": { "text": "Every knot the same, and he's not looking at one of them. Somebody taught him that young." } },
+      "choices": [
+        { "label": "You fish the old pier?", "next": "pier" },
+        { "label": "You were in the Gulf.", "next": "gulf" },
+        { "label": "Is she waiting for something?", "next": "dishes" },
+        { "label": "See you, Dale.", "next": null }
+      ]
+    },
+    "pier": {
+      "speaker": "dale",
+      "name": "Dale",
+      "mood": "sad",
+      "text": "\"Every night it's dry. Sarge is down there, under the trestle. We don't talk. It's good company.\" He pulls a knot tight. \"It rained Sunday. If it hadn't, I'd have been sitting right there at nine.\"",
+      "reads": { "delphine": { "text": "It's the same hole in the net. He's been mending it since Monday." } },
+      "choices": [
+        { "label": "You were in the Gulf.", "next": "gulf" },
+        { "label": "See you, Dale.", "next": null }
+      ]
+    },
+    "gulf": {
+      "speaker": "dale",
+      "name": "Dale",
+      "text": "\"Reserves. I drove a water truck. Home since March.\" He nods toward the front of the house. \"The town came out with a band. They tied a ribbon on the statue. I was standing next to it.\"",
+      "reads": { "trey": { "text": "I was at that. I clapped. I couldn't have told you who was standing there." } },
+      "choices": [
+        { "label": "You fish the old pier?", "next": "pier" },
+        { "label": "See you, Dale.", "next": null }
+      ]
+    },
+    "dishes": {
+      "speaker": "dale",
+      "name": "Dale",
+      "text": "\"Her? No.\" He thinks about it. \"She just says you don't know a person till there's dishes.\"",
+      "choices": [
+        { "label": "You fish the old pier?", "next": "pier" },
+        { "label": "See you, Dale.", "next": null }
+      ]
+    },
+    "after": {
+      "speaker": "dale",
+      "name": "Dale",
+      "text": "\"I'd say it too. I was in that chair there. He's a terrible card player. He holds them where you can see, so it's fair.\" It's the first time he has smiled. \"I'd wear a tie and everything.\"",
+      "choices": [
+        { "label": "You fish the old pier?", "next": "pier" },
+        { "label": "You were in the Gulf.", "next": "gulf" },
+        { "label": "See you, Dale.", "next": null }
+      ]
+    }
+  }
+}

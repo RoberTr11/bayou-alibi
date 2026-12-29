@@ -1,0 +1,239 @@
+{
+  "id": "village_porch",
+  "name": "The Back Porch",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/village_porch",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 45, 42 ],
+  "props": [ { "key": "porch_plates", "x": 236, "y": 202, "w": 92, "h": 18, "openWhen": "plates" } ],
+  "spawns": { "default": [ 76, 312 ] },
+  "exits": [
+    { "id": "to_indian_village", "label": "Out front", "rect": [ 0, 262, 34, 90 ], "to": "indian_village", "spawn": "from_village_porch" }
+  ],
+  "triggers": [ { "id": "come_through", "effects": [ { "op": "flag", "flag": "celestine_in" } ] } ],
+  "hotspots": [
+    {
+      "id": "porch_tv",
+      "name": "Television",
+      "rect": [ 52, 150, 82, 108 ],
+      "approach": [ 94, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A big wooden cabinet set, carried out where the air is. Rabbit ears, and most of a roll of foil.",
+            "remy": "Somebody had hold of that foil, up at the top. Squeezed it flat. That's a big hand.",
+            "maisie": "A week of the TV page, folded open, with things circled. She corrects their times.",
+            "trey": "Not one chair on this porch matches another. That's how you know people sit in them.",
+            "delphine": "It's off, or it's between shows. It's a nice kind of quiet, either way."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It's her television. You leave the knob alone." } } ]
+    },
+    {
+      "id": "porch_photo",
+      "name": "Photograph",
+      "rect": [ 150, 122, 34, 42 ],
+      "approach": [ 167, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A man in a cardigan holding up a catfish as long as his arm. It's the man from the postcards, without the hat. He looks ten years younger.",
+            "maisie": "On the back of the frame it probably says who he was. On ten thousand postcards it doesn't.",
+            "delphine": "He isn't here. I mean it kindly. He went when he was done."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "You straighten it on the nail, and that is all you do." } } ]
+    },
+    {
+      "id": "door_letter",
+      "name": "Letter by the door",
+      "rect": [ 192, 126, 34, 44 ],
+      "approach": [ 212, 290 ],
+      "fresh": { "all": [ { "townie": "maisie" }, { "not": { "clue": "pipeline_paper" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "not": { "clue": "pipeline_paper" } } ] },
+          "say": "Never mind the letter. Look what she pinned up next to it. Who keeps the envelope? Somebody who can read a postmark.",
+          "effects": [ { "op": "clue", "clue": "pipeline_paper" } ]
+        },
+        {
+          "say": {
+            "default": "A letter from the Police Jury, gone yellow, with its envelope pinned up beside it. Dates and small print. That one is Maisie's.",
+            "remy": "Those tacks have rusted in. It's been up there a good many summers.",
+            "maisie": "Somebody typed this without one mistake. I keep looking for one.",
+            "trey": "Everybody who comes through this door has to walk past that. Nobody ever has to bring it up.",
+            "delphine": "The paper's gone soft at one corner. Somebody touches it, going by."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "It has been hanging there on purpose. It stays." } } ]
+    },
+    {
+      "id": "porch_table",
+      "name": "Kitchen table",
+      "rect": [ 228, 206, 108, 56 ],
+      "approach": [ 268, 290 ],
+      "if": { "any": [ { "not": { "flag": "plate_out" } }, { "flag": "village_washed" } ] },
+      "look": [
+        {
+          "if": { "flag": "supper_told" },
+          "say": {
+            "default": "There's a score pad under the salt shaker. Three columns, C and D and G. G has not won a hand in his life."
+          }
+        },
+        {
+          "say": {
+            "default": "A kitchen table that lives on the porch in summer. Oilcloth, a salt shaker, a deck of cards gone soft as flannel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plates",
+      "name": "Plates",
+      "rect": [ 232, 196, 100, 34 ],
+      "approach": [ 268, 290 ],
+      "if": { "all": [ { "flag": "plate_out" }, { "not": { "flag": "village_washed" } } ] },
+      "look": [
+        { "if": { "flag": "village_ate" }, "say": { "default": "Empty plates, and the spoons in them." } },
+        {
+          "say": {
+            "default": "Red beans and rice, one plate for each of you. She put them down without saying what for.",
+            "trey": "That's a full plate, and she fixed it before we said one word. I know what my mother would say if I let it get cold."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "not": { "flag": "village_ate" } },
+          "say": {
+            "default": "You sit down and eat. You meant to be quick about it. You have seconds.",
+            "delphine": "You sit down and eat. Nobody watches you do it. You had forgotten what that was like. You have seconds."
+          },
+          "effects": [ { "op": "flag", "flag": "village_ate" } ]
+        },
+        { "say": { "default": "There's nothing left on them. They can't stay there." } }
+      ],
+      "take": [
+        { "if": { "flag": "village_ate" }, "say": { "default": "You stack them. There's a dishpan just over there." } },
+        { "say": { "default": "It's supper. It isn't evidence." } }
+      ]
+    },
+    {
+      "id": "empty_chair",
+      "name": "Chair with a hat on it",
+      "rect": [ 404, 192, 54, 70 ],
+      "approach": [ 431, 290 ],
+      "look": [
+        { "if": { "flag": "chair_sat" }, "say": { "default": "The chair is empty. The hat is on the floor." } },
+        {
+          "say": {
+            "default": "A cane chair with a straw hat on the seat. There are other chairs. Everybody on this porch walks around this one.",
+            "remy": "The arms are worn down smooth. It's been sat in for years. Not lately."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "flag": "chair_sat" },
+          "say": { "default": "You pick up the hat. You brush it off, and you set it back on the seat the way it was. The net starts up again." },
+          "effects": [ { "op": "unflag", "flag": "chair_sat" } ]
+        },
+        {
+          "if": { "not": { "flag": "chair_known" } },
+          "say": { "default": "You sit down. The hat goes on the floor. Dale's hands stop on the net, and nobody says anything at all." },
+          "effects": [ { "op": "flag", "flag": "chair_sat" }, { "op": "flag", "flag": "chair_known" } ]
+        },
+        { "say": { "default": "Not that one." } }
+      ],
+      "take": [ { "say": { "default": "It's where he left it. It can stay where he left it." } } ]
+    },
+    {
+      "id": "dishpan",
+      "name": "Dishpan",
+      "rect": [ 474, 200, 56, 62 ],
+      "approach": [ 500, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "An enamel pan, a rag, and a cake of yellow soap. On the rail behind it there's a bottle cap, polished until it looks like money.",
+            "trey": "That bottle cap is off a root beer. Somebody shined it up like it was a wedding present, and somebody kept it."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "flag": "village_washed" }, "say": { "default": "All done. You hung the rag up and everything." } },
+        {
+          "if": { "flag": "village_ate" },
+          "say": {
+            "default": "You wash, and whoever is standing closest dries. There's a gap on the shelf for every plate. Behind you, somebody turns the television off."
+          },
+          "effects": [ { "op": "flag", "flag": "village_washed" } ]
+        },
+        { "say": { "default": "Clean water, still hot. There's nothing in it to wash yet." } }
+      ],
+      "take": [ { "say": { "default": "The bottle cap isn't yours. Somebody gave it to somebody." } } ]
+    },
+    {
+      "id": "back_woods",
+      "name": "The woods",
+      "rect": [ 470, 82, 166, 92 ],
+      "approach": [ 604, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A garden, a clothesline, and then trees. There's a cut through them as wide as a road, with nothing growing in it.",
+            "remy": "They scraped that right down to clay. You only do that so you can see a leak.",
+            "maisie": "There's a little gate this side of the cut. Fresh paint. Somebody does that every year.",
+            "trey": "You can't see any of that from the highway. You'd have to be asked back here to know.",
+            "delphine": "There are people back there. They aren't mine to listen to, so I'm not."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "celestine",
+      "name": "Celestine Fabre",
+      "sprite": "celestine",
+      "pos": [ 372, 286 ],
+      "approach": [ 340, 304 ],
+      "facing": "left",
+      "fresh": { "all": [ { "flag": "village_washed" }, { "not": { "flag": "supper_told" } }, { "not": { "flag": "chair_sat" } }, { "not": { "flag": "village_rude" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Shoes off, coffee in hand. Same woman. You had not met her yet.",
+            "maisie": "She has said more in one minute back here than she did all day out front.",
+            "delphine": "She's tired, and she's in her own house. It looks better on her than the counter did."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "celestine_porch" } ] } ]
+    },
+    {
+      "id": "dale",
+      "name": "Dale Fabre",
+      "sprite": "dale",
+      "pos": [ 566, 292 ],
+      "approach": [ 530, 306 ],
+      "facing": "left",
+      "look": [
+        {
+          "say": {
+            "default": "Her grandson. He's mending a cast net without looking at it.",
+            "remy": "Army boots, resoled. He sat where he can see the door and the yard both.",
+            "trey": "Dale Fabre. Two years ahead of me at school. He used to be loud.",
+            "delphine": "He heard the curtain before it moved."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "dale" } ] } ]
+    }
+  ]
+}

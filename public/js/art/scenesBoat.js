@@ -1,4 +1,4 @@
-// Placeholder paintings: the Lucky Delta Lady, saloon and top deck.
+// Placeholder paintings: the Lucky Delta Lady (saloon and top deck) and the Indian Village (front and back porch).
 import { rng } from './kit.js';
 
 export function delta_lady_saloon(k, w) {
@@ -91,4 +91,92 @@ export function delta_lady_deck(k, w) {
   k.poly('#5f8f5e', [1148, 190], [1262, 190], [1246, 214], [1162, 214]).box(1146, 187, 118, 5, '#c3d19a').line(1160, 188, 1238, 180, '#c08e56', 3).line(1172, 188, 1250, 181, '#c08e56', 3);
   k.box(1060, 236, 48, 28, '#3b3b3f').oval(1080, 224, 20, 18, '#6b6a68').oval(1080, 224, 13, 12, '#e0b97e').oval(1080, 224, 5, 5, '#2a1c14').line(1080, 224, 1058, 206, '#2a1c14', 4).box(1052, 200, 7, 10, '#c4472e').line(1092, 212, 1130, 124, '#e0b97e', 2);
   k.box(1094, 238, 18, 11, '#c9a24b').box(1096, 240, 14, 7, '#0b1214').box(1098, 242, 2, 3, '#a39f96').box(1102, 242, 2, 3, '#a39f96').box(1106, 242, 2, 3, '#a39f96').line(1066, 240, 1064, 250, '#d8d2c4').box(1058, 249, 14, 12, '#fff4d6').box(1060, 252, 10, 1, '#6b6a68').box(1060, 255, 10, 1, '#6b6a68');
+}
+
+// Front of house: the town's idea of these people. The hat came out of a catalog.
+export function indian_village(k, w) {
+  k.fade(0, 0, w, 240, '#5a7fae', '#93b5d1', '#f2dfaa');
+  for (const [x, y, s] of [[260, 50, 1.2], [700, 36, 1], [900, 70, 0.8]]) k.oval(x, y, 60 * s, 11 * s, '#fff4d6').oval(x + 24 * s, y - 8 * s, 34 * s, 11 * s, '#fff4d6');
+  k.trees(0, w, 252, 84, '#5f8f5e', 61).trees(0, w, 256, 52, '#3f6b4f', 17);
+  // the cut: straight, bare, and nothing in it
+  k.poly('#93b5d1', [902, 150], [918, 150], [932, 256], [872, 256]).poly('#c08e56', [906, 214], [914, 214], [936, 262], [868, 262]);
+  k.ground(0, 254, w, 106, '#c08e56', '#96693e', '#e0b97e', 37).box(0, 262, w, 2, '#96693e');
+  // the statue
+  k.box(76, 244, 76, 20, '#a39f96').box(76, 244, 76, 3, '#d8d2c4').box(92, 168, 18, 78, '#96693e').box(116, 168, 18, 78, '#96693e').poly('#f2dfaa', [86, 112], [140, 112], [138, 178], [88, 178]).box(112, 114, 2, 62, '#c08e56').box(86, 164, 54, 5, '#c4472e').box(92, 118, 4, 40, '#fff4d6').box(96, 172, 3, 70, '#c08e56').box(120, 172, 3, 70, '#c08e56');
+  k.line(138, 118, 156, 92, '#c08e56', 10).line(156, 92, 154, 68, '#c08e56', 9).oval(154, 62, 7, 8, '#c08e56').box(149, 76, 12, 6, '#c9a24b').box(159, 81, 3, 14, '#c9a24b').box(163, 80, 2, 10, '#c9a24b').line(88, 118, 82, 160, '#f2dfaa', 10).box(77, 158, 10, 9, '#c08e56');
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (1.02 + i * 0.12); k.line(113, 92, 113 + Math.cos(a) * 36, 92 + Math.sin(a) * 36, i % 2 ? '#c4472e' : '#fff4d6', 7); }
+  k.oval(113, 94, 14, 17, '#c08e56').box(99, 82, 28, 5, '#2f4a7a').box(106, 92, 4, 3, '#2a1c14').box(117, 92, 4, 3, '#2a1c14').box(108, 103, 11, 2, '#5a1f1f');
+  // plywood teepees, painted on the highway side
+  for (const [x, s, c] of [[216, 0.82, '#e8795a'], [278, 1, '#c9a24b'], [338, 0.78, '#5a7fae']]) {
+    for (const d of [-8, 0, 8]) k.line(x, 262 - 112 * s, x + d, 262 - 128 * s, '#4a3020', 2);
+    k.poly('#f2dfaa', [x - 34 * s, 262], [x, 262 - 118 * s], [x + 34 * s, 262]).poly('#d8d2c4', [x + 34 * s, 262], [x, 262 - 118 * s], [x + 42 * s, 258]).poly('#4a3020', [x - 9 * s, 262], [x, 262 - 44 * s], [x + 9 * s, 262]);
+    for (let i = -2; i < 3; i++) k.poly(c, [x + i * 9 * s - 5 * s, 262 - 52 * s], [x + i * 9 * s, 262 - 61 * s], [x + i * 9 * s + 5 * s, 262 - 52 * s]);
+  }
+  // photo board: no faces
+  k.box(392, 156, 66, 104, '#4a3020').box(395, 159, 60, 98, '#93b5d1').box(395, 230, 60, 27, '#8fb27a').box(395, 159, 60, 13, '#fff4d6').text('YOUR PICTURE!', 425, 168, 7, '#8f2f27', 'center');
+  for (const [x, c] of [[411, '#96693e'], [440, '#e0b97e']]) k.poly(c, [x - 12, 254], [x - 9, 206], [x + 9, 206], [x + 12, 254]).oval(x, 194, 10, 12, c).oval(x, 194, 7, 9, '#0b1214');
+  // the shop
+  k.box(470, 158, 300, 104, '#c08e56').box(462, 150, 316, 10, '#5a1f1f').box(470, 252, 300, 10, '#6e4a2e');
+  for (let y = 172; y < 252; y += 12) k.box(470, y, 300, 1, '#96693e');
+  k.line(570, 192, 570, 152, '#0b1214').line(570, 152, 486, 96, '#0b1214').box(496, 104, 250, 46, '#4a3020').box(500, 108, 242, 38, '#f2dfaa').text('CHIEF BLUE HERON\'S', 621, 122, 11, '#8f2f27', 'center', 'Georgia, serif').text('"AUTHENTIC" INDIAN VILLAGE', 621, 138, 11, '#2a1c14', 'center', 'Georgia, serif');
+  k.box(552, 188, 96, 58, '#4a3020').box(556, 192, 88, 50, '#14232a').box(556, 232, 88, 4, '#96693e').box(560, 212, 26, 20, '#3b3b3f').box(563, 215, 17, 13, '#93b5d1').line(572, 212, 566, 200, '#a39f96').line(572, 212, 580, 200, '#a39f96');
+  for (let i = 0; i < 5; i++) k.box(594 + i * 10, 220, 6, 12, ['#c4472e', '#c9a24b', '#5a7fae', '#e8795a', '#c3d19a'][i]);
+  // broom, coffee can, ice chest, curtain
+  k.line(486, 194, 486, 250, '#e0b97e', 3).box(476, 250, 20, 9, '#8f2f27');
+  k.box(525, 228, 4, 34, '#4a3020').box(518, 208, 18, 21, '#c4472e').box(518, 208, 18, 4, '#d8d2c4').box(524, 209, 6, 1, '#0b1214').box(521, 216, 12, 7, '#fff4d6');
+  k.box(660, 226, 48, 36, '#d8d2c4').box(660, 240, 48, 1, '#a39f96').text('ICE', 684, 253, 11, '#2f4a7a', 'center').poly('#fff4d6', [660, 226], [664, 210], [710, 210], [708, 226]).box(664, 224, 40, 3, '#3b3b3f').line(700, 226, 702, 213, '#6e4a2e', 2);
+  k.box(712, 190, 48, 72, '#4a3020').box(716, 196, 40, 66, '#8f2f27');
+  for (let i = 0; i < 6; i++) k.box(719 + i * 7, 196, 2, 66, '#5a1f1f');
+  k.box(728, 214, 18, 10, '#fff4d6').box(731, 218, 12, 1, '#6b6a68');
+  // marker post
+  k.box(901, 184, 7, 78, '#fff4d6').box(899, 178, 11, 9, '#e8795a').box(890, 196, 30, 22, '#c9a24b').box(893, 200, 24, 2, '#2a1c14').box(893, 205, 24, 2, '#2a1c14').box(893, 210, 16, 2, '#2a1c14');
+}
+
+// Backstage: a family's porch. Nothing from the shop is allowed back here.
+export function village_porch(k, w) {
+  k.fade(0, 0, w, 220, '#93b5d1', '#d8d2c4', '#f2dfaa').trees(380, w - 380, 190, 84, '#5f8f5e', 27).trees(380, w - 380, 194, 50, '#3f6b4f', 9);
+  k.poly('#d8d2c4', [586, 112], [598, 112], [614, 192], [570, 192]).poly('#c08e56', [588, 160], [596, 160], [616, 198], [568, 198]);
+  k.ground(380, 190, w - 380, 74, '#8fb27a', '#5f8f5e', '#c3d19a', 13);
+  for (let i = 0; i < 7; i++) k.box(474 + i * 13, 194 - (i % 3) * 3, 2, 14 + (i % 3) * 3, '#96693e').oval(475 + i * 13, 196, 4, 6, '#3f6b4f').oval(476 + i * 13, 200, 2, 2, '#c4472e');
+  k.line(392, 150, 470, 154, '#fff4d6').box(404, 151, 14, 20, '#fff4d6').box(424, 152, 18, 16, '#5a7fae').box(448, 153, 12, 22, '#e0b97e');
+  k.box(540, 182, 24, 14, '#fff4d6').box(546, 184, 2, 12, '#a39f96').box(554, 184, 2, 12, '#a39f96');
+  // house wall, screen door
+  k.box(0, 0, 384, 262, '#c3d19a');
+  for (let y = 40; y < 258; y += 11) k.box(0, y, 384, 1, '#8fb27a');
+  k.box(0, 254, 384, 8, '#5f8f5e').box(340, 108, 44, 154, '#fff4d6').box(345, 114, 34, 146, '#6b6a68').box(345, 182, 34, 4, '#fff4d6').box(373, 190, 3, 6, '#c9a24b');
+  // roof, posts, rail
+  k.box(0, 0, w, 36, '#96693e').box(0, 34, w, 5, '#4a3020');
+  for (let x = 0; x < w; x += 40) k.box(x, 0, 2, 34, '#6e4a2e');
+  for (const x of [390, 632]) k.box(x, 38, 8, 226, '#fff4d6').box(x + 6, 38, 2, 226, '#d8d2c4');
+  k.box(396, 214, w - 396, 5, '#fff4d6');
+  for (let x = 404; x < w; x += 12) k.box(x, 219, 3, 44, '#fff4d6');
+  k.planks(0, 262, w, 98, '#a39f96', '#6b6a68', 29);
+  // television on a cabinet, foil on the ears
+  k.box(54, 192, 80, 66, '#6e4a2e').box(58, 196, 54, 44, '#2a1c14').box(62, 200, 46, 36, '#1f3a3f').box(116, 200, 14, 34, '#4a3020').oval(123, 208, 4, 4, '#c9a24b').oval(123, 220, 4, 4, '#c9a24b').box(58, 258, 5, 8, '#2a1c14').box(125, 258, 5, 8, '#2a1c14');
+  k.box(88, 187, 14, 6, '#3b3b3f').line(93, 188, 74, 156, '#a39f96', 2).line(97, 188, 114, 152, '#a39f96', 2).oval(74, 157, 6, 4, '#d8d2c4').oval(114, 154, 9, 3, '#fff4d6');
+  // photograph; letter and envelope, no words on either
+  k.box(150, 122, 34, 42, '#4a3020').box(153, 125, 28, 36, '#93b5d1').oval(164, 137, 5, 6, '#c28a68').poly('#8f2f27', [155, 161], [158, 144], [170, 144], [173, 161]).line(171, 148, 176, 134, '#6b6a68', 4);
+  k.box(192, 128, 18, 28, '#f2dfaa').box(194, 128, 2, 2, '#96693e').box(212, 134, 15, 10, '#fff4d6').box(223, 135, 3, 3, '#c4472e');
+  for (let i = 0; i < 6; i++) k.box(195, 134 + i * 3, 12 - (i % 3) * 2, 1, '#96693e');
+  // kitchen table and two of the chairs
+  for (const [x, c] of [[214, '#5f8f5e'], [334, '#c9a24b']]) k.box(x, 200, 16, 32, c).box(x, 230, 18, 4, '#4a3020').box(x + 1, 234, 2, 28, '#4a3020').box(x + 13, 234, 2, 28, '#4a3020');
+  k.box(228, 216, 108, 8, '#c4472e');
+  for (let x = 228; x < 336; x += 12) k.box(x, 216, 6, 8, '#fff4d6');
+  k.box(236, 224, 5, 38, '#6e4a2e').box(323, 224, 5, 38, '#6e4a2e').box(328, 208, 5, 8, '#fff4d6').box(329, 206, 3, 2, '#a39f96');
+  // the chair, and the hat
+  k.box(406, 194, 4, 68, '#96693e').box(452, 194, 4, 68, '#96693e').box(406, 194, 50, 5, '#96693e').box(410, 199, 42, 26, '#e0b97e').box(404, 230, 54, 5, '#96693e');
+  for (let x = 414; x < 452; x += 6) k.box(x, 199, 1, 26, '#c08e56');
+  k.oval(431, 229, 21, 4, '#f2dfaa').oval(431, 223, 11, 7, '#f2dfaa').box(420, 225, 23, 2, '#4a3020');
+  // dishpan on a stand, a bottle cap on the rail
+  k.box(476, 226, 50, 5, '#6e4a2e').box(480, 231, 4, 32, '#6e4a2e').box(518, 231, 4, 32, '#6e4a2e').poly('#fff4d6', [478, 212], [524, 212], [518, 227], [484, 227]).box(477, 210, 48, 3, '#2f4a7a').box(486, 207, 8, 4, '#c9a24b').box(508, 206, 12, 10, '#93b5d1').oval(536, 212, 3, 2, '#c9a24b').box(535, 211, 1, 1, '#fff4d6');
+}
+
+export function village_ice(k, open) {
+  if (!open) return;
+  k.oval(36, 34, 34, 4, '#93b5d1');
+  for (const [x, y] of [[4, 16], [26, 16], [48, 16], [14, 2], [37, 2]]) k.box(x, y, 20, 17, '#d8d2c4').box(x + 1, y + 1, 18, 13, '#fff4d6').box(x + 4, y + 5, 12, 5, '#5a7fae').box(x + 7, y - 2, 6, 3, '#c4472e');
+}
+
+export function porch_plates(k, open) {
+  if (open) for (const x of [12, 34, 56, 78]) k.oval(x, 12, 10, 4, '#fff4d6').oval(x, 11, 7, 2.6, '#8f2f27').oval(x + 1, 10, 3, 1.4, '#d8d2c4').line(x + 7, 12, x + 11, 8, '#a39f96');
 }

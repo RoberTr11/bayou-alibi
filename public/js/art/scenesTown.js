@@ -64,6 +64,8 @@ export function town_square(k, w) {
   // Bank
   shopfront(k, 414, 112, 120, '#6b6a68', '#c9a24b', 'TOLLIVER S&L', '#f2dfaa');
   k.box(444, 214, 38, 28, '#c9a24b').box(446, 216, 34, 24, '#fff4d6').box(458, 220, 8, 18, '#d8d2c4').box(469, 226, 2, 12, '#a39f96').box(468, 223, 4, 3, '#c4472e');
+  // road out to the Indian Village, and the motor court's old arrow
+  k.poly('#6b6a68', [390, 272], [402, 226], [412, 226], [424, 272]).box(405, 204, 3, 48, '#4a3020').poly('#c4472e', [388, 188], [418, 188], [428, 197], [418, 206], [388, 206]).text('VILLAGE', 406, 200, 7, '#fff4d6', 'center');
   // drive up to Magnolia Rest
   k.poly('#96693e', [528, 272], [540, 228], [548, 228], [560, 272]).box(529, 216, 3, 54, '#d8d2c4').box(555, 216, 3, 54, '#d8d2c4').box(527, 212, 33, 6, '#fff4d6').line(530, 246, 557, 246, '#6b6a68');
   // road out to Plant Row

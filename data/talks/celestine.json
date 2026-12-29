@@ -1,0 +1,73 @@
+{
+  "id": "celestine",
+  "start": "hello",
+  "starts": [
+    { "if": { "flag": "village_rude" }, "node": "cold" },
+    { "if": { "all": [ { "flag": "village_paid" }, { "flag": "village_ice" } ] }, "node": "come_in" },
+    { "if": { "any": [ { "flag": "village_paid" }, { "flag": "village_ice" } ] }, "node": "halfway" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "celestine",
+      "name": "Mrs. Fabre",
+      "text": "\"Welcome to the Village. Dollar in the can. Take your time.\" She says it to the television.",
+      "reads": {
+        "trey": { "text": "That's a counter voice. My mother has one. There's always another one in back of it." },
+        "remy": { "text": "She keeps looking past us at the road. Something out there is melting." }
+      },
+      "choices": [
+        { "label": "What do you sell?", "next": "wares" },
+        { "if": { "clue": "gideon_quiet" }, "label": "Somebody fed a friend of ours on Sunday.", "next": "sunday" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "halfway": {
+      "speaker": "celestine",
+      "name": "Mrs. Fabre",
+      "text": "\"Hm.\" She looks right at you, for the first time. Then she looks past you, at the lot, the way you look at a list with one thing left on it.",
+      "choices": [
+        { "label": "What do you sell?", "next": "wares" },
+        { "if": { "clue": "gideon_quiet" }, "label": "Somebody fed a friend of ours on Sunday.", "next": "sunday" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "wares": {
+      "speaker": "celestine",
+      "name": "Mrs. Fabre",
+      "text": "\"Drums, two ninety-nine. Feather hats, four dollars. They come out of the same factory as the Mardi Gras beads.\" She squares up the postcards. \"Thirty-three years, and nobody ever asked did we have anything that was ours.\"",
+      "choices": [
+        { "if": { "clue": "gideon_quiet" }, "label": "Somebody fed a friend of ours on Sunday.", "next": "sunday" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "sunday": {
+      "speaker": "celestine",
+      "name": "Mrs. Fabre",
+      "text": "\"Lots of people eat on Sunday.\" She turns the television up one click. \"We close at six.\"",
+      "reads": {
+        "maisie": { "text": "She didn't say no. She told me what time they close." },
+        "delphine": { "text": "When you said 'friend' she started to look at the curtain. Then she made herself stop." }
+      },
+      "choices": [
+        { "label": "What do you sell?", "next": "wares" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "cold": {
+      "speaker": "celestine",
+      "name": "Mrs. Fabre",
+      "mood": "hard",
+      "text": "\"You got your picture.\" The television is very loud. There are paper cups blowing all over the lot, and she watches those instead of you.",
+      "reads": { "trey": { "text": "She isn't mad. Mad would be new. She's used to it, and that's worse." } },
+      "choices": [ { "label": "We'll be outside.", "next": null } ]
+    },
+    "come_in": {
+      "speaker": "celestine",
+      "name": "Mrs. Fabre",
+      "text": "\"I had a boy going to get that ice, and he's asleep.\" She turns the card in the window around to CLOSED. \"I'm going to have my coffee. The curtain's not locked. It's a curtain.\"",
+      "onEnter": [ { "op": "flag", "flag": "village_invited" } ],
+      "reads": { "trey": { "text": "There it is. That's the other voice." } },
+      "choices": [ { "label": "Yes, ma'am.", "next": null } ]
+    }
+  }
+}

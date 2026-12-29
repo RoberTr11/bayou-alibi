@@ -738,7 +738,34 @@
       "size": [ 960, 360 ],
       "episode": "E2",
       "status": "graybox",
-      "note": "Fiberglass chief, plywood teepees, and the back porch with lawn chairs"
+      "note": "Front only: fiberglass chief with a yellow ribbon, plywood teepees, photo board, shop window with a small television, empty ice chest, curtain door, pipeline marker. The ice is a prop. The hat is catalog kitsch, not any real nation's"
+    },
+    {
+      "id": "bg/village_porch",
+      "kind": "backdrop",
+      "file": "bg/village_porch.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "A family's back porch: cabinet television with foil on the ears, photo of a man with a catfish, letter and envelope (not readable), kitchen table, cane chair with a straw hat, dishpan, garden, a cut through the trees. No feathers, nothing from the shop. The plates are a prop"
+    },
+    {
+      "id": "prop/village_ice_open",
+      "kind": "prop",
+      "file": "prop/village_ice_open.png",
+      "size": [ 72, 38 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Indian Village: six bags of ice in the sun. The shut state is empty"
+    },
+    {
+      "id": "prop/porch_plates_open",
+      "kind": "prop",
+      "file": "prop/porch_plates_open.png",
+      "size": [ 92, 18 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Back porch: plates on the table. The shut state is empty"
     },
     {
       "id": "bg/botanica",

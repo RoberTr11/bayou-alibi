@@ -15,7 +15,8 @@
     "from_old_landing": [ 1010, 300 ],
     "from_magnolia_rest": [ 543, 300 ],
     "from_clinic": [ 58, 300 ],
-    "from_plant_row": [ 680, 300 ]
+    "from_plant_row": [ 680, 300 ],
+    "from_indian_village": [ 407, 300 ]
   },
   "exits": [
     {
@@ -53,6 +54,15 @@
       "spawn": "default",
       "if": { "actAtLeast": 2 },
       "locked": "A Plant truck is parked across the road, fogging for mosquitoes. A sign says ROW CLOSED UNTIL IT SETTLES. Maybe tomorrow."
+    },
+    {
+      "id": "to_indian_village",
+      "label": "Indian Village",
+      "rect": [ 393, 222, 27, 50 ],
+      "to": "indian_village",
+      "spawn": "default",
+      "if": { "actAtLeast": 2 },
+      "locked": "A chain across the road, and a hand-lettered card on it: CHIEF GONE FISHING. OPEN WEDNESDAY."
     },
     { "id": "to_cemetery", "label": "Cemetery", "rect": [ 1244, 272, 36, 80 ], "to": "cemetery", "spawn": "from_town_square" }
   ],

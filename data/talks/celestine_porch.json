@@ -1,0 +1,149 @@
+{
+  "id": "celestine_porch",
+  "start": "hello",
+  "starts": [
+    { "if": { "flag": "supper_told" }, "node": "after" },
+    { "if": { "flag": "village_rude" }, "node": "lot" },
+    { "if": { "flag": "chair_sat" }, "node": "hat" },
+    { "if": { "flag": "village_washed" }, "node": "supper" },
+    { "if": { "flag": "plate_out" }, "node": "waiting" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"That's Dale. I'm Celestine. It's red beans.\" The plates are on the table before you can answer. \"Sit anywhere there isn't a hat.\"",
+      "onEnter": [ { "op": "flag", "flag": "plate_out" } ],
+      "choices": [
+        { "label": "We came about Gideon Pomeroy.", "next": "asking" },
+        { "label": "The sign out front says Blue Heron.", "next": "name" },
+        { "label": "Thank you.", "next": null }
+      ]
+    },
+    "waiting": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"We'll talk after.\" She doesn't say after what. She has her coffee, and she's in no hurry at all.",
+      "choices": [
+        { "label": "We came about Gideon Pomeroy.", "next": "asking" },
+        { "label": "The sign out front says Blue Heron.", "next": "name" },
+        { "label": "All right.", "next": null }
+      ]
+    },
+    "asking": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"I know what you came about.\" She moves the salt shaker an inch, toward you. \"That'll keep. Supper first, and I'm not doing dishes in the dark.\"",
+      "reads": { "delphine": { "text": "She's making up her mind about us. Nothing we say is going to be any part of it." } },
+      "choices": [
+        { "label": "The sign out front says Blue Heron.", "next": "name" },
+        { "label": "All right.", "next": null }
+      ]
+    },
+    "name": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"Blue Heron was a motor court. My husband wore the hat because it paid, and he took it off at that door. We're Kaishta.\" She lets you have a second with it. \"Nobody in town gets it wrong. They'd have to ask first.\"",
+      "reads": { "maisie": { "text": "I have typed 'the Indian Village' in that paper eleven times. I never once called out here to check." } },
+      "choices": [
+        { "label": "Is that him, in the picture?", "next": "raymond" },
+        { "label": "What's that letter by the door?", "next": "letter" },
+        { "label": "All right.", "next": null }
+      ]
+    },
+    "raymond": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "mood": "sad",
+      "text": "\"Raymond. Thirty-three years he was the Chief. He quit this spring. He had to die to do it.\" She almost smiles. \"He's back past the garden with his mother. This side. The other side has a pipe through it.\"",
+      "choices": [
+        { "label": "The Plant's pipe?", "next": "letter" },
+        { "label": "I'm sorry.", "next": null }
+      ]
+    },
+    "letter": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "mood": "sad",
+      "text": "\"I found out from the noise. I walked back there, and there was a machine sitting on my grandmother.\" She says it very evenly. \"The man had a paper. It said the Police Jury asked around, and nobody minded.\"",
+      "reads": { "remy": { "text": "Dale quit working on the net when she got to 'grandmother.' He'd have been about thirteen." } },
+      "choices": [
+        { "label": "Did you mind?", "next": "minded" },
+        { "label": "We didn't know.", "next": "minded" },
+        { "label": "I'm sorry.", "next": null }
+      ]
+    },
+    "minded": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"I went down there and told them. They were very nice. They wrote down my name, and how to spell it, and that was the end of the meeting.\"",
+      "choices": [ { "label": "All right.", "next": null } ]
+    },
+    "lot": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "mood": "hard",
+      "text": "\"I can hear that photo board from back here. Thirty-three years, and I can still hear it.\" She turns a chair to face the yard. \"There's cups all over my lot.\"",
+      "choices": [ { "label": "...Yes, ma'am.", "next": null } ]
+    },
+    "hat": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "mood": "hard",
+      "text": "She isn't looking at you. She's looking at a straw hat, on the floor.",
+      "choices": [ { "label": "...", "next": null } ]
+    },
+    "supper": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"He came at six on Sunday. He put his dollar in the can. He saw the ice, and he brought it in. He ate what there was, and it was old gumbo, and he washed his bowl.\" She looks at the clean plates. \"Nobody told him to. Nobody told you, either.\"",
+      "choices": [ { "label": "Where was he at nine o'clock?", "next": "nine" } ]
+    },
+    "nine": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"Nine o'clock, the picture went. It comes back if you hold the ears up, so he stood there and held them up. One solid hour, till the movie was over. Did I see him? He was in front of the television. He was all I could see.\"",
+      "onEnter": [ { "op": "clue", "clue": "fabre_supper", "to": "here" }, { "op": "flag", "flag": "supper_told" } ],
+      "reads": {
+        "remy": { "text": "That's what flattened the foil. That's his hand up there." },
+        "trey": { "text": "Dale's nodding along, and he doesn't know he's doing it. That's two people." }
+      },
+      "choices": [
+        { "label": "And after the movie?", "next": "night" },
+        { "label": "Would you tell the sheriff that?", "next": "law" },
+        { "label": "Thank you, Mrs. Fabre.", "next": null }
+      ]
+    },
+    "night": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"His wagon had no top on it, and it was coming down in sheets. He took the floor, and every quilt I own. I heard the screen door before light. The quilts were folded. He'd left me a bottle cap, shined up.\"",
+      "reads": { "delphine": { "text": "She's had it on the rail since Monday, where the sun gets it." } },
+      "choices": [
+        { "label": "Would you tell the sheriff that?", "next": "law" },
+        { "label": "Thank you, Mrs. Fabre.", "next": null }
+      ]
+    },
+    "law": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "mood": "hard",
+      "text": "\"When the tax is late, it's the sheriff that sells the land. We're always a little late. That's why that boy won't say our name.\" She folds the dish towel. \"I won't say it across Delmar's desk. Put me in front of a judge, with people listening, and I'll say it there.\"",
+      "reads": { "maisie": { "text": "'With people listening.' She has told the truth in an empty room before." } },
+      "choices": [
+        { "label": "And after the movie?", "next": "night" },
+        { "label": "Thank you, Mrs. Fabre.", "next": null }
+      ]
+    },
+    "after": {
+      "speaker": "celestine",
+      "name": "Celestine",
+      "text": "\"Coffee's on the stove. You know where the cups are.\"",
+      "choices": [
+        { "label": "Tell it once more, for the others.", "next": "nine" },
+        { "label": "The sign out front says Blue Heron.", "next": "name" },
+        { "label": "Just the coffee.", "next": null }
+      ]
+    }
+  }
+}

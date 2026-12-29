@@ -1,0 +1,253 @@
+{
+  "id": "indian_village",
+  "name": "Authentic Indian Village",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/indian_village",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 936, 272 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 45, 60 ],
+  "props": [ { "key": "village_ice", "x": 792, "y": 226, "w": 72, "h": 38, "openWhen": "ice" } ],
+  "spawns": { "default": [ 76, 316 ], "from_village_porch": [ 736, 300 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 272, 36, 80 ], "to": "town_square", "spawn": "from_indian_village" },
+    {
+      "id": "to_village_porch",
+      "label": "Curtain",
+      "rect": [ 716, 196, 40, 66 ],
+      "to": "village_porch",
+      "spawn": "default",
+      "if": { "flag": "village_invited" },
+      "locked": "A curtain, and a card pinned to it that says FAMILY. Nobody has asked you back there."
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "big_chief",
+      "name": "Chief Blue Heron",
+      "rect": [ 62, 52, 104, 210 ],
+      "approach": [ 118, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Eighteen feet of fiberglass, waving at the highway. A motor court ordered him out of a catalog in 1958. Nobody from around here ever wore a hat like that.",
+            "remy": "Same mold as the muffler man out on the highway. They changed the hat and turned the hand around.",
+            "maisie": "The sign says AUTHENTIC, in quotation marks. Either somebody didn't know what those do, or somebody did.",
+            "trey": "There's a yellow ribbon on his wrist, for the Gulf. The boy who went to the Gulf lives right behind him.",
+            "delphine": "He's hollow. Something has a nest in him. It's the only thing out front that isn't pretending."
+          }
+        }
+      ]
+    },
+    {
+      "id": "teepees",
+      "name": "Plywood teepees",
+      "rect": [ 184, 132, 184, 128 ],
+      "approach": [ 276, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Three plywood teepees. Nobody in this parish ever lived in one. The motor court had seen them in a movie.",
+            "remy": "Half-inch ply, and they only painted the side you see from the road.",
+            "maisie": "There's a plaque with the history of the teepee. It doesn't get around to what one is doing in Louisiana.",
+            "trey": "Every second grade in the parish comes out here on a bus. That's the whole lesson. Then we got a sno-ball.",
+            "delphine": "Children have had good days in there. That part isn't the plywood's fault."
+          }
+        }
+      ]
+    },
+    {
+      "id": "photo_board",
+      "name": "Photo board",
+      "rect": [ 392, 150, 66, 110 ],
+      "approach": [ 425, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "PUT YOURSELF IN THE PICTURE! Two painted people, with holes where the faces go. It stands square in front of the shop window.",
+            "remy": "Somebody has to repaint that every couple of years. I wonder who gets the job.",
+            "maisie": "The paper ran the Mayor in this, one Founders' Day. Page one. I wasn't here yet. I'd have run it too.",
+            "trey": "There's a picture of me in that, age seven. It's on my mother's piano. Nobody in this shop said a word to us.",
+            "delphine": "They painted everything but who it was."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "not": { "flag": "board_known" } },
+          "say": {
+            "default": "You put your face in the hole. It is funny for about as long as it takes to see the woman in the window, watching. She turns the television up. The wind gets into the trash can, and there are paper cups all over the lot."
+          },
+          "effects": [ { "op": "flag", "flag": "village_rude" }, { "op": "flag", "flag": "board_known" } ]
+        },
+        { "say": { "default": "No. Once was plenty." } }
+      ]
+    },
+    {
+      "id": "broom",
+      "name": "Broom",
+      "rect": [ 474, 190, 24, 72 ],
+      "approach": [ 486, 290 ],
+      "look": [
+        {
+          "if": { "flag": "village_rude" },
+          "say": { "default": "A push broom, up against the wall. There are paper cups from here to the road." }
+        },
+        {
+          "say": {
+            "default": "A push broom, up against the wall. The lot is gravel. Somebody sweeps it anyway.",
+            "remy": "The handle's worn in two places, high and low. Two people use this."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "flag": "village_rude" },
+          "say": {
+            "default": "You start at the photo board and sweep to the road. Cups, straws, somebody's paper feather. It takes a good while. When you look up, the television has come back down."
+          },
+          "effects": [ { "op": "unflag", "flag": "village_rude" } ]
+        },
+        { "say": { "default": "It's been swept already, and better than you would do it." } }
+      ]
+    },
+    {
+      "id": "coffee_can",
+      "name": "Coffee can",
+      "rect": [ 512, 206, 30, 54 ],
+      "approach": [ 527, 290 ],
+      "look": [
+        {
+          "if": { "flag": "village_paid" },
+          "say": { "default": "ADMISSION $1. Yours went in on top of a dollar somebody had folded up very small." }
+        },
+        {
+          "say": {
+            "default": "A coffee can on a post, with a slot in the lid. ADMISSION $1. There is one dollar in it, folded up very small.",
+            "maisie": "ADMISSION $1, and nobody standing here to take it. One dollar in the can. It's been folded five times.",
+            "trey": "Honor system, on a highway. There's one dollar in there. One, for the whole week."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "not": { "flag": "village_paid" } },
+          "say": { "default": "You put in a dollar for everybody you came with. It is very quiet when it lands." },
+          "effects": [ { "op": "flag", "flag": "village_paid" } ]
+        },
+        { "say": { "default": "You have paid. It only costs a dollar." } }
+      ],
+      "take": [ { "say": { "default": "It is one dollar in a coffee can. You put your hands back in your pockets." } } ]
+    },
+    {
+      "id": "counter_tv",
+      "name": "Shop window",
+      "rect": [ 552, 194, 90, 48 ],
+      "approach": [ 580, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Rubber tomahawks, dyed feathers, a little television going. The tomahawks say TAIWAN on the handle.",
+            "remy": "That set has a good antenna wire on it. It goes up the wall and clear over the roof to the back.",
+            "maisie": "Postcards of a man in a feather hat, ten cents. He isn't smiling. He is being very patient.",
+            "trey": "Everything in the window is for the tourists. Down low, by the register, there's a rack of things nobody has put a price on.",
+            "delphine": "She has seen this one before. She isn't watching it. It's company."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "She would see you. She would also be right." } } ]
+    },
+    {
+      "id": "ice_chest",
+      "name": "Ice chest",
+      "rect": [ 660, 214, 48, 48 ],
+      "approach": [ 684, 290 ],
+      "look": [
+        {
+          "if": { "flag": "village_ice" },
+          "say": { "default": "ICE, and it's true now. Six bags, and the lid shut." }
+        },
+        {
+          "say": {
+            "default": "A long white chest that says ICE. The lid is propped open with a stick, and there is nothing in it.",
+            "remy": "Motor's running fine. Somebody propped it open and went off to get something, or somebody."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "name": "Bags of ice",
+      "rect": [ 792, 226, 72, 38 ],
+      "approach": [ 828, 290 ],
+      "if": { "not": { "flag": "village_ice" } },
+      "look": [
+        {
+          "say": {
+            "default": "Six bags of ice, set down in the full sun by the road. The truck didn't come any closer than it had to. There's a puddle started.",
+            "remy": "Sixty pounds, all told. It's got maybe half an hour left as ice.",
+            "trey": "The ice man backs right up to the door at my shop. I never thought about that until just now."
+          }
+        }
+      ],
+      "use": [
+        {
+          "say": {
+            "default": "You carry them across the lot, two at a time, and drop them in the chest and shut the lid. Your shirt is soaked. In the window, somebody has stopped watching television.",
+            "remy": "You take four, and go back for two. Lid down. In the window, somebody has stopped watching television."
+          },
+          "effects": [ { "op": "flag", "flag": "village_ice" } ]
+        }
+      ],
+      "take": [
+        {
+          "say": {
+            "default": "You carry them across the lot, two at a time, and drop them in the chest and shut the lid. Your shirt is soaked. In the window, somebody has stopped watching television.",
+            "remy": "You take four, and go back for two. Lid down. In the window, somebody has stopped watching television."
+          },
+          "effects": [ { "op": "flag", "flag": "village_ice" } ]
+        }
+      ]
+    },
+    {
+      "id": "line_marker",
+      "name": "Marker post",
+      "rect": [ 888, 178, 34, 84 ],
+      "approach": [ 904, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "WARNING: CHEMICAL PIPELINE. TOLLIVER CHEMICAL. Behind it there's a cut through the trees, straight as a ruler.",
+            "remy": "That's high pressure. You'd want it a good long way from a house, and it isn't.",
+            "maisie": "CALL BEFORE YOU DIG, and a number. I would like to know who they called.",
+            "trey": "The Plant runs a truck down that cut twice a week. They wave at the statue.",
+            "delphine": "That goes through somewhere it shouldn't. I'm going to stay on this side of it."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "celestine",
+      "name": "Celestine Fabre",
+      "sprite": "celestine",
+      "pos": [ 616, 284 ],
+      "approach": [ 580, 302 ],
+      "facing": "left",
+      "if": { "not": { "flag": "celestine_in" } },
+      "look": [
+        {
+          "say": {
+            "default": "She has one eye on the television and the other on the lot. She has not missed anything on either.",
+            "remy": "Those are working hands. She's got the good one resting on the bad one.",
+            "maisie": "She says the same nine words to everybody who walks up. I would like to hear a tenth.",
+            "trey": "Mrs. Fabre. She buys bait from me for her grandson, exact change, and she always counts it out loud so I don't have to.",
+            "delphine": "She looked at my hands. People mostly look at the rest of me."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "celestine" } ] } ]
+    }
+  ]
+}
