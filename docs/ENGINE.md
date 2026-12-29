@@ -70,3 +70,15 @@ A film is a list of beats. The engine sends one beat, browsers play it and answe
 
 ## 9. Before you call it done
 What happens if the player who did this drops out halfway? If the server restarts? If only one person is playing? If two people do it at once? Could it leave the party stuck? The monkey test in `tests/act1.test.js` asks the last one for you.
+
+## 10. Traps
+Things that have cost a session time. Add to this list when one costs you some; leave out anything `npm run check` already catches.
+- **The map skips exits.** Anybody may travel to a visited place, whatever its exit's `if` says. Put the real condition on the thing itself, not only on the door.
+- **One place, one conversation.** While one is open, everyone there sees it and cannot click the world.
+- **A hold outlives its conversation.** It lasts until that townie moves. Choices re-check `held` live: see `last` in `data/talks/safe.json`.
+- **A choice's `if` is checked against whoever holds the floor**, so `{ "townie": "delphine" }` shows a line only while she is speaking.
+- **`say` is heard by everyone there,** unless its rule also has a `clue` with no `to`. The repeat look usually has no `clue`, so keep secrets out of it.
+- **A read's `clue` goes only to that townie,** whoever is asking. A player also sees the reads of townies tagging along.
+- **An NPC who moves** should move on a flag set by the last choice of a conversation, or they vanish mid-line. See `works_here` in `data/talks/odalie.json`.
+- **A new place** needs a painting function named after its id. `scenesTown.js` and `scenesDark.js` are at the 250-line limit. A new scenes file must be added to `PAINT` in `public/js/world/scene.js` and in `tests/boat.test.js`.
+- **A new person** needs a `sprites` row in `data/game.json`. Hair `#6b6a68` also paints beard stubble on the portrait: it is Sarge's.

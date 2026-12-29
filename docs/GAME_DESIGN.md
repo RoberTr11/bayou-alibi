@@ -1,6 +1,6 @@
 # GAME_DESIGN: Story Bible (*Bayou Alibi*)
 
-The whole story, with spoilers. Finale and loose ends: `docs/ENDGAME.md`. Period facts: `docs/PERIOD_BIBLE.md`. How to write it into the game: `docs/DATA_SCHEMAS.md`. Act 1 is written and playable; its text lives in `data/` and **the data wins** if this file disagrees.
+The whole story, with spoilers. Finale and loose ends: `docs/ENDGAME.md`. Period facts: `docs/PERIOD_BIBLE.md`. Facts settled while building: `docs/FACTS.md`. How to write it into the game: `docs/DATA_SCHEMAS.md`. Act 1 is written and playable; its text lives in `data/` and **the data wins** if this file disagrees.
 
 ## 1. Pitch
 Summer 1991, St. Jude's Bend, Louisiana. A schoolteacher is in the river and the carnival giant is in the jail. At nine o'clock on Sunday night a cane was heard tapping on the old pier, behind a man who was about to die. At nine o'clock on Sunday night **the same cane** was heard tapping over a supper table on a riverboat, two hundred yards away. Four people swear to it, and they are telling the truth.

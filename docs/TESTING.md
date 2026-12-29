@@ -24,9 +24,13 @@ w.go('trey', 'parish_jail'); w.act('trey', 'payphone', 'use');
 g.view('trey');                                   // exactly what Trey's browser would get
 ```
 
+- `w.go()` goes through the Square until a place has been visited. For a room behind another place, use `w.exit(townie, exitId)` the first time.
+- `w.talkOut()` takes the first choice every time, so it never ends if two nodes point at each other. Pass it a `pick`.
+- `tests/heist.test.js` shows how to play an Act 2 scene on foot with one to four players.
+
 ## The two rules
 1. **Every act gets a walkthrough and a monkey.** Copy `tests/helpers/act1.js`. If the monkey can wreck a game so the walkthrough cannot finish it, a player will.
 2. **Every bug gets a test that failed first.**
 
 ## Testing by hand
-`npm start`, four tabs, `?debug=1` on the address. Then `bayou.view` in the console shows that player's view and `bayou.send('travel:to', { locationId: 'cemetery' })` does anything a player could do. Or `npm run demo` and open `dist/solo-demo.html` on your phone.
+`npm start`, four tabs, `?debug=1` on the address. Then `bayou.view` in the console shows that player's view and `bayou.send('travel:to', { locationId: 'cemetery' })` does anything a player could do. To jump: skip **all** the opening films first (jumping is refused while one plays), then `bayou.send('debug:jump', { act: 2, locationId: '...' })`. It also takes `flags` and `itemId`. Answer Tolliver's offers first, one per townie. Restart the server after changing data. Or `npm run demo` and open `dist/solo-demo.html` on your phone.

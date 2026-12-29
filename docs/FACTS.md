@@ -1,0 +1,30 @@
+# FACTS: settled while building Act 2
+
+Search this for the person or place you are writing about; no need to read it through. It holds only what `docs/GAME_DESIGN.md` and `docs/ENDGAME.md` do not say. The exact words are in `data/`, and **the data wins**.
+
+**(Robert)** marks a decision of his. The rest was invented while building a card. Add yours under the person or place, one line each.
+
+## Still secret until Act 3
+Nothing in Act 2 may say these:
+- Whose walk is on Ma's tape, or that Tolliver taught it to Pruitt. `wrong_walk` only says it is not Tolliver's.
+- The page, the photograph, and that the red bead is a garnet. The jeweller's loupe and Odalie's partnership wait too.
+- Zelda and Josie: the route book, Tulsa, "Jo Hayes", the phone call.
+
+## People
+- **Percy, the Green Ghost.** (Robert) He remembers the invitation. On a Friday he took a paper to a man, to give him the chance to put it right. "Sunday week, nine o'clock, the old pier. Come alone. We'll fix it quietly." He can hear the voice; he cannot see the face, and he does not name the man.
+- Told he was dead in Act 1 (`percy_told`), Percy is already formal about it. Not told, he works it out in Act 2 ("You might have said") and still does not know his name. Either way he says no more fun facts, and the one about Vermont will "keep" for the finale.
+- **Wendell Aucoin.** (Robert) He left the plate at the cabin door on Sunday, then brought it back. It sits untouched on the filing cabinet in his office. Tolliver's offer to Trey and Wendell's testimony are both true as written.
+- **Lyle Pruitt.** At seven on Monday morning he bought two tins of rope salve, exact change, left-handed. His own hands had no marks.
+- **Gideon.** At the Fabres' from six on Sunday until before light on Monday, so his wagon was empty all night. He wears seventeens.
+- **Zelda.** At the Drive-In in Act 1 only; behind the carnival lot from Act 2. At 5:35 on Monday she heard boots on Gideon's step, took them for his, and did not look. She says only that she played this town once, with another show.
+- **Mama Odalie.** A widow. She has known what Delphine can do since Delphine's first day, two years ago. A pharmacy college turned her down in 1952. She paid off her building in 1971, so Tolliver holds nothing over her. She never tells who buys what; she only agrees when shown `rope_burn`. Trey keeps bait in her cooler.
+- **Ma Gaudet.** She reset the safe on Monday: Boo's birthday, Junior's birthday, "and a dollar, for the coffee". The dollar is Percy's. She has not noticed that Delphine took the SUNDAY tape and left a blank.
+- **Junior Gaudet.** Keeps a captain's hat in the pilothouse and looks after the wheel. He takes the helm in Act 3.
+- **Boo Gaudet.** Walks rounds by day and sits down to lunch at the gangway, on the bank side. Only Maisie sees that, on the deck plan.
+
+## Places and things
+- **The pilothouse** stands on legs over the river side, above the skiff, with its window propped open.
+- **The Police Jury office** is on Plant Row. The Riverfront Renewal map marks the Low Ground VACANT and is stamped APPROVED, JULY 18, before Thursday's vote.
+- **The print on Gideon's step** is about an eleven, in wet stone dust that set hard. An echo there has one big man, alone, saying "Nothing against you" to the empty bunk. No clue names him.
+- **The ghost-ear charm** lets nobody new hear ghosts. It helps Delphine pick one voice when many talk at once. At Ma's safe it only saves a guess.
+- **The name Kaishta** is spoken once, in `data/talks/celestine_porch.json`. The sensitivity read is still to do.
