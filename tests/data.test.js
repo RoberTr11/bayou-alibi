@@ -30,6 +30,7 @@ const CASES = [
   ['a clue nobody can learn', 'locations/old_landing.json', (s) => s.replace('{ "op": "clue", "clue": "planks" }', '{ "op": "cue", "key": "x" }'), /nobody can ever learn this/],
   ['a deduction that reuses a pair hidden in a linksAny', 'deductions.json', (s) => s.replace('"links": [ "josie_echo", "josie_flyer" ]', '"links": [ "heard_doc", "heard_ma" ]'), /already uses the pair heard_doc\+heard_ma/],
   ['a linksAny with only two notes', 'deductions.json', (s) => s.replace('"heard_tad", "heard_doc", "heard_wendell"', '"heard_tad"'), /needs three notes or more/],
+  ['a note still marked "later" once somebody can learn it', 'clues.json', (s) => s.replace('"title": "Dents in the pier",', '"title": "Dents in the pier", "later": "E9.9",'), /take out "later"/],
   ['a missing comma', 'clues.json', (s) => s.replace(',', ''), /clues\.json/],
 ];
 

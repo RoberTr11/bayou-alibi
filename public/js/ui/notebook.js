@@ -9,6 +9,7 @@ export function notebook(app) {
   let node = null;
   let picked = [];
   let voteNode = null;
+  let compared = null; // { key, node }: kept between redraws, so a friend's click does not stop the playback
   const first = (id) => app.content.townies[id]?.name.split(' ')[0] ?? id;
   const listen = (c) => c.taps && el('button.small.play', { onclick: (e) => { e.stopPropagation(); playTaps(c.taps); pulse(e.target, c.taps); } }, 'Listen');
 
@@ -19,6 +20,27 @@ export function notebook(app) {
     btn.append(dots);
     taps.forEach((ms, i) => setTimeout(() => dots.children[i]?.classList.add('on'), ms));
     setTimeout(() => { btn.textContent = 'Listen'; }, taps[taps.length - 1] + 900);
+  }
+
+  // Two rhythms, one time line. The page never says what the difference is.
+  function compare(pair) {
+    if (pair.length !== 2 || !pair.every((c) => c?.taps)) { compared = null; return null; }
+    const key = pair.map((c) => c.id).join('+');
+    if (compared?.key === key) return compared.node;
+    const end = Math.max(...pair.flatMap((c) => c.taps));
+    const rows = pair.map((c) => ({ c, dots: c.taps.map((ms) => { const i = el('i'); i.style.left = `${(ms / end) * 100}%`; return i; }) }));
+    const play = el('button.small', { onclick: () => {
+      play.disabled = true;
+      for (const { c, dots } of rows) {
+        playTaps(c.taps);
+        dots.forEach((d, i) => { d.classList.remove('on'); setTimeout(() => d.classList.add('on'), c.taps[i]); });
+      }
+      setTimeout(() => { play.disabled = false; rows.forEach((r) => r.dots.forEach((d) => d.classList.remove('on'))); }, end + 900);
+    } }, 'Play both');
+    const node = el('.compare', {}, rows.map(({ c, dots }) => [el('b', {}, c.title),
+      el('.track', { role: 'img', 'aria-label': `Taps at ${c.taps.map((ms) => (ms / 1000).toFixed(1)).join(', ')} seconds` }, el('span', {}, dots))]), play);
+    compared = { key, node };
+    return node;
   }
 
   function close() { node?.remove(); node = null; open = null; picked = []; }
@@ -49,6 +71,7 @@ export function notebook(app) {
         proposal.pid === v.you.pid ? 'Somebody has to agree.' : el('.row', {}, el('button.main.small', { onclick: () => app.send(EV.BOARD_SECOND) }, 'Agree'), el('button.small', { onclick: () => app.send(EV.BOARD_DROP) }, 'No'))),
       el('p.dim', {}, pins.length < 2 ? 'Pin at least two notes, then pick two that belong together.' : 'Pick two notes that contradict, explain or prove each other.'),
       el('.cork', {}, el('.cards', {}, deductions.map((d) => card(d, 'deduced')), pins.map((p) => card(p, '')))),
+      compare(picked.map((id) => pins.find((p) => p.id === id))),
       el('.row', {}, el('button.main', { disabled: picked.length !== 2 || cold || !home, onclick: async () => { const [a, b] = picked; picked = []; await app.send(EV.BOARD_LINK, { a, b }); draw(); } }, 'Tie them together'),
         !home && el('span.dim', {}, 'You have to be at the Drive-In to tie string.'), cold && el('span.dim', {}, 'You snapped the last string. Let somebody else tie one.')),
     ];

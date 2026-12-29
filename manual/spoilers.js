@@ -47,8 +47,7 @@ export function spoilers(D) {
   });
 
   // rhythms
-  const boat = [0, 240, 960, 1500, 1740, 2460, 3000, 3240, 3960, 4500, 4740, 5460];
-  const rows = [['Tolliver, Tuesday', D.game.taps.limp], ['The pier, Sunday', D.game.taps.pier], ['The boat, Sunday', boat]];
+  const rows = [['Tolliver, Tuesday', D.game.taps.limp], ['The pier, Sunday', D.game.taps.pier], ['The boat, Sunday', D.game.taps.boat]];
   for (const [label, taps] of rows) {
     const r = document.createElement('div');
     r.className = 'rhythm';

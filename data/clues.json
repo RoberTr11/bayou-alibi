@@ -106,6 +106,13 @@
     "text": "Small round marks in the soft paint by the galley stovepipe, up and back, up and back. All the same depth. Even, and close together.",
     "act": 2
   },
+  "boat_tape": {
+    "title": "Sunday supper, on tape",
+    "text": "Ma's own tape of Sunday's game. Spoons, rain, and a cane going back and forth overhead. Tap-tap. Pause. Tap. It never once comes late.",
+    "taps": "boat",
+    "act": 2,
+    "later": "E2.9"
+  },
   "heard_ma": {
     "title": "Ma heard him",
     "text": "Sunday, 8:45, the galley. \"I fed five people and heard the sixth.\" Asked if she saw him: she had a ladle in her hand, and she never went up.",

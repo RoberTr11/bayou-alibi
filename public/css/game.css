@@ -69,6 +69,9 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
 .notes .note::before { display: none; }
 .pair { grid-template-columns: 1fr 1fr; }
 .cork { position: relative; } .string { position: absolute; left: 24%; right: 24%; top: 20px; height: 3px; background: #c4472e; rotate: 1deg; transform-origin: left; animation: tie .5s ease-out; }
+.compare { display: grid; gap: 4px; background: var(--ink); border: 2px solid var(--edge); border-radius: 8px; padding: 10px 12px; } .compare b { font-size: 14px; } .compare button { justify-self: start; margin-top: 4px; }
+.track { position: relative; height: 26px; padding: 0 6px; border-bottom: 2px solid var(--edge); } .track span { display: block; position: relative; height: 100%; }
+.track i { position: absolute; top: 8px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--paper); } .track i.on { background: var(--neon); box-shadow: 0 0 0 4px #e0527a55; }
 @keyframes tie { from { scale: 0 1; } }
 
 #film { position: fixed; inset: 0; z-index: 30; background: #000; display: grid; grid-template-rows: 1fr auto; }

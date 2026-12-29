@@ -151,7 +151,11 @@ for (const id of TOWNIE_IDS) {
 }
 for (const id of Object.keys(c.offers)) if (!TOWNIE_IDS.includes(id)) err('offers', `offer for unknown townie "${id}"`);
 for (const [id, d] of Object.entries(c.deductions)) if (d.needed && (d.links ?? d.linksAny ?? []).filter((l) => !withheld.has(l)).length < 2) err(`deductions/${id}`, 'is needed, so it cannot depend on a note a townie can be paid to withhold');
-for (const [id, k] of Object.entries(c.clues)) { if (!learned.has(id)) err(`clues/${id}`, 'nobody can ever learn this'); if (k.taps && !c.game.taps[k.taps]) err(`clues/${id}`, `unknown tap pattern "${k.taps}"`); }
+for (const [id, k] of Object.entries(c.clues)) {
+  if (!learned.has(id) && !k.later) err(`clues/${id}`, 'nobody can ever learn this');
+  if (learned.has(id) && k.later) err(`clues/${id}`, `can be learned now, so take out "later": "${k.later}"`);
+  if (k.taps && !c.game.taps[k.taps]) err(`clues/${id}`, `unknown tap pattern "${k.taps}"`);
+}
 for (const [f, w] of flagsRead) if (!flagsSet.has(f)) err(w, `reads flag "${f}" that nothing ever sets`);
 for (const [h, w] of holdsRead) if (!holdsMade.has(h)) err(w, `needs hold "${h}" that nothing ever makes`);
 const assets = JSON.parse(fs.readFileSync(path.join(DIR, 'assets.json'), 'utf8')).assets;

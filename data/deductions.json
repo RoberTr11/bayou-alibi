@@ -38,6 +38,12 @@
     "text": "The girl on the car hood is the sheriff's niece, and she is counting bus money. That is not what kidnapped looks like.",
     "act": 1
   },
+  "wrong_walk": {
+    "links": [ "limp_tape", "boat_tape" ],
+    "title": "That is not his walk",
+    "text": "Tolliver goes tap, pause, tap-tap. The cane over the supper table goes tap-tap, pause, tap. The whole table listened to it all through supper, and it was somebody else's walk.",
+    "act": 2
+  },
   "nobody_saw": {
     "linksAny": [ "heard_ma", "heard_tad", "heard_doc", "heard_wendell" ],
     "title": "Nobody saw him",

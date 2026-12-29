@@ -41,7 +41,7 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
 - **A hold puzzle** is two hotspots: one with `{ "op": "hold", "hold": "x" }`, one with `"if": { "held": "x" }`.
 
 ## `clues.json`
-`{ id: { title, text, taps?, act } }`. **Write what was seen, not what it means.** Title under 28 characters. `taps` names a rhythm in `game.json` and adds a Listen button.
+`{ id: { title, text, taps?, act } }`. **Write what was seen, not what it means.** Title under 28 characters. `taps` names a rhythm in `game.json` and adds a Listen button; two such notes picked on the board are shown on one time line. `later: "E2.9"` marks a note that a later card will hand out. The checker makes you take it off once somebody can learn it.
 
 ## `deductions.json`
 `{ id: { links: [a, b], title, text, effects?, needed?, act } }`. Links two clues, or a clue and an earlier deduction. When any two of several notes prove the same thing, write `linksAny: [a, b, c, ...]` instead of `links`: one card, whichever two they tie. Keep its text true for every pair. `needed` marks the ones the story cannot go on without. Aim for one needed link per two optional ones.
