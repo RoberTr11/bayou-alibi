@@ -46,6 +46,13 @@ const STEPS = {
     x.solve('cannot_run');
     x.go('trey', 'town_square'); // everybody walks through the Square on Friday
   },
+  page(g, x) {
+    x.at('trey', 'town_square', 'monument', 'look');
+    if (!x.did('mark_seen')) { x.at('maisie', 'town_square', 'monument', 'use'); x.say('maisie', "The mark in IT'S.", 'Leave it for now.'); }
+    if (!x.did('page_found')) { x.at('remy', 'town_square', 'monument', 'use'); x.say('remy', 'Get it out.'); g.skipFilms(); }
+    x.need('minute_page');
+    x.solve('date_to_beat');
+  },
 };
 
 /** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done. Other options go to playAct2. */

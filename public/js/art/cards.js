@@ -2,6 +2,7 @@
 import { rng } from './kit.js';
 import { lady } from './scenesDark.js';
 import { RUN_CARDS } from './cardsRun.js';
+import { PAGE_CARDS } from './cardsPage.js';
 
 const W = 640;
 const H = 360;
@@ -68,6 +69,7 @@ function quizFace(k, x, y, s, smile) {
 
 export const CARDS = {
   ...RUN_CARDS,
+  ...PAGE_CARDS,
   quiz_show(k, t) {
     screen(k, t, () => {
       k.fade(70, 22, 500, 246, '#2f4a7a', '#5a7fae').box(70, 226, 500, 42, '#4a3020');

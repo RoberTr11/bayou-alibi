@@ -132,5 +132,12 @@
     "hint": "He's at the reviewing stand, with his driver. If you'd like to see him hurry: Remy can lift a beehive, Delphine can mix what bees like, Trey can talk to a driver, and Maisie has one frame left.",
     "done": { "any": [ { "flag": "rehearsal_seen" }, { "flag": "tolliver_ran" } ] }
   },
+  {
+    "id": "monument",
+    "if": { "actAtLeast": 3 },
+    "text": "There's writing on the General's monument. Go and read all of it.",
+    "hint": "It's in the Square, and anybody can read it. Then have Maisie use it: she'll know which mark is wrong. Remy can get it off the stone.",
+    "done": { "any": [ { "flag": "monument_read" }, { "flag": "mark_seen" }, { "flag": "page_found" } ] }
+  },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

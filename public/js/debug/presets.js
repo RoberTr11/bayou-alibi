@@ -62,5 +62,12 @@ export const DEBUG_PRESETS = [
     chapter: 'Run',
     name: 'Make Him Run (hive and lure in place)',
     payload: { act: 3, locationId: 'town_square', flags: { hired: true, gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, run_idea: true, hive_set: true, lure_set: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Page',
+    name: 'The wrong apostrophe (Tolliver at the stand)',
+    payload: { act: 3, locationId: 'town_square', flags: { hired: true, gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true } }
   }
 ];

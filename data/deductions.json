@@ -116,5 +116,11 @@
     "title": "A man who cannot run",
     "text": "Out by the edge of the pier the dents run straight, deep and far apart. Everybody knew whose they couldn't be, because everybody has held a door for him. Here he is with both feet off the ground.",
     "act": 3
+  },
+  "date_to_beat": {
+    "links": [ "minute_page", "general_diary" ],
+    "title": "The date to beat",
+    "text": "On April 6, 1867, eight people bought the Low Ground and put their names to it. Ten months later the General paid a notary two hundred dollars to put an old date on a deed. It would have to be older than this one.",
+    "act": 3
   }
 }

@@ -1,0 +1,72 @@
+{
+  "id": "inscription",
+  "while": { "not": { "flag": "page_found" } },
+  "start": "words",
+  "starts": [ { "if": { "flag": "mark_seen" }, "node": "edges" } ],
+  "nodes": {
+    "words": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "Maisie gets right up to the letters, with her pencil out. ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. \"One thing up here is a mistake,\" she says. \"Give me a second. I like to do this part slowly.\"",
+      "reads": {
+        "remy": { "text": "Bronze letters, and every one is on its own pin. The little marks are, too." },
+        "trey": { "text": "\"Never forgets.\" I know some people on the Low Ground who'd like to hear more about that." }
+      },
+      "choices": [
+        { "label": "The mark in JUDE'S.", "next": "jude", "if": { "townie": "maisie" } },
+        { "label": "NEVER FORGETS.", "next": "never", "if": { "townie": "maisie" } },
+        { "label": "The mark in IT'S.", "next": "found", "if": { "townie": "maisie" }, "effects": [ { "op": "flag", "flag": "mark_seen" } ] },
+        { "label": "Leave it for now.", "next": null }
+      ],
+      "present": [ { "id": "corrected_things", "next": "percy" } ]
+    },
+    "jude": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "\"No, that one's right. It's his Bend, so he gets an apostrophe.\" She gives it a little check mark in the air.",
+      "choices": [ { "label": "Look again.", "next": "words" } ]
+    },
+    "never": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "\"That's spelled fine,\" says Maisie. She looks at it a while longer. \"It isn't true. But it's spelled fine.\"",
+      "choices": [ { "label": "Look again.", "next": "words" } ]
+    },
+    "percy": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mood": "sad",
+      "text": "\"He wrote to a television station about one he saw for a few seconds,\" says Maisie. \"He walked by this for three years.\" She goes back to the top and starts over, one mark at a time.",
+      "choices": [ { "label": "Look again.", "next": "words" } ]
+    },
+    "found": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "\"IT'S is IT IS. Never forgets it is own.\" Maisie puts the point of her pencil on the second apostrophe. \"That one. It's been wrong for a hundred years, and they had it cast in bronze.\"",
+      "reads": {
+        "remy": { "text": "That's the only one with clean edges. All the rest have green in the cracks." }
+      },
+      "choices": [
+        { "label": "Let Remy in there.", "next": "edges", "if": { "here": "remy" } },
+        { "label": "Leave it for now.", "next": null }
+      ]
+    },
+    "edges": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "Around every other letter there's a hundred years of green. Around this one there's a thin bright line, with candle wax in it, wiped smooth. \"Somebody had this out,\" says Remy, \"and he put it back nice.\" The pocketknife is already open.",
+      "reads": {
+        "maisie": { "text": "He had forty-odd to choose from, and he took out the one that was wrong." }
+      },
+      "choices": [
+        {
+          "label": "Get it out.",
+          "next": null,
+          "if": { "townie": "remy" },
+          "effects": [ { "op": "flag", "flag": "page_found" }, { "op": "startScript", "script": "minute_page" } ]
+        },
+        { "label": "Leave it for now.", "next": null }
+      ]
+    }
+  }
+}

@@ -750,6 +750,24 @@
       "note": "Film card: the empty Square, the cane on the boards, and a small man in white limping back for it"
     },
     {
+      "id": "card/page_mark",
+      "kind": "card",
+      "file": "card/page_mark.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: bronze letters on old stone, IT'S OWN, green in every crack but one. The apostrophe comes out, with a round hole behind it"
+    },
+    {
+      "id": "card/page_names",
+      "kind": "card",
+      "file": "card/page_names.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: a brown page opened on wax paper, folds showing. A date, 1867, one signature, and seven X's with a name beside each"
+    },
+    {
       "id": "prop/golf_cart_open",
       "kind": "prop",
       "file": "prop/golf_cart_open.png",

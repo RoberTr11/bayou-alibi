@@ -159,12 +159,12 @@ test('nobody is left talking to a man who has gone, and a save in the middle of 
 
 test('a party that only walks past him is not held up', () => {
   const { g, w } = friday(['trey']);
-  assert.equal(g.view('trey').objective.id, 'end');
+  assert.notEqual(g.view('trey').objective.id, 'rehearsal');
   const b = localGame(['trey']); b.as('trey', EV.PARTY_START); b.skipFilms();
   Object.assign(b.party, { act: 3 }); Object.assign(b.party.flags, { ...g.party.flags, rehearsal_seen: undefined }); b.party.visited = [SQUARE];
   assert.equal(b.view('trey').objective.id, 'rehearsal');
   guide(b).go('trey', SQUARE);
-  assert.equal(b.view('trey').objective.id, 'end');
+  assert.notEqual(b.view('trey').objective.id, 'rehearsal');
   assert.ok(!content.deductions.cannot_run.needed);
   w.act('trey', 'reviewing_stand', 'look');
   assert.ok(guide2(g).usable('running_photo') === false, 'and it has given nothing away');

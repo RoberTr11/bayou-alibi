@@ -1,0 +1,41 @@
+{
+  "id": "minute_page",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "page_mark", "ms": 1600 },
+        { "op": "sfx", "key": "tap" },
+        {
+          "op": "caption",
+          "text": {
+            "default": "It comes out in one piece, about as big as the end of a thumb. Remy puts it in his shirt pocket and buttons the pocket.",
+            "remy": "It comes out in one piece, about as big as the end of your thumb. You put it in your shirt pocket and button the pocket."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "tolliver_ran",
+          "options": { "true": "Over at the reviewing stand there's nobody at all. The bunting moves a little." },
+          "text": "Over at the reviewing stand a man says, \"Check, check.\" The General is standing right in his way. He can't see this side, and neither can the man by the golf cart."
+        },
+        { "op": "caption", "text": "There's a round hole behind it, going back into the stone. The highest chisel mark on the base stops four inches below." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "page_names", "ms": 1800 },
+        { "op": "caption", "text": "Wax paper, the kind for sandwiches. Inside that is one page, cut out of a bound book and folded as small as it would go." },
+        { "op": "say", "name": "The page", "text": "\"Act of sale. Before me, a notary, on this sixth day of April, 1867. The tract called the Low Ground. Paid in full.\"" },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Eight people bought it. Seven of them made an X, and the notary wrote the name beside it. The first one signed for herself: Hester Washington.",
+            "maisie": "Eight people bought it. Seven of them made an X, and the notary wrote the name beside it. The first one signed for herself: Hester Washington. You copy all eight down, and you check the spelling twice.",
+            "trey": "Eight people bought it. Seven of them made an X, and the notary wrote the name beside it. The first one signed for herself. Hester Washington. She's your great-great-grandmother. You've only ever seen her name on a wooden marker, and somebody else had painted it."
+          }
+        }
+      ],
+      "onComplete": [ { "op": "clue", "clue": "minute_page", "to": "here" } ]
+    }
+  ]
+}

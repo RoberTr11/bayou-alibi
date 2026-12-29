@@ -109,7 +109,45 @@
       "name": "Beaumont monument",
       "rect": [ 560, 84, 96, 184 ],
       "approach": [ 608, 292 ],
+      "fresh": {
+        "all": [
+          { "actAtLeast": 3 },
+          { "not": { "flag": "page_found" } },
+          { "any": [ { "all": [ { "townie": "maisie" }, { "not": { "flag": "mark_seen" } } ] }, { "all": [ { "townie": "remy" }, { "flag": "mark_seen" } ] } ] }
+        ]
+      },
       "look": [
+        {
+          "if": { "flag": "page_found" },
+          "say": {
+            "default": "ST. JUDE'S BEND NEVER FORGETS ITS OWN. There's a small round hole where the apostrophe was. The highest chisel mark stops four inches under it.",
+            "remy": "Four inches. He was in the right place, on the right side, with a hammer. He never looked up.",
+            "maisie": "ITS OWN. It took a hundred years, and nobody will run a correction.",
+            "trey": "My auntie's going to come by here and stop. I'd like to be around for that.",
+            "delphine": "The letters are warm now, like everything else out here."
+          }
+        },
+        {
+          "if": { "all": [ { "actAtLeast": 3 }, { "flag": "mark_seen" } ] },
+          "say": {
+            "default": "ST. JUDE'S BEND NEVER FORGETS IT'S OWN. Maisie says that second apostrophe has no business being there. Remy would know how it's held on.",
+            "remy": "Every letter up there has a hundred years of green in the cracks. The mark Maisie means has clean edges, all the way around. I could get that out.",
+            "maisie": "ITS OWN. I can take it out with a pencil. It would take Remy to get it off the stone.",
+            "trey": "I've read that my whole life. Maisie told me, and now it's the only thing on there I can see.",
+            "delphine": "Somebody stood right here in the rain, and he was pleased about something. It's very faint."
+          }
+        },
+        {
+          "if": { "actAtLeast": 3 },
+          "say": {
+            "default": "Around the side, toward the bank, in bronze letters: ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. Under that, somebody has been at the base with a chisel.",
+            "remy": "ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. Bronze, set in the stone. The man with the chisel was working down low. He never got as far as the writing.",
+            "maisie": "ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. I fix that kind of thing for a living, and nobody ever let me at this one. I want to get up close.",
+            "trey": "ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. My auntie reads that out loud every time she walks by. Then she says, \"Is that right.\"",
+            "delphine": "ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. It's ninety-four degrees, and the letters are cold. The General won't come around to this side."
+          },
+          "effects": [ { "op": "flag", "flag": "monument_read" } ]
+        },
         {
           "say": {
             "default": "General Augustus Beaumont, 1891, forever about to sneeze. Somebody has scrubbed one corner of the base.",
@@ -119,6 +157,35 @@
             "delphine": "He's glaring at me. No. Not the statue."
           }
         }
+      ],
+      "use": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "actAtLeast": 3 }, { "not": { "flag": "mark_seen" } }, { "not": { "flag": "page_found" } } ] },
+          "effects": [ { "op": "flag", "flag": "monument_read" }, { "op": "startTalk", "talk": "inscription" } ]
+        },
+        {
+          "if": { "all": [ { "townie": "remy" }, { "actAtLeast": 3 }, { "flag": "mark_seen" }, { "not": { "flag": "page_found" } } ] },
+          "effects": [ { "op": "startTalk", "talk": "inscription" } ]
+        },
+        { "if": { "flag": "page_found" }, "say": { "default": "You put a finger in the hole. That was all there was. He'd even dusted it." } },
+        {
+          "if": { "all": [ { "actAtLeast": 3 }, { "flag": "mark_seen" } ] },
+          "say": {
+            "default": "You get a fingernail under that apostrophe. The fingernail loses. Get Remy.",
+            "maisie": "I'm not going to pull on it. I'd break it, and then I'd have to write that up. Get Remy.",
+            "trey": "I got a fingernail under it, and the fingernail lost. This is a job for Remy."
+          }
+        },
+        {
+          "if": { "actAtLeast": 3 },
+          "say": {
+            "default": "You run a finger along the letters. They all feel about the same. It wants somebody who reads closer than that. Get Maisie.",
+            "remy": "Forty-odd pieces of bronze, and I'm not going to pry at every one. Somebody would have to tell me which. Maisie reads closer than I do.",
+            "trey": "I read it out loud twice, and it sounds all right to me. But I only say things. Maisie has to spell them."
+          },
+          "effects": [ { "op": "flag", "flag": "monument_read" } ]
+        },
+        { "say": { "default": "You lean on it. It has been leaned on before." } }
       ]
     },
     {
