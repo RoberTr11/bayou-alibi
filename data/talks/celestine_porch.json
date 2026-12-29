@@ -43,7 +43,7 @@
     "name": {
       "speaker": "celestine",
       "name": "Celestine",
-      "text": "\"Blue Heron was a motor court. My husband wore the hat because it paid, and he took it off at that door. We're Kaishta.\" She lets you have a second with it. \"Nobody in town gets it wrong. They'd have to ask first.\"",
+      "text": "\"Blue Heron was a motor court. My husband wore the hat because it paid, and he took it off at that door. The French called us Latanier, for the palmetto on our roofs. We kept it.\" She lets you have a second with it. \"There's an older word. Nobody in town ever asked for that one, either.\"",
       "reads": { "maisie": { "text": "I have typed 'the Indian Village' in that paper eleven times. I never once called out here to check." } },
       "choices": [
         { "label": "Is that him, in the picture?", "next": "raymond" },

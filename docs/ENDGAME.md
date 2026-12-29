@@ -8,7 +8,7 @@ Read after `GAME_DESIGN.md`.
 - Percy has a sister, Claire (section 5.4).
 - **The river chase is mandatory.** Every ending goes through it (section 5.2).
 - Jail is "mildly harder": silhouette, sound, one on-screen grab, visible injuries (section 3).
-- The Indian Village family's nation is the invented **Kaishta**, a placeholder (section 9).
+- The Indian Village family's nation is the invented **Latanier** (section 9).
 
 ## 1. Monday morning: how Gideon got framed
 Everything Pruitt did that morning is a clue someone can find.
@@ -187,15 +187,15 @@ Shared opening cards, then the tier cards. Keep each card to two lines.
 | Founders' Day | Held, with new meaning | 5.4 |
 | Time capsule | Sealed with Percy's card | 5.4 |
 
-## 9. The invented nation: Kaishta
-The family's own name for itself is **Kaishta**. The town says "Indians" and never learned the word. Backstage the Kaishta are a family running the only tourist business the highway left them.
+## 9. The invented nation: Latanier
+The family's people are the **Latanier** (lah-tahn-YAY). It is what the French called them, for the palmetto on their roofs, and they kept it. They have an older name of their own. Celestine says that it exists and nobody in town ever asked for it; the game never says the word, so never invent one. The town says "Indians." Backstage the Latanier are a family running the only tourist business the highway left them.
 
-- **Placeholder.** The name is invented and appears only in docs and future dialogue text, so swapping it is a search-and-replace. A quick search found no tribe called Kaishta; Louisiana's four federally recognized tribes are the Chitimacha, Coushatta, Jena Choctaw and Tunica-Biloxi. Absence in a search is not proof, so check again, and get a sensitivity read from someone in a Louisiana Native community before release.
+- **The name.** Chosen by Robert in December 2026, in place of an earlier placeholder. The nation is invented; the word is real Louisiana French for the palmetto. A web search found no tribe, band or nation called Latanier. Real peoples did build with palmetto, the Houma above all, so do not borrow anything else of theirs. Louisiana's four federally recognized tribes are the Chitimacha, Coushatta, Jena Choctaw and Tunica-Biloxi. Absence in a search is not proof, so get a sensitivity read from someone in a Louisiana Native community before release.
 - **The attraction.** Chief Blue Heron's Authentic Indian Village was built in 1958 by a motor-court owner who hired local families to dress up. The Fabres bought it in 1979 for a dollar and a mortgage. Celestine's late husband played "Chief Blue Heron" for thirty-three years because it paid.
 - **The family.** Celestine Fabre, an elder, runs the gift shop and keeps the TV on. Her grandson Dale, a Gulf War reservist home since March, fishes the pier at night.
 - **The grievance.** The Plant's chemical pipeline crosses their woods and their burial ground under an easement the Police Jury granted without asking.
-- **Epilogue.** The state environmental regulators inspect the pipeline. Celestine repaints the sign with the nation's name beneath "Blue Heron." The gift shop stays open because it pays. The plywood teepee becomes a storage shed for the survey equipment.
+- **Epilogue.** The state environmental regulators inspect the pipeline. Celestine repaints the sign with LATANIER beneath "Blue Heron." The gift shop stays open because it pays. The plywood teepee becomes a storage shed for the survey equipment.
 
 ## 10. Still open
-1. **Kaishta** is a placeholder. It needs a sensitivity read before release (section 9).
+1. The **Latanier** family needs a sensitivity read before release (section 9).
 2. Nothing else. All three questions from the last round are settled.

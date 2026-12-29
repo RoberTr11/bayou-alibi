@@ -91,6 +91,6 @@ You do not need a model for this. Open `data/talks/sarge.json`, change a line, r
 ## 9. Release checklist
 - Three groups of strangers finished it without help.
 - `npm run check` green, including a walkthrough and a monkey for every act.
-- Sensitivity read done on the Kaishta family, the carnival cast and the period dialogue; the invented name confirmed.
+- Sensitivity read done on the Latanier family, the carnival cast and the period dialogue; the invented name confirmed.
 - Licences for the art models recorded in `docs/ART_PIPELINE.md` section 8.
 - No secrets in the repo.

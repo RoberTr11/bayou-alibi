@@ -29,7 +29,7 @@ Nothing in Act 2 may say these:
 - **The Police Jury office** is on Plant Row. The Riverfront Renewal map marks the Low Ground VACANT and is stamped APPROVED, JULY 18, before Thursday's vote.
 - **The print on Gideon's step** is about an eleven, in wet stone dust that set hard. An echo there has one big man, alone, saying "Nothing against you" to the empty bunk. No clue names him.
 - **The ghost-ear charm** lets nobody new hear ghosts. It helps Delphine pick one voice when many talk at once. At Ma's safe it only saves a guess.
-- **The name Kaishta** is spoken once, in `data/talks/celestine_porch.json`. The sensitivity read is still to do.
+- **The name Latanier.** (Robert) What the French called the Fabres' people, for the palmetto on their roofs. Spoken once, in `data/talks/celestine_porch.json`. There is an older word, and nobody has asked for it. The sensitivity read is still to do.
 
 ## Thursday night, the Police Jury
 - **The way in.** (Robert) Somebody hears Wendell out about Sunday, then asks him to speak. Signing sets `jury_signed` and makes it Thursday night. All of Act 2 stays open, before and after.

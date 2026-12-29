@@ -95,7 +95,7 @@ Four friends work it out by telling each other things. The players notice differ
 | **Gideon Pomeroy** | Brute | Gentle, collects shiny things, laughed at Percy's Vermont joke |
 | **Madame Zelda Pike** | "Gypsy" con woman | From Tulsa. Kept a promise for thirteen years |
 | **Sarge Tillery** | Crazy vet | Sharp, decent, ashamed he slept. His cane has a rubber foot: it does not tap |
-| **Celestine and Dale Fabre** | Roadside "Indians" | The Kaishta family who fed Gideon supper on Sunday. They will clear him if the party earns it |
+| **Celestine and Dale Fabre** | Roadside "Indians" | The Latanier family who fed Gideon supper on Sunday. They will clear him if the party earns it |
 | **Mama Odalie** | The Voodoo Lady | A shopkeeper who sells to both sides |
 | **Rev. Hattie Moss** | Saintly | Has the church register and is afraid of what a fight will cost |
 | **Claire Landry** | Percy's sister | Drives in from Lafayette on Friday. Has the quiz show on VHS |
