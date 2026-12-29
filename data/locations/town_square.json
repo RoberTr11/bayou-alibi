@@ -144,6 +144,44 @@
           }
         }
       ]
+    },
+    {
+      "id": "reviewing_stand",
+      "name": "Reviewing stand",
+      "rect": [ 1056, 214, 178, 56 ],
+      "approach": [ 1145, 300 ],
+      "if": { "actAtLeast": 2 },
+      "fresh": { "all": [ { "townie": "maisie" }, { "not": { "clue": "limp_tape" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "not": { "clue": "limp_tape" } } ] },
+          "say": "The sound man left his tape deck under the steps, with TUESDAY on the tape. \"Check, check.\" Then a cane, up the steps and over the boards. Tap. Pause. Tap-tap. \"Morning, General.\" I'll take a copy.",
+          "effects": [ { "op": "clue", "clue": "limp_tape" } ]
+        },
+        {
+          "say": {
+            "default": "Bunting, a microphone stand, and a tape deck under the steps with TUESDAY on the tape. It wants somebody who listens for a living.",
+            "remy": "Good lumber, for one parade. There's a tape deck under the steps. That's more Maisie's line than mine.",
+            "maisie": "The sound man's tape deck. I have all I need off of that one.",
+            "trey": "All week long folks get up there and say \"check, check.\" Left the tape deck and everything. Maisie would've labeled it better.",
+            "delphine": "The pigeons sit on everything in this town. They won't sit on that."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "not": { "clue": "limp_tape" } } ] },
+          "say": "\"Check, check.\" That's the sound man, on Tuesday. Then a cane, up the steps and over the boards. Tap. Pause. Tap-tap. \"Morning, General.\" I'll take a copy.",
+          "effects": [ { "op": "clue", "clue": "limp_tape" } ]
+        },
+        {
+          "say": {
+            "default": "You press a button, and it hands you the tape. You put the tape back. Maisie would know which button.",
+            "maisie": "I put it back where he left it. He'll want it for the parade."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "PROPERTY OF ST. JUDE PARISH. So is the extension cord." } } ]
     }
   ],
   "npcs": [

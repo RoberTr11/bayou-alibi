@@ -12,7 +12,7 @@ const PARENT = {
 };
 const WITNESS = { heard_ma: ['ma', 'delta_lady_saloon', 'ma'], heard_tad: ['tad', 'town_square', 'tad'], heard_doc: ['doc', 'clinic', 'doc_boudreaux'], heard_wendell: ['wendell', 'police_jury', 'wendell'] };
 /** Told once, in Act 1, by people who will not tell it again. A party can reach Act 2 without these. Nothing else may be lost. */
-export const ACT1_ONLY = ['limp_tape', 'rope_burn', 'pedestal_call', 'chisel_man'];
+export const ACT1_ONLY = ['rope_burn', 'pedestal_call', 'chisel_man'];
 /** Notes that cannot be found without showing somebody an earlier one. */
 const NEEDS = { salve_tins: 'rope_burn' };
 
@@ -164,6 +164,7 @@ const STEPS = {
   leftovers(g, x) { // Act 1's own cards can still be made
     x.need('planks', () => x.at('remy', 'old_landing', 'pier_boards', 'look'));
     x.need('josie_echo', () => x.at('delphine', 'dixie_drive_in', 'speaker_pole', 'look'));
+    x.need('limp_tape', () => x.at('maisie', 'town_square', 'reviewing_stand', 'use')); // if she missed him on Tuesday
     x.solve('stopped_limping', 'same_walk', 'pruitt_hunting', 'josie_ran');
   },
   clinic(g, x) {

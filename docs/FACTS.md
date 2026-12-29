@@ -24,6 +24,7 @@ Nothing in Act 2 may say these:
 - **Boo Gaudet.** Walks rounds by day and sits down to lunch at the gangway, on the bank side. Only Maisie sees that, on the deck plan.
 
 ## Places and things
+- **The reviewing stand.** The sound man left his tape deck under the steps with Tuesday's tape in it. It has Tolliver's walk, and "Morning, General." From Act 2, Maisie can copy it if she missed him on the day.
 - **The pilothouse** stands on legs over the river side, above the skiff, with its window propped open.
 - **The Police Jury office** is on Plant Row. The Riverfront Renewal map marks the Low Ground VACANT and is stamped APPROVED, JULY 18, before Thursday's vote.
 - **The print on Gideon's step** is about an eleven, in wet stone dust that set hard. An echo there has one big man, alone, saying "Nothing against you" to the empty bunk. No clue names him.
