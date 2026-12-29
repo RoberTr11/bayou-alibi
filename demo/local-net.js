@@ -23,7 +23,7 @@ export function localNet(raw) {
     send: (token, event, payload) => (handlers[event] ?? []).forEach((fn) => fn(structuredClone(payload))),
     changed(p) { clearTimeout(saving); saving = setTimeout(() => write(serialize(p)), 400); },
   };
-  const engine = createEngine(content, io);
+  const engine = createEngine(content, { ...io, debug: true });
   return {
     solo: true,
     content,

@@ -11,6 +11,7 @@ import { boardHandlers, voteHandlers, startVote, countVote } from './board.js';
 import { scriptHandlers, startScript, settleCutscene, beatFor, audience } from './script.js';
 import { offerHandlers } from './offers.js';
 import { viewFor, currentObjective } from './view.js';
+import { applyDebugJump } from './debug.js';
 
 const partyHandlers = {
   [EV.PARTY_START](g, party, player) {
@@ -48,10 +49,14 @@ const partyHandlers = {
     g.toLocation(party, townieOf(party, player).locationId, EV.PING, { who: player.townieId, x, y });
     return ok();
   },
+  [EV.DEBUG_JUMP]: (g, party, player, payload) => {
+    if (!g.debug) return fail(ERR.WRONG_STATE);
+    return applyDebugJump(g, party, payload);
+  },
 };
 
 const HANDLERS = { ...partyHandlers, ...worldHandlers, ...talkHandlers, ...boardHandlers, ...voteHandlers, ...scriptHandlers, ...offerHandlers };
-const LOBBY_OK = new Set([EV.PARTY_START, EV.TOWNIE_TAKE]);
+const LOBBY_OK = new Set([EV.PARTY_START, EV.TOWNIE_TAKE, EV.DEBUG_JUMP]);
 // While a film plays for you, the world waits. These still work.
 const FILM_OK = new Set([EV.SCRIPT_DONE, EV.SCRIPT_SKIP, EV.CHAT_SAY, EV.EMOTE_PLAY, EV.TOWNIE_TAKE]);
 
@@ -61,6 +66,7 @@ const FILM_OK = new Set([EV.SCRIPT_DONE, EV.SCRIPT_SKIP, EV.CHAT_SAY, EV.EMOTE_P
 export function createEngine(content, io) {
   const g = {
     content,
+    debug: io.debug,
     epoch: io.epoch,
     now: io.now,
     talk: { start: (party, who, id) => startTalk(g, party, who, id) },

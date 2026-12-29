@@ -48,6 +48,7 @@ export const EV = Object.freeze({
   CHAT_SAY: 'chat:say',
   EMOTE_PLAY: 'emote:play',
   PING_PLACE: 'ping:place',
+  DEBUG_JUMP: 'debug:jump',
 });
 
 export const ALL_EVENTS = new Set(Object.values(EV));

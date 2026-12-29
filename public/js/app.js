@@ -12,6 +12,7 @@ import { useContent } from './art/faces.js';
 import { saveSnapshot } from './net/session.js';
 import { sfx } from './audio/synth.js';
 import { settings, loadSettings, applySettings } from './settings.js';
+import { createDebugDrawer } from './debug/drawer.js';
 
 export function startApp(net, content) {
   useContent(content);
@@ -78,6 +79,7 @@ export function startApp(net, content) {
   net.on(EV.BEAT, (b) => app.film.play(b));
   net.on(EV.CUE, (c) => (c.key === 'board' ? app.notebook.open('board') : sfx[c.key]?.()));
   net.on(EV.SNAPSHOT, ({ snapshot }) => saveSnapshot(snapshot));
+  createDebugDrawer(app).mount();
   front.draw();
   return { app, reload: () => location.reload() };
 }

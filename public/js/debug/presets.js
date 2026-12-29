@@ -1,0 +1,45 @@
+// public/js/debug/presets.js: modular jump presets grouped by episode, act, and chapter.
+export const DEBUG_PRESETS = [
+  {
+    episode: 'E1',
+    act: 1,
+    chapter: 'Start',
+    name: 'Act 1 Start',
+    payload: { act: 1, locationId: 'dixie_drive_in', flags: { act1_started: true } }
+  },
+  {
+    episode: 'E1',
+    act: 1,
+    chapter: 'Vote',
+    name: 'Act 1 Vote',
+    payload: { act: 1, locationId: 'town_square', flags: { act1_started: true, act1_voted: true } }
+  },
+  {
+    episode: 'E2',
+    act: 2,
+    chapter: 'Open',
+    name: 'Act 2 Open (Sarge)',
+    payload: { act: 2, locationId: 'town_square', flags: { act1_cane_sarge: true, act1_cane_done: true }, scriptId: 'act2_open' }
+  },
+  {
+    episode: 'E2',
+    act: 2,
+    chapter: 'Open',
+    name: 'Act 2 Open (Tad)',
+    payload: { act: 2, locationId: 'town_square', flags: { act1_cane_tad: true, act1_cane_done: true }, scriptId: 'act2_open' }
+  },
+  {
+    episode: 'E2',
+    act: 2,
+    chapter: 'Open',
+    name: 'Act 2 Open (Tolliver)',
+    payload: { act: 2, locationId: 'town_square', flags: { act1_cane_tolliver: true, act1_cane_done: true }, scriptId: 'act2_open' }
+  },
+  {
+    episode: 'E2',
+    act: 2,
+    chapter: 'Open',
+    name: 'Act 2 Open (Stranger)',
+    payload: { act: 2, locationId: 'town_square', flags: { act1_cane_stranger: true, act1_cane_done: true }, scriptId: 'act2_open' }
+  }
+];

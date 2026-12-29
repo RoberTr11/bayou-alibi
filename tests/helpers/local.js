@@ -18,7 +18,7 @@ export function localGame(townies = ['remy'], useContent = content) {
     cancel: (code, key) => timers.delete(key),
     send: (token, event, payload) => (inbox[token] ??= []).push({ event, payload: structuredClone(payload) }),
   };
-  const engine = createEngine(useContent, io);
+  const engine = createEngine(useContent, { ...io, debug: true });
   const party = createParty(useContent, { code: 'TEST', now });
   const tokens = {};
   for (const id of townies) {

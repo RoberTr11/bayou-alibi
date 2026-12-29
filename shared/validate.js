@@ -72,6 +72,46 @@ const validators = {
     return text ? good({ text, radio: p.radio === true }) : bad('text');
   },
   [EV.EMOTE_PLAY]: (p) => (EMOTES.includes(p.emote) ? good({ emote: p.emote }) : bad('emote')),
+  [EV.DEBUG_JUMP]: (p) => {
+    const out = {};
+    if (p.presetId !== undefined) {
+      if (!isId(p.presetId)) return bad('presetId');
+      out.presetId = p.presetId;
+    }
+    if (p.act !== undefined) {
+      if (typeof p.act !== 'number' && typeof p.act !== 'string') return bad('act');
+      out.act = p.act;
+    }
+    if (p.locationId !== undefined) {
+      if (!isId(p.locationId)) return bad('locationId');
+      out.locationId = p.locationId;
+    }
+    if (p.flag !== undefined) {
+      if (!isId(p.flag)) return bad('flag');
+      out.flag = p.flag;
+    }
+    if (p.value !== undefined) {
+      if (typeof p.value !== 'boolean' && typeof p.value !== 'number' && typeof p.value !== 'string') return bad('value');
+      out.value = p.value;
+    }
+    if (p.flags !== undefined) {
+      if (!isObj(p.flags)) return bad('flags');
+      out.flags = p.flags;
+    }
+    if (p.itemId !== undefined) {
+      if (!isId(p.itemId)) return bad('itemId');
+      out.itemId = p.itemId;
+    }
+    if (p.items !== undefined) {
+      if (!Array.isArray(p.items) || !p.items.every(isId)) return bad('items');
+      out.items = p.items;
+    }
+    if (p.scriptId !== undefined) {
+      if (!isId(p.scriptId)) return bad('scriptId');
+      out.scriptId = p.scriptId;
+    }
+    return good(out);
+  },
 };
 
 export function validatePayload(event, payload) {
