@@ -786,6 +786,15 @@
       "note": "Square, Friday: a small white beehive with a ribbon on it. The shut state is empty"
     },
     {
+      "id": "prop/bunting_box_open",
+      "kind": "prop",
+      "file": "prop/bunting_box_open.png",
+      "size": [ 32, 26 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Square, Friday: a cardboard box marked BUNTING, with a bit of red, white and blue over the edge. The shut state is empty"
+    },
+    {
       "id": "item/beehive",
       "kind": "item",
       "file": "item/beehive.png",

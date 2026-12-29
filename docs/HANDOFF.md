@@ -3,7 +3,7 @@
 Robert runs each card in a new session, to keep it short and focused. This page is what the last session knew that the repo does not say elsewhere. Keep it under two pages. **Replace old news; do not pile it up.**
 
 ## Where things stand
-Updated December 29, 2026, after E3.6.
+Updated December 29, 2026, after E3.7.
 
 - **Acts 1 and 2** are finished, cleaned up, and stay open all through Friday.
 - **E3.1 is built.** The second ballot leads to Friday's paper, a short film, then act 3. Old Episode 2 saves get in through the Square or the Drive-In.
@@ -12,7 +12,8 @@ Updated December 29, 2026, after E3.6.
 - **E3.4 is built.** The inscription, and the page behind it. The eight names are in `docs/FACTS.md`, "Friday".
 - **E3.5 is built.** Free Hope, Rev. Hattie Moss, and the register.
 - **E3.6 is built.** The loupe, the red bead up close, and the bank window.
-- **Next: E3.7,** The Mayor's headache. The order of the rest is in `docs/tasks/INDEX.md`.
+- **E3.7 is built.** The Mayor under the oak, and the box marked BUNTING.
+- **Next: E3.8,** The Route Book. The order of the rest is in `docs/tasks/INDEX.md`.
 - **E3.10 changes the contract.** Do not start it without Robert's yes.
 - **Assumed, and Robert has not objected:** the rows marked **(proposed)** in `INDEX.md`, "Act 3, settled for every card".
 
@@ -27,12 +28,13 @@ Updated December 29, 2026, after E3.6.
 6. `docs/FACTS.md`: search it for the people and places in your card.
 
 ## What Act 3 already gives you
-- **Walkthrough:** add your step to `STEPS` in `tests/helpers/act3.js`. Tests for E3.1 are in `tests/act3.test.js` and for E3.2 in `tests/claire.test.js`, and for E3.3 in `tests/makehimrun.test.js`, and for E3.4 in `tests/apostrophe.test.js`, and for E3.5 in `tests/freehope.test.js`, and for E3.6 in `tests/loupe.test.js`; start your own test file.
-- **Goals:** `data/objectives.json`. Yours go after `window` and before `end`. `window` is done once anybody looks in the bank window. `monument` is done once anybody reads the inscription. `claire`, `rehearsal` and `free_hope` are done as soon as somebody walks in and sees them. An unfinished goal blocks every later one, so give it an `if` that expires, or a `done` nobody can miss.
+- **Walkthrough:** add your step to `STEPS` in `tests/helpers/act3.js`. Tests for E3.1 are in `tests/act3.test.js` and for E3.2 in `tests/claire.test.js`, and for E3.3 in `tests/makehimrun.test.js`, and for E3.4 in `tests/apostrophe.test.js`, and for E3.5 in `tests/freehope.test.js`, and for E3.6 in `tests/loupe.test.js`, and for E3.7 in `tests/mayor.test.js`; start your own test file.
+- **Goals:** `data/objectives.json`. Yours go after `window` and before `end`. `window` is done once anybody looks in the bank window. The Mayor has no goal, because she is optional; the hint on `end` points to her. `monument` is done once anybody reads the inscription. `claire`, `rehearsal` and `free_hope` are done as soon as somebody walks in and sees them. An unfinished goal blocks every later one, so give it an `if` that expires, or a `done` nobody can miss.
 - **Conversations:** Friday nodes are named `friday` or `fri_<headline>`. If you put an entry above one, keep every choice that leads to something unfound.
-- **Flags to read:** `act2_walker_<tolliver|pruitt|boo|wendell>` (what the paper printed), `friday_heard`, `quiz_shown` (the tape), `percy_home` (he is back in the cemetery), `tolliver_ran` (he and Pruitt have left the Square), `mark_seen` (Maisie knows which apostrophe), `page_found` (Remy has got it out), `register_open` (Rev. Hattie has shown them the register), `stone_seen` (somebody has had the loupe on the red bead), `offer_<townie>_taken`, `offer_<townie>_refused`. Never say aloud who accepted.
+- **Flags to read:** `act2_walker_<tolliver|pruitt|boo|wendell>` (what the paper printed), `friday_heard`, `quiz_shown` (the tape), `percy_home` (he is back in the cemetery), `tolliver_ran` (he and Pruitt have left the Square), `mark_seen` (Maisie knows which apostrophe), `page_found` (Remy has got it out), `register_open` (Rev. Hattie has shown them the register), `stone_seen` (somebody has had the loupe on the red bead), `mayor_told` (the Mayor has opened the box), `offer_<townie>_taken`, `offer_<townie>_refused`. Never say aloud who accepted.
 - **`episode_over`** is in old saves only. E3.13 sets it again.
-- **Debug jump:** the presets "Act 3 Open (Pruitt)", "Claire and the VHS (Percy told)", "Make Him Run (hive and lure in place)", "The wrong apostrophe (Tolliver at the stand)", "Free Hope (the page still in the monument)" and "The eye the sun likes better (Odalie in back)". A jump skips the Offers, so refuse his meetings first (`offer:choose`). Your own jump needs `jury_signed` and `jury_lost`, or it is still Thursday in places.
+- **Debug jump:** the presets "Act 3 Open (Pruitt)", "Claire and the VHS (Percy told)", "Make Him Run (hive and lure in place)", "The wrong apostrophe (Tolliver at the stand)", "Free Hope (the page still in the monument)", "The eye the sun likes better (Odalie in back)" and "The Mayor's headache (under the old oak)". A jump is refused while a film is playing, the opening one included. It skips the Offers, so refuse his meetings first (`offer:choose`). Your own jump needs `jury_signed` and `jury_lost`, or it is still Thursday in places.
+- **Anybody new in the Square** must be gone while `hive_set` and `lure_set` are both on and `tolliver_ran` is not. The film says nobody else saw him run. See `mayor` in `town_square.json`.
 - **Painting:** props go in `scenesProps.js`, and must also be added to the `export` line in `scenesDark.js`. New places go in `scenesFree.js`, which has room and needs no export line. Film cards go in `cards.js`, or in a file of their own like `cardsRun.js`. Paint the whole card, or moving parts smear.
 
 ## The check
@@ -63,4 +65,4 @@ Start it with `PORT=3917 node server.js` and open `http://127.0.0.1:3917/?debug=
 ## The prompt
 Change the card number and paste it into a new session:
 
-> Read `AGENTS.md`, then `docs/HANDOFF.md`, then build card E3.7 and nothing else. Follow "Before you stop" in the handoff. If the full check passes, commit to `main`. Do not push. If the card needs a decision from me, ask before you build that part.
+> Read `AGENTS.md`, then `docs/HANDOFF.md`, then build card E3.8 and nothing else. Follow "Before you stop" in the handoff. If the full check passes, commit to `main`. Do not push. If the card needs a decision from me, ask before you build that part.

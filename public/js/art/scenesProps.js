@@ -60,3 +60,10 @@ export function stand_hive(k, open) {
   k.oval(13, 38, 12, 2, '#6e4a2e').box(3, 11, 20, 27, '#fff4d6').box(3, 20, 20, 1, '#a39f96').box(3, 29, 20, 1, '#a39f96').box(1, 8, 24, 4, '#a39f96').box(9, 34, 8, 2, '#2a1c14');
   k.box(11, 12, 4, 22, '#c4472e').oval(9, 7, 4, 3, '#c4472e').oval(17, 7, 4, 3, '#c4472e').box(20, 3, 2, 2, '#c9a24b').box(3, 1, 2, 2, '#c9a24b');
 }
+
+/** The Mayor's box, under the old oak. */
+export function bunting_box(k, open) {
+  if (!open) return;
+  k.oval(16, 24, 15, 2, '#6e4a2e').box(1, 7, 30, 17, '#c08e56').box(1, 7, 30, 2, '#e0b97e').box(28, 9, 3, 15, '#96693e').box(3, 11, 24, 8, '#fff4d6').text('BUNTING', 15, 17, 6, '#2a1c14', 'center');
+  ['#c4472e', '#fff4d6', '#2f4a7a', '#fff4d6', '#c4472e'].forEach((c, i) => k.oval(6 + i * 5, 6, 3, 3, c));
+}

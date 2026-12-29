@@ -82,6 +82,13 @@ const STEPS = {
     x.need('bank_eyes', () => x.at('maisie', 'town_square', 'bank_photo', 'look'));
     x.solve('two_in_march');
   },
+  mayor(g, x) {
+    x.need('mayor_box', () => {
+      x.at('trey', 'town_square', 'mayor', 'talk');
+      if (!x.did('mayor_ladder')) x.say('trey', "How's your headache?", 'The night man says he held your ladder.');
+      x.say('trey', 'You must have had a reason.', 'Who was she to you?', "So what's in the box?", "What's the green one?", 'What were you going to do with them?', 'You could read it to them.', "We'll be in the front.");
+    });
+  },
 };
 
 /** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done. Other options go to playAct2. */

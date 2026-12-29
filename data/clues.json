@@ -261,5 +261,10 @@
     "title": "In the bank window, March",
     "text": "The ribbon cutting, in the window of the Savings and Loan. The silver alligator on Tolliver's cane is looking right at the camera. It has two eyes, and they're the same red.",
     "act": 3
+  },
+  "mayor_box": {
+    "title": "A box marked BUNTING",
+    "text": "In a box the Mayor signed out of the courthouse archive on Sunday, at 9:20 p.m.: the town's first record book, 1841, and a green ledger. PLANT DISCHARGE, POLICE JURY COPY. One line for every night, in gallons. Every page is stamped RECEIVED.",
+    "act": 3
   }
 }

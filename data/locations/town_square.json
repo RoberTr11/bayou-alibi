@@ -10,7 +10,8 @@
   "props": [
     { "key": "news_box", "x": 884, "y": 232, "w": 24, "h": 38, "openWhen": "news_box" },
     { "key": "golf_cart", "x": 1138, "y": 218, "w": 84, "h": 62, "openWhen": "golf_cart" },
-    { "key": "stand_hive", "x": 1034, "y": 236, "w": 26, "h": 40, "openWhen": "stand_hive" }
+    { "key": "stand_hive", "x": 1034, "y": 236, "w": 26, "h": 40, "openWhen": "stand_hive" },
+    { "key": "bunting_box", "x": 736, "y": 254, "w": 32, "h": 26, "openWhen": "bunting_box" }
   ],
   "spawns": {
     "default": [ 240, 316 ],
@@ -204,6 +205,16 @@
       "rect": [ 700, 70, 94, 196 ],
       "approach": [ 772, 296 ],
       "look": [
+        {
+          "if": { "flag": "mayor_told" },
+          "say": {
+            "default": "There's a plaque on the trunk, sanded smooth. It was up for nine days in 1941. It said Mamselle Odile.",
+            "remy": "It's a good tree. None of it was the tree's idea.",
+            "maisie": "Sanded, not worn. I said that was two stories. I've got both of them now, and I know who gets to tell them.",
+            "trey": "One house, one oak, not for sale. I've cut through that lady's yard every day of my life. I ought to have said good morning.",
+            "delphine": "Odile. She used to say it over and over, like somebody knocking. Now she only says it once, and waits."
+          }
+        },
         {
           "say": {
             "default": "There is a plaque on the trunk, sanded smooth. Somebody wanted the town to forget a name.",
@@ -449,9 +460,77 @@
         }
       ],
       "take": [ { "say": { "default": "It's right where it needs to be." } } ]
+    },
+    {
+      "id": "bunting_box",
+      "name": "A box marked BUNTING",
+      "rect": [ 736, 254, 32, 26 ],
+      "approach": [ 752, 300 ],
+      "if": { "all": [ { "actAtLeast": 3 }, { "any": [ { "not": { "flag": "hive_set" } }, { "not": { "flag": "lure_set" } }, { "flag": "tolliver_ran" } ] } ] },
+      "look": [
+        {
+          "if": { "flag": "mayor_told" },
+          "say": { "default": "One layer of bunting, tucked in at the corners. It still says BUNTING on the side." }
+        },
+        {
+          "say": {
+            "default": "A cardboard box by the Mayor's foot, with BUNTING on the side in fresh marker. There's an older label under the marker.",
+            "remy": "The bottom's bowed out. That's forty pounds, and bunting is mostly air.",
+            "maisie": "BUNTING, in marker, still shiny. There's a typed label under it. It starts with an 18.",
+            "trey": "All the bunting's up already. I watched them put it up.",
+            "delphine": "The tree is leaning over it, a little. Trees don't."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "flag": "mayor_told" }, "say": { "default": "You tuck in a corner. The Mayor nods." } },
+        { "say": { "default": "\"That's only bunting,\" says the Mayor, and puts her foot on the lid." } }
+      ],
+      "take": [ { "say": { "default": "She's already signed for it." } } ]
     }
   ],
   "npcs": [
+    {
+      "id": "mayor",
+      "name": "Mayor Fontenot",
+      "sprite": "mayor",
+      "pos": [ 716, 296 ],
+      "approach": [ 696, 312 ],
+      "facing": "right",
+      "if": { "all": [ { "actAtLeast": 3 }, { "any": [ { "not": { "flag": "hive_set" } }, { "not": { "flag": "lure_set" } }, { "flag": "tolliver_ran" } ] } ] },
+      "fresh": {
+        "all": [
+          { "not": { "flag": "mayor_told" } },
+          { "any": [ { "not": { "flag": "mayor_met" } }, { "flag": "mayor_ladder" }, { "townie": "trey" }, { "townie": "maisie" } ] }
+        ]
+      },
+      "look": [
+        {
+          "if": { "flag": "mayor_told" },
+          "say": {
+            "default": "The Mayor is counting chairs, and her lips are moving. It isn't numbers.",
+            "delphine": "She's standing nearer to the tree than she was."
+          }
+        },
+        {
+          "if": { "flag": "tolliver_ran" },
+          "say": {
+            "default": "The Mayor is back under the oak with her clipboard. She was in the courthouse, on the telephone about ice. She'd like to know who knocked over the microphone.",
+            "maisie": "She was on the telephone the whole time. She missed it, and I can't tell her."
+          }
+        },
+        {
+          "say": {
+            "default": "Mayor Lucille Fontenot, under the old oak, with a clipboard. She's running Founders' Day, and she looks sorry to see it going so well.",
+            "remy": "She's picked the one shady spot in the Square, and she isn't enjoying it.",
+            "maisie": "She sends the paper a correction every Founders' Day. It's always the same one, and the editor never runs it.",
+            "trey": "She knows everybody's name, and their mama's. She's usually better at pretending there's nothing wrong.",
+            "delphine": "Her back is to the plaque. She's very careful about it."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "mayor" } ] } ]
+    },
     {
       "id": "tad",
       "name": "Tad Beaumont-Clarke",

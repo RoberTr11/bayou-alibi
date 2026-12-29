@@ -1,0 +1,209 @@
+{
+  "id": "mayor",
+  "while": { "all": [ { "actAtLeast": 3 }, { "any": [ { "not": { "flag": "hive_set" } }, { "not": { "flag": "lure_set" } }, { "flag": "tolliver_ran" } ] } ] },
+  "start": "hello",
+  "starts": [
+    { "if": { "flag": "mayor_told" }, "node": "after" },
+    { "if": { "flag": "mayor_ladder" }, "node": "ladder_again" },
+    { "if": { "flag": "mayor_met" }, "node": "again" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"If it's about the folding chairs, they're coming,\" says Mayor Lucille Fontenot. She has a clipboard, and good shoes for standing in. \"I sent them to the wrong church. Somebody was kind enough to catch it.\"",
+      "onEnter": [ { "op": "flag", "flag": "mayor_met" } ],
+      "reads": {
+        "trey": { "text": "She had the ice coming on Sunday, too, the day after. My cousin fixed that. He thought she'd be happier about it." },
+        "maisie": { "text": "There's a mistake in every line on that clipboard. They're all in the same neat hand." }
+      },
+      "choices": [
+        { "label": "How's your headache?", "next": "headache" },
+        { "label": "It's going to be a nice parade.", "next": "parade" },
+        { "label": "We'll let you get on.", "next": null }
+      ]
+    },
+    "again": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"The chairs came,\" says the Mayor. \"All two hundred.\" She crosses something out, and she presses hard.",
+      "choices": [
+        { "label": "How's your headache?", "next": "headache" },
+        { "label": "It's going to be a nice parade.", "next": "parade" },
+        { "label": "We'll let you get on.", "next": null }
+      ]
+    },
+    "parade": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"I hired the worst band in the parish,\" says the Mayor. \"I went and listened to all of them, to be sure.\" She turns over a page. \"They've been practicing.\"",
+      "reads": {
+        "delphine": { "text": "Everybody else is looking forward to tomorrow. She's looking at it the way you look at a dentist." },
+        "remy": { "text": "She moved that box behind her with her heel. It didn't want to go. Bunting doesn't weigh that much." }
+      },
+      "choices": [
+        { "label": "How's your headache?", "next": "headache" },
+        { "label": "We'll let you get on.", "next": null }
+      ]
+    },
+    "headache": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"What headache?\" says the Mayor, very quickly. Then she remembers. \"Oh. Sunday. I went home early with it. It's gone now, thank you.\"",
+      "reads": {
+        "trey": { "text": "The night man at the courthouse told my auntie he held a ladder for the Mayor, Sunday at nine. She said she needed bunting. The bunting's kept at the fire station." },
+        "maisie": { "text": "I read sign-out sheets. The courthouse archive has one line on it for Sunday. \"9:20 p.m., one box, L. Fontenot.\" She dotted the initial." }
+      },
+      "choices": [
+        { "label": "The night man says he held your ladder.", "next": "ladder", "if": { "townie": "trey" } },
+        { "label": "You signed out a box, at twenty past nine.", "next": "signed", "if": { "townie": "maisie" } },
+        { "label": "Isn't that box heavy?", "next": "heavy", "if": { "not": { "any": [ { "townie": "trey" }, { "townie": "maisie" } ] } } },
+        { "label": "Glad to hear it.", "next": null }
+      ]
+    },
+    "heavy": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"It's bunting,\" says the Mayor. There's a courthouse sticker on the end of it. Trey hears about everything that goes on over there, and Maisie reads whatever they sign. It ought to be one of them who asks.",
+      "choices": [ { "label": "We'll let you get on.", "next": null } ]
+    },
+    "ladder": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"He held it very well,\" says the Mayor. She lets the clipboard down. \"All right. On Sunday at nine I was at the top of a ladder in the courthouse archive, with a flashlight in my teeth. I'm sixty years old.\"",
+      "onEnter": [ { "op": "flag", "flag": "mayor_ladder" } ],
+      "reads": { "trey": { "text": "That's a better place to have been than anybody else in this town has got for nine o'clock." } },
+      "choices": [
+        { "label": "You must have had a reason.", "next": "reason" },
+        { "label": "That's stealing, Mayor.", "next": "stealing" }
+      ]
+    },
+    "signed": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"Well, of course I signed for it,\" says the Mayor. \"I'm not a thief.\" She listens to that. She lets the clipboard down. \"I was at the top of a ladder with a flashlight in my teeth. The night man held the ladder. I told him it was bunting.\"",
+      "onEnter": [ { "op": "flag", "flag": "mayor_ladder" } ],
+      "reads": { "maisie": { "text": "She robbed the archive, and she filled out the form. I've never liked anybody so fast." } },
+      "choices": [
+        { "label": "You must have had a reason.", "next": "reason" },
+        { "label": "That's stealing, Mayor.", "next": "stealing" }
+      ]
+    },
+    "stealing": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "mood": "hard",
+      "text": "\"Yes, it is,\" says the Mayor. The clipboard comes back up. \"The sheriff's right over there, and he's always in. I have chairs to count.\"",
+      "reads": { "delphine": { "text": "She's nearly told somebody four times this week. Ask her nicely, and it'll be five." } },
+      "choices": [
+        { "label": "We're sorry. You must have had a reason.", "next": "reason" },
+        { "label": "We'll let you count.", "next": null }
+      ]
+    },
+    "ladder_again": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "She sees you coming, and she doesn't pretend to read the clipboard. \"I'm still sixty,\" says the Mayor. \"It was still a very tall ladder.\"",
+      "choices": [
+        { "label": "You must have had a reason.", "next": "reason" },
+        { "label": "We'll let you get on.", "next": null }
+      ]
+    },
+    "reason": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "mood": "sad",
+      "text": "\"There used to be a name on that plaque,\" says the Mayor. She doesn't turn around to look at it. \"Mamselle Odile. In 1858 some men wanted her land, and she wouldn't sell. So they said she was a witch. It was quicker.\" She straightens a page that was straight. \"They used this tree.\"",
+      "reads": {
+        "delphine": { "text": "People in this town say that word when I go by. She knows they do. She looked right at me and said it anyway, so I'd know whose side it was on." },
+        "maisie": { "text": "She's watching my pencil. I put it away. Then she goes on." }
+      },
+      "choices": [
+        { "label": "Who was she to you?", "next": "kin" },
+        { "label": "Who sanded it off?", "next": "sanded" }
+      ]
+    },
+    "kin": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "mood": "sad",
+      "text": "\"My great-great-grandmother. Mamselle, and she had a daughter. They didn't care for that, either.\" She nearly smiles. \"At school they told us she'd moved to Mobile. I came home and said so. My mother put her hat on, and went out and ordered a plaque.\"",
+      "choices": [
+        { "label": "Who sanded it off?", "next": "sanded" },
+        { "label": "So what's in the box?", "next": "box" }
+      ]
+    },
+    "sanded": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"It went up in 1941, for the hundredth. It was up nine days,\" says the Mayor. \"Nobody ever found out who. Nobody was ever asked.\" The town offered to take the rest of it down. \"My mother said no, leave it. Let them walk by it.\"",
+      "reads": { "remy": { "text": "Somebody took his time over that. He went with the grain." } },
+      "choices": [
+        { "label": "Who was she to you?", "next": "kin" },
+        { "label": "So what's in the box?", "next": "box" }
+      ]
+    },
+    "box": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "There's one layer of bunting, for show. Under it is a big brown book with 1841 on the front, and the corner of a green one. \"The town's first records. Page one is who was already here.\" She doesn't need to look at it. \"'Mlle. Odile Fontenot. One house, one oak. Not for sale.'\"",
+      "reads": {
+        "trey": { "text": "One oak. There's only one oak. We're standing in her yard. The whole Square is." },
+        "delphine": { "text": "She learned it by heart. She's had nobody to say it to." }
+      },
+      "choices": [ { "label": "What's the green one?", "next": "ledger" } ]
+    },
+    "ledger": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"I only wanted the one. That was underneath.\" The green one says PLANT DISCHARGE, POLICE JURY COPY. There's a line for every night, in gallons, and every page is stamped RECEIVED. \"If you want to lose a thing in this town,\" says the Mayor, \"put it in with the history.\"",
+      "onEnter": [ { "op": "flag", "flag": "mayor_told" }, { "op": "clue", "clue": "mayor_box", "to": "here" } ],
+      "reads": {
+        "remy": { "text": "Every night, and never once in the daytime. I've been eating fish out of that river my whole life." },
+        "maisie": { "text": "The Plant told the paper it was \"mostly steam.\" There's no column in here for steam." }
+      },
+      "choices": [ { "label": "What were you going to do with them?", "next": "lose" } ]
+    },
+    "lose": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"Lose them,\" says the Mayor. \"No records, no Founders' Day. I thought somebody would have to call it off.\" She looks up at the big red banner over the stand. \"That was Sunday. Nobody's noticed they're gone.\"",
+      "choices": [ { "label": "You could read it to them.", "next": "read_it" } ]
+    },
+    "read_it": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"Out loud?\" says the Mayor. She tries it, very low. \"'One house. One oak.'\" It takes her two goes to get to the end. \"At dusk tomorrow they'll all be right here. And I'm the one who hands out the microphone.\" She turns to a clean page, and she writes that down with no mistakes in it.",
+      "reads": {
+        "delphine": { "text": "The leaves moved when she said it. There isn't any wind." }
+      },
+      "choices": [
+        { "label": "And the green one?", "next": "green" },
+        { "label": "We'll be in the front.", "next": null }
+      ]
+    },
+    "green": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"That one's not for reading out. That one's for somebody with a laboratory.\" She lays the bunting back over both of them and tucks in the corners. \"It isn't going back in the archive. I signed for it, and I can be very slow about returning things.\"",
+      "choices": [ { "label": "Thank you, Mayor.", "next": null } ]
+    },
+    "after": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"I'm reading page one, at dusk tomorrow,\" says the Mayor. \"I've told the band to play something short. They said they've learned something long.\" She has one heel against the box, and she isn't hiding it now.",
+      "onEnter": [ { "op": "clue", "clue": "mayor_box", "to": "here" } ],
+      "choices": [
+        { "label": "And the green one?", "next": "green" },
+        { "label": "Tell us about her again.", "next": "reason_again" },
+        { "label": "We'll be in the front.", "next": null }
+      ]
+    },
+    "reason_again": {
+      "speaker": "mayor",
+      "name": "Mayor Fontenot",
+      "text": "\"Mamselle Odile Fontenot,\" says the Mayor, at an ordinary volume, in the middle of the Square. \"She had a house and an oak, and she wouldn't sell.\" She waits, to see if anything will happen. \"There,\" she says. \"That's easier every time.\"",
+      "choices": [ { "label": "Thank you, Mayor.", "next": null } ]
+    }
+  }
+}
