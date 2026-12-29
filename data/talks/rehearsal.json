@@ -1,0 +1,34 @@
+{
+  "id": "rehearsal",
+  "while": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+  "start": "friday",
+  "nodes": {
+    "friday": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "He goes up the three steps, and he rests on every one. At the top he says, \"Morning, General,\" to the statue, and \"Check, check,\" to the microphone. Then he has himself helped down, so he can do it again. \"Timing,\" he tells you. \"A parade is nothing but timing.\"",
+      "onEnter": [ { "op": "flag", "flag": "run_idea" } ],
+      "reads": {
+        "maisie": { "text": "Three times, and he rests for the same count on the same steps. I have one frame left in the Polaroid. I'd like to see something I haven't seen." },
+        "trey": { "text": "It's only him and Pruitt out here. Pruitt's leaning on that golf cart like nobody's said hello to him since Easter." }
+      },
+      "choices": [
+        { "label": "Where is everybody?", "next": "where" },
+        { "label": "Don't let us keep you.", "next": null }
+      ]
+    },
+    "where": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "text": "\"Out on the levee road, lined up behind the band, waiting on me to say when. I like to walk it by myself first.\" He pats the alligator on the head. \"No hard feelings about the vote. I told them all, those children are grieving. Nobody could rush a thing like that. I never rush.\"",
+      "reads": {
+        "remy": { "text": "He'd hurry for something. Everybody does. Tad has beehives out at Magnolia Rest, and I could lift one." },
+        "delphine": { "text": "He smells of bay rum and cigars. Bees don't care for either one. They'd need a better reason to visit, and I could mix them one, in Odalie's back room." }
+      },
+      "choices": [
+        { "label": "Watch him do the steps again.", "next": "friday" },
+        { "label": "Don't let us keep you.", "next": null }
+      ]
+    }
+  }
+}

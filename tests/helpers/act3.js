@@ -2,6 +2,7 @@
 // Every step looks before it acts, so it can pick up a party in any state.
 import assert from 'node:assert/strict';
 import { guide2, playAct2 } from './act2.js';
+import { charm } from './act2scenes.js';
 
 const STEPS = {
   opened(g, x) {
@@ -22,6 +23,28 @@ const STEPS = {
     if (!x.did('percy_home')) { x.at('delphine', 'dixie_drive_in', 'green_ghost', 'talk'); x.talkOut('delphine'); }
     assert.ok(x.did('percy_home'), 'Percy should get home');
     x.need('corrected_things', () => { x.at('trey', 'dixie_drive_in', 'claire', 'talk'); x.leave('trey'); });
+  },
+  run(g, x) {
+    if (!x.did('tolliver_ran')) {
+      x.at('trey', 'town_square', 'tolliver', 'talk'); x.leave('trey');
+      const bring = (flag, item, t, place, target, verb) => {
+        if (x.did(flag)) return;
+        const holder = () => Object.values(g.party.townies).find((y) => y.inventory.includes(item))?.id;
+        if (!holder()) x.at(t, place, target, verb);
+        assert.ok(holder(), `nobody can get the ${item}`);
+        const h = holder(); x.go(h, 'town_square'); x.act(h, 'reviewing_stand', 'use', item);
+        assert.ok(x.did(flag), `the ${item} should go by the stand`);
+      };
+      bring('hive_set', 'beehive', 'remy', 'magnolia_rest', 'beehives', 'take');
+      charm(g, x); // the back room, if nobody has been let into it
+      bring('lure_set', 'bee_lure', 'delphine', 'botanica_back', 'work_table', 'use');
+      x.at('trey', 'town_square', 'pruitt', 'talk'); x.say('trey', /sac-a-lait|at the stump/, 'Go on. I\'m listening.');
+      x.at('maisie', 'town_square', 'news_box', 'use'); x.say('maisie', 'Pull the string.', 'Wait for it.', 'Now!'); g.skipFilms();
+    }
+    x.need('running_photo');
+    x.need('planks', () => x.at('remy', 'old_landing', 'pier_boards', 'look'));
+    x.solve('cannot_run');
+    x.go('trey', 'town_square'); // everybody walks through the Square on Friday
   },
 };
 

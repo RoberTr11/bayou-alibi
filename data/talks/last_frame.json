@@ -1,0 +1,87 @@
+{
+  "id": "last_frame",
+  "while": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+  "start": "aim",
+  "nodes": {
+    "aim": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "Maisie gets down behind the newspaper box and rests the Polaroid on top. You can see the steps, the microphone, and all of B.J. Tolliver. The little window on the back of the camera says 1.",
+      "onEnter": [ { "op": "flag", "flag": "frame_tried" } ],
+      "reads": {
+        "maisie": { "text": "One. I've been carrying it around since Easter, for something worth it." },
+        "trey": { "text": "Tad's standing right there. It's all right. He's practicing being looked at, and he does it with his eyes shut." }
+      },
+      "choices": [
+        {
+          "label": "Pull the string.",
+          "next": "bees",
+          "if": { "all": [ { "townie": "maisie" }, { "flag": "hive_set" }, { "flag": "lure_set" }, { "held": "driver" } ] }
+        },
+        { "label": "What would make him hurry?", "next": "no_hive", "if": { "not": { "flag": "hive_set" } } },
+        { "label": "Why would bees go to him?", "next": "no_lure", "if": { "not": { "flag": "lure_set" } } },
+        { "label": "Pruitt's looking right at us.", "next": "no_trey", "if": { "all": [ { "townie": "maisie" }, { "not": { "held": "driver" } } ] } },
+        { "label": "Put the camera down.", "next": null }
+      ]
+    },
+    "no_hive": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "\"I don't want him hurt,\" says Maisie. \"I want him in a hurry.\" She thinks about it. \"There's beehives at Magnolia Rest. Remy could carry one. It could sit right there by the steps, and it'd look like it came with the bunting.\"",
+      "choices": [ { "label": "Look again.", "next": "aim" } ]
+    },
+    "no_lure": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "\"They wouldn't. They'd go home to Tad's.\" She wipes the lens on her sleeve. \"Delphine would know what they like. She could mix it at Odalie's work table, in the back. Then somebody puts it on that microphone.\"",
+      "choices": [ { "label": "Look again.", "next": "aim" } ]
+    },
+    "no_trey": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "Lyle Pruitt looks at the camera. Maisie turns it around and fixes her hair in the lens. He watches her do that. She has to do all of it. \"Somebody get Trey to talk to that man,\" she says, with a bobby pin in her teeth.",
+      "choices": [ { "label": "Look again.", "next": "aim" } ]
+    },
+    "bees": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "The lid comes up an inch. A few bees walk out and look at the day. They're in no hurry. Then they smell the microphone. \"Check,\" says B.J. Tolliver. \"Check.\" He waves one away with two fingers, like a waiter.",
+      "reads": {
+        "remy": { "text": "They're not mad. They're only interested. He doesn't know there's a difference." },
+        "delphine": { "text": "Lemongrass and sugar. To them, that microphone is the nicest house in town." }
+      },
+      "choices": [
+        { "label": "Take it now!", "next": "early", "if": { "townie": "maisie" } },
+        { "label": "Wait for it.", "next": "wait" },
+        { "label": "Let the lid down.", "next": "aim" }
+      ]
+    },
+    "early": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "She has her finger on the button, and she takes it off again. \"That's a man standing at a microphone. I have eleven of those.\" The little window still says 1.",
+      "choices": [ { "label": "Wait for it.", "next": "wait" }, { "label": "Let the lid down.", "next": "aim" } ]
+    },
+    "wait": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "Now it's all of them. It sounds like a refrigerator. B.J. Tolliver looks at the bees. He looks at the three steps. He looks all around the Square, and there's nobody in it.",
+      "choices": [
+        {
+          "label": "Now!",
+          "next": null,
+          "if": { "all": [ { "townie": "maisie" }, { "held": "driver" } ] },
+          "effects": [ { "op": "flag", "flag": "tolliver_ran" }, { "op": "startScript", "script": "make_him_run" } ]
+        },
+        { "label": "Pruitt's turning around!", "next": "covered", "if": { "all": [ { "townie": "maisie" }, { "not": { "held": "driver" } } ] } },
+        { "label": "Let the lid down.", "next": "aim" }
+      ]
+    },
+    "covered": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "text": "\"BIRDS!\" says Maisie, and points at the sky. Pruitt looks up. Tolliver looks up. The lid drops, and the bees all go in to see what the noise was. \"Purple martins,\" says Maisie. \"They're gone now. You just missed them.\" The little window still says 1.",
+      "choices": [ { "label": "Look again.", "next": "aim" } ]
+    }
+  }
+}

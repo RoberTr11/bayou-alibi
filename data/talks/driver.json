@@ -1,0 +1,96 @@
+{
+  "id": "driver",
+  "while": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+  "start": "friday",
+  "starts": [
+    { "if": { "held": "driver" }, "node": "friday_still" },
+    { "if": { "flag": "driver_talked" }, "node": "friday_again" }
+  ],
+  "nodes": {
+    "friday": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "He looks at you until you stop. You don't stop. He looks at the golf cart, to see if it's about the golf cart.",
+      "reads": {
+        "trey": { "text": "There's a cricket cage on the back seat. An empty one. Now, I can talk about that." },
+        "maisie": { "text": "He's watching the whole Square. If I put a camera up right now, he'd be the one in the picture." }
+      },
+      "choices": [
+        {
+          "label": "What are you using for sac-a-lait?",
+          "next": "crickets",
+          "if": { "townie": "trey" },
+          "effects": [ { "op": "hold", "hold": "driver" }, { "op": "flag", "flag": "driver_talked" } ]
+        },
+        { "label": "Nice day for it.", "next": "nice", "if": { "not": { "townie": "trey" } } },
+        { "label": "Never mind.", "next": null }
+      ]
+    },
+    "nice": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "He thinks about whether it is. It takes a while. He doesn't tell you what he decided.",
+      "reads": { "trey": { "text": "You have to ask the man something he knows. Let me have him." } },
+      "choices": [ { "label": "Never mind.", "next": null } ]
+    },
+    "crickets": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "\"Crickets,\" says Lyle Pruitt. He turns all the way around, with his back to the stand. \"You want the little ones. Everybody buys the big ones.\" He waits, to see if you're going to laugh.",
+      "reads": {
+        "trey": { "text": "I sell crickets. I've been selling folks the big ones. As long as I stand right here, he's not going to turn around." },
+        "delphine": { "text": "Nobody has asked him a question in a long time. He keeps checking that it was for him." }
+      },
+      "choices": [
+        { "label": "How deep?", "next": "deep" },
+        { "label": "Go on. I'm listening.", "next": null }
+      ]
+    },
+    "deep": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "\"Depends.\" He gets a pencil out from behind his ear, and he draws you the bottom of the river on the hood of the golf cart. It's a very good drawing. \"There's a stump there. I never told anybody about that stump.\"",
+      "reads": {
+        "trey": { "text": "I have to stand here and be told about a man's stump, and the worst of it is, I want to know." },
+        "remy": { "text": "I've hit that stump." }
+      },
+      "choices": [
+        { "label": "What's the biggest one you ever got?", "next": "biggest" },
+        { "label": "Go on. I'm listening.", "next": null }
+      ]
+    },
+    "biggest": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "He holds his hands apart to show you. He looks at them, and he's an honest man about fish, so he brings them in a little.",
+      "choices": [
+        { "label": "How deep, again?", "next": "deep" },
+        { "label": "Go on. I'm listening.", "next": null }
+      ]
+    },
+    "friday_still": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "He doesn't look at you. He has a finger on the hood of the golf cart, on a stump, and Trey is looking where he's pointing.",
+      "choices": [
+        { "label": "Go on. I'm listening.", "next": "deep", "if": { "townie": "trey" } },
+        { "label": "Leave them to it.", "next": null }
+      ]
+    },
+    "friday_again": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "text": "\"I wasn't done,\" says Lyle Pruitt. He isn't angry about it. He still has the pencil out.",
+      "choices": [
+        {
+          "label": "You were at the stump.",
+          "next": "deep",
+          "if": { "townie": "trey" },
+          "effects": [ { "op": "hold", "hold": "driver" } ]
+        },
+        { "label": "Trey will be right back.", "next": null, "if": { "not": { "townie": "trey" } } },
+        { "label": "Never mind.", "next": null }
+      ]
+    }
+  }
+}

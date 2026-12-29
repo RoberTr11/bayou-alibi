@@ -714,6 +714,78 @@
       "note": "Film card: the same screen, plain blue, the tape over"
     },
     {
+      "id": "card/run_bees",
+      "kind": "card",
+      "file": "card/run_bees.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the reviewing stand, noon. Tolliver at the microphone, a cloud of bees coming up from a white box by the steps"
+    },
+    {
+      "id": "card/run_sprint",
+      "kind": "card",
+      "file": "card/run_sprint.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: Tolliver sprinting across the Square, hat in hand, knees up, the cane lying on the stand behind him, bees following politely"
+    },
+    {
+      "id": "card/run_polaroid",
+      "kind": "card",
+      "file": "card/run_polaroid.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: a Polaroid coming up slowly, the hat first. Both feet off the ground"
+    },
+    {
+      "id": "card/run_cane",
+      "kind": "card",
+      "file": "card/run_cane.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the empty Square, the cane on the boards, and a small man in white limping back for it"
+    },
+    {
+      "id": "prop/golf_cart_open",
+      "kind": "prop",
+      "file": "prop/golf_cart_open.png",
+      "size": [ 84, 62 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Square, Friday: a white golf cart with a fringe on top, facing left. The shut state is empty"
+    },
+    {
+      "id": "prop/stand_hive_open",
+      "kind": "prop",
+      "file": "prop/stand_hive_open.png",
+      "size": [ 26, 40 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Square, Friday: a small white beehive with a ribbon on it. The shut state is empty"
+    },
+    {
+      "id": "item/beehive",
+      "kind": "item",
+      "file": "item/beehive.png",
+      "size": [ 32, 32 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Beehive: a small white box hive"
+    },
+    {
+      "id": "item/bee_lure",
+      "kind": "item",
+      "file": "item/bee_lure.png",
+      "size": [ 32, 32 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Jar of Lure: a jam jar, something yellow in it"
+    },
+    {
       "id": "card/jury_room",
       "kind": "card",
       "file": "card/jury_room.png",

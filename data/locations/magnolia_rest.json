@@ -67,7 +67,16 @@
       "name": "Beehives",
       "rect": [ 836, 206, 96, 54 ],
       "approach": [ 880, 298 ],
+      "fresh": { "all": [ { "townie": "remy" }, { "flag": "run_idea" }, { "not": { "partyHasItem": "beehive" } }, { "not": { "flag": "hive_set" } }, { "not": { "flag": "tolliver_ran" } } ] },
       "look": [
+        {
+          "if": { "flag": "tolliver_ran" },
+          "say": {
+            "default": "Three white hives, and a small one around the back with a ribbon on it. They're all home.",
+            "remy": "I put it back where I got it. They're telling the others about it, I think.",
+            "trey": "They've been to town and come back, and I still won't go over there."
+          }
+        },
         {
           "say": {
             "default": "HERITAGE HONEY. Three white hives under the magnolias. The only thing on the place that turns a profit.",
@@ -76,7 +85,27 @@
           }
         }
       ],
-      "take": [ { "say": { "default": "They hum at you. It is not a friendly hum.", "remy": "Not today, ladies." } } ]
+      "take": [
+        { "if": { "hasItem": "beehive" }, "say": { "default": "You have one already. One is plenty.", "remy": "One's plenty, ladies. The rest of you hold the fort." } },
+        {
+          "if": { "all": [ { "townie": "remy" }, { "partyHasItem": "beehive" }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": "That little one from around the back is home again, box and all. Somebody got tired of carrying it. Come on, ladies. Second try.",
+          "effects": [ { "op": "takeItem", "item": "beehive" }, { "op": "giveItem", "item": "beehive" } ]
+        },
+        {
+          "if": { "all": [ { "townie": "remy" }, { "actAtLeast": 3 }, { "not": { "flag": "hive_set" } }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": "There's a little one around the back that nobody looks at. Easy, ladies. We're going to hear a man make a speech.",
+          "effects": [ { "op": "giveItem", "item": "beehive" } ]
+        },
+        {
+          "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "hive_set" } }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": {
+            "default": "You get one corner of it off the ground, and it raises its voice. This is a job for Remy.",
+            "trey": "No. Remy. No."
+          }
+        },
+        { "say": { "default": "They hum at you. It is not a friendly hum.", "remy": "Not today, ladies." } }
+      ]
     },
     {
       "id": "porch_draft",

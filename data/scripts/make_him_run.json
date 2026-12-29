@@ -1,0 +1,54 @@
+{
+  "id": "make_him_run",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "run_bees", "ms": 900 },
+        { "op": "sfx", "key": "bees" },
+        { "op": "say", "name": "B.J. Tolliver", "text": "\"Lyle,\" he says. Then he says it louder." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Lyle Pruitt has his back turned, and both hands up. He's showing Trey how long a fish was.",
+            "trey": "Lyle Pruitt has his back to it, and both hands up. You ask him if that's with the tail or without."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "run_sprint", "ms": 500 },
+        { "op": "sfx", "key": "tap" },
+        { "op": "shake" },
+        {
+          "op": "caption",
+          "text": {
+            "default": "The cane hits the boards. He doesn't use the steps.",
+            "remy": "The cane hits the boards. He goes off the top and lands on both feet, and his knees take it like a deckhand's.",
+            "maisie": "The cane hits the boards. He doesn't use the steps. You had your eye on the steps, and you nearly miss him.",
+            "trey": "Something hits the boards behind you. You don't look. You've never wanted to look at anything so much in your life.",
+            "delphine": "The cane hits the boards. All the pigeons get out of the way, and on his monument the General shuts his eyes."
+          }
+        },
+        { "op": "caption", "text": "B.J. Tolliver is sixty-four years old. He goes past the bait shop, past the oak and past the General with his hat in his hand and his knees up, and he's gaining on the pigeons." },
+        { "op": "sfx", "key": "shutter" },
+        { "op": "wait", "ms": 700 }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "run_polaroid", "ms": 2600 },
+        { "op": "caption", "text": "The little window says 0. You all stand around it and wait. First there's a hat." }
+      ],
+      "onComplete": [ { "op": "clue", "clue": "running_photo", "to": "maisie" } ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "run_cane", "ms": 1800 },
+        { "op": "caption", "text": "After a while he comes back for the cane. It's a long way across the Square, and he limps the whole of it." },
+        { "op": "say", "name": "B.J. Tolliver", "text": "\"Bees, Lyle,\" he says. \"Did you see?\" \"No, sir,\" says Pruitt. \"See what?\" They drive off at four miles an hour." },
+        { "op": "caption", "text": "Nobody else saw, either. The whole town is out on the levee road behind the band, and Tad had his eyes shut. The bees stay until the microphone stops being interesting, and then they go home." }
+      ]
+    }
+  ]
+}

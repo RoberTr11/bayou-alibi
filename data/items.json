@@ -28,5 +28,7 @@
     "desc": "A river snail's shell on kitchen string. Put it to your ear, and you hear a shell. Odalie made it for Delphine, for when they all talk at once.",
     "icon": "shell"
   },
-  "percy_cards": { "name": "Shoebox of Cards", "desc": "Four hundred trivia cards in a careful hand. The sevens are crossed.", "icon": "cards" }
+  "percy_cards": { "name": "Shoebox of Cards", "desc": "Four hundred trivia cards in a careful hand. The sevens are crossed.", "icon": "cards" },
+  "beehive": { "name": "Beehive", "desc": "A small white one, lid on, everybody home. It takes both arms and half your pockets.", "icon": "hive", "slots": 4 },
+  "bee_lure": { "name": "Jar of Lure", "desc": "Lemongrass, sugar and wax. To a bee, it smells like a house for sale.", "icon": "jar" }
 }

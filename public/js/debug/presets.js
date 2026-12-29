@@ -55,5 +55,12 @@ export const DEBUG_PRESETS = [
     chapter: 'Claire',
     name: 'Claire and the VHS (Percy told)',
     payload: { act: 3, locationId: 'dixie_drive_in', flags: { hired: true, gideon_met: true, shard_1: true, percy_told: true, ghost_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Run',
+    name: 'Make Him Run (hive and lure in place)',
+    payload: { act: 3, locationId: 'town_square', flags: { hired: true, gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, run_idea: true, hive_set: true, lure_set: true } }
   }
 ];

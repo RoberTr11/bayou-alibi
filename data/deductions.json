@@ -110,5 +110,11 @@
     "text": "Put them side by side. Each of them would swear he never left, and each of them means it. They heard a cane. Neither of them saw who was holding it.",
     "effects": [ { "op": "flag", "flag": "nobody_saw" } ],
     "act": 2
+  },
+  "cannot_run": {
+    "links": [ "running_photo", "planks" ],
+    "title": "A man who cannot run",
+    "text": "Out by the edge of the pier the dents run straight, deep and far apart. Everybody knew whose they couldn't be, because everybody has held a door for him. Here he is with both feet off the ground.",
+    "act": 3
   }
 }

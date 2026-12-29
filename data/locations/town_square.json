@@ -7,7 +7,11 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 276 ], [ 1256, 276 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 276, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 170, 150 ],
-  "props": [ { "key": "news_box", "x": 884, "y": 232, "w": 24, "h": 38, "openWhen": "news_box" } ],
+  "props": [
+    { "key": "news_box", "x": 884, "y": 232, "w": 24, "h": 38, "openWhen": "news_box" },
+    { "key": "golf_cart", "x": 1138, "y": 218, "w": 84, "h": 62, "openWhen": "golf_cart" },
+    { "key": "stand_hive", "x": 1034, "y": 236, "w": 26, "h": 40, "openWhen": "stand_hive" }
+  ],
   "spawns": {
     "default": [ 240, 316 ],
     "from_dixie_drive_in": [ 62, 316 ],
@@ -26,6 +30,11 @@
       "id": "friday",
       "if": { "all": [ { "flag": "act2_walker_done" }, { "flag": "episode_over" }, { "not": { "actAtLeast": 3 } } ] },
       "effects": [ { "op": "unflag", "flag": "episode_over" }, { "op": "advanceAct", "act": 3 }, { "op": "startScript", "script": "act3_open" } ]
+    },
+    {
+      "id": "rehearsal",
+      "if": { "all": [ { "actAtLeast": 3 }, { "any": [ { "flag": "claire_seen" }, { "flag": "quiz_shown" } ] } ] },
+      "effects": [ { "op": "flag", "flag": "rehearsal_seen" } ]
     }
   ],
   "exits": [
@@ -163,6 +172,14 @@
       "rect": [ 882, 230, 28, 42 ],
       "approach": [ 896, 296 ],
       "if": { "actAtLeast": 2 },
+      "fresh": {
+        "all": [
+          { "townie": "maisie" },
+          { "flag": "run_idea" },
+          { "not": { "flag": "tolliver_ran" } },
+          { "any": [ { "not": { "flag": "frame_tried" } }, { "all": [ { "flag": "hive_set" }, { "flag": "lure_set" } ] } ] }
+        ]
+      },
       "look": [
         {
           "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_maisie_taken" } ] },
@@ -193,6 +210,25 @@
           }
         }
       ],
+      "use": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+          "effects": [ { "op": "startTalk", "talk": "last_frame" } ]
+        },
+        {
+          "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": {
+            "default": "You get down behind it. You can see the whole reviewing stand from here, and nobody up there can see you. Maisie ought to have this spot. She has the camera.",
+            "trey": "Good place to hide, if you've got a camera. I've got a mouth. I should be over there, with Pruitt."
+          }
+        },
+        {
+          "say": {
+            "default": "You shut the door. It opens again. It's been doing that since spring.",
+            "maisie": "It makes a good camera rest. It doesn't make a good newspaper box."
+          }
+        }
+      ],
       "take": [ { "say": { "default": "You've read it. You leave it for the next quarter.", "maisie": "I have one at home. I have all of them at home." } } ]
     },
     {
@@ -207,6 +243,16 @@
           "if": { "all": [ { "townie": "maisie" }, { "not": { "clue": "limp_tape" } } ] },
           "say": "The sound man left his tape deck under the steps, with TUESDAY on the tape. \"Check, check.\" Then a cane, up the steps and over the boards. Tap. Pause. Tap-tap. \"Morning, General.\" I'll take a copy.",
           "effects": [ { "op": "clue", "clue": "limp_tape" } ]
+        },
+        {
+          "if": { "flag": "tolliver_ran" },
+          "say": {
+            "default": "The microphone is lying down, with one bee still on it. The tape deck is where it always was, under the steps.",
+            "remy": "Two heel marks in the dirt, side by side, a good six feet out from the top step.",
+            "maisie": "Three steps. I've looked at that picture nine times, and he isn't on any of them.",
+            "trey": "I was standing right there, and I missed it. I got told about a fish.",
+            "delphine": "The pigeons are sitting on it now. They never would before."
+          }
         },
         {
           "say": {
@@ -225,13 +271,90 @@
           "effects": [ { "op": "clue", "clue": "limp_tape" } ]
         },
         {
+          "if": { "all": [ { "hasItem": "beehive" }, { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": {
+            "default": "You put it down by the steps, with a ribbon on it, and run a string from the lid to the newspaper box. \"What's that?\" says Tolliver. \"Decoration,\" you tell him. He nods. It's white.",
+            "remy": "\"What's that?\" says Tolliver. \"Decoration,\" I tell him. He nods. It's white, and it has a ribbon on it. The string on the lid goes all the way to the newspaper box."
+          },
+          "effects": [ { "op": "takeItem", "item": "beehive" }, { "op": "flag", "flag": "hive_set" } ]
+        },
+        {
+          "if": { "all": [ { "hasItem": "bee_lure" }, { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": {
+            "default": "You wipe it all over the microphone. \"Germs,\" you tell B.J. Tolliver. He says it's nice to see young people take an interest.",
+            "delphine": "I wipe it all over the microphone. \"Germs,\" I tell him. He holds his hat over his heart and thanks me. He won't touch it now until I've gone."
+          },
+          "effects": [ { "op": "takeItem", "item": "bee_lure" }, { "op": "flag", "flag": "lure_set" } ]
+        },
+        {
           "say": {
             "default": "You press a button, and it hands you the tape. You put the tape back. Maisie would know which button.",
             "maisie": "I put it back where he left it. He'll want it for the parade."
           }
         }
       ],
-      "take": [ { "say": { "default": "PROPERTY OF ST. JUDE PARISH. So is the extension cord." } } ]
+      "take": [ { "say": { "default": "PROPERTY OF ST. JUDE PARISH. So is the extension cord." } } ],
+      "items": {
+        "beehive": [
+          {
+          "if": { "all": [ { "hasItem": "beehive" }, { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": {
+            "default": "You put it down by the steps, with a ribbon on it, and run a string from the lid to the newspaper box. \"What's that?\" says Tolliver. \"Decoration,\" you tell him. He nods. It's white.",
+            "remy": "\"What's that?\" says Tolliver. \"Decoration,\" I tell him. He nods. It's white, and it has a ribbon on it. The string on the lid goes all the way to the newspaper box."
+          },
+          "effects": [ { "op": "takeItem", "item": "beehive" }, { "op": "flag", "flag": "hive_set" } ]
+        },
+          { "say": { "default": "There's nobody up there to bring it to." } }
+        ],
+        "bee_lure": [
+          {
+          "if": { "all": [ { "hasItem": "bee_lure" }, { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": {
+            "default": "You wipe it all over the microphone. \"Germs,\" you tell B.J. Tolliver. He says it's nice to see young people take an interest.",
+            "delphine": "I wipe it all over the microphone. \"Germs,\" I tell him. He holds his hat over his heart and thanks me. He won't touch it now until I've gone."
+          },
+          "effects": [ { "op": "takeItem", "item": "bee_lure" }, { "op": "flag", "flag": "lure_set" } ]
+        },
+          { "say": { "default": "It's had enough of that already." } }
+        ]
+      }
+    },
+    {
+      "id": "golf_cart",
+      "name": "Golf cart",
+      "rect": [ 1138, 220, 84, 60 ],
+      "approach": [ 1160, 314 ],
+      "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "A white golf cart with a fringe on top and his initials on the side. It has come forty yards, from the bank.",
+            "remy": "Brand new. The brake pedal's worn and the other one isn't.",
+            "maisie": "B.J.T., in gold leaf. The hearse in this town has less on it.",
+            "trey": "There's a cricket cage on the back seat. That's not Tolliver's. That man never baited his own hook.",
+            "delphine": "There's a cushion on his side, and nothing on Pruitt's."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Pruitt puts one hand on the wheel. He doesn't say anything. It's a small steering wheel." } } ],
+      "take": [ { "say": { "default": "You'd get as far as the bank. It would take ten minutes, and he'd walk alongside." } } ]
+    },
+    {
+      "id": "stand_hive",
+      "name": "A white box",
+      "rect": [ 1034, 236, 26, 40 ],
+      "approach": [ 1046, 300 ],
+      "if": { "all": [ { "flag": "hive_set" }, { "not": { "flag": "tolliver_ran" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "A white box with a ribbon on it, by the steps. It's humming, very quietly. There's a string on the lid, and it runs along the curb to the newspaper box.",
+            "remy": "Slipknot, and a rock to bring the lid back down. Nobody gets squashed. I asked them.",
+            "trey": "I'm going to look at that from over here."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "It's right where it needs to be." } } ]
     }
   ],
   "npcs": [
@@ -259,9 +382,17 @@
       "pos": [ 1118, 300 ],
       "approach": [ 1072, 314 ],
       "facing": "left",
-      "if": { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] },
-      "fresh": { "not": { "flag": "tolliver_met" } },
+      "if": { "any": [ { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] }, { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] } ] },
+      "fresh": { "any": [ { "all": [ { "not": { "flag": "tolliver_met" } }, { "not": { "actAtLeast": 3 } } ] }, { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "run_idea" } } ] } ] },
       "look": [
+        {
+          "if": { "actAtLeast": 3 },
+          "say": {
+            "default": "White linen, a cigar, and three steps. He's rehearsing being helped up them.",
+            "remy": "His shoes are worn the same on both sides. I look at boots all day. You get so you notice.",
+            "trey": "He's been up there three times. The first time, I'd have held the door for him."
+          }
+        },
         {
           "say": {
             "default": "White linen, a cigar, and a silver alligator on top of a cane. He leans on it like a man listening to a doctor.",
@@ -269,7 +400,7 @@
           }
         }
       ],
-      "talk": [ { "effects": [ { "op": "startTalk", "talk": "tolliver" } ] } ]
+      "talk": [ { "if": { "actAtLeast": 3 }, "effects": [ { "op": "startTalk", "talk": "rehearsal" } ] }, { "effects": [ { "op": "startTalk", "talk": "tolliver" } ] } ]
     },
     {
       "id": "doc_boudreaux",
@@ -303,8 +434,17 @@
       "pos": [ 1206, 298 ],
       "approach": [ 1176, 312 ],
       "facing": "left",
-      "if": { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] },
+      "if": { "any": [ { "all": [ { "flag": "gideon_met" }, { "not": { "flag": "act1_cane_done" } } ] }, { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "tolliver_ran" } } ] } ] },
+      "fresh": { "all": [ { "townie": "trey" }, { "flag": "hive_set" }, { "flag": "lure_set" }, { "not": { "flag": "tolliver_ran" } } ] },
       "look": [
+        {
+          "if": { "actAtLeast": 3 },
+          "say": {
+            "default": "He's leaning on the golf cart, watching the Square. All of it, a piece at a time, left to right.",
+            "remy": "Pencil behind his left ear. He's had that pencil a long time.",
+            "trey": "Nobody ever asks that man anything. I could ask him something."
+          }
+        },
         {
           "say": {
             "default": "Head of security at the Plant. Built like a door somebody painted gray.",
@@ -312,7 +452,7 @@
           }
         }
       ],
-      "talk": [ { "who": "pruitt", "say": "He looks at you until you stop." } ]
+      "talk": [ { "if": { "actAtLeast": 3 }, "effects": [ { "op": "startTalk", "talk": "driver" } ] }, { "who": "pruitt", "say": "He looks at you until you stop." } ]
     }
   ]
 }

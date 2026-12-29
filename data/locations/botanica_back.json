@@ -35,6 +35,7 @@
       "name": "Work table",
       "rect": [ 130, 196, 128, 66 ],
       "approach": [ 190, 290 ],
+      "fresh": { "all": [ { "townie": "delphine" }, { "flag": "run_idea" }, { "not": { "partyHasItem": "bee_lure" } }, { "not": { "flag": "lure_set" } }, { "not": { "flag": "tolliver_ran" } } ] },
       "look": [
         {
           "say": {
@@ -42,6 +43,25 @@
             "remy": "That scale's good to a grain. I know, because I leaned on the table, and it told on me.",
             "maisie": "She's drying mint on my obituaries. I've had worse reviews.",
             "delphine": "That end's mine. You can tell. It's the end with the mess."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "hasItem": "bee_lure" }, "say": { "default": "You have a jar of it already, and it's a small room.", "delphine": "One jar's enough. Any more, and they'd follow me home." } },
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "partyHasItem": "bee_lure" }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": "Whoever has the other jar can keep it. It goes flat, once it's been carried around. I'll make a fresh one.",
+          "effects": [ { "op": "takeItem", "item": "bee_lure" }, { "op": "giveItem", "item": "bee_lure" } ]
+        },
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "actAtLeast": 3 }, { "not": { "flag": "lure_set" } }, { "not": { "flag": "tolliver_ran" } } ] },
+          "say": "Lemongrass, sugar, and a little of the wax she keeps for candles. It smells like a bee's idea of a nice house. Odalie doesn't ask. She moves the lamp so I can see.",
+          "effects": [ { "op": "giveItem", "item": "bee_lure" } ]
+        },
+        {
+          "say": {
+            "default": "You put a leaf on the scale. It weighs what a leaf weighs. This is Delphine's department.",
+            "delphine": "Nothing needs mixing just now. I'll wipe down my end. There. That's worse."
           }
         }
       ]

@@ -43,3 +43,20 @@ export function news_box(k, open) {
   if (!open) return;
   k.box(4, 24, 2, 13, '#3b3b3f').box(18, 24, 2, 13, '#3b3b3f').box(1, 4, 22, 22, '#2f4a7a').box(1, 4, 22, 2, '#5a7fae').box(4, 9, 16, 12, '#fff4d6').box(6, 11, 12, 2, '#3b3b3f').box(6, 15, 5, 4, '#a39f96').box(13, 15, 5, 1, '#a39f96').box(13, 17, 5, 1, '#a39f96').box(8, 0, 8, 4, '#c9a24b');
 }
+
+/** Tolliver's golf cart, facing left, for the rehearsal. */
+export function golf_cart(k, open) {
+  if (!open) return;
+  k.oval(42, 58, 38, 3, '#6e4a2e').box(12, 2, 60, 5, '#fff4d6').box(12, 7, 60, 1, '#a39f96');
+  for (let x = 13; x < 72; x += 4) k.box(x, 8, 2, 3, '#c4472e');
+  k.line(18, 7, 14, 32, '#a39f96', 2).line(68, 7, 68, 34, '#a39f96', 2).poly('#fff4d6', [2, 50], [3, 36], [14, 30], [24, 32], [28, 44], [42, 44], [42, 32], [78, 32], [80, 50]).box(2, 48, 78, 3, '#a39f96');
+  k.box(42, 28, 24, 6, '#5a1f1f').box(62, 16, 5, 16, '#5a1f1f').line(24, 32, 32, 24, '#3b3b3f', 2).box(29, 22, 7, 2, '#0b1214').text('B.J.T.', 60, 44, 8, '#c9a24b', 'center', 'Georgia, serif').box(70, 25, 9, 7, '#6b6a68').box(71, 26, 7, 1, '#d8d2c4');
+  for (const x of [16, 66]) k.oval(x, 51, 8, 8, '#0b1214').oval(x, 51, 3, 3, '#d8d2c4');
+}
+
+/** One of Tad's hives, passing for bunting. */
+export function stand_hive(k, open) {
+  if (!open) return;
+  k.oval(13, 38, 12, 2, '#6e4a2e').box(3, 11, 20, 27, '#fff4d6').box(3, 20, 20, 1, '#a39f96').box(3, 29, 20, 1, '#a39f96').box(1, 8, 24, 4, '#a39f96').box(9, 34, 8, 2, '#2a1c14');
+  k.box(11, 12, 4, 22, '#c4472e').oval(9, 7, 4, 3, '#c4472e').oval(17, 7, 4, 3, '#c4472e').box(20, 3, 2, 2, '#c9a24b').box(3, 1, 2, 2, '#c9a24b');
+}

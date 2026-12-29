@@ -1,6 +1,7 @@
 // Animated film cards. Each is (k, t seconds) => paint one 640x360 frame. Placeholder until real art exists.
 import { rng } from './kit.js';
 import { lady } from './scenesDark.js';
+import { RUN_CARDS } from './cardsRun.js';
 
 const W = 640;
 const H = 360;
@@ -66,6 +67,7 @@ function quizFace(k, x, y, s, smile) {
 }
 
 export const CARDS = {
+  ...RUN_CARDS,
   quiz_show(k, t) {
     screen(k, t, () => {
       k.fade(70, 22, 500, 246, '#2f4a7a', '#5a7fae').box(70, 226, 500, 42, '#4a3020');

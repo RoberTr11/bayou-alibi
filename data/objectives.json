@@ -125,5 +125,12 @@
     "hint": "She's in front of the screen, by the projector. Ask her to play the tape. When it's over, let Delphine have a look around.",
     "done": { "any": [ { "flag": "claire_seen" }, { "flag": "quiz_shown" } ] }
   },
+  {
+    "id": "rehearsal",
+    "if": { "actAtLeast": 3 },
+    "text": "Tolliver is in the Square, rehearsing for the parade. Go and watch him do it.",
+    "hint": "He's at the reviewing stand, with his driver. If you'd like to see him hurry: Remy can lift a beehive, Delphine can mix what bees like, Trey can talk to a driver, and Maisie has one frame left.",
+    "done": { "any": [ { "flag": "rehearsal_seen" }, { "flag": "tolliver_ran" } ] }
+  },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

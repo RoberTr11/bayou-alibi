@@ -69,6 +69,8 @@ export const sfx = {
   ping: () => tone(880, 0, 0.2, { type: 'sine', gain: 0.15, to: 1320 }),
   buzzer: () => { tone(118, 0, 0.9, { type: 'sawtooth', gain: 0.2 }); tone(125, 0, 0.9, { type: 'square', gain: 0.1 }); },
   laugh: () => { for (let i = 0; i < 46; i++) { const at = i * 0.075 + Math.random() * 0.05; noise(at, 0.11, 500 + Math.random() * 900, 0.5 * Math.min(1, i / 6, (46 - i) / 16), 3); } },
+  bees: () => { for (let i = 0; i < 5; i++) tone(172 + i * 13, i * 0.12, 3.2, { type: 'sawtooth', gain: 0.03, to: 200 + i * 17 }); },
+  shutter: () => { noise(0, 0.03, 3200, 1.2, 2); noise(0.09, 0.05, 1900, 1, 2); tone(240, 0.2, 0.7, { type: 'sawtooth', gain: 0.05, to: 310 }); },
   radio: () => noise(0, 0.35, 2300, 0.5, 0.6),
 };
 
