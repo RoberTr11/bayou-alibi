@@ -1,0 +1,64 @@
+{
+  "id": "back_room",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "night_porch", "ms": 1200 },
+        { "op": "caption", "text": "Wednesday, July 17, 1991. The parish jail hallway.", "ms": 3000 }
+      ]
+    },
+    {
+      "cmds": [
+        {
+          "op": "caption",
+          "text": "Through frosted glass: silhouettes of a lamp, the sheriff, and Gideon's bulk."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        {
+          "op": "say",
+          "name": "Sheriff Mouton",
+          "text": "\"Where were you at nine on Sunday?\" Silence."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        {
+          "op": "say",
+          "name": "Sheriff Mouton",
+          "text": "\"Say it again, son.\""
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "shake" },
+        {
+          "op": "caption",
+          "text": "A chair scrapes, then two heavy thuds."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        {
+          "op": "say",
+          "name": "Deputy Hebert",
+          "text": "At the door, Hebert lights a cigarette and looks away at the wall."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        {
+          "op": "say",
+          "name": "Sheriff Mouton",
+          "text": "The sheriff comes out with his sleeves rolled and his hands unsteady, runs the sink, and says: \"I never laid a hand on a man who didn't have it coming.\""
+        }
+      ]
+    }
+  ]
+}

@@ -142,3 +142,20 @@ test('browsers never receive tokens or the solution', () => {
   const pub = JSON.stringify(publicContent(content));
   for (const secret of ['dry_wallet', 'wallet_planted', 'over our heads', 'Fun fact', 'rope burn']) assert.equal(pub.includes(secret), false, secret);
 });
+
+test('the back room scene can be interrupted or not, and Gideon lines depend on it', () => {
+  const g = start(['trey', 'remy']);
+  const w = guide(g);
+  g.party.act = 2;
+  w.go('trey', 'parish_jail');
+  w.act('trey', 'back_room_door', 'use');
+  assert.equal(g.party.flags.back_room_done, true);
+  assert.equal(g.party.flags.back_room_interrupted, undefined);
+  g.party.flags.back_room_done = false;
+  g.party.cutscene = null;
+  g.party.flags.cb_1033 = true;
+  g.party.flags.breaker_tripped = true;
+  w.act('trey', 'back_room_door', 'use');
+  assert.equal(g.party.flags.back_room_done, true);
+  assert.equal(g.party.flags.back_room_interrupted, true);
+});

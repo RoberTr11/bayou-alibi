@@ -31,6 +31,85 @@
       ]
     },
     {
+      "id": "cb_radio",
+      "name": "Desk radio",
+      "rect": [ 120, 200, 30, 30 ],
+      "approach": [ 135, 286 ],
+      "look": [ { "say": { "default": "A police radio, tuned to channel 19." } } ],
+      "use": [
+        {
+          "if": { "not": { "flag": "cb_1033" } },
+          "say": {
+            "default": "You key the mic with a static-heavy 10-33. The parish dispatch squawks and asks for a location.",
+            "trey": "Breaker one-nine, all units, ten-thirty-three at mile marker forty."
+          },
+          "effects": [ { "op": "flag", "flag": "cb_1033" } ]
+        },
+        { "say": "The radio has already broadcasted its emergency." }
+      ]
+    },
+    {
+      "id": "breaker_box",
+      "name": "Fuse box",
+      "rect": [ 570, 160, 30, 60 ],
+      "approach": [ 580, 286 ],
+      "look": [ { "say": { "default": "A grey metal fuse box on the wall by the door." } } ],
+      "use": [
+        {
+          "if": { "not": { "flag": "breaker_tripped" } },
+          "say": {
+            "default": "A sharp yank on the main toggle. The lobby lights blink and the desk clock dies.",
+            "remy": "Fuse is pulled. That'll keep the back office guessing."
+          },
+          "effects": [ { "op": "flag", "flag": "breaker_tripped" }, { "op": "cue", "key": "gate" } ]
+        },
+        { "say": "The breakers are already tripped." }
+      ]
+    },
+    {
+      "id": "back_room_door",
+      "name": "Back room door",
+      "rect": [ 420, 160, 60, 90 ],
+      "approach": [ 450, 286 ],
+      "look": [
+        {
+          "if": { "actAtLeast": 2 },
+          "say": { "default": "Frosted glass. Silhouettes of a lamp, the sheriff, and Gideon's bulk inside." }
+        },
+        {
+          "say": { "default": "The door to the back room. Closed." }
+        }
+      ],
+      "use": [
+        {
+          "if": { "all": [ { "actAtLeast": 2 }, { "not": { "flag": "back_room_done" } } ] },
+          "effects": [
+            {
+              "if": {
+                "any": [
+                  { "all": [ { "held": "sheriff_phone" }, { "flag": "cb_1033" } ] },
+                  { "all": [ { "held": "sheriff_phone" }, { "flag": "breaker_tripped" } ] },
+                  { "all": [ { "flag": "cb_1033" }, { "flag": "breaker_tripped" } ] }
+                ]
+              },
+              "op": "flag",
+              "flag": "back_room_interrupted",
+              "value": true
+            },
+            { "op": "flag", "flag": "back_room_done", "value": true },
+            { "op": "startScript", "script": "back_room" }
+          ]
+        },
+        {
+          "if": { "flag": "back_room_done" },
+          "say": { "default": "The back room is quiet now." }
+        },
+        {
+          "say": { "default": "Locked. The sheriff keeps the key on his ring." }
+        }
+      ]
+    },
+    {
       "id": "evidence_tray",
       "name": "Evidence tray",
       "rect": [ 236, 218, 62, 30 ],
@@ -57,7 +136,9 @@
       "look": [
         {
           "if": { "not": { "clue": "josie_flyer" } },
-          "say": { "default": "It is a school portrait, and it is taped to a missing-person flyer." },
+          "say": {
+            "default": "It is a school portrait, and it is taped to a missing-person flyer."
+          },
           "effects": [ { "op": "clue", "clue": "josie_flyer" } ]
         },
         {

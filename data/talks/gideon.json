@@ -65,6 +65,21 @@
       "speaker": "gideon",
       "name": "Gideon",
       "text": "Wednesday. Still here, and the coffee's colder.",
+      "choices": [
+        { "if": { "flag": "back_room_interrupted" }, "label": "Are you alright?", "next": "interrupted_talk" },
+        { "if": { "not": { "flag": "back_room_interrupted" } }, "label": "Are you alright?", "next": "uninterrupted_talk" }
+      ]
+    },
+    "interrupted_talk": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "He's not a bad man. He's scared. I know scared.",
+      "choices": [ { "label": "We'll be back.", "next": null } ]
+    },
+    "uninterrupted_talk": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "text": "He's a hard man. The bandage is mostly for show. I'll heal.",
       "choices": [ { "label": "We'll be back.", "next": null } ]
     }
   }
