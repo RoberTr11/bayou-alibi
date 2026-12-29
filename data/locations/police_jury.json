@@ -1,0 +1,123 @@
+{
+  "id": "police_jury",
+  "name": "Police Jury Office",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/police_jury",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 250, 70 ],
+  "spawns": { "default": [ 76, 312 ] },
+  "exits": [
+    { "id": "to_plant_row", "label": "Plant Row", "rect": [ 0, 262, 34, 90 ], "to": "plant_row", "spawn": "from_police_jury" }
+  ],
+  "hotspots": [
+    {
+      "id": "renewal_map",
+      "name": "Riverfront Renewal",
+      "rect": [ 72, 62, 172, 106 ],
+      "approach": [ 158, 290 ],
+      "fresh": { "all": [ { "townie": "maisie" }, { "not": { "clue": "riverfront_map" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "not": { "clue": "riverfront_map" } } ] },
+          "say": "Somebody went over the Low Ground with an eraser, and not a good one. And read the stamp in the corner. Read the date on the stamp.",
+          "effects": [ { "op": "clue", "clue": "riverfront_map" } ]
+        },
+        {
+          "say": {
+            "default": "RIVERFRONT RENEWAL, in four cheerful colors. A dock, a landing, and little paper trees. All the rest is small print, and small print is Maisie's.",
+            "remy": "That dock's drawn for deep draft. You don't dig that far down for party boats.",
+            "maisie": "I have read it three times now. The spelling is perfect. That is the only thing I can say for it.",
+            "trey": "That is the Low Ground under all that green. My auntie lives about where they put the fountain.",
+            "delphine": "They drew the people in, look. Little ones, with balloons. I don't know any of them."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "It is bolted to the wall. So is the easel in front of it." } } ]
+    },
+    {
+      "id": "jury_desk",
+      "name": "President's desk",
+      "rect": [ 272, 198, 112, 62 ],
+      "approach": [ 312, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A gavel, a bowl of campaign matchbooks, and a row of pencils squared off like a parade.",
+            "remy": "He's sharpened every one of those down to about half. That's a lot of sitting.",
+            "maisie": "Thursday's agenda. Item one, the pledge. Item two, the vote. There is no item for anybody talking.",
+            "trey": "AUCOIN: A FRIEND TO YOU. I have nine of those matchbooks. He gives you one every time he forgets your name.",
+            "delphine": "The chair is pushed back against the wall. He has been sleeping in it. Trying to."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "You have a matchbook now. Then you look at the face on it and put it back." } } ]
+    },
+    {
+      "id": "filing_cabinet",
+      "name": "Filing cabinet",
+      "rect": [ 474, 112, 62, 148 ],
+      "approach": [ 506, 290 ],
+      "fresh": { "all": [ { "townie": "trey" }, { "not": { "clue": "untouched_plate" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "trey" }, { "not": { "clue": "untouched_plate" } } ] },
+          "say": "Up top, behind the flag, under the dish towel. I know that blue rim. Miss Ma has been asking all over town who has it. And he just saw me see it.",
+          "effects": [ { "op": "clue", "clue": "untouched_plate" } ]
+        },
+        {
+          "say": {
+            "default": "Four drawers, a state flag on top, and a smell that is not paperwork. Every time you get close, Wendell asks after your mother. Trey might know what he is not saying.",
+            "remy": "Drawers are fine. He keeps looking at the top of it. I don't know what I'm supposed to see up there.",
+            "maisie": "Roads, Drainage, Miscellaneous, Miscellaneous. Something up there smells, and it is not the filing.",
+            "trey": "Still there. I am not going to say what, with him sitting this close to it.",
+            "delphine": "He is afraid of it. A grown man, and a filing cabinet."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Wendell is on his feet before your hand is. \"Let me get that for you! What do you need? Is it a road?\"" } } ],
+      "take": [ { "say": { "default": "Not with him watching. Whatever it is, it has kept this long.", "trey": "No, sir. If it leaves this room it is only something I say I saw." } } ]
+    },
+    {
+      "id": "jury_window",
+      "name": "Window",
+      "rect": [ 556, 84, 62, 84 ],
+      "approach": [ 586, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A fine view of the Plant's front gate. The gate has a fine view of you.",
+            "remy": "Painted shut. He runs that little fan and won't open the window.",
+            "maisie": "The Plant owns this building too. The lease is framed by the door, like a diploma.",
+            "trey": "You can see who comes to the Jury from the gate. That's why folks ask him things at church.",
+            "delphine": "He has worn the paint off the sill, just there, where you would lean and look at the river."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "wendell",
+      "name": "Wendell Aucoin",
+      "sprite": "wendell",
+      "pos": [ 420, 290 ],
+      "approach": [ 380, 304 ],
+      "facing": "left",
+      "fresh": { "not": { "clue": "heard_wendell" } },
+      "look": [
+        {
+          "say": {
+            "default": "President of the Police Jury. He has a hand out to shake before he has decided who you are.",
+            "remy": "Good handshake. He practices it. Under the eyes he looks like a man off a double shift.",
+            "maisie": "He laughed when we came in. Nobody had said anything yet.",
+            "trey": "He knows everybody's mama. It is about all he knows, and it has won him four elections.",
+            "delphine": "He is glad we came. He would be glad if anybody came. He does not like it quiet in here."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "wendell" } ] } ]
+    }
+  ]
+}

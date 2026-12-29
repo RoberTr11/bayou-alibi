@@ -687,6 +687,15 @@
       "note": "Company houses, flare stack, company store, gate"
     },
     {
+      "id": "bg/police_jury",
+      "kind": "backdrop",
+      "file": "bg/police_jury.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Office: Riverfront Renewal map, desk with a gavel, filing cabinet with a flag and a dish towel on top, window. No plate in sight, no small print on the map"
+    },
+    {
       "id": "bg/magnolia_rest",
       "kind": "backdrop",
       "file": "bg/magnolia_rest.png",

@@ -1,0 +1,64 @@
+{
+  "id": "earline",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "speaker": "earline",
+      "name": "Miss Earline",
+      "text": "\"Come up out of that sun. The shade is free. Everything else on this street belongs to the Plant.\"",
+      "choices": [
+        { "label": "Who lived in the end house?", "next": "moutons" },
+        { "label": "What is Mr. Aucoin like to live by?", "next": "neighbor" },
+        { "label": "Enjoy your shade.", "next": null }
+      ]
+    },
+    "moutons": {
+      "speaker": "earline",
+      "name": "Miss Earline",
+      "text": "\"That was Armand Mouton's. He passed in eighty-five. His wife went ten years ahead of him, and it was just him and those two children.\" She shells three peas. \"It was a musical street, then. Everybody had a radio.\"",
+      "reads": {
+        "trey": {
+          "text": "Every porch, and all of them loud on the same nights. Mama told me that once, about this street. Then she got up and did the dishes.",
+          "clue": "josie_radios"
+        },
+        "maisie": { "text": "She said 'musical' the way I write 'after a short illness.'" }
+      },
+      "choices": [
+        { "label": "What was Josie like?", "next": "josie" },
+        { "label": "Did anybody tell the sheriff that?", "next": "delmar" },
+        { "label": "Let's talk about something else.", "next": "hello" }
+      ]
+    },
+    "josie": {
+      "speaker": "earline",
+      "name": "Miss Earline",
+      "mood": "sad",
+      "text": "\"Polite. She had that little brother on her hip until he was too big for it, and then she had him by the hand. She brought my good dish back that last week. Washed. I didn't think a thing about it.\"",
+      "choices": [
+        { "label": "Did anybody tell the sheriff that?", "next": "delmar" },
+        { "label": "Let's talk about something else.", "next": "hello" }
+      ]
+    },
+    "delmar": {
+      "speaker": "earline",
+      "name": "Miss Earline",
+      "mood": "sad",
+      "text": "\"Delmar? It was his own brother's house. He went up and down this street asking did we see any carnival people.\" She looks in the bowl. \"We told him what he asked.\"",
+      "reads": { "delphine": { "text": "She has had the rest of that sentence ready for thirteen years." } },
+      "choices": [
+        { "label": "Let's talk about something else.", "next": "hello" },
+        { "label": "Thank you, Miss Earline.", "next": null }
+      ]
+    },
+    "neighbor": {
+      "speaker": "earline",
+      "name": "Miss Earline",
+      "text": "\"Wendell? He waves. Eleven years he has waved. But since Sunday he's got that light on all night, and he won't open a window, and I wish he would. Whatever is in there has turned.\"",
+      "reads": { "remy": { "text": "She's right. I got a whiff of it going by. Onions." } },
+      "choices": [
+        { "label": "Let's talk about something else.", "next": "hello" },
+        { "label": "Thank you, Miss Earline.", "next": null }
+      ]
+    }
+  }
+}

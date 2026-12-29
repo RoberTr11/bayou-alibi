@@ -155,9 +155,23 @@
   },
   "untouched_plate": {
     "title": "The untouched plate",
-    "text": "Placeholder. A later card writes this note. (E2.7)",
-    "act": 2,
-    "stub": true
+    "text": "On top of Wendell's filing cabinet, under a dish towel: a supper plate off the Lucky Delta Lady. Gumbo and rice, dried hard, with rain spots in it. The spoon is clean. Ma has been one plate short since Sunday.",
+    "act": 2
+  },
+  "riverfront_map": {
+    "title": "The Riverfront map",
+    "text": "The Riverfront Renewal map, on the Police Jury's wall. The Low Ground is marked VACANT. Under the word there are rows of little squares, rubbed out, and one with a cross on it. In the corner, a stamp: APPROVED, JULY 18. The vote is Thursday night, July 18.",
+    "act": 2
+  },
+  "josie_hours": {
+    "title": "Josie's time cards",
+    "text": "Plant cafeteria, 1977 and 1978. J. MOUTON, age 16: thirty-one hours a week, nights and Saturdays, all through the school year. A pawn ticket is clipped to one card, for a class ring. On the last card, in pencil: \"She was tired.\"",
+    "act": 2
+  },
+  "josie_radios": {
+    "title": "The radios on Plant Row",
+    "text": "The end house was Armand Mouton's, with Josie and her little brother in it. Miss Earline calls it a musical street. Every porch had a radio, and they all got loud on the same nights. Ask what the music was for, and people get up and do the dishes.",
+    "act": 2
   },
   "ghost_remembers": {
     "title": "What the ghost remembers",

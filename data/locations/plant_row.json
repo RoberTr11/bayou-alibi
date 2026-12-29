@@ -1,0 +1,173 @@
+{
+  "id": "plant_row",
+  "name": "Plant Row",
+  "size": { "w": 1280, "h": 360 },
+  "backdrop": "bg/plant_row",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 1256, 272 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 250, 84 ],
+  "spawns": { "default": [ 76, 316 ], "from_police_jury": [ 814, 300 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 272, 36, 80 ], "to": "town_square", "spawn": "from_plant_row" },
+    { "id": "to_police_jury", "label": "Police Jury", "rect": [ 794, 196, 40, 66 ], "to": "police_jury", "spawn": "default" }
+  ],
+  "hotspots": [
+    {
+      "id": "mama_house",
+      "name": "The Thibodeaux house",
+      "rect": [ 60, 132, 140, 128 ],
+      "approach": [ 130, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A blue tarp on the roof, four bricks on the tarp, and a porch swept so hard the paint is gone. Nobody home. Remy's mother is at work.",
+            "remy": "Those are my bricks. They were supposed to be up there a week. She's at work. She's always at work.",
+            "maisie": "Every house on this street has a number. She painted hers on again herself, and straighter.",
+            "trey": "Miss Thibodeaux fed me two summers running. She never once said she had noticed.",
+            "delphine": "It is a tired house, and somebody loves it. You can feel both from the road."
+          }
+        }
+      ]
+    },
+    {
+      "id": "window_radio",
+      "name": "Radio",
+      "rect": [ 324, 186, 34, 34 ],
+      "approach": [ 340, 288 ],
+      "look": [
+        {
+          "say": {
+            "default": "A big old radio on the sill. It faces the street instead of the room.",
+            "remy": "Tubes. The volume knob's worn down to the brass. The tuning knob is like new.",
+            "delphine": "It has a lot of old songs in it, and she does not like a single one."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It is not your radio, and she is looking right at you." } } ]
+    },
+    {
+      "id": "rent_notice",
+      "name": "Company house",
+      "rect": [ 404, 132, 140, 128 ],
+      "approach": [ 474, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "The same house as the last one, and the next one. A paper on the door says the rent is going up in August.",
+            "remy": "They cut the lumber for all of these at once. One's got a bad joist, they've all got a bad joist.",
+            "maisie": "'We are pleased to announce.' Nobody has ever been pleased to announce a rent.",
+            "trey": "Tolliver owns the house, the stove in it and the store down the street. He would like a word about the porch.",
+            "delphine": "There are people in there being quiet until we go by."
+          }
+        }
+      ]
+    },
+    {
+      "id": "end_house",
+      "name": "The end house",
+      "rect": [ 576, 132, 140, 128 ],
+      "approach": [ 646, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Empty. The Plant paints it every spring and nobody ever takes it for long.",
+            "remy": "New door. New frame, too, a long time back. Somebody hung it who was in a hurry.",
+            "maisie": "Somebody put pencil marks up the porch post, for how tall. Two sets. One of them stops in 1978.",
+            "trey": "The Moutons had that one. People give you the name and then they give you the weather.",
+            "delphine": "The step is worn at one end. Two of them used to sit there, and the little one always got the side by the wall."
+          }
+        }
+      ]
+    },
+    {
+      "id": "company_store",
+      "name": "Company store",
+      "rect": [ 910, 144, 140, 116 ],
+      "approach": [ 980, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "TOLLIVER MERCANTILE. Milk, bread, bug spray, and a book behind the counter with everybody's name in it.",
+            "remy": "Same can of snuff in the window since I was nine. I used to say hey to it.",
+            "maisie": "NO CREDIT, in red, and under it a stack of credit slips. I would like to meet the editor.",
+            "trey": "Charges eleven cents more than my shop for the same shrimp. I say that at every opportunity.",
+            "delphine": "The bell on the door rings when nobody goes in. It is only the wind. I checked."
+          }
+        }
+      ]
+    },
+    {
+      "id": "time_shack",
+      "name": "Timekeeper's shack",
+      "rect": [ 1078, 170, 72, 92 ],
+      "approach": [ 1114, 290 ],
+      "fresh": { "all": [ { "townie": "remy" }, { "not": { "clue": "josie_hours" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "The old timekeeper's shack, shut up since the Plant bought a machine to do it. Boxes to the ceiling, and a door swelled tight in its frame. That one wants Remy.",
+            "remy": "Door's swallowed about nine summers of rain. It'll come if you lift while you pull.",
+            "maisie": "Boxes and boxes, with the years on them in grease pencil. The Plant does not throw out paper. Remy, be a dear.",
+            "trey": "Old Mr. Hollis ran that window. He knew who was late, and why, and he took it with him."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "all": [ { "townie": "remy" }, { "not": { "clue": "josie_hours" } } ] },
+          "say": "Lift, and pull. There. Time cards, every one they ever punched. I was only looking for Mama's. Then I came to a name I know.",
+          "effects": [ { "op": "clue", "clue": "josie_hours" } ]
+        },
+        {
+          "say": {
+            "default": "You pull. The shack leans toward you and the door stays put. Get Remy.",
+            "remy": "I put them all back in order. Seemed like the least somebody could do.",
+            "trey": "It moved. Nobody saw it, but it moved. Get Remy."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Those are other people's hours. They stay here." } } ]
+    },
+    {
+      "id": "flare_stack",
+      "name": "Flare stack",
+      "rect": [ 1200, 30, 52, 228 ],
+      "approach": [ 1220, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "The Plant's flare, burning day and night. The whole street has a second shadow.",
+            "remy": "That's money, burning. They could pipe it to these stoves for what they spend on matches.",
+            "maisie": "The Plant told the paper it is 'mostly steam.' I ran it with the 'mostly.'",
+            "trey": "You can find Plant Row in the dark from anywhere in the parish. You can find it by nose, too.",
+            "delphine": "No bird ever lands on this street. Look up. I will wait."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "earline",
+      "name": "Miss Earline",
+      "sprite": "earline",
+      "pos": [ 262, 290 ],
+      "approach": [ 308, 304 ],
+      "facing": "right",
+      "fresh": { "all": [ { "townie": "trey" }, { "not": { "clue": "josie_radios" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "She is shelling peas and watching the street. She has not looked at the peas once.",
+            "remy": "Miss Earline. She's lived next to Mama since they poured the road.",
+            "maisie": "She has seen everything that ever happened on this street, and she is waiting to be asked properly.",
+            "trey": "If it happened on Plant Row, Miss Earline knows. If you want it, you have to listen to what she leaves out.",
+            "delphine": "She smiled at me. Then she checked to see who saw."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "earline" } ] } ]
+    }
+  ]
+}

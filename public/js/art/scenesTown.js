@@ -1,4 +1,4 @@
-// Placeholder paintings: the Dixie Drive-In, the Town Square, Magnolia Rest and the clinic.
+// Placeholder paintings: the Dixie Drive-In, the Town Square, Magnolia Rest, the clinic and Plant Row.
 import { rng } from './kit.js';
 
 export function dixie_drive_in(k, w) {
@@ -66,6 +66,8 @@ export function town_square(k, w) {
   k.box(444, 214, 38, 28, '#c9a24b').box(446, 216, 34, 24, '#fff4d6').box(458, 220, 8, 18, '#d8d2c4').box(469, 226, 2, 12, '#a39f96').box(468, 223, 4, 3, '#c4472e');
   // drive up to Magnolia Rest
   k.poly('#96693e', [528, 272], [540, 228], [548, 228], [560, 272]).box(529, 216, 3, 54, '#d8d2c4').box(555, 216, 3, 54, '#d8d2c4').box(527, 212, 33, 6, '#fff4d6').line(530, 246, 557, 246, '#6b6a68');
+  // road out to Plant Row
+  k.poly('#6b6a68', [656, 272], [672, 226], [686, 226], [702, 272]).box(690, 212, 3, 50, '#4a3020').box(660, 206, 40, 13, '#c9a24b').text('PLANT ROW', 680, 215, 7, '#2a1c14', 'center');
   // Monument
   k.box(566, 236, 84, 34, '#a39f96').box(574, 206, 68, 32, '#d8d2c4').box(574, 206, 68, 3, '#fff4d6').text('BEAUMONT', 608, 226, 9, '#3b3b3f', 'center', 'Georgia, serif').box(626, 256, 20, 12, '#fff4d6');
   k.box(594, 142, 26, 64, '#3f6b4f').box(596, 126, 20, 20, '#3f6b4f').poly('#2b4a45', [588, 128], [606, 112], [626, 128]).box(618, 148, 22, 6, '#3f6b4f').box(638, 116, 3, 40, '#2b4a45').box(600, 188, 6, 18, '#2b4a45').box(610, 188, 6, 18, '#2b4a45');
@@ -173,4 +175,67 @@ export function clinic_records(k, w) {
   for (let i = 0; i < 5; i++) { const y = 119 + i * 28; const bent = i === 2 ? 2 : 0; k.box(397, y + bent, 102, 25, '#a39f96').box(397, y + 23, 102, 2, '#3b3b3f').box(434, y + 14 + bent, 28, 4, '#3b3b3f').box(432, y + 4 + bent, 32, 7, '#fff4d6').box(436, y + 7 + bent, 22, 1, bent ? '#8f2f27' : '#6b6a68'); if (bent) for (const [x, h] of [[398, 9], [410, 6], [486, 11], [494, 7]]) k.box(x, y + 2, 5, h, '#96693e'); }
   // cot, blanket, a clock facing the wall
   k.box(524, 232, 96, 8, '#3f6b4f').box(524, 240, 96, 3, '#2b4a45').line(532, 243, 556, 262, '#4a3020', 3).line(556, 243, 532, 262, '#4a3020', 3).line(588, 243, 612, 262, '#4a3020', 3).line(612, 243, 588, 262, '#4a3020', 3).box(590, 220, 28, 12, '#96693e').box(528, 224, 26, 8, '#fff4d6').box(566, 204, 14, 14, '#c4472e').box(560, 218, 26, 4, '#6e4a2e');
+}
+
+function rowHouse(k, x, wall, door) {
+  k.box(x + 6, 176, 128, 82, wall).poly('#6b6a68', [x, 178], [x + 22, 140], [x + 118, 140], [x + 140, 178]).box(x, 176, 140, 4, '#3b3b3f');
+  for (let y = 186; y < 256; y += 9) k.box(x + 6, y, 128, 1, '#a39f96');
+  k.box(x + 56, 194, 28, 64, '#3b3b3f').box(x + 59, 197, 22, 61, door).box(x + 77, 226, 2, 3, '#c9a24b');
+  for (const wx of [18, 96]) k.windowLit(x + wx, 190, 26, 32, '#2f4a7a', '#d8d2c4');
+  k.box(x + 4, 180, 5, 78, '#d8d2c4').box(x + 131, 180, 5, 78, '#d8d2c4').box(x, 256, 140, 6, '#96693e').box(x + 52, 262, 36, 5, '#6e4a2e');
+}
+
+export function plant_row(k, w) {
+  k.fade(0, 0, w, 240, '#6b6a68', '#c08e56', '#e0b97e', '#f2dfaa');
+  // the Plant, behind everything
+  for (const [x, h] of [[180, 60], [420, 84], [700, 70], [860, 96]]) k.box(x, 236 - h, 12, h + 20, '#a39f96').oval(x + 16, 226 - h, 30, 9, '#a39f96').oval(x + 44, 216 - h, 36, 10, '#d8d2c4');
+  for (const x of [1064, 1108, 1152]) k.box(x, 128, 38, 130, '#a39f96').oval(x + 19, 128, 19, 7, '#d8d2c4').box(x + 34, 130, 4, 126, '#6b6a68');
+  k.trees(0, 1050, 250, 34, '#5f8f5e', 41).ground(0, 254, w, 106, '#96693e', '#6e4a2e', '#c08e56', 23).box(0, 266, w, 3, '#6e4a2e');
+  // four houses off one set of plans
+  rowHouse(k, 60, '#93b5d1', '#c4472e'); rowHouse(k, 232, '#c3d19a', '#5a7fae'); rowHouse(k, 404, '#d8d2c4', '#6e4a2e'); rowHouse(k, 576, '#fff4d6', '#5f8f5e');
+  k.poly('#5a7fae', [84, 172], [98, 144], [158, 144], [166, 172]).box(92, 164, 8, 5, '#8f2f27').box(150, 164, 8, 5, '#8f2f27').box(102, 146, 8, 5, '#8f2f27').box(146, 146, 8, 5, '#8f2f27');
+  k.box(328, 200, 26, 18, '#6e4a2e').box(331, 203, 14, 12, '#c9a24b').box(348, 204, 3, 3, '#fff4d6').box(348, 210, 3, 3, '#fff4d6');
+  k.box(240, 240, 30, 4, '#4a3020').box(242, 218, 3, 40, '#4a3020');
+  k.box(466, 206, 16, 20, '#fff4d6').box(469, 211, 10, 1, '#6b6a68').box(469, 215, 10, 1, '#6b6a68').box(469, 219, 7, 1, '#6b6a68');
+  k.windowLit(594, 190, 26, 32, '#14232a', '#a39f96').windowLit(672, 190, 26, 32, '#14232a', '#a39f96');
+  for (let i = 0; i < 5; i++) k.box(708, 206 + i * 8, 3, 1, '#4a3020');
+  // the Police Jury: brick, a flag, and a door you can see from the gate
+  k.box(744, 160, 140, 102, '#8f2f27').box(738, 134, 152, 28, '#d8d2c4').box(738, 158, 152, 4, '#a39f96').text('POLICE JURY', 814, 152, 13, '#5a1f1f', 'center', 'Georgia, serif');
+  for (let y = 192; y < 258; y += 8) k.box(744, y, 140, 1, '#5a1f1f');
+  k.box(790, 192, 48, 70, '#d8d2c4').box(794, 196, 40, 66, '#2b4a45').box(800, 202, 28, 26, '#f2dfaa').box(828, 232, 3, 4, '#c9a24b').windowLit(752, 198, 28, 34, '#f2dfaa', '#d8d2c4').windowLit(848, 198, 28, 34, '#f2dfaa', '#d8d2c4');
+  k.box(894, 104, 3, 158, '#a39f96').box(897, 106, 30, 18, '#5a7fae').box(906, 111, 12, 8, '#fff4d6');
+  // company store
+  k.box(910, 166, 140, 96, '#c08e56').box(904, 144, 152, 26, '#4a3020').text('TOLLIVER MERCANTILE', 980, 161, 10, '#f2dfaa', 'center', 'Georgia, serif').box(918, 190, 46, 44, '#14232a').box(921, 193, 40, 38, '#5a7fae').box(996, 190, 46, 44, '#14232a').box(999, 193, 40, 38, '#5a7fae').box(968, 194, 24, 68, '#6e4a2e').box(971, 198, 18, 30, '#93b5d1');
+  for (let i = 0; i < 14; i++) k.poly(i % 2 ? '#fff4d6' : '#c4472e', [910 + i * 10, 170], [920 + i * 10, 170], [920 + i * 10, 184], [910 + i * 10, 184]);
+  for (let i = 0; i < 4; i++) k.box(924 + i * 9, 218, 6, 12, i % 2 ? '#c9a24b' : '#c4472e');
+  // timekeeper's shack, leaning, full of boxes
+  k.poly('#96693e', [1080, 262], [1084, 184], [1148, 180], [1146, 262]).poly('#6b6a68', [1072, 186], [1080, 172], [1150, 166], [1158, 180]).box(1090, 200, 20, 22, '#14232a').box(1092, 208, 7, 14, '#c08e56').box(1100, 204, 8, 18, '#e0b97e').poly('#4a3020', [1118, 262], [1120, 198], [1140, 197], [1139, 262]).box(1122, 230, 3, 5, '#a39f96');
+  // the gate and the flare
+  k.glow(1226, 46, 110, '#e8795a', 0.6).box(1222, 66, 8, 194, '#6b6a68').line(1226, 90, 1204, 258, '#6b6a68', 2).line(1226, 90, 1250, 258, '#6b6a68', 2).oval(1226, 48, 9, 20, '#e8795a').oval(1227, 54, 5, 12, '#fff4d6');
+  for (let x = 1160; x < w; x += 10) k.box(x, 206, 2, 56, '#3b3b3f');
+  k.box(1158, 206, w - 1158, 3, '#3b3b3f').box(1158, 236, w - 1158, 2, '#3b3b3f');
+}
+
+export function police_jury(k, w) {
+  k.fade(0, 0, w, 262, '#c08e56', '#e0b97e', '#f2dfaa').box(0, 0, w, 12, '#6e4a2e').box(0, 184, w, 78, '#6e4a2e').box(0, 180, w, 5, '#4a3020').box(0, 256, w, 8, '#2a1c14');
+  for (let x = 20; x < w; x += 40) k.box(x, 186, 2, 70, '#4a3020');
+  k.planks(0, 262, w, 98, '#96693e', '#6e4a2e', 29).box(0, 108, 38, 156, '#4a3020').box(0, 114, 32, 148, '#93b5d1').box(44, 100, 18, 24, '#c9a24b').box(46, 102, 14, 20, '#fff4d6');
+  // the map: the small print is only lines. Only Maisie reads it
+  k.box(72, 62, 172, 106, '#4a3020').box(76, 66, 164, 98, '#fff4d6').text('RIVERFRONT RENEWAL', 158, 78, 10, '#2f4a7a', 'center').poly('#5a7fae', [76, 134], [120, 126], [180, 138], [240, 124], [240, 154], [76, 154]).box(84, 88, 60, 34, '#c4472e').box(154, 86, 78, 38, '#8fb27a');
+  for (let i = 0; i < 6; i++) k.oval(162 + i * 12, 96 + (i % 2) * 14, 4, 5, '#3f6b4f');
+  k.box(108, 122, 12, 22, '#6b6a68').box(186, 124, 30, 10, '#e0527a').box(82, 157, 54, 1, '#6b6a68').box(82, 160, 40, 1, '#6b6a68').box(204, 156, 30, 5, '#c4472e');
+  // desk, gavel, matchbooks, a parade of pencils, a chair against the wall
+  k.box(296, 172, 40, 46, '#5a1f1f').box(300, 176, 32, 34, '#8f2f27').box(272, 214, 112, 7, '#c08e56').box(276, 221, 104, 41, '#4a3020').box(284, 228, 38, 28, '#6e4a2e').box(334, 228, 38, 28, '#6e4a2e');
+  k.box(282, 207, 18, 7, '#96693e').box(298, 209, 14, 2, '#c08e56').oval(328, 211, 11, 5, '#d8d2c4').box(322, 206, 5, 3, '#c4472e').box(329, 206, 5, 3, '#5a7fae');
+  for (let i = 0; i < 6; i++) k.box(348 + i * 5, 206, 2, 8, '#c9a24b');
+  // four faces that were president before him
+  for (let i = 0; i < 4; i++) { const x = 270 + i * 36; k.box(x, 84, 28, 36, '#c9a24b').box(x + 3, 87, 22, 30, '#6e4a2e').oval(x + 14, 98, 5, 7, '#e8b088').box(x + 7, 106, 14, 11, '#3b3b3f'); }
+  // filing cabinet: a flag, and a dish towel with something under it that only Trey can name
+  k.box(474, 146, 62, 116, '#6b6a68').box(474, 146, 62, 3, '#a39f96');
+  for (let i = 0; i < 4; i++) k.box(478, 152 + i * 27, 54, 24, '#a39f96').box(496, 166 + i * 27, 18, 3, '#3b3b3f').box(494, 157 + i * 27, 22, 6, '#fff4d6');
+  k.poly('#fff4d6', [500, 146], [504, 136], [528, 136], [534, 146]).box(507, 137, 2, 9, '#c4472e').box(516, 137, 2, 9, '#c4472e').box(525, 137, 2, 9, '#c4472e').box(484, 104, 2, 42, '#c9a24b').poly('#5a7fae', [486, 106], [518, 110], [514, 138], [486, 134]).oval(500, 121, 5, 5, '#fff4d6');
+  // the window: the gate, the flare, and a little fan
+  k.glow(588, 110, 70, '#e8795a', 0.4).box(556, 84, 62, 84, '#d8d2c4').box(560, 88, 54, 76, '#e0b97e').box(596, 104, 4, 60, '#6b6a68').oval(598, 100, 4, 8, '#e8795a').box(560, 140, 54, 2, '#3b3b3f').box(586, 88, 2, 76, '#d8d2c4').box(552, 168, 70, 6, '#96693e');
+  for (let x = 562; x < 612; x += 7) k.box(x, 142, 1, 22, '#3b3b3f');
+  k.oval(568, 158, 9, 9, '#3b3b3f').oval(568, 158, 6, 6, '#a39f96').box(564, 166, 9, 3, '#3b3b3f');
 }
