@@ -139,5 +139,12 @@
     "hint": "It's in the Square, and anybody can read it. Then have Maisie use it: she'll know which mark is wrong. Remy can get it off the stone.",
     "done": { "any": [ { "flag": "monument_read" }, { "flag": "mark_seen" }, { "flag": "page_found" } ] }
   },
+  {
+    "id": "free_hope",
+    "if": { "actAtLeast": 3 },
+    "text": "They put the notices up on the Low Ground. Go and see how people are.",
+    "hint": "It's off the Square, down the footpath by the old oak. Rev. Hattie Moss is in the churchyard. If you've found anything with old names on it, show it to her.",
+    "done": { "flag": "free_hope_seen" }
+  },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

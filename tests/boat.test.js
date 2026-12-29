@@ -9,6 +9,7 @@ import { brush } from '../public/js/art/kit.js';
 import * as town from '../public/js/art/scenesTown.js';
 import * as dark from '../public/js/art/scenesDark.js';
 import * as boat from '../public/js/art/scenesBoat.js';
+import * as free from '../public/js/art/scenesFree.js';
 
 const landing = (who, act = 2) => {
   const g = localGame(who);
@@ -77,7 +78,7 @@ test('the painting does not give away the number only Remy can read', () => {
 });
 
 test('every location without finished art has a painting that draws', () => {
-  const PAINT = { ...town, ...dark, ...boat };
+  const PAINT = { ...town, ...dark, ...boat, ...free };
   const scene = fs.readFileSync(new URL('../public/js/world/scene.js', import.meta.url), 'utf8');
   assert.match(scene, /\.\.\.boat/, 'the scene must know the boat paintings');
   const ctx = new Proxy({}, { get: (o, k) => o[k] ?? (/Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}), set: (o, k, v) => { o[k] = v; return true; } });

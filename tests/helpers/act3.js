@@ -1,6 +1,7 @@
 // A walkthrough of Act 3 as code, on the pattern of act2.js. Every card adds its step to STEPS.
 // Every step looks before it acts, so it can pick up a party in any state.
 import assert from 'node:assert/strict';
+import { TOWNIE_IDS } from '../../shared/protocol.js';
 import { guide2, playAct2 } from './act2.js';
 import { charm } from './act2scenes.js';
 
@@ -52,6 +53,16 @@ const STEPS = {
     if (!x.did('page_found')) { x.at('remy', 'town_square', 'monument', 'use'); x.say('remy', 'Get it out.'); g.skipFilms(); }
     x.need('minute_page');
     x.solve('date_to_beat');
+  },
+  register(g, x) {
+    if (!x.did('register_open')) {
+      const t = x.pinned('minute_page') ? 'trey' : TOWNIE_IDS.find((id) => g.party.townies[id].notes.includes('minute_page'));
+      x.at(t, 'free_hope', 'hattie', 'talk');
+      x.show(t, 'minute_page');
+      x.say(t, "In the General's monument.", "We'll clear off the table.", 'Let her read.', 'Thank you, Reverend.', 'Pay the lady.');
+    }
+    x.need('free_hope_register', () => { x.at('trey', 'free_hope', 'hattie', 'talk'); x.leave('trey'); });
+    x.solve('same_eight');
   },
 };
 

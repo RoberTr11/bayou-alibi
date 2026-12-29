@@ -76,6 +76,8 @@ export function town_square(k, w) {
   k.box(594, 142, 26, 64, '#3f6b4f').box(596, 126, 20, 20, '#3f6b4f').poly('#2b4a45', [588, 128], [606, 112], [626, 128]).box(618, 148, 22, 6, '#3f6b4f').box(638, 116, 3, 40, '#2b4a45').box(600, 188, 6, 18, '#2b4a45').box(610, 188, 6, 18, '#2b4a45');
   for (const [x, y] of [[600, 108], [574, 202], [640, 202]]) k.oval(x, y, 4, 3, '#a39f96').box(x + 3, y - 2, 2, 1, '#c08e56');
   k.oak(772, 272, 1.35, '#4a3020', '#3f6b4f', '#8fb27a').box(762, 226, 22, 13, '#a39f96').box(764, 228, 18, 9, '#d8d2c4');
+  // footpath down to Free Hope, with a sign the town did not put up
+  k.poly('#96693e', [800, 272], [811, 228], [821, 228], [836, 272]).poly('#c08e56', [808, 272], [814, 230], [818, 230], [826, 272]).box(800, 216, 3, 50, '#6e4a2e').box(796, 214, 44, 14, '#4a3020').box(797, 215, 42, 12, '#fff4d6').text('FREE HOPE', 818, 224, 7, '#2b4a45', 'center');
   shopfront(k, 866, 70, 132, '#2b4a45', '#c3d19a');
   k.text('BAIT + BEER', 901, 150, 8, '#f2dfaa', 'center', 'Georgia, serif').box(938, 146, 42, 120, '#8f2f27').box(936, 140, 46, 8, '#c9a24b').box(938, 212, 30, 54, '#4a3020').box(941, 215, 24, 51, '#1d2a4a').box(945, 220, 16, 20, '#f2dfaa').text('MAMA', 959, 166, 9, '#f2dfaa', 'center').text('ODALIE', 959, 178, 9, '#f2dfaa', 'center').oval(959, 194, 7, 5, '#fff4d6').oval(959, 194, 3, 3, '#2f4a7a');
   // path to the landing

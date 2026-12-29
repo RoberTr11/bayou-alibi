@@ -5,11 +5,12 @@ import { snap } from '../art/palette.js';
 import * as town from '../art/scenesTown.js';
 import * as dark from '../art/scenesDark.js';
 import * as boat from '../art/scenesBoat.js';
+import * as free from '../art/scenesFree.js';
 import { paintSprite, FRAME } from '../art/people.js';
 import { artFile } from '../art/files.js';
 import { sfx, ambience } from '../audio/synth.js';
 
-const PAINT = { ...town, ...dark, ...boat };
+const PAINT = { ...town, ...dark, ...boat, ...free };
 
 export function makeScene(app) {
   return class World extends Phaser.Scene {

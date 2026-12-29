@@ -122,5 +122,11 @@
     "title": "The date to beat",
     "text": "On April 6, 1867, eight people bought the Low Ground and put their names to it. Ten months later the General paid a notary two hundred dollars to put an old date on a deed. It would have to be older than this one.",
     "act": 3
+  },
+  "same_eight": {
+    "links": [ "minute_page", "free_hope_register" ],
+    "title": "The same eight",
+    "text": "On the Saturday, eight people paid for the Low Ground. On the Sunday, the same eight met on it. A notary kept one book and a church kept the other. The names are the same, in the same order, and so are the seven X's.",
+    "act": 3
   }
 }

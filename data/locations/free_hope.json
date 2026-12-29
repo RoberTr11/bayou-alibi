@@ -1,0 +1,206 @@
+{
+  "id": "free_hope",
+  "name": "Free Hope",
+  "size": { "w": 1280, "h": 360 },
+  "backdrop": "bg/free_hope",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 276 ], [ 1256, 276 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 276, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 262, 112 ],
+  "spawns": { "default": [ 76, 316 ] },
+  "triggers": [ { "id": "seen", "effects": [ { "op": "flag", "flag": "free_hope_seen" } ] } ],
+  "exits": [ { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 272, 36, 80 ], "to": "town_square", "spawn": "from_free_hope" } ],
+  "hotspots": [
+    {
+      "id": "school",
+      "name": "The old school",
+      "rect": [ 60, 150, 200, 112 ],
+      "approach": [ 160, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "FREE HOPE SCHOOL, with a gap in the middle where a word used to be. Built 1926, shut 1969. The boards on the windows get a new coat of paint every spring.",
+            "remy": "Somebody planed that one word off the sign, by hand, and sanded it, and sealed it. It's the best work on the building.",
+            "maisie": "The parish paid for some of it, and the people on this road paid for the rest. The plaque thanks the parish.",
+            "trey": "My auntie went to this school, and then she taught in it, and then one August she got a letter. She still has the key. Nobody ever asked her for it.",
+            "delphine": "Somebody's calling the roll in there. It's very faint. They're all still answering."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Locked. Through a gap in the boards you can see the desks, in rows, with the chairs put up for the night." } } ]
+    },
+    {
+      "id": "church",
+      "name": "Free Hope A.M.E.",
+      "rect": [ 330, 150, 230, 112 ],
+      "approach": [ 446, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "FREE HOPE A.M.E. CHURCH. White boards, a green door, and a condemnation notice taped to the door. Somebody has swept the step since.",
+            "remy": "Cypress sills, up on brick, and the brick's been reset by hand, not long ago. You don't do that to a place you mean to leave.",
+            "maisie": "The notice is addressed to \"Occupants, Vacant Tract.\" Somebody typed that, and read it over, and put it in an envelope.",
+            "trey": "My mother got married in there. My granddaddy was carried out of there. The paper on the door calls it a structure.",
+            "delphine": "There's nobody in there on a Friday morning, and it's full."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It isn't locked. It never has been. You leave it the way it is." } } ],
+      "take": [ { "say": { "default": "You could pull that notice down. There'd be another one up by supper, and it's Rev. Hattie they'd come and ask about it." } } ]
+    },
+    {
+      "id": "bell",
+      "name": "The bell",
+      "rect": [ 420, 62, 50, 62 ],
+      "approach": [ 446, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "It's too big for the steeple. It used to hang at Magnolia Rest, and it rang at four in the morning to start the field. Free Hope bought it in 1868. They ring it at ten.",
+            "remy": "That's a plantation bell. They had to build the steeple around it. The wood in there is newer than the iron, and it's twice as thick as it needs to be.",
+            "maisie": "Free Hope paid forty dollars for that bell. It used to tell them when to get up. The first thing they did was change the time.",
+            "trey": "Sundays, buryings and high water. That's all it's rung for since I've been alive. In '27 it rang all night. My auntie's mother was pulling the rope.",
+            "delphine": "There are two sounds in it. One's underneath. They've been ringing over that one for a hundred and twenty years."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "The rope is tied up high, where a child couldn't reach it. You could. You don't." } } ]
+    },
+    {
+      "id": "cornerstone",
+      "name": "Cornerstone",
+      "rect": [ 528, 240, 32, 24 ],
+      "approach": [ 544, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "Three dates, one under the other: 1867, 1904, 1923. It's the same stone every time. One side of it is black.",
+            "remy": "That's soot, gone right down into the stone. They could've set it with that side in. They set it with that side out.",
+            "maisie": "The second church burned in 1922. I've read our paper for that week. It got four lines, and one of them was the weather.",
+            "trey": "Wind took the first one. The second one burned, and the sheriff back then wrote down \"wiring.\" It didn't have any wiring. It had lamps.",
+            "delphine": "It's warm on the one side. Everything's warm today. That's a different warm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "plates_table",
+      "name": "Friday plates",
+      "rect": [ 624, 222, 104, 40 ],
+      "approach": [ 640, 300 ],
+      "look": [
+        {
+          "say": {
+            "default": "Catfish, potato salad, two slices of white bread. A coffee can for the money, and a card: $3.50. The table is a door on two sawhorses.",
+            "remy": "It's a good door. The hinges are still on it.",
+            "maisie": "The card used to say three dollars. You can see the three-fifty was not entered into lightly.",
+            "trey": "I sold her that catfish at cost. She's told three people what cost was. Now they all want it.",
+            "delphine": "There's one box off to the side with nobody's name on it. She does that every week, for whoever comes."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "You put three-fifty in the can. She doesn't look, but she's listening for the fifty. It's very good catfish." } } ],
+      "take": [ { "say": { "default": "\"Three-fifty,\" says Rev. Hattie, with her back to you." } } ]
+    },
+    {
+      "id": "yellow_house",
+      "name": "The yellow house",
+      "rect": [ 782, 150, 126, 112 ],
+      "approach": [ 846, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "A yellow house with a new blue door, and a notice on the door. THIRTY DAYS. They used silver tape.",
+            "remy": "That tape's going to bring the paint off with it. I've got something that'll lift it clean. I'll come by.",
+            "maisie": "There's a line at the bottom for \"Received by.\" She signed it, and she put the time.",
+            "trey": "That's my auntie's. She painted that door in June. She won't take the paper down. She says whoever put it up can come back and do it, and she'll be sitting right here.",
+            "delphine": "There are tomatoes on the sill, with the green side to the sun. She isn't packing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "porch_folks",
+      "name": "The folks on the porch",
+      "rect": [ 952, 192, 124, 68 ],
+      "approach": [ 1014, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "Five people on one porch, with a bowl of beans going around. They stood at the back on Thursday for two hours. They nod to you, one at a time.",
+            "remy": "I've driven by this porch my whole life. I know two of their names. That's not enough.",
+            "maisie": "I've written up the funerals on this road for six years. I'm trying to think whether I ever wrote up anything else.",
+            "trey": "Miss Viola Carter. Mr. Curtis Joseph. Both the Reed sisters. Lonnie Hill, on the step. That's five of the eleven. The other six had to go to work.",
+            "delphine": "They saw me looking. One of them moved over. There's a place on that step now."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "flag": "register_open" }, "say": { "default": "\"We heard that fryer go off,\" says the oldest one. She hands you some beans to snap. Nobody asks you anything. They'll wait for Reverend to come and tell it." } },
+        { "say": { "default": "\"You said it out loud,\" says the oldest one. \"My feet hurt, and I'd do it again. Go on and see Reverend.\"", "trey": "\"Your auntie knows you're here,\" says Miss Viola. \"She's known since the oak tree.\"" } }
+      ]
+    },
+    {
+      "id": "mailboxes",
+      "name": "Mailboxes",
+      "rect": [ 1104, 218, 66, 42 ],
+      "approach": [ 1136, 292 ],
+      "look": [
+        {
+          "if": { "flag": "register_open" },
+          "say": {
+            "default": "CARTER. REED. HILL. JOSEPH. The mail has come. Everything in there got to where it was going.",
+            "trey": "Carter, Reed, Hill, Joseph. A hundred and twenty-four years on the one road. I used to deliver the paper to all of them, and I never once read the boxes."
+          }
+        },
+        {
+          "say": {
+            "default": "Four mailboxes on one board. CARTER. REED. HILL. JOSEPH. The names have been painted over themselves so many times that the letters stand up.",
+            "maisie": "CARTER. REED. HILL. JOSEPH. The town map says nobody lives here. The post office comes at eleven."
+          }
+        }
+      ]
+    },
+    {
+      "id": "survey_stake",
+      "name": "Survey stake",
+      "rect": [ 1200, 216, 40, 46 ],
+      "approach": [ 1218, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "A stake with an orange ribbon, in the middle of somebody's beans. It says FOUNTAIN.",
+            "remy": "They drove it right through the row. There was a clear yard on both sides.",
+            "maisie": "FOUNTAIN. It's spelled right. That's the nicest thing I can say.",
+            "trey": "The beans have started up it. Give them a week.",
+            "delphine": "Nothing around it has died. I looked. It's only rude."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "The beans are using it." } } ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "hattie",
+      "name": "Rev. Hattie Moss",
+      "sprite": "hattie",
+      "pos": [ 706, 294 ],
+      "approach": [ 664, 308 ],
+      "facing": "left",
+      "fresh": { "any": [ { "not": { "flag": "hattie_met" } }, { "all": [ { "clue": "minute_page" }, { "not": { "flag": "register_open" } } ] } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Good shoes, her second-best blouse, and not one spot of grease on it. She's counting under her breath, and it isn't fish.",
+            "remy": "Fryer's a cut-down oil drum on a truck rim. Nice clean welds. I'd ask her who did it, but I think it was her.",
+            "maisie": "She sends in her own notices, typed, with the word count at the bottom. It's always right.",
+            "trey": "That's Rev. Hattie. She buried my granddaddy, and she wouldn't take an envelope for it. She'll charge you for the fish.",
+            "delphine": "She looked right at me and said good morning. Most people pick one."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "hattie" } ] } ]
+    }
+  ]
+}

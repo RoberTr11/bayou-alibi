@@ -1,0 +1,248 @@
+{
+  "id": "hattie",
+  "start": "hello",
+  "starts": [
+    { "if": { "flag": "register_open" }, "node": "after" },
+    { "if": { "flag": "hattie_met" }, "node": "again" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"Three-fifty,\" says Rev. Hattie Moss. \"Catfish, potato salad, white bread.\" She's filling foam boxes down a long table, and she doesn't stop. \"You're the ones who got up and spoke. That was good of you. Thank you. Do you want tartar?\"",
+      "onEnter": [ { "op": "flag", "flag": "hattie_met" } ],
+      "reads": {
+        "maisie": { "text": "She thanked us the way you'd sign for a package." },
+        "trey": { "text": "I had nine years of Sunday school with that lady. When she's this polite, the answer's already no." }
+      },
+      "choices": [
+        { "label": "Who are all the boxes for?", "next": "plates" },
+        { "label": "We saw the notices.", "next": "notices" },
+        { "label": "Does the church keep any old books?", "next": "shut" },
+        { "label": "We'll come back.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "She reads it to the end, to be polite. \"Isn't that something,\" she says, and hands it back.", "\"I'd put that somewhere it won't get fish on it,\" says Rev. Hattie." ]
+    },
+    "again": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"Back again,\" says Rev. Hattie, and slides a box down the table to make room. \"It's still three-fifty.\"",
+      "choices": [
+        { "label": "Who are all the boxes for?", "next": "plates" },
+        { "label": "We saw the notices.", "next": "notices" },
+        { "label": "Does the church keep any old books?", "next": "shut" },
+        { "label": "We'll come back.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "She reads it to the end, to be polite. \"Isn't that something,\" she says, and hands it back.", "\"I'd put that somewhere it won't get fish on it,\" says Rev. Hattie." ]
+    },
+    "plates": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"The Plant, mostly. Twenty-six plates, every Friday. That's our light bill.\" She folds a lid shut. \"A man called up this morning. He said they'd only be needing four.\" She folds another one. \"I'd already fried it.\"",
+      "reads": {
+        "remy": { "text": "She's still filling all of them." },
+        "trey": { "text": "Twenty-two plates. That's what one night of standing up cost, by nine in the morning. She isn't going to say that part." }
+      },
+      "choices": [
+        { "label": "We saw the notices.", "next": "notices" },
+        { "label": "Does the church keep any old books?", "next": "shut" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "\"I'd put that somewhere it won't get fish on it,\" says Rev. Hattie." ]
+    },
+    "notices": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mood": "sad",
+      "text": "\"People ask me when we're going to fight. We fought one. In 1969 we won it. They opened up the school across town, like the judge said, and then they shut this one. Nine teachers, and every one of them got a letter.\" She wipes down a clean place on the table. \"They spelled my mother's name wrong on hers.\"",
+      "reads": {
+        "maisie": { "text": "She told that like it had happened to somebody else, right up until the spelling." }
+      },
+      "choices": [
+        { "label": "Would you fight it again?", "next": "fight" },
+        { "label": "Who are all the boxes for?", "next": "plates" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "\"I'd put that somewhere it won't get fish on it,\" says Rev. Hattie." ]
+    },
+    "fight": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"I had eleven people on their feet for two hours. Viola Carter is eighty-one.\" She looks at you for the first time. \"When this is over, most of you will go home, and there won't be a paper on the door. So if I say let me think, I'm not being shy. I'm thinking.\"",
+      "reads": {
+        "trey": { "text": "There's a paper on my auntie's door. \"Most of you,\" she said. She was looking at me." },
+        "delphine": { "text": "She's afraid. She's been afraid before, and she's good at it. She gets things done." }
+      },
+      "choices": [
+        { "label": "Does the church keep any old books?", "next": "shut" },
+        { "label": "Who are all the boxes for?", "next": "plates" },
+        { "label": "We'll let you think.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "\"I'd put that somewhere it won't get fish on it,\" says Rev. Hattie." ]
+    },
+    "shut": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"There's a register. Who was born, who joined, who we buried. It's put away.\" She squares up the napkins. \"That schoolteacher asked me the same thing, back in May. I told him it was put away. He thanked me, and he said there was a comma on my sign that didn't need to be there.\" She looks over at the sign. \"There was.\"",
+      "reads": {
+        "maisie": { "text": "There's a dab of new white on that sign, right after HOPE. She painted it out." },
+        "delphine": { "text": "She's sorry about something, and it isn't the comma." }
+      },
+      "choices": [
+        { "label": "Put away where?", "next": "where" },
+        { "label": "We saw the notices.", "next": "notices" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "\"That's very interesting,\" says Rev. Hattie. \"The register is put away.\"" ]
+    },
+    "where": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"Away,\" says Rev. Hattie, as nicely as anybody has ever said it. She holds out a box. \"Three-fifty.\"",
+      "reads": {
+        "remy": { "text": "She looked at her car. Then she looked at everything else, one thing at a time, so it wouldn't stand out." }
+      },
+      "choices": [
+        { "label": "We saw the notices.", "next": "notices" },
+        { "label": "We'll let you work.", "next": null }
+      ],
+      "present": [ { "id": "minute_page", "next": "page" } ],
+      "wrong": [ "\"That's very interesting,\" says Rev. Hattie. \"The register is put away.\"" ]
+    },
+    "page": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mustFinish": true,
+      "text": "She wipes her hands before she'll touch it. She looks at them, and wipes them again. She reads it standing up, all the way down. Then she reaches over and turns off the fryer. \"Where was this?\"",
+      "reads": {
+        "remy": { "text": "She's got it by the edges. She's handled paper that old before." },
+        "trey": { "text": "I've been in this yard every Friday of my life. I've never heard that fryer go off before two o'clock." }
+      },
+      "choices": [
+        { "label": "In the General's monument.", "next": "trunk" },
+        { "label": "Do you know those names?", "next": "know" }
+      ]
+    },
+    "know": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mustFinish": true,
+      "text": "\"Do I know them,\" says Rev. Hattie. \"Four of them are on the mailboxes. You walked right by.\" She hasn't put the page down. \"I asked you where it was.\"",
+      "choices": [ { "label": "In the General's monument.", "next": "trunk" } ]
+    },
+    "trunk": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mustFinish": true,
+      "text": "\"In his,\" she says. She goes over to her car, opens the trunk, and moves the spare tire. What she lifts out is wrapped in a choir robe. \"It was in the church until Thursday night. This is the third church we've had on this spot,\" says Rev. Hattie. \"It's still the first book.\"",
+      "reads": {
+        "delphine": { "text": "She carries it like it's asleep." },
+        "maisie": { "text": "She moved it the same night they voted. She didn't wait to see. She'd already read how that goes." }
+      },
+      "choices": [ { "label": "We'll clear off the table.", "next": "first_page" } ]
+    },
+    "first_page": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mustFinish": true,
+      "text": "She opens it to the first page. The ink has gone brown. \"'April 7, 1867,'\" she reads. \"'Met this day on our own ground.'\" It's a Sunday. The page you brought her is from the Saturday. She lays it down alongside, and puts one finger on each.",
+      "choices": [ { "label": "Let her read.", "next": "match" } ]
+    },
+    "match": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mustFinish": true,
+      "text": "\"Hester Washington. Isaac Moss.\" Both fingers stop there. Then they go on. \"Celeste Batiste. Antoine Narcisse. Lucinda Carter. Ambrose Joseph. Viney Reed. Solomon Hill.\" She gets to the bottom of both at the same time.",
+      "onEnter": [ { "op": "flag", "flag": "register_open" }, { "op": "clue", "clue": "free_hope_register", "to": "here" } ],
+      "reads": {
+        "remy": { "text": "The X's match, too. People think an X is an X. Solomon Hill's leans to the left, and he did it twice." },
+        "trey": { "text": "Hester Washington made that H the same way both times. She pressed down hard. My auntie writes like that." }
+      },
+      "choices": [
+        { "label": "Will you read it out loud?", "next": "read_out" },
+        { "label": "Thank you, Reverend.", "next": "fryer" }
+      ]
+    },
+    "read_out": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mood": "hard",
+      "text": "\"No,\" says Rev. Hattie. \"Not because you asked.\" She closes the book on her finger, to keep the place. \"Two things would have to be true first. I'd have to knock on every door on this road, and they'd have to tell me yes. And he'd have to be standing there, outdoors, in front of people, with no chair.\"",
+      "reads": {
+        "delphine": { "text": "She's frightened all the way down. She's also picking which door to knock on first." },
+        "trey": { "text": "That's not a no. I've had a no from her. It's shorter." }
+      },
+      "choices": [ { "label": "And if they say yes?", "next": "if_yes" }, { "label": "We'll let you get to it.", "next": "fryer" } ]
+    },
+    "if_yes": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"Then I'll have that to be scared of, too.\" She says it like something to go on a list, under napkins. \"You brought me a piece of paper. I'm obliged to you. The rest of it is ours.\"",
+      "choices": [ { "label": "Yes, ma'am.", "next": "fryer" } ]
+    },
+    "fryer": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "She turns the fryer back on, and she gives you your page. She has wrapped it in wax paper. Then she holds out a box. \"Three-fifty,\" says Rev. Hattie Moss. \"I never said it was free.\"",
+      "choices": [ { "label": "Pay the lady.", "next": null } ]
+    },
+    "plates_after": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"The Plant, mostly. Twenty-six plates, every Friday. That's our light bill.\" She folds a lid shut. \"A man called up this morning. He said they'd only be needing four.\" She folds another one. \"I'd already fried it.\"",
+      "reads": {
+        "remy": { "text": "She's still filling all of them." },
+        "trey": { "text": "Twenty-two plates. That's what one night of standing up cost, by nine in the morning. She isn't going to say that part." }
+      },
+      "choices": [
+        { "label": "We saw the notices.", "next": "notices_after" },
+        { "label": "We'll let you work.", "next": null }
+      ]
+    },
+    "notices_after": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mood": "sad",
+      "text": "\"People ask me when we're going to fight. We fought one. In 1969 we won it. They opened up the school across town, like the judge said, and then they shut this one. Nine teachers, and every one of them got a letter.\" She wipes down a clean place on the table. \"They spelled my mother's name wrong on hers.\"",
+      "reads": {
+        "maisie": { "text": "She told that like it had happened to somebody else, right up until the spelling." }
+      },
+      "choices": [
+        { "label": "Would you fight it again?", "next": "fight_after" },
+        { "label": "Who are all the boxes for?", "next": "plates_after" },
+        { "label": "We'll let you work.", "next": null }
+      ]
+    },
+    "fight_after": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "\"I had eleven people on their feet for two hours. Viola Carter is eighty-one.\" She looks at you for the first time. \"When this is over, most of you will go home, and there won't be a paper on the door. So if I say let me think, I'm not being shy. I'm thinking.\"",
+      "reads": {
+        "trey": { "text": "There's a paper on my auntie's door. \"Most of you,\" she said. She was looking at me." },
+        "delphine": { "text": "She's afraid. She's been afraid before, and she's good at it. She gets things done." }
+      },
+      "choices": [
+        { "label": "Who are all the boxes for?", "next": "plates_after" },
+        { "label": "We'll let you think.", "next": null }
+      ]
+    },
+    "after": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "text": "The book is on a chair beside her, in its choir robe, where she can put a hand on it. She turns back the corner so you can see the first page. \"Same eight,\" says Rev. Hattie. \"I looked again.\"",
+      "onEnter": [ { "op": "clue", "clue": "free_hope_register", "to": "here" } ],
+      "choices": [
+        { "label": "Will you read it out loud?", "next": "read_out" },
+        { "label": "Who are all the boxes for?", "next": "plates_after" },
+        { "label": "We saw the notices.", "next": "notices_after" },
+        { "label": "We'll let you work.", "next": null }
+      ]
+    }
+  }
+}

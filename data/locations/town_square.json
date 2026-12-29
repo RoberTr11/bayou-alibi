@@ -23,7 +23,8 @@
     "from_plant_row": [ 680, 300 ],
     "from_indian_village": [ 407, 300 ],
     "from_carnival_lot": [ 255, 300 ],
-    "from_botanica": [ 953, 300 ]
+    "from_botanica": [ 953, 300 ],
+    "from_free_hope": [ 816, 300 ]
   },
   "triggers": [
     {
@@ -100,6 +101,15 @@
       "spawn": "default",
       "if": { "actAtLeast": 2 },
       "locked": "A card in the door: MAMA ODALIE KNOWS YOU CAME BY. COME BACK WEDNESDAY."
+    },
+    {
+      "id": "to_free_hope",
+      "label": "Free Hope",
+      "rect": [ 798, 212, 36, 58 ],
+      "to": "free_hope",
+      "spawn": "default",
+      "if": { "actAtLeast": 3 },
+      "locked": "A folding chair in the middle of the path, and a lady in it, with a fan. \"We're having a meeting about their meeting,\" she says. \"Come and see us Friday.\""
     },
     { "id": "to_cemetery", "label": "Cemetery", "rect": [ 1244, 272, 36, 80 ], "to": "cemetery", "spawn": "from_town_square" }
   ],
@@ -191,7 +201,7 @@
     {
       "id": "hanging_oak",
       "name": "The old oak",
-      "rect": [ 700, 70, 150, 196 ],
+      "rect": [ 700, 70, 94, 196 ],
       "approach": [ 772, 296 ],
       "look": [
         {

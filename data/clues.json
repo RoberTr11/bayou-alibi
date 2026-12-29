@@ -246,5 +246,10 @@
     "title": "A page from 1867",
     "text": "From behind the wrong apostrophe on the General's monument: one page of a notary's minute book, in a notary's hand. Act of sale, April 6, 1867, the Low Ground, paid in full. Hester Washington, Isaac Moss, Celeste Batiste, Antoine Narcisse, Lucinda Carter, Ambrose Joseph, Viney Reed, Solomon Hill. One signature, and seven X's.",
     "act": 3
+  },
+  "free_hope_register": {
+    "title": "The Free Hope register",
+    "text": "The first page of the church register at Free Hope. \"April 7, 1867. Met this day on our own ground.\" Then eight names, in order: Hester Washington, Isaac Moss, Celeste Batiste, Antoine Narcisse, Lucinda Carter, Ambrose Joseph, Viney Reed, Solomon Hill. One signature, and seven X's.",
+    "act": 3
   }
 }
