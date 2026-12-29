@@ -6,7 +6,7 @@ import * as town from '../art/scenesTown.js';
 import * as dark from '../art/scenesDark.js';
 import { paintSprite, FRAME } from '../art/people.js';
 import { artFile } from '../art/files.js';
-import { sfx } from '../audio/synth.js';
+import { sfx, ambience } from '../audio/synth.js';
 
 const PAINT = { ...town, ...dark };
 
@@ -66,6 +66,7 @@ export function makeScene(app) {
         this.cameras.main.setBounds(0, 0, loc.size.w, 360);
         this.flies = loc.mood === 'night' || loc.mood === 'dusk'
           ? Array.from({ length: 14 }, () => ({ o: this.add.rectangle(0, 0, 2, 2, 0xf2dfaa).setDepth(400), x: Math.random() * loc.size.w, y: 170 + Math.random() * 130, s: Math.random() * 9 })) : [];
+        ambience(loc.mood);
         this.jump = true;
       }
       for (const { p, img } of this.props) img.setTexture(this.paintProp(p, view.targets.some((t) => t.id === p.openWhen)));
@@ -127,3 +128,7 @@ export function makeScene(app) {
     }
   };
 }
+
+
+
+

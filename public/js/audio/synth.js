@@ -3,6 +3,8 @@ let ctx = null;
 let master = null;
 let muted = false;
 let rainNode = null;
+let pendingMood = null;
+let ambienceNodes = [];
 
 export function unlock() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
@@ -12,6 +14,7 @@ export function unlock() {
   master = ctx.createGain();
   master.gain.value = muted ? 0 : 0.5;
   master.connect(ctx.destination);
+  if (pendingMood) ambience(pendingMood);
 }
 
 export function setMuted(m) { muted = m; if (master) master.gain.value = m ? 0 : 0.5; }
@@ -84,4 +87,43 @@ export function rain(on) {
   g.gain.value = 0.11;
   rainNode.connect(f).connect(g).connect(master);
   rainNode.start();
+}
+
+export function ambience(mood) {
+  if (!ctx) { pendingMood = mood; return; }
+  const now = ctx.currentTime;
+  for (const n of ambienceNodes) {
+    try { n.gain.gain.cancelScheduledValues(now); n.gain.gain.setValueAtTime(n.gain.gain.value, now); n.gain.gain.linearRampToValueAtTime(0, now + 1); } catch (e) {}
+    setTimeout(() => { try { n.stop(); } catch (e) {} }, 1100);
+  }
+  ambienceNodes = [];
+  const make = (nodes) => { ambienceNodes.push(...nodes); };
+  const target = muted ? 0 : 0.18;
+  if (mood === 'inside') {
+    const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = 60;
+    const g1 = ctx.createGain(); g1.gain.setValueAtTime(0, now); g1.gain.linearRampToValueAtTime(target * 0.6, now + 1);
+    o1.connect(g1).connect(master); o1.start(now);
+    const o2 = ctx.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = 120;
+    const f2 = ctx.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = 240;
+    const g2 = ctx.createGain(); g2.gain.setValueAtTime(0, now); g2.gain.linearRampToValueAtTime(target * 0.15, now + 1);
+    o2.connect(f2).connect(g2).connect(master); o2.start(now);
+    make([{ gain: g1, stop: () => o1.stop() }, { gain: g2, stop: () => o2.stop() }]);
+  } else {
+    const isNight = mood === 'night' || mood === 'dusk';
+    const center = isNight ? 4600 : 2600;
+    const n = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = center; f.Q.value = 6;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(target * (isNight ? 0.22 : 0.12), now + 1);
+    const lfo = ctx.createOscillator(); lfo.frequency.value = isNight ? 4.7 : 0.6;
+    const lfoGain = ctx.createGain(); lfoGain.gain.value = g.gain.value * 0.6;
+    lfo.connect(lfoGain).connect(g.gain);
+    src.connect(f).connect(g).connect(master);
+    src.start(now); lfo.start(now);
+    make([{ gain: g, stop: () => { src.stop(); lfo.stop(); } }]);
+  }
+  pendingMood = null;
 }
