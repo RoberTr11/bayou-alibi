@@ -50,7 +50,7 @@ Written in December 2026, from the design and from what Acts 1 and 2 really left
 - **Two results, kept apart (proposed).** The case has three endings (`won_gold`, `won_silver`, neither). Josie has three (`josie_called`, `josie_book`, neither). Gold needs her call. Nothing else ties them together.
 - **"The Offers settled"** means nobody is still keeping quiet when the trial starts. Refused, confessed and never answered all count as settled.
 - **The river waits (proposed).** No three-second snags. See E3.10.
-- **The Act 2 cleanup** is in `docs/HANDOFF_ACT3.md`. Its item 3, what the Offers cost, comes before E3.1.
+- **The Act 2 cleanup** is done: `docs/HANDOFF_ACT3.md`.
 - **Room to paint:** `scenesTown.js` and `scenesDark.js` are full. Props go in `scenesProps.js`, and new places in a new file.
 - **Lost in Act 1:** `rope_burn`, `pedestal_call`, `chisel_man`. A party may not have them. Never need them.
 - **Paid for:** `winch_counter`, `heard_wendell`, `untouched_plate`, `ghost_remembers`. Somebody may be keeping one back until the trial. Never need them either.

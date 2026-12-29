@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { EV, ERR, TOWNIE_IDS } from '../../shared/protocol.js';
 import { canPin, stateOf } from '../../game/offers.js';
 import { guide, playAct1 } from './act1.js';
+import { village, charm, costs } from './act2scenes.js';
 
 const PARENT = {
   clinic_records: 'clinic', magnolia_library: 'magnolia_rest', police_jury: 'plant_row', village_porch: 'indian_village', carnival_back: 'carnival_lot',
@@ -103,34 +104,6 @@ function answerOffers(g, x, plan) {
   }
 }
 
-function village(x) {
-  x.go('trey', 'indian_village');
-  if (x.did('village_rude')) x.act('trey', 'broom', 'use');
-  if (!x.did('village_paid')) x.act('trey', 'coffee_can', 'use');
-  if (!x.did('village_ice')) x.act('trey', 'ice', 'use');
-  if (!x.did('village_invited')) { x.act('trey', 'celestine', 'talk'); x.leave('trey'); }
-  x.go('trey', 'village_porch');
-  if (x.did('chair_sat')) x.act('trey', 'empty_chair', 'use');
-  if (!x.did('plate_out')) { x.act('trey', 'celestine', 'talk'); x.leave('trey'); }
-  if (!x.did('village_ate')) x.act('trey', 'plates', 'use');
-  if (!x.did('village_washed')) x.act('trey', 'dishpan', 'use');
-  x.act('trey', 'celestine', 'talk');
-  x.say('trey', /nine o'clock|once more/);
-  x.leave('trey');
-}
-function charm(g, x) {
-  const holder = () => TOWNIE_IDS.find((t) => g.party.townies[t].inventory.includes('ghost_ear'));
-  if (!x.did('odalie_back')) {
-    x.go('delphine', 'botanica');
-    if (!x.did('apron_on')) x.act('delphine', 'shop_apron', 'use');
-    x.act('delphine', 'odalie', 'talk'); x.say('delphine', 'Wipe your feet.');
-  }
-  if (!holder()) { x.at('delphine', 'botanica_back', 'odalie', 'talk'); x.say('delphine', 'You wanted to see me.', 'I thought I was hiding it.'); x.leave('delphine'); }
-  const h = holder(); assert.ok(h, 'nobody can get the ghost_ear');
-  if (h === 'delphine') return;
-  x.go('delphine', 'dixie_drive_in'); x.go(h, 'dixie_drive_in');
-  assert.ok(g.as(h, EV.ITEM_GIVE, { townieId: 'delphine', itemId: 'ghost_ear' }).ok, 'the charm goes back to Delphine');
-}
 function heist(g, x) {
   const holds = (t, hold) => assert.equal(g.party.townies[t].hold, hold, `${t} should be holding ${hold}`);
   x.at('trey', 'delta_lady_saloon', 'card_table', 'use');
@@ -218,6 +191,7 @@ const STEPS = {
     x.say('trey', 'We want to speak on Thursday.', 'Pick up the pencil.', 'Sign it. Thursday night.'); g.skipFilms();
     x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); assert.match(g.view('trey').talk.key, /desk_/, 'the back room should stay with him'); x.leave('trey');
   },
+  costs: (g, x) => costs(g, x),
   jury(g, x, { last }) {
     if (x.did('jury_lost')) return;
     x.at('trey', 'police_jury', 'microphone', 'use');

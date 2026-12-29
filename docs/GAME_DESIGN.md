@@ -128,7 +128,7 @@ He thinks he knows why she left. So does everybody. Each of them has *a* reason 
 | Maisie | A desk at the Baton Rouge paper | One of the four witness interviews |
 | Trey | The bait shop lot for a dollar | The untouched plate |
 | Delphine | A specialist who will not laugh, and a train ticket | What the ghost remembers next |
-- **Refuse** and it costs you something real by Thursday: a roof tarp comes off, a page goes blank, a lock is changed.
+- **Refuse** and it costs you something real by Thursday: a roof tarp comes off, a page goes blank, a lock is changed, two customers stop coming. What each answer looks like: `docs/FACTS.md`, "What the Offers cost".
 - **Accept** and you get it, visibly. Your friends may wonder. The note cannot be pinned by you.
 - **Confess**, any time, at the Drive-In. It becomes evidence. Four people offered bribes in one night is a pattern, and it plays at the trial.
 - **Say nothing**, and at the trial Tolliver reads your signed letter out loud. You answer him yourself.
@@ -168,16 +168,16 @@ Also open: the **Indian Village** (Gideon's alibi, if you are decent guests), th
 |---|---|---|---|
 | 1 | Dixie Drive-In (home, corkboard) | 1-3 | **playable** |
 | 2 | Town Square | 1-3 | **playable** |
-| 3 | Parish Jail | 1, 3 | **playable** |
+| 3 | Parish Jail | 1-3 | **playable** |
 | 4 | St. Jude Cemetery | 1-3 | **playable** |
 | 5 | The Old Landing | 1-3 | **playable** |
-| 6 | *Lucky Delta Lady* (saloon, top deck) | 2 | to write |
-| 7 | Magnolia Rest | 2 | to write |
-| 8 | Plant Row, clinic, office | 2, 3 | to write |
-| 9 | Carnival lot | 2, 3 | to write |
-| 10 | Chief Blue Heron's Authentic Indian Village | 2 | to write |
+| 6 | *Lucky Delta Lady* (saloon, top deck, pilothouse) | 2 | **playable** |
+| 7 | Magnolia Rest (grounds, library) | 2 | **playable** |
+| 8 | Plant Row, clinic, Police Jury office | 2, 3 | **playable** |
+| 9 | Carnival lot (out front, out back) | 2, 3 | **playable** |
+| 10 | Chief Blue Heron's Authentic Indian Village (shop, porch) | 2 | **playable** |
 | 11 | Free Hope AME and the Low Ground | 3 | to write |
-| 12 | Mama Odalie's Botanica | 2, 3 | to write |
+| 12 | Mama Odalie's Botanica (shop, back room) | 2, 3 | **playable** |
 | 13 | Courthouse steps, the river, Freedmen's Bar | 3 | to write |
 
 ## 12. Voice

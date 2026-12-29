@@ -1,15 +1,15 @@
 # Handoff: Act 2 gap work, for whoever is planning Act 3
 
-Written December 29, 2026. A separate session is closing four gaps between the design and Act 2. Two are built, two are not. This says what changed and which `docs/tasks/E3.*` drafts it affects. That session has not edited those drafts, `INDEX.md` or `MILESTONES.md`.
+Written December 29, 2026. A separate session is closing four gaps between the design and Act 2. All four are built. This says what changed and which `docs/tasks/E3.*` drafts it affects. That session has not edited those drafts, `INDEX.md` or `MILESTONES.md`.
 
-**Nothing below is committed.** It is all in the working tree of `C:\dev\bayou-alibi`, on `main`, on top of `4d8a727`. A fresh clone or worktree will not have it.
+Items 1 and 2 are in commit `08fc134`. Robert approved item 2. Where the sections below still speak of items 3 and 4 as open, this table wins.
 
 | Item | State |
 |---|---|
 | 1. The sheriff at the Drive-In on Wednesday evening | Built, checks pass |
-| 2. His lines after the back room | Built, checks pass, waiting for Robert's OK |
-| 3. What the Offers cost | **Not started.** Needs a plan Robert approves first |
-| 4. `GAME_DESIGN.md` section 11 still says "to write" for playable Act 2 places | Not started |
+| 2. His lines after the back room | Built, approved |
+| 3. What the Offers cost | Built. See `docs/FACTS.md`, "What the Offers cost" |
+| 4. `GAME_DESIGN.md` section 11 said "to write" for playable Act 2 places | Fixed |
 
 ## Change these drafts
 

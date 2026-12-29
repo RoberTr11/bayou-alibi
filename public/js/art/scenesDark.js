@@ -1,6 +1,6 @@
 // Placeholder paintings: the jail, the cemetery, the old landing, the carnival lot and the botanica, front and back.
 import { rng } from './kit.js';
-export { tailgate_truck } from './scenesProps.js';
+export { tailgate_truck, shingle_bundle, porch_bricks, news_box } from './scenesProps.js';
 
 export function parish_jail(k, w) {
   k.fade(0, 0, w, 262, '#6e4a2e', '#96693e', '#c08e56');

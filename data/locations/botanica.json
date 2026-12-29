@@ -129,6 +129,26 @@
       "approach": [ 340, 290 ],
       "look": [
         {
+          "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_delphine_taken" } ] },
+          "say": {
+            "default": "The skull, the jar marked EYES, the good cash register. There's a train ticket leaning on the jar. New Orleans, one way, for Thursday. Nobody has punched it.",
+            "remy": "Window seat. It doesn't say who for.",
+            "maisie": "One way, first class, and no name on it. I would like to know somebody who travels like that.",
+            "trey": "Everybody's got family in New Orleans. Could be anybody's.",
+            "delphine": "Somebody had to mind the shop."
+          }
+        },
+        {
+          "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_delphine_refused" } ] },
+          "say": {
+            "default": "The skull, the jar marked EYES, the good cash register. Two paper sacks at the end of the counter, folded down and stapled. Nobody has come for them.",
+            "remy": "Somebody picked those up to dust under them, and set them back down.",
+            "maisie": "No names on the sacks. There never are. That's half of what people are paying for.",
+            "trey": "Might be the heat. Folks don't like to walk in it.",
+            "delphine": "They always come by now. I'd put in extra peppermints."
+          }
+        },
+        {
           "say": {
             "default": "A crystal skull, and a jar marked EYES. The eyes are pickled onions. Behind all of it is a very good cash register.",
             "remy": "There's a foot switch under the counter. Step on it, and the skull lights up. I found it by accident. Twice.",
@@ -163,6 +183,26 @@
       "rect": [ 470, 186, 74, 76 ],
       "approach": [ 506, 290 ],
       "look": [
+        {
+          "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_trey_taken" } ] },
+          "say": {
+            "default": "Trey's bait cooler, humming. There's a new line across the top of the sign, and the paint is still tacky: T. WASHINGTON, PROP.",
+            "remy": "He went around the edges twice. It's straight as a rail.",
+            "maisie": "'Prop.' He used to sign things 'Trey.'",
+            "trey": "I've been meaning to get to that sign for three years. I had some paint.",
+            "delphine": "He looks at it, and then he looks at something else."
+          }
+        },
+        {
+          "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_trey_refused" } ] },
+          "say": {
+            "default": "The bait cooler is packed to the lid, with a coffee can of hooks and a wall clock on top. Next door there's a new padlock on the bait shop, and a card: CLOSED FOR REPAIRS.",
+            "remy": "That's a good lock. It cost more than the door did.",
+            "maisie": "'Closed for repairs.' It doesn't say until when, and it doesn't say who.",
+            "trey": "Repairs. I've been asking for repairs since I was fifteen.",
+            "delphine": "Mama Odalie cleared him a shelf before he could ask. She told him it was in her way."
+          }
+        },
         {
           "say": {
             "default": "A bait cooler, humming, between the incense and the bath salts. NIGHT CRAWLERS. SHINERS. DO NOT ASK MAMA ODALIE ABOUT THE SHINERS, ASK TREY.",

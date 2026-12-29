@@ -885,6 +885,33 @@
       "note": "Drive-In, from Act 2: a card on the carnival truck. The shut state is empty"
     },
     {
+      "id": "prop/shingle_bundle_open",
+      "kind": "prop",
+      "file": "prop/shingle_bundle_open.png",
+      "size": [ 140, 122 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Plant Row, the first house: a new shingle roof over the tarp, half a bundle by the step. Transparent below the roof. The shut state is empty"
+    },
+    {
+      "id": "prop/porch_bricks_open",
+      "kind": "prop",
+      "file": "prop/porch_bricks_open.png",
+      "size": [ 140, 122 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Plant Row, the first house: the tarp gone, a hole in the old roof, four bricks in a row on the porch. Transparent below the roof. The shut state is empty"
+    },
+    {
+      "id": "prop/news_box_open",
+      "kind": "prop",
+      "file": "prop/news_box_open.png",
+      "size": [ 24, 38 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Town Square, from Act 2: a coin newspaper box, blue, one front page in the window. The shut state is empty"
+    },
+    {
       "id": "prop/tailgate_truck_open",
       "kind": "prop",
       "file": "prop/tailgate_truck_open.png",

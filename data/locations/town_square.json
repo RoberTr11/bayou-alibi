@@ -7,6 +7,7 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 276 ], [ 1256, 276 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 276, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 170, 150 ],
+  "props": [ { "key": "news_box", "x": 884, "y": 232, "w": 24, "h": 38, "openWhen": "news_box" } ],
   "spawns": {
     "default": [ 240, 316 ],
     "from_dixie_drive_in": [ 62, 316 ],
@@ -144,6 +145,44 @@
           }
         }
       ]
+    },
+    {
+      "id": "news_box",
+      "name": "Newspaper box",
+      "rect": [ 882, 230, 28, 42 ],
+      "approach": [ 896, 296 ],
+      "if": { "actAtLeast": 2 },
+      "look": [
+        {
+          "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_maisie_taken" } ] },
+          "say": {
+            "default": "Page four, down at the bottom: \"Miss Dupree will be missed.\" That's all it says.",
+            "remy": "\"Will be missed.\" She's right there. I had lunch with her.",
+            "maisie": "I write those. I didn't write that one.",
+            "trey": "She's been sending out letters for years, looking for a bigger paper. Everybody at the post office knows it.",
+            "delphine": "That's how they say it when somebody has died."
+          }
+        },
+        {
+          "if": { "all": [ { "flag": "jury_signed" }, { "flag": "offer_maisie_refused" } ] },
+          "say": {
+            "default": "The whole back page has nothing on it. That's where the Tolliver Savings and Loan goes, every day, with the hours.",
+            "remy": "A whole page, blank. My mother would write lists on that.",
+            "maisie": "That page pays for the other eleven. The editor has started turning off lights behind him.",
+            "trey": "Could be a slow month at the bank. He's never had one before, but it could be.",
+            "delphine": "Somebody laid that page out and then went and stood in the hall."
+          }
+        },
+        {
+          "say": {
+            "default": "THE ST. JUDE PICAYUNE, 25 CENTS. The door hasn't latched since spring. People put the quarter in anyway.",
+            "remy": "It's a bent hinge. I've offered. They said it was good for circulation.",
+            "maisie": "I'm in there every day. Bottom left, next to whoever it was.",
+            "trey": "I read Maisie's first. It's the only page where everybody was well liked."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "You've read it. You leave it for the next quarter.", "maisie": "I have one at home. I have all of them at home." } } ]
     },
     {
       "id": "reviewing_stand",

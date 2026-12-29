@@ -1,5 +1,5 @@
 // Data-driven conditions used by every `if` in data/*.json. See docs/DATA_SCHEMAS.md.
-// ctx = { flags, act, notes, pinned, deductions, inventory, partyItems, townieId, holds, here }
+// ctx = { flags, offers, act, notes, pinned, deductions, inventory, partyItems, townieId, holds, here }
 export const CONDITION_KEYS = [
   'all', 'any', 'not', 'flag', 'clue', 'pinned', 'deduced', 'hasItem', 'partyHasItem',
   'townie', 'actAtLeast', 'held', 'here',
@@ -16,7 +16,7 @@ function check(key, arg, ctx) {
     case 'all': return arg.every((c) => evaluate(c, ctx));
     case 'any': return arg.some((c) => evaluate(c, ctx));
     case 'not': return !evaluate(arg, ctx);
-    case 'flag': return Boolean(ctx.flags?.[arg]);
+    case 'flag': return Boolean(ctx.flags?.[arg] || ctx.offers?.[arg]);
     case 'clue': return (ctx.notes ?? []).includes(arg) || (ctx.pinned ?? []).includes(arg);
     case 'pinned': return (ctx.pinned ?? []).includes(arg);
     case 'deduced': return (ctx.deductions ?? []).includes(arg);

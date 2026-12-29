@@ -5,7 +5,7 @@ The whole story is in `data/`. `npm run check` catches misspelled ids, dead-end 
 ## Conditions (`if`, `fresh`, `done`)
 | Key | True when |
 |---|---|
-| `flag` | the party flag is set |
+| `flag` | the party flag is set. `offer_<townie>_taken` and `offer_<townie>_refused` can be asked too; the engine works them out, so never set them. Refused includes confessed |
 | `clue` | this townie knows it, or it is pinned |
 | `pinned` / `deduced` | it is on the board / it has been worked out |
 | `hasItem` / `partyHasItem` | in this townie's pockets / anyone's |

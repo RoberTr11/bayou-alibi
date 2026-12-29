@@ -39,3 +39,11 @@ Nothing in Act 2 may say these:
 - **The loss.** Whatever the party has, a woman in the second row asks how, "not unkindly". `jury_said` keeps their answer: `ran`, `xray`, `ask` or `dunno`. The Low Ground is condemned, seven to nothing. `jury_lost` marks it.
 - **Tolliver** said the party was grieving and that he would not hear a word against them. Pruitt stood behind the last row, and nobody mentioned him.
 - **The second ballot** is `act2_walker`: `tolliver`, `boo`, `wendell` or `pruitt`. (Robert) Friday's paper prints the answer, right or wrong, then `episode_over` shows the end of Episode 2. The act stays 2. Act 3 will start from the end of `headline_friday`.
+
+## What the Offers cost
+Seen by anybody who looks, once `jury_signed` is set. Nothing shows for a townie who asked for time or never answered. Confessing later turns the gift into the cost.
+- **Remy**, his mother's house on Plant Row. Taken: a new roof, and half a bundle of shingles by the step with a slip that says PAID. Refused: the tarp is gone, UNSIGHTLY MATERIALS REMOVED, and four bricks in a row on the porch.
+- **Maisie**, the newspaper box in the Square, outside the bait shop. Taken: "Miss Dupree will be missed", page four. Refused: the back page, where the Savings and Loan goes, is blank. It pays for the other eleven pages.
+- **Trey**, his cooler in the botanica. Taken: T. WASHINGTON, PROP., the paint still tacky. Refused: a new padlock on the bait shop, CLOSED FOR REPAIRS, and his stock in Odalie's cooler.
+- **Delphine**, the botanica counter. Taken: a one-way ticket to New Orleans for Thursday, not punched. She did not go. Refused: two paper sacks nobody has come for.
+- **(Robert)** The town never says who accepted. Every line has an innocent reading, and the townie's own line dodges, because everybody nearby hears it.

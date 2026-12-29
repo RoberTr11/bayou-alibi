@@ -14,7 +14,7 @@ let c;
 try { c = loadContent(DIR); } catch (e) { console.error(`[DATA] ${e.message}`); process.exit(1); }
 
 const learned = new Set();
-const flagsSet = new Set(Object.values(c.votes).flatMap((v) => [`${v.id}_done`, ...v.options.map((o) => `${v.id}_${o.id}`)]).concat('cb_used', 'never'));
+const flagsSet = new Set(Object.values(c.votes).flatMap((v) => [`${v.id}_done`, ...v.options.map((o) => `${v.id}_${o.id}`)]).concat('cb_used', 'never', TOWNIE_IDS.flatMap((t) => [`offer_${t}_taken`, `offer_${t}_refused`])));
 const flagsRead = new Map();
 const holdsMade = new Set();
 const holdsRead = new Map();

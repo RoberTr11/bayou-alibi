@@ -3,10 +3,23 @@ import { evaluate } from '../shared/conditions.js';
 import { LIMITS, EV } from '../shared/protocol.js';
 import { towniesAt } from './state.js';
 
+// What a townie told Tolliver, as flags the data can ask about: offer_<townie>_taken while they are keeping quiet, and
+// offer_<townie>_refused once they have said no to him, or confessed. Worked out here and never stored. Never put them in a view.
+function offerFlags(party) {
+  const out = {};
+  for (const id in party.offers) {
+    const { state } = party.offers[id];
+    if (state === 'taken') out[`offer_${id}_taken`] = true;
+    if (state === 'refused' || state === 'confessed') out[`offer_${id}_refused`] = true;
+  }
+  return out;
+}
+
 export function condContext(party, townieId) {
   const t = party.townies[townieId];
   return {
     flags: party.flags,
+    offers: offerFlags(party),
     act: party.act,
     notes: t?.notes ?? [],
     pinned: party.board.pins.map((p) => p.id),
