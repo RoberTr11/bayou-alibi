@@ -1,0 +1,144 @@
+{
+  "id": "zelda_lot",
+  "start": "hello",
+  "starts": [
+    { "if": { "all": [ { "flag": "banner_clean" }, { "not": { "flag": "banner_thanked" } } ] }, "node": "banner" },
+    { "if": { "flag": "boots_told" }, "node": "after" }
+  ],
+  "nodes": {
+    "hello": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Sit. Not that one, that one's his.\" There isn't any accent. There's coffee in front of you before you've picked a chair. \"It's just Zelda, back here. The Madame's for out front.\"",
+      "reads": {
+        "maisie": { "text": "So that's what she sounds like. I wonder how many people in this town have ever heard it." },
+        "remy": { "text": "Red paint down the side of her hand. She's been up that ladder by herself. She got as far as the K." }
+      },
+      "choices": [
+        { "label": "Where is everybody?", "next": "crew" },
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "You've played this town before.", "next": "before" },
+        { "label": "We'll look around.", "next": null }
+      ],
+      "present": [ { "id": "wagon_step", "next": "boots" } ]
+    },
+    "banner": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Somebody got that word off my banner.\" She's very busy with the coffeepot. \"I went up there twice. It takes two, and I sent everybody off to work.\" She puts a cup down in front of you, hard. \"He never saw it. Now he won't.\"",
+      "onEnter": [ { "op": "flag", "flag": "banner_thanked" } ],
+      "reads": { "delphine": { "text": "That's thank you. She's out of practice at being on this end of it." } },
+      "choices": [
+        { "label": "Where is everybody?", "next": "crew" },
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "You've played this town before.", "next": "before" },
+        { "label": "We'll look around.", "next": null }
+      ],
+      "present": [ { "id": "wagon_step", "next": "boots" } ]
+    },
+    "crew": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Working. There's a birthday party two towns over, sixty dollars and cake. A lawyer wants cash.\" She wipes down a table that's already clean. \"I told them no. They were gone before I got up.\"",
+      "reads": { "trey": { "text": "Sixty dollars, six ways. Not one of them is planning to bring their piece home." } },
+      "choices": [
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "You've played this town before.", "next": "before" },
+        { "label": "We'll look around.", "next": null }
+      ],
+      "present": [ { "id": "wagon_step", "next": "boots" } ]
+    },
+    "monday": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "mood": "sad",
+      "text": "\"Ten to six, he's at my door, shaking so hard the cups rattle. He says there's a man down there, and he looks cold. So I gave him a blanket.\" She folds the dishrag. \"That's what your sheriff caught. A man bringing somebody a blanket.\"",
+      "reads": { "delphine": { "text": "She gave him the good one, off her own bed. She hasn't asked for it back." } },
+      "choices": [
+        { "label": "Was anybody at the wagon before that?", "next": "other" },
+        { "label": "We'll look around.", "next": null }
+      ],
+      "present": [ { "id": "wagon_step", "next": "boots" } ]
+    },
+    "other": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "mood": "hard",
+      "text": "She looks over at the wagon, down low, and then at you. \"There's something about Monday I haven't said, and I haven't said it because it doesn't help him. Show me how it helps him, and I'll say it.\"",
+      "reads": { "trey": { "text": "That's not a no. That's a price. And she looked right at where we'd find it." } },
+      "wrong": [ "\"That's something. It isn't this.\"", "\"Closer to home, hon. About thirty feet from where you're sitting.\"" ],
+      "choices": [
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "We'll look around.", "next": null }
+      ],
+      "present": [ { "id": "wagon_step", "next": "boots" } ]
+    },
+    "boots": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Gideon's a seventeen.\" She sits down. \"Twenty-five to six, by my clock. Boots on the gravel, up his step, and down again. I thought, there's Gideon, home. I turned over and went back to sleep.\"",
+      "onEnter": [ { "op": "clue", "clue": "zelda_boots", "to": "here" }, { "op": "flag", "flag": "boots_told" } ],
+      "choices": [
+        { "label": "Did you see him?", "next": "saw" },
+        { "label": "Why didn't you tell anybody?", "next": "tell" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "saw": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "mood": "sad",
+      "text": "\"I heard him.\" She stops. \"I heard somebody. Gideon takes his boots off out at the road and carries them, so we can sleep. I know that. I've known that for years.\" She turns her cup around. \"I tell people what they want to hear for a living. I did that one for free.\"",
+      "reads": { "maisie": { "text": "Everybody in this parish heard somebody. I would like to meet one person who looked." } },
+      "choices": [
+        { "label": "Why didn't you tell anybody?", "next": "tell" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "tell": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Tell him what? That my boy was out all night and came in at dawn with his boots on? I'd have been turning the key for him.\" She breathes out. \"I've been sitting on that since Monday. It's not a comfortable chair.\"",
+      "reads": { "delphine": { "text": "That one was heavy, and she's put it down. There's another one. She hasn't moved a finger toward it." } },
+      "choices": [
+        { "label": "Did you see him?", "next": "saw" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "before": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Once. Another show, another owner. It rained, and we didn't make gas.\" She picks up the pot. \"More coffee?\"",
+      "reads": {
+        "delphine": { "text": "My cup's full. So is hers. She's pouring anyway.", "clue": "zelda_quiet" }
+      },
+      "choices": [
+        { "label": "What year was that?", "next": "year" },
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "year": {
+      "speaker": "zelda",
+      "name": "Madame Zelda",
+      "mood": "hard",
+      "text": "\"The years, dahlink, they are all one road.\" It's the first time she's used that voice back here.",
+      "reads": { "maisie": { "text": "And there's Budapest. I was wondering where she kept it." } },
+      "choices": [
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "after": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"There's coffee. There's always coffee. Is he eating?\"",
+      "choices": [
+        { "label": "Tell the others about the boots.", "next": "boots" },
+        { "label": "Where is everybody?", "next": "crew" },
+        { "label": "You've played this town before.", "next": "before" },
+        { "label": "We're working on it.", "next": null }
+      ]
+    }
+  }
+}

@@ -783,7 +783,34 @@
       "size": [ 960, 360 ],
       "episode": "E2",
       "status": "graybox",
-      "note": "Free-show platform, fortune tent, Zelda's trailer"
+      "note": "Front only: ticket booth with a notice, sideshow banners, Gideon's banner (clean), ladder, free-show platform, fortune tent, gap to the back. The red paint is a prop"
+    },
+    {
+      "id": "bg/carnival_back",
+      "kind": "backdrop",
+      "file": "bg/carnival_back.png",
+      "size": [ 800, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Backstage: wash line, Gideon's wagon with new canvas and one wide step (no readable print), open birdcage, supper table with eight chairs, Zelda's silver trailer. Nothing from the banners"
+    },
+    {
+      "id": "prop/banner_paint_open",
+      "kind": "prop",
+      "file": "prop/banner_paint_open.png",
+      "size": [ 96, 146 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Carnival lot: KILLER in red over Gideon's banner, the K smeared. The shut state is empty"
+    },
+    {
+      "id": "prop/truck_card_open",
+      "kind": "prop",
+      "file": "prop/truck_card_open.png",
+      "size": [ 30, 22 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Drive-In, from Act 2: a card on the carnival truck. The shut state is empty"
     },
     {
       "id": "bg/free_hope",

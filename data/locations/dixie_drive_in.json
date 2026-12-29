@@ -7,6 +7,7 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 936, 272 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 45, 150 ],
+  "props": [ { "key": "truck_card", "x": 874, "y": 206, "w": 30, "h": 22, "openWhen": "truck_card" } ],
   "spawns": { "default": [ 180, 310 ], "from_town_square": [ 900, 316 ] },
   "exits": [
     {
@@ -105,6 +106,21 @@
         },
         { "say": "The rest of it is load-bearing." }
       ]
+    },
+    {
+      "id": "truck_card",
+      "name": "Card on the truck",
+      "rect": [ 874, 206, 30, 22 ],
+      "approach": [ 888, 290 ],
+      "if": { "actAtLeast": 2 },
+      "look": [
+        {
+          "say": {
+            "default": "A card, stuck to the truck with a hatpin. MADAME ZELDA SEES ALL. TODAY SHE SEES IT FROM THE LOT. FROM THE SQUARE, GO PAST THE GEM AND FOLLOW THE BULBS.",
+            "remy": "The truck isn't going anywhere, with that block. She walked."
+          }
+        }
+      ]
     }
   ],
   "npcs": [
@@ -115,6 +131,7 @@
       "pos": [ 776, 292 ],
       "approach": [ 738, 304 ],
       "facing": "left",
+      "if": { "not": { "actAtLeast": 2 } },
       "fresh": { "not": { "flag": "hired" } },
       "look": [
         {

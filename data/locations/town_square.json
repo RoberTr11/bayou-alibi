@@ -16,7 +16,8 @@
     "from_magnolia_rest": [ 543, 300 ],
     "from_clinic": [ 58, 300 ],
     "from_plant_row": [ 680, 300 ],
-    "from_indian_village": [ 407, 300 ]
+    "from_indian_village": [ 407, 300 ],
+    "from_carnival_lot": [ 255, 300 ]
   },
   "exits": [
     {
@@ -63,6 +64,15 @@
       "spawn": "default",
       "if": { "actAtLeast": 2 },
       "locked": "A chain across the road, and a hand-lettered card on it: CHIEF GONE FISHING. OPEN WEDNESDAY."
+    },
+    {
+      "id": "to_carnival_lot",
+      "label": "Carnival",
+      "rect": [ 242, 214, 26, 56 ],
+      "to": "carnival_lot",
+      "spawn": "default",
+      "if": { "actAtLeast": 2 },
+      "locked": "A sawhorse across the lane, and a deputy sitting on it. The sheriff is still going through the carnival. Maybe tomorrow."
     },
     { "id": "to_cemetery", "label": "Cemetery", "rect": [ 1244, 272, 36, 80 ], "to": "cemetery", "spawn": "from_town_square" }
   ],

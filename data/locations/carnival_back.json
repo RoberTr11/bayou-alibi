@@ -1,0 +1,147 @@
+{
+  "id": "carnival_back",
+  "name": "Behind the Tent",
+  "size": { "w": 800, "h": 360 },
+  "backdrop": "bg/carnival_back",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 776, 272 ], [ 776, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 130, 68 ],
+  "spawns": { "default": [ 76, 316 ] },
+  "exits": [
+    { "id": "to_carnival_lot", "label": "Out front", "rect": [ 0, 266, 34, 86 ], "to": "carnival_lot", "spawn": "from_carnival_back" }
+  ],
+  "hotspots": [
+    {
+      "id": "wash_line",
+      "name": "Wash line",
+      "rect": [ 60, 128, 150, 84 ],
+      "approach": [ 134, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "Spangles, work shirts, dish towels, and one enormous pair of overalls. They all get the same clothespins.",
+            "remy": "Those overalls are two pairs, let into each other. You can't see the seam unless you go hunting for it.",
+            "maisie": "Somebody has inked a name in every collar, the way you do for camp.",
+            "trey": "Eight people's wash. I counted. I only ever thought about four of them, and those were on the signs.",
+            "delphine": "They washed his. He isn't here to wear it, and they washed it anyway."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gideon_wagon",
+      "name": "Gideon's wagon",
+      "rect": [ 236, 112, 196, 116 ],
+      "approach": [ 300, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A circus wagon, let out by three feet, with a bunk that runs corner to corner. There's a new canvas on it. The mattress is out in the sun, still drying.",
+            "remy": "The canvas is brand-new, and it's lashed down in a knot you could tow a barge with. She isn't getting caught twice.",
+            "maisie": "One shelf of westerns, and every one has swelled up from the rain. He'd put them in order.",
+            "trey": "There's bottle caps all along the rail, shined up. One gap. He gave that one to somebody.",
+            "delphine": "It's a careful sort of room. Everything in it is set back from the edge."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Enough people have gone through his things this week." } } ]
+    },
+    {
+      "id": "wagon_step",
+      "name": "Wagon step",
+      "rect": [ 306, 228, 68, 34 ],
+      "approach": [ 342, 290 ],
+      "fresh": { "all": [ { "townie": "remy" }, { "not": { "clue": "wagon_step" } } ] },
+      "look": [
+        {
+          "if": { "all": [ { "townie": "remy" }, { "not": { "clue": "wagon_step" } } ] },
+          "say": "Everybody's mud, and under it, one that isn't mud. That went on wet, and it set up like plaster. And his other boots are right there under the bunk. Look at the size of those.",
+          "effects": [ { "op": "clue", "clue": "wagon_step" } ]
+        },
+        {
+          "say": {
+            "default": "One wide step, built for one man. A lot of people have been up and down it since Monday. If anybody can read a mess like that, it's Remy.",
+            "remy": "Still there. I'm stepping over it.",
+            "maisie": "Deputies, mostly. They didn't wipe their feet.",
+            "trey": "That's a crowd. I know most of the feet in this town, but only from the top.",
+            "delphine": "Too many people, too close together. It's like trying to hear one voice in a cafeteria."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bird_cage",
+      "name": "Birdcage",
+      "rect": [ 446, 122, 38, 72 ],
+      "approach": [ 465, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A birdcage with the door wired open. A tag on it says SHREVEPORT, and a date in May. It's empty. That was the idea.",
+            "remy": "Little splint on the floor of it. A matchstick and dental tape. That's neater work than Doc's.",
+            "trey": "She told us about the bird. She didn't tell us it lived."
+          }
+        }
+      ]
+    },
+    {
+      "id": "long_table",
+      "name": "Supper table",
+      "rect": [ 440, 210, 128, 52 ],
+      "approach": [ 500, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A door on two sawhorses, and eight chairs. One of the chairs is made out of railroad ties. There's a place laid in front of it.",
+            "remy": "That chair would hold up the courthouse. Somebody sanded the arms.",
+            "maisie": "A week of crosswords, in eight different hands. They argue in the margins.",
+            "trey": "Eight chairs, and they all match about as well as my family does.",
+            "delphine": "Nobody has moved his fork since Sunday."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "It's laid for somebody. Leave it laid." } } ]
+    },
+    {
+      "id": "zelda_trailer",
+      "name": "Zelda's trailer",
+      "rect": [ 590, 112, 186, 126 ],
+      "approach": [ 744, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A little silver trailer, polished as high up as she can reach. Geraniums in coffee cans. The door is open and the radio is on low.",
+            "remy": "Those tires have been off the ground a while. The truck won't pull it, and she knows it.",
+            "maisie": "There's a feed-store calendar by the door with eight birthdays on it, and a cake pan hanging under it.",
+            "trey": "Eight coffee cups on hooks. She's the boss, and she does the dishes.",
+            "delphine": "I expected scarves, and candles. I should know better than anybody."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "It's her house. You wait to be asked." } } ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "zelda",
+      "name": "Zelda Pike",
+      "sprite": "zelda",
+      "pos": [ 674, 290 ],
+      "approach": [ 636, 306 ],
+      "facing": "left",
+      "fresh": { "all": [ { "clue": "wagon_step" }, { "not": { "flag": "boots_told" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Eleven rings in a saucer, sleeves rolled up, a coffeepot. The scarf is there to keep her hair out of the dishwater.",
+            "maisie": "She looks shorter without the accent.",
+            "trey": "That's somebody doing payroll in her head.",
+            "delphine": "She's tired, and she's scared for him. She'd rather you noticed the tired."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "zelda_lot" } ] } ]
+    }
+  ]
+}

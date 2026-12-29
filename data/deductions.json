@@ -80,6 +80,18 @@
     "text": "In 1984 the Police Jury said yes, and wrote to the people on the land six days later. On the new map, the yes was stamped before anybody voted. Both times it was somebody's home, and both times it was for the Plant.",
     "act": 2
   },
+  "same_dust": {
+    "links": [ "chisel_man", "wagon_step" ],
+    "title": "From stone to wagon",
+    "text": "Before light on Monday, a big man was cutting stone at the monument. Before the mud got there, somebody stood on Gideon's step with wet stone dust on his boots. There's not much else in this town to get that from.",
+    "act": 2
+  },
+  "not_gideon": {
+    "links": [ "zelda_boots", "wagon_step" ],
+    "title": "That was not Gideon",
+    "text": "She heard boots on that step and gave them the name she was hoping for. The print is an eleven. Gideon takes a seventeen. Somebody else went up there in the dark and came right back down.",
+    "act": 2
+  },
   "nobody_saw": {
     "linksAny": [ "heard_ma", "heard_tad", "heard_doc", "heard_wendell" ],
     "title": "Nobody saw him",

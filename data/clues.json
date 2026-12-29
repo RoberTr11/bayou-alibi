@@ -183,6 +183,21 @@
     "text": "On the Fabres' porch, a letter from the Police Jury. The Plant gets a strip thirty feet wide across their woods, for a chemical pipe. Signed April 3, 1984. \"No objections were received.\" The envelope is pinned up beside it. It was mailed April 9.",
     "act": 2
   },
+  "wagon_step": {
+    "title": "A print on the step",
+    "text": "On the step of Gideon's wagon, under everybody's mud: one boot print in pale gray, set hard like plaster, with stone grit in it. It's about an eleven. The boots under Gideon's bunk are seventeens.",
+    "act": 2
+  },
+  "zelda_boots": {
+    "title": "Boots on the gravel",
+    "text": "Monday, twenty-five to six by her clock, before light. Zelda heard boots come over the gravel, up the step of Gideon's wagon, and down again. \"I thought, there's Gideon, home.\" She turned over. She didn't look out.",
+    "act": 2
+  },
+  "zelda_quiet": {
+    "title": "A cup that was full",
+    "text": "Behind the tent, Zelda Pike answers what you ask her. Ask about the last time she played this town, and she pours coffee into a cup that's already full. She never once looks at the cup.",
+    "act": 2
+  },
   "ghost_remembers": {
     "title": "What the ghost remembers",
     "text": "Placeholder. A later card writes this note. (E2.9)",

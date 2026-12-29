@@ -1,0 +1,158 @@
+{
+  "id": "carnival_lot",
+  "name": "Carnival Lot",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/carnival_lot",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 936, 272 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 130, 84 ],
+  "props": [ { "key": "banner_paint", "x": 372, "y": 74, "w": 96, "h": 146, "openWhen": "banner_paint" } ],
+  "spawns": { "default": [ 76, 316 ], "from_carnival_back": [ 884, 300 ] },
+  "exits": [
+    { "id": "to_town_square", "label": "Town Square", "rect": [ 0, 272, 36, 80 ], "to": "town_square", "spawn": "from_carnival_lot" },
+    { "id": "to_carnival_back", "label": "Out back", "rect": [ 882, 186, 44, 78 ], "to": "carnival_back", "spawn": "default" }
+  ],
+  "hotspots": [
+    {
+      "id": "ticket_booth",
+      "name": "Ticket booth",
+      "rect": [ 54, 140, 68, 122 ],
+      "approach": [ 88, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "ONE DOLLAR. KIDS FREE IF THEY ASK NICE. A sheriff's notice is taped over the window: they can have their lot back, but they can't open.",
+            "remy": "Folds flat, two bolts. Somebody was tired of building this thing twice a week and got smart about it.",
+            "maisie": "The notice says 'pending.' It doesn't say pending what. I don't think he knows either.",
+            "trey": "Three days with no gate, in July. I've closed for two days and felt it till Christmas.",
+            "delphine": "People were happy, standing here. It's the kind that doesn't leave a mark."
+          }
+        }
+      ]
+    },
+    {
+      "id": "banner_line",
+      "name": "Sideshow banners",
+      "rect": [ 140, 74, 218, 146 ],
+      "approach": [ 248, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "THE ALIGATOR BOY. THE HUMAN VOLCANO. Paint and canvas, ten feet high, and none of it lifelike. It's a picture of whoever is paying to look.",
+            "remy": "Good canvas. Every grommet has been replaced by hand. You don't do that for something you're ashamed of.",
+            "maisie": "One L in ALLIGATOR. It's been touched up four times, and nobody has fixed it. I think they like it.",
+            "trey": "The Alligator Boy bought crickets from me on Saturday. He's about fifty. He's got bad skin and a very nice truck.",
+            "delphine": "I know about being painted on a sign. At least these folks got to pick the colors."
+          }
+        }
+      ]
+    },
+    {
+      "id": "banner_paint",
+      "name": "Gideon's banner",
+      "rect": [ 372, 74, 96, 146 ],
+      "approach": [ 420, 290 ],
+      "if": { "not": { "flag": "banner_clean" } },
+      "look": [
+        {
+          "say": {
+            "default": "THE BAYOU COLOSSUS, 7 FEET 4. Somebody from town has been here since, with a can of red paint. KILLER, corner to corner. The K is smeared. There's a bucket and a rag at the foot of the ladder.",
+            "remy": "Barn paint. It hasn't cured. Turpentine would still lift it, if somebody held that ladder.",
+            "maisie": "He hasn't been charged with that word yet. Whoever wrote it spelled it right, and that's all I'll say for them.",
+            "trey": "I know who sells that red. I know about how many people bought any this week, too, and I've had coffee with every one of them.",
+            "delphine": "It was more than one of them. They were laughing. It's the laughing that stuck."
+          }
+        }
+      ],
+      "use": [
+        {
+          "if": { "held": "ladder" },
+          "say": {
+            "default": "You go up with the rag, and the ladder doesn't move an inch. The word comes off a letter at a time. Under it he's lifting a cannon over his head, and whoever painted him gave him kind eyes.",
+            "delphine": "You go up with the rag, and the ladder doesn't move an inch. The laughing comes off with the paint. Under it he's lifting a cannon, and whoever painted him gave him kind eyes."
+          },
+          "effects": [ { "op": "flag", "flag": "banner_clean" } ]
+        },
+        { "say": { "default": "You get three rungs up, and the ladder goes for a walk. This wants two people, and one of them stays on the ground." } }
+      ]
+    },
+    {
+      "id": "gideon_banner",
+      "name": "Gideon's banner",
+      "rect": [ 372, 74, 96, 146 ],
+      "approach": [ 420, 290 ],
+      "if": { "flag": "banner_clean" },
+      "look": [
+        {
+          "say": {
+            "default": "THE BAYOU COLOSSUS, 7 FEET 4. He has a cannon over his head and he looks worried about where to put it down.",
+            "remy": "It came up clean. You'd have to know where to look.",
+            "maisie": "In the corner, very small: 'from life.' It's the only one up here that says so.",
+            "trey": "That's him, all right. He looks like he's about to ask if the cannon is comfortable."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladder",
+      "name": "Ladder",
+      "rect": [ 474, 96, 30, 166 ],
+      "approach": [ 490, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "A wooden stepladder on soft ground, with a bucket and a rag beside it. It leans whichever way you aren't.",
+            "remy": "One foot is short. It's fine, as long as somebody stands on the bottom rung and means it."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "flag": "banner_clean" }, "say": { "default": "It has done what it came for." } },
+        {
+          "say": {
+            "default": "You lean on it with both hands. \"All right. Somebody go up. I've got you.\"",
+            "trey": "You lean on it with both hands. \"Go on up. I have never dropped anybody. I've never held a ladder before, either.\""
+          },
+          "effects": [ { "op": "hold", "hold": "ladder" } ]
+        }
+      ]
+    },
+    {
+      "id": "show_platform",
+      "name": "Free-show platform",
+      "rect": [ 522, 186, 176, 76 ],
+      "approach": [ 610, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "FREE SHOW, SEVEN O'CLOCK. The boards are swept. There's an extra beam under the middle, where somebody seven foot four stands.",
+            "remy": "Four by six, doweled, no nails to catch his feet. He's got a carpenter who likes him.",
+            "maisie": "The program is chalked on the riser. The last act on Sunday was 'Gideon reads to the children, if they're good.'",
+            "trey": "The free show is how they get you in to the one that costs. I put out free coffee. It's the same coffee.",
+            "delphine": "He stands at the back when it isn't his turn, so he won't be in anybody's way."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fortune_tent",
+      "name": "Fortune tent",
+      "rect": [ 716, 100, 152, 162 ],
+      "approach": [ 792, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "MADAME ZELDA SEES ALL. Moons, stars, a big painted hand. This is what the town thinks is back there. She bought it out of a catalog, because the town does.",
+            "remy": "Fishbowl, upside down, with a night-light under it. That's good wiring, though.",
+            "maisie": "PAST, PRESENT AND FUTURE, TWO DOLLARS. There's no separate price for just the past.",
+            "trey": "Two chairs, and the good one is on the customer's side. That's somebody who has worked a counter.",
+            "delphine": "There's nothing in there. There never was. People come in and tell her, and she lets them."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Nobody is in. A card on the fishbowl says BACK IN FIVE MINUTES, and it has been laminated. You can hear a coffeepot, around behind." } } ]
+    }
+  ],
+  "npcs": []
+}
