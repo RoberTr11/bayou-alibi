@@ -98,9 +98,13 @@
   },
   "winch_counter": {
     "title": "The winch counter",
-    "text": "Placeholder. A later card writes this note. (E2.4)",
-    "act": 2,
-    "stub": true
+    "text": "The brass counter on the davit winch says 118 trips. The log tied to it stops at 116. The last line is Sunday, five o'clock, signed by Junior Gaudet.",
+    "act": 2
+  },
+  "deck_marks": {
+    "title": "Marks on the top deck",
+    "text": "Small round marks in the soft paint by the galley stovepipe, up and back, up and back. All the same depth. Even, and close together.",
+    "act": 2
   },
   "wendell_heard": {
     "title": "Wendell heard him",

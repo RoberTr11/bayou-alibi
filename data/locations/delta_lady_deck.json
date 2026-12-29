@@ -1,0 +1,139 @@
+{
+  "id": "delta_lady_deck",
+  "name": "Lucky Delta Lady: Top Deck",
+  "size": { "w": 1280, "h": 360 },
+  "backdrop": "bg/delta_lady_deck",
+  "mood": "day",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 1256, 272 ], [ 1256, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 262, 190 ],
+  "spawns": { "default": [ 70, 316 ] },
+  "exits": [
+    {
+      "id": "to_delta_lady_saloon",
+      "label": "Stairs down",
+      "rect": [ 0, 266, 40, 86 ],
+      "to": "delta_lady_saloon",
+      "spawn": "from_deck"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "lucky_sign",
+      "name": "Neon sign",
+      "rect": [ 112, 58, 250, 50 ],
+      "approach": [ 160, 292 ],
+      "look": [
+        {
+          "say": {
+            "default": "LUCKY, from behind. It buzzes. Under the paint you can still read NSHINE EXCURSIONS.",
+            "trey": "She came with the old name on. Ma paid for five letters and quit.",
+            "maisie": "Backwards it says YKCUL. That is closer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabin_door",
+      "name": "Cabin door",
+      "rect": [ 232, 152, 54, 110 ],
+      "approach": [ 258, 288 ],
+      "look": [
+        {
+          "say": {
+            "default": "The one private cabin up here. On the boards by the sill there is a dried ring of gumbo, the size of a supper plate.",
+            "remy": "The hinges are dry. You'd hear this door from the levee if anybody opened it easy.",
+            "trey": "Somebody carried a plate up two flights and set it down. On this boat you have to be owed money to get that.",
+            "delphine": "Whoever put the plate down stood here a while. He was working up to knocking."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Locked. Through the glass: one good chair, one ashtray, one lamp." } } ]
+    },
+    {
+      "id": "deck_boards",
+      "name": "Deck boards",
+      "rect": [ 470, 268, 220, 28 ],
+      "approach": [ 580, 306 ],
+      "look": [
+        {
+          "if": { "not": { "clue": "deck_marks" } },
+          "say": {
+            "default": "The paint up here never dried right. Something small and round has been pressed into it, over and over.",
+            "remy": "Soft paint. It kept everything. Little round marks, and somebody could have laid them out with a ruler."
+          },
+          "effects": [ { "op": "clue", "clue": "deck_marks" } ]
+        },
+        {
+          "say": {
+            "default": "Up, turn, back, turn. A few good steps each way.",
+            "remy": "Same weight every time. I've seen fence posts with more going on.",
+            "maisie": "Even as typing.",
+            "trey": "Up and back, up and back. That's a man waiting on a baby, or a man getting paid by the hour.",
+            "delphine": "Nobody left anything here. Not scared, not sorry. Just up and back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "stovepipe",
+      "name": "Galley stovepipe",
+      "rect": [ 566, 170, 30, 92 ],
+      "approach": [ 610, 284 ],
+      "look": [
+        {
+          "say": {
+            "default": "It comes straight up through the deck. You can smell the onions, and hear a spoon go around a pot.",
+            "delphine": "It works both ways. I can hear them. They could hear me."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pier_view",
+      "name": "The old pier",
+      "rect": [ 730, 164, 250, 66 ],
+      "approach": [ 850, 290 ],
+      "look": [
+        {
+          "say": {
+            "default": "The old pier, right there. You could count the posts. There are six.",
+            "remy": "Two hundred yards, and the water's slack inside the bend. I've swum worse for a hat.",
+            "maisie": "Everybody says 'out on the boat' like it was Cuba. I can read the numbers on the trestle.",
+            "trey": "I could holler to Sarge from here and he could holler back what he thinks of me.",
+            "delphine": "It is still Sunday over there."
+          }
+        }
+      ]
+    },
+    {
+      "id": "davit_winch",
+      "name": "Davit winch",
+      "rect": [ 1052, 194, 62, 70 ],
+      "approach": [ 1084, 290 ],
+      "look": [
+        {
+          "if": { "all": [ { "townie": "remy" }, { "not": { "clue": "winch_counter" } } ] },
+          "say": "Look at that. It counts its own trips. And there's a log on a string, and they don't agree.",
+          "effects": [ { "op": "clue", "clue": "winch_counter" } ]
+        },
+        {
+          "say": {
+            "default": "A hand winch, for letting the skiff down the river side. It has a little brass counter and a lot of grease. Remy speaks winch.",
+            "remy": "Counter says 118. Log says 116. A winch doesn't have a reason to lie.",
+            "trey": "Junior Gaudet runs that thing. Junior writes down everything. Ma docks him if he doesn't."
+          }
+        }
+      ],
+      "use": [
+        {
+          "say": {
+            "default": "The handle turns with one finger. The counter twitches, so you stop.",
+            "remy": "Greased, and lately. Hardly makes a sound. Nothing else on this boat gets greased."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": []
+}

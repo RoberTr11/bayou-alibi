@@ -1,0 +1,104 @@
+{
+  "id": "delta_lady_saloon",
+  "name": "Lucky Delta Lady: Saloon",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/delta_lady_saloon",
+  "mood": "inside",
+  "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 936, 268 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
+  "map": [ 262, 214 ],
+  "spawns": { "default": [ 70, 314 ], "from_deck": [ 780, 300 ] },
+  "exits": [
+    { "id": "to_old_landing", "label": "Gangway", "rect": [ 0, 262, 34, 90 ], "to": "old_landing", "spawn": "from_delta_lady" },
+    {
+      "id": "to_delta_lady_deck",
+      "label": "Stairs up",
+      "rect": [ 746, 128, 78, 136 ],
+      "to": "delta_lady_deck",
+      "spawn": "default"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "saloon_bar",
+      "name": "The bar",
+      "rect": [ 84, 150, 204, 110 ],
+      "approach": [ 184, 286 ],
+      "look": [
+        {
+          "say": {
+            "default": "Eleven bottles, two kinds of whiskey. The napkins still say SUNSHINE EXCURSIONS.",
+            "remy": "The whole boat leans left. They shimmed the bar so the drinks wouldn't know.",
+            "maisie": "'No credit. No checks. No reporters.' That last one is in fresher ink.",
+            "trey": "Mama says that top shelf is tea. She says it's good tea."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "Ma Gaudet counts her bottles.", "trey": "From Ma Gaudet? I like my hands where they are." } } ]
+    },
+    {
+      "id": "air_conditioner",
+      "name": "Air conditioner",
+      "rect": [ 338, 96, 64, 44 ],
+      "approach": [ 370, 286 ],
+      "look": [
+        {
+          "say": {
+            "default": "The only one on the boat that works. It has a chair in front of it, and the chair has a name on it: MA.",
+            "remy": "Held together with a coat hanger and a prayer. The coat hanger is doing most of it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "card_table",
+      "name": "Card table",
+      "rect": [ 424, 204, 156, 62 ],
+      "approach": [ 502, 288 ],
+      "look": [
+        {
+          "say": {
+            "default": "Green felt, cigar burns, six chairs. The carpet lets go of your shoes one at a time.",
+            "maisie": "Six chairs. I would like six names, please, and how to spell them.",
+            "trey": "Private card club. The private part is that everybody knows.",
+            "delphine": "Nobody died here. Somebody lost a farm, though, and he is still sore about it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "galley_stairs",
+      "name": "Galley stairs",
+      "rect": [ 626, 196, 88, 68 ],
+      "approach": [ 670, 286 ],
+      "look": [
+        {
+          "say": {
+            "default": "Eleven steep steps down and aft to the galley. It smells like onions down there, and it always will.",
+            "remy": "Steep as a ladder. The galley sits back past the end of this room. Nothing on top of it but open deck.",
+            "trey": "Supper is downstairs. Everybody goes down. Ma does not do trays.",
+            "delphine": "You can hear the whole boat from the bottom step. You can't see any of it."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "A chain across the top step, and a card: SUPPER AT 8:45. NOT BEFORE. NOT YOU." } } ]
+    },
+    {
+      "id": "pilothouse_door",
+      "name": "Pilothouse door",
+      "rect": [ 858, 132, 62, 130 ],
+      "approach": [ 888, 286 ],
+      "look": [
+        {
+          "say": {
+            "default": "PILOTHOUSE. The door is seventy years tired. The padlock is brand new.",
+            "remy": "That's a forty-dollar padlock on a four-dollar door.",
+            "maisie": "There is a thin wire along the trim. It starts at the lamp over the card table and goes under this door."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "Locked. Somebody means it.", "remy": "I could lean on it. Then everybody would know I leaned on it." } } ]
+    }
+  ],
+  "npcs": []
+}

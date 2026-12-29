@@ -7,7 +7,7 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 280 ], [ 936, 280 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 280, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 200, 226 ],
-  "spawns": { "default": [ 70, 314 ] },
+  "spawns": { "default": [ 70, 314 ], "from_delta_lady": [ 366, 308 ] },
   "exits": [
     {
       "id": "to_town_square",
@@ -15,6 +15,15 @@
       "rect": [ 0, 274, 36, 78 ],
       "to": "town_square",
       "spawn": "from_old_landing"
+    },
+    {
+      "id": "to_delta_lady_saloon",
+      "label": "Levee path to the boat",
+      "rect": [ 340, 226, 48, 54 ],
+      "to": "delta_lady_saloon",
+      "spawn": "default",
+      "if": { "actAtLeast": 2 },
+      "locked": "Boo Gaudet is sitting on the gangway, and he fills it. Not today."
     }
   ],
   "hotspots": [
