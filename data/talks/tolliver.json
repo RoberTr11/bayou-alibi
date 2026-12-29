@@ -114,7 +114,7 @@
     "wednesday": {
       "speaker": "tolliver",
       "name": "B.J. Tolliver",
-      "text": "\"Wednesday. Business continues.\"",
+      "text": "\"Business continues.\"",
       "choices": [ { "label": "Goodbye.", "next": null } ]
     }
   }

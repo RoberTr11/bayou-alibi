@@ -1,0 +1,151 @@
+{
+  "id": "police_jury",
+  "start": "podium",
+  "nodes": {
+    "podium": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "\"Item one and a half,\" Wendell reads, as if it might bite him. \"Public comment. That's you all. Two minutes. Say it into the microphone, for the minutes.\"",
+      "reads": {
+        "maisie": { "text": "He put us in between the pledge and the vote, in pencil. Everything else on that page is typed." },
+        "delphine": { "text": "Nobody in here is angry with us. Not yet." }
+      },
+      "choices": [
+        { "label": "B.J. Tolliver killed Percy Landry.", "next": "said" },
+        { "label": "It's about the Low Ground.", "next": "low" },
+        { "label": "Give us a minute.", "next": null }
+      ]
+    },
+    "low": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "\"It's a real nice plan,\" says a man in the front row who doesn't live there. \"My mother does,\" says a woman by the door. Wendell asks her to wait for the microphone. You have the microphone.",
+      "reads": { "trey": { "text": "I counted. Eleven people from the Low Ground, all standing. The chairs went to folks who came early, and somebody told them when early was." } },
+      "choices": [
+        { "if": { "deduced": "yes_first" }, "label": "Who stamped it before the vote?", "next": "stamp" },
+        { "label": "B.J. Tolliver killed Percy Landry.", "next": "said" },
+        { "label": "Give us a minute.", "next": null }
+      ]
+    },
+    "stamp": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "Wendell turns all the way round to look at the map. \"That's a clerical stamp!\" he says, and laughs, and the room laughs with him, because he needs it to. The woman by the door doesn't.",
+      "choices": [
+        { "label": "B.J. Tolliver killed Percy Landry.", "next": "said" },
+        { "label": "Give us a minute.", "next": null }
+      ]
+    },
+    "said": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "hard",
+      "mustFinish": true,
+      "text": "Nobody gasps. A folding chair creaks. In the last row, Tolliver takes off his hat and holds it. \"Now, you can't just...\" says Wendell. He looks down at his pencils. \"What have you got?\"",
+      "reads": {
+        "remy": { "text": "He's got the hat down over both hands." },
+        "trey": { "text": "Wendell didn't say no. He asked. In front of everybody, he asked." }
+      },
+      "choices": [ { "label": "Here's what we've got.", "next": "floor" } ]
+    },
+    "floor": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mustFinish": true,
+      "text": "The microphone hums. They're listening. It has been a while since anybody in this room was told something new.",
+      "wrong": [
+        "That goes into the minutes. Nobody turns around.",
+        "A man in the third row says, \"What's that got to do with it?\" He's asking. He'd like to know.",
+        "\"Speak up,\" says somebody. You did speak up."
+      ],
+      "present": [
+        { "id": "nobody_saw", "next": "heard" },
+        { "id": "two_places", "next": "heard" },
+        { "id": "heard_ma", "next": "heard" },
+        { "id": "heard_tad", "next": "heard" },
+        { "id": "heard_doc", "next": "heard" },
+        { "id": "wrong_walk", "next": "walk" },
+        { "id": "boat_tape", "next": "walk" },
+        { "id": "monday_salve", "next": "hands" },
+        { "id": "rope_burn", "next": "hands" },
+        { "id": "stopped_limping", "next": "dents" },
+        { "id": "planks", "next": "dents" },
+        { "id": "cane_on_pier", "next": "dents" }
+      ],
+      "choices": [
+        { "if": { "deduced": "nobody_saw" }, "label": "They all heard him. Nobody saw him.", "next": "heard" },
+        { "if": { "deduced": "wrong_walk" }, "label": "That wasn't his walk on the boat.", "next": "walk" },
+        { "if": { "deduced": "monday_salve" }, "label": "Look at his hands.", "next": "hands" },
+        { "if": { "deduced": "stopped_limping" }, "label": "Look at the marks on the pier.", "next": "dents" },
+        { "label": "He did it. That's what we've got.", "next": "how" }
+      ]
+    },
+    "heard": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "mustFinish": true,
+      "text": "\"I heard him,\" says Wendell, too fast. \"I was right there on that deck. I heard...\" It goes out over the speaker and comes back to him. A few people have turned around to look at the last row.",
+      "reads": { "trey": { "text": "He almost said it. One more second and he'd have said it to the whole parish." } },
+      "choices": [ { "label": "There's more.", "next": "floor" }, { "label": "So it could have been him.", "next": "how" } ]
+    },
+    "walk": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mustFinish": true,
+      "text": "You knock it out on the microphone stand, the one and then the other. Tap, pause, tap-tap. Tap-tap, pause, tap. A boy in the third row does both on his knee, and frowns, and does them again.",
+      "reads": { "maisie": { "text": "He can hear it. He's about nine. His mother puts her hand over his, and the knee stops." } },
+      "choices": [ { "label": "There's more.", "next": "floor" }, { "label": "So it could have been him.", "next": "how" } ]
+    },
+    "hands": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "text": "Every head goes round. He gives them a moment, and then he holds up both hands, palms out, raw as they are. \"I'm an old man on a bad leg,\" he says. \"I catch hold of things.\"",
+      "reads": { "remy": { "text": "That's rope. I'd swear to it. I am swearing to it, and they're looking at his leg." } },
+      "choices": [ { "label": "There's more.", "next": "floor" }, { "label": "So it could have been him.", "next": "how" } ]
+    },
+    "dents": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mustFinish": true,
+      "text": "Uneven by the shore. Straight and deep and far apart out by the edge. \"Like running,\" says a man in work boots, working it out. \"Running?\" says his wife. They both look at the cane in the last row.",
+      "choices": [ { "label": "There's more.", "next": "floor" }, { "label": "So it could have been him.", "next": "how" } ]
+    },
+    "how": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "mustFinish": true,
+      "text": "For about one breath, you have them. Then a woman in the second row says, not unkindly, \"But baby, how? That man can't get up my front step.\"",
+      "reads": {
+        "trey": { "text": "She hadn't made up her mind. Half this room was waiting on her to do it." },
+        "delphine": { "text": "He isn't afraid. He's been sitting there waiting for somebody to ask that." }
+      },
+      "choices": [
+        {
+          "if": { "deduced": "stopped_limping" },
+          "label": "He ran. He can run.",
+          "next": null,
+          "effects": [ { "op": "flag", "flag": "jury_said", "value": "ran" }, { "op": "startScript", "script": "jury_vote" } ]
+        },
+        {
+          "if": { "deduced": "wrong_name" },
+          "label": "His hip healed. There's an X-ray.",
+          "next": null,
+          "effects": [ { "op": "flag", "flag": "jury_said", "value": "xray" }, { "op": "startScript", "script": "jury_vote" } ]
+        },
+        {
+          "label": "Ask him to come up here and tell us.",
+          "next": null,
+          "effects": [ { "op": "flag", "flag": "jury_said", "value": "ask" }, { "op": "startScript", "script": "jury_vote" } ]
+        },
+        {
+          "label": "We don't know how.",
+          "next": null,
+          "effects": [ { "op": "flag", "flag": "jury_said", "value": "dunno" }, { "op": "startScript", "script": "jury_vote" } ]
+        }
+      ]
+    }
+  }
+}

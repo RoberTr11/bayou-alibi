@@ -80,5 +80,8 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **`say` is heard by everyone there,** unless its rule also has a `clue` with no `to`. The repeat look usually has no `clue`, so keep secrets out of it.
 - **A read's `clue` goes only to that townie,** whoever is asking. A player also sees the reads of townies tagging along.
 - **An NPC who moves** should move on a flag set by the last choice of a conversation, or they vanish mid-line. See `works_here` in `data/talks/odalie.json`.
-- **A new place** needs a painting function named after its id. `scenesTown.js` and `scenesDark.js` are at the 250-line limit. A new scenes file must be added to `PAINT` in `public/js/world/scene.js` and in `tests/boat.test.js`.
+- **A new place** needs a painting function named after its id. `scenesTown.js` and `scenesDark.js` are at the 250-line limit, and `scenesBoat.js` nearly is. A new scenes file must be added to `PAINT` in `public/js/world/scene.js` and in `tests/boat.test.js`.
 - **A new person** needs a `sprites` row in `data/game.json`. Hair `#6b6a68` also paints beard stubble on the portrait: it is Sarge's.
+- **Choice labels are public.** Everyone in the conversation sees them, so a choice whose `if` is a `clue` tells the room what one townie knows. Use `deduced` there, or `present`.
+- **An unfinished objective blocks every later one.** Things a party can skip, like meeting Sarge, need an `if` that expires. Act 1's all stop at Act 2.
+- **Name the date only when it cannot be wrong.** After `jury_signed` it is Thursday night, and every place is still open. `byFlag` with `"true"` picks a caption by a plain flag: see `back_room.json`.

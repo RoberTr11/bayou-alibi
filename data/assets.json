@@ -660,6 +660,33 @@
       "note": "Film card"
     },
     {
+      "id": "card/newspaper_friday",
+      "kind": "card",
+      "file": "card/newspaper_friday.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Film card: the paper, Friday July 19"
+    },
+    {
+      "id": "card/jury_room",
+      "kind": "card",
+      "file": "card/jury_room.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Film card: the Police Jury office, full, seen from the last row"
+    },
+    {
+      "id": "card/long_walk",
+      "kind": "card",
+      "file": "card/long_walk.png",
+      "size": [ 640, 360 ],
+      "episode": "E2",
+      "status": "graybox",
+      "note": "Film card: a man in white with a cane, very slowly, past rows of chairs"
+    },
+    {
       "id": "bg/delta_lady_saloon",
       "kind": "backdrop",
       "file": "bg/delta_lady_saloon.png",

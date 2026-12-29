@@ -11,5 +11,18 @@
       { "id": "stranger", "label": "Somebody we have not met", "sub": "A third cane, and a careful owner.", "effects": [] }
     ],
     "effects": [ { "op": "startScript", "script": "headline" } ]
+  },
+  "act2_walker": {
+    "id": "act2_walker",
+    "question": "Who was walking on the boat?",
+    "note": "Write a name and fold the paper. Nobody sees yours until everyone has written one. The majority is what Maisie prints on Friday.",
+    "tieBreaker": "maisie",
+    "options": [
+      { "id": "tolliver", "label": "B.J. Tolliver", "sub": "Everybody says so. Everybody just said so again.", "effects": [] },
+      { "id": "boo", "label": "Boo Gaudet", "sub": "Gets paid to walk up and down that boat.", "effects": [] },
+      { "id": "wendell", "label": "Wendell Aucoin", "sub": "Went up there with a plate. Hasn't slept since.", "effects": [] },
+      { "id": "pruitt", "label": "Lyle Pruitt", "sub": "Goes where Tolliver goes. Nobody has mentioned him.", "effects": [] }
+    ],
+    "effects": [ { "op": "startScript", "script": "headline_friday" } ]
   }
 }

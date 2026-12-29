@@ -1,0 +1,34 @@
+{
+  "id": "headline_friday",
+  "beats": [
+    {
+      "cmds": [
+        {
+          "op": "card",
+          "art": "newspaper_friday",
+          "ms": 300,
+          "byFlag": "act2_walker_done",
+          "options": {
+            "tolliver": "IT WAS TOLLIVER ON DECK, SAYS EVERYONE",
+            "pruitt": "WHERE DID TOLLIVER'S MAN EAT SUPPER?",
+            "boo": "DECKHAND DENIES BEING HEARD",
+            "wendell": "JURY PRESIDENT WAS ON DECK, IN RAIN"
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "act2_walker_done",
+          "ms": 6000,
+          "options": {
+            "tolliver": "By M. Dupree. A basket of fruit comes to the paper before nine. The card says he understands completely.",
+            "pruitt": "By M. Dupree. The white Cadillac goes by the paper's window four times before noon. It never once speeds.",
+            "boo": "By M. Dupree. Boo pins it up over the bar. His mother takes it down. He has eight more.",
+            "wendell": "By M. Dupree. Wendell sends over a correction. Then he sends a note asking her to lose the correction."
+          }
+        },
+        { "op": "caption", "text": "Underneath, smaller: LOW GROUND VOTE PASSES, 7 TO 0. The notices will be on the doors by dark." }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "episode_over" } ]
+    }
+  ]
+}

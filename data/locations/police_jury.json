@@ -7,11 +7,53 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 268 ], [ 616, 268 ], [ 616, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 268, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 250, 70 ],
+  "props": [ { "key": "jury_session", "x": 40, "y": 176, "w": 232, "h": 124, "openWhen": "microphone" } ],
   "spawns": { "default": [ 76, 312 ] },
   "exits": [
     { "id": "to_plant_row", "label": "Plant Row", "rect": [ 0, 262, 34, 90 ], "to": "plant_row", "spawn": "from_police_jury" }
   ],
   "hotspots": [
+    {
+      "id": "microphone",
+      "name": "Microphone",
+      "rect": [ 246, 206, 24, 94 ],
+      "approach": [ 258, 308 ],
+      "if": { "all": [ { "flag": "jury_signed" }, { "not": { "flag": "jury_lost" } } ] },
+      "fresh": { "flag": "jury_signed" },
+      "look": [
+        {
+          "say": {
+            "default": "One microphone, on a stand, turned down as low as it will go. The whole room has left a little space around it.",
+            "remy": "The cord's taped down so nobody will trip. Taped it nice, too. All the way to the back row.",
+            "maisie": "I've sat through thirty of these with a notebook. I have never once seen anybody stand there.",
+            "trey": "Everybody I ever sold bait to is in this room. I'd rather sell them bait.",
+            "delphine": "It hums. It sounds like something that wants to be told."
+          }
+        }
+      ],
+      "use": [ { "effects": [ { "op": "startTalk", "talk": "police_jury" } ] } ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "police_jury" } ] } ],
+      "take": [ { "say": { "default": "It belongs to the parish. For tonight, so do you." } } ]
+    },
+    {
+      "id": "jury_public",
+      "name": "The public",
+      "rect": [ 44, 184, 196, 78 ],
+      "approach": [ 150, 290 ],
+      "if": { "all": [ { "flag": "jury_signed" }, { "not": { "flag": "jury_lost" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Church clothes, work boots, cardboard fans. A row of people along the back wall who weren't left a chair.",
+            "remy": "Half of them came straight off shift. They've got their badges on.",
+            "maisie": "Forty chairs, and sixty people. Somebody counted wrong, or somebody counted.",
+            "trey": "Low Ground folks are standing. Nobody told them to. Nobody got up, either.",
+            "delphine": "They're tired, and they're curious, and they like us all right. I'd like to stay in this minute."
+          }
+        }
+      ],
+      "talk": [ { "say": { "default": "\"Hush, now, it's starting,\" says a lady with a fan, and moves her purse so you can get by." } } ]
+    },
     {
       "id": "renewal_map",
       "name": "Riverfront Renewal",
@@ -42,6 +84,10 @@
       "rect": [ 272, 198, 112, 62 ],
       "approach": [ 312, 290 ],
       "look": [
+        {
+          "if": { "flag": "jury_signed" },
+          "say": { "default": "The agenda. Item one, the pledge. Item one and a half, in pencil: you. Item two, the vote." }
+        },
         {
           "say": {
             "default": "A gavel, a bowl of campaign matchbooks, and a row of pencils squared off like a parade.",
@@ -118,6 +164,46 @@
         }
       ],
       "talk": [ { "effects": [ { "op": "startTalk", "talk": "wendell" } ] } ]
+    },
+    {
+      "id": "tolliver",
+      "name": "B.J. Tolliver",
+      "sprite": "tolliver",
+      "pos": [ 548, 298 ],
+      "approach": [ 510, 312 ],
+      "facing": "left",
+      "if": { "all": [ { "flag": "jury_signed" }, { "not": { "flag": "jury_lost" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "The last chair in the last row. People keep offering him a better one.",
+            "remy": "That's the farthest seat from the microphone. He got here first. He could have had any of them.",
+            "maisie": "He hasn't brought a note, or a lawyer, or a pen.",
+            "trey": "Nine people have come by to ask about his leg. He's asked about all nine of their mamas.",
+            "delphine": "He nods to me, like we're old friends. He has the hat on his knee, and he isn't worried at all."
+          }
+        }
+      ],
+      "talk": [ { "who": "tolliver", "say": "\"Take your time up there,\" he says, very kindly. \"I find that everybody rushes it.\"" } ]
+    },
+    {
+      "id": "pruitt",
+      "name": "Lyle Pruitt",
+      "sprite": "pruitt",
+      "pos": [ 598, 288 ],
+      "approach": [ 580, 316 ],
+      "facing": "left",
+      "if": { "all": [ { "flag": "jury_signed" }, { "not": { "flag": "jury_lost" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "He is standing behind the last row with his cap in his hands. Nobody has said good evening to him.",
+            "remy": "Cap's in his left hand. He's scrubbed his boots.",
+            "trey": "Ask anybody here who came in with Mr. Tolliver, and they'll tell you nobody did."
+          }
+        }
+      ],
+      "talk": [ { "who": "pruitt", "say": "He moves over, so that you can see better. He doesn't say anything." } ]
     }
   ]
 }

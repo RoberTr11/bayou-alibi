@@ -31,6 +31,23 @@ function runner(k, x, y, t, fast) {
   k.line(x - 3, y - 40, x - 14, y - 26 + s * 4, '#3f6b4f', 5).box(x - 24, y - 30 + s * 3, 14, 11, '#96693e');
 }
 
+// The Police Jury office on Thursday night: the front of the room, then the backs of everybody's heads.
+function hall(k) {
+  k.fade(0, 0, W, 210, '#6e4a2e', '#c08e56', '#e0b97e').box(0, 210, W, 150, '#6e4a2e').box(0, 206, W, 5, '#4a3020');
+  k.box(40, 60, 150, 92, '#4a3020').box(45, 65, 140, 82, '#fff4d6').box(52, 84, 50, 26, '#c4472e').box(110, 82, 66, 30, '#8fb27a').box(45, 122, 140, 14, '#5a7fae').box(108, 60, 8, 92, '#e0527a').oval(112, 62, 12, 7, '#e0527a');
+  k.box(222, 186, 150, 56, '#4a3020').box(214, 180, 166, 8, '#c08e56').box(282, 150, 26, 32, '#5a7fae').oval(295, 140, 9, 11, '#e8b088').box(286, 128, 18, 7, '#96693e');
+  k.box(196, 160, 3, 84, '#a39f96').line(197, 160, 208, 152, '#a39f96', 3).oval(210, 150, 5, 5, '#14232a').box(186, 242, 23, 4, '#3b3b3f');
+}
+
+function heads(k) {
+  const r = rng(18);
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 13; i++) {
+    const x = 8 + i * 52 + (row % 2) * 24 + r() * 8;
+    const y = 268 + row * 34 + r() * 5;
+    k.box(x - 17, y + 10, 34, 40, ['#5a1f1f', '#2f4a7a', '#3f6b4f', '#6b6a68', '#d8d2c4'][Math.floor(r() * 5)]).oval(x, y, 10, 12, ['#2a1c14', '#0b1214', '#a39f96', '#96693e', '#3b3b3f'][Math.floor(r() * 5)]).box(x - 19, y + 26, 38, 26, '#3b3b3f');
+  }
+}
+
 export const CARDS = {
   pier_night(k, t) { pier(k, t); rain(k, t); },
   pier_runner(k, t) {
@@ -85,16 +102,28 @@ export const CARDS = {
     k.text("PIKE'S PAGEANT", x + 105, 200, 20, '#5a1f1f', 'center', 'Georgia, serif').text('OF WONDERS', x + 105, 222, 15, '#5a1f1f', 'center', 'Georgia, serif');
     for (const dx of [-26, 40, 170]) k.oval(x + dx, 254, 17, 17, '#0b1214').oval(x + dx, 254, 6, 6, '#6b6a68');
   },
-  newspaper(k, t, text) {
+  newspaper(k, t, text, day = 'WEDNESDAY, JULY 17') {
     k.box(0, 0, W, H, '#2a1c14');
     const s = Math.min(1, t * 2.4);
     k.ctx.save(); k.ctx.translate(W / 2, H / 2); k.ctx.rotate((1 - s) * 7 - 0.03); k.ctx.scale(0.2 + s * 0.8, 0.2 + s * 0.8);
-    k.box(-215, -150, 430, 330, '#f2dfaa').text('THE ST. JUDE PICAYUNE', 0, -118, 26, '#14232a', 'center', 'Georgia, serif').box(-200, -108, 400, 2, '#14232a').text("FOUNDERS' WEEK EXTRA   WEDNESDAY, JULY 17, 1991   FREE", 0, -94, 10, '#3b3b3f', 'center').box(-200, -88, 400, 1, '#14232a');
+    k.box(-215, -150, 430, 330, '#f2dfaa').text('THE ST. JUDE PICAYUNE', 0, -118, 26, '#14232a', 'center', 'Georgia, serif').box(-200, -108, 400, 2, '#14232a').text(`FOUNDERS' WEEK EXTRA   ${day}, 1991   FREE`, 0, -94, 10, '#3b3b3f', 'center').box(-200, -88, 400, 1, '#14232a');
     const words = (text ?? '').split(' '); const lines = ['']; for (const w of words) { if ((lines[lines.length - 1] + w).length > 21) lines.push(''); lines[lines.length - 1] += `${w} `; }
     lines.forEach((l, i) => k.text(l.trim(), 0, -52 + i * 31, 27, '#0b1214', 'center', 'Georgia, serif'));
     const y0 = -34 + lines.length * 31;
     for (let c = 0; c < 3; c++) for (let i = 0; i < 16; i++) k.box(-198 + c * 136, y0 + i * 8, i % 5 === 4 ? 70 : 122, 2, '#a39f96');
     k.ctx.restore();
+  },
+  newspaper_friday(k, t, text) { CARDS.newspaper(k, t, text, 'FRIDAY, JULY 19'); },
+  jury_room(k, t) { hall(k); k.glow(318, 150, 60, '#fff4d6', 0.12 + Math.sin(t * 2) * 0.03); heads(k); },
+  long_walk(k, t) {
+    hall(k);
+    // about ninety seconds from the back to the front, and he stops to rest on every step
+    const step = t / 1.55;
+    const x = 590 - (Math.floor(step) + Math.min(1, (step % 1) * 3)) * 5;
+    const dip = Math.abs(Math.sin(step * Math.PI)) * 3;
+    k.poly('#f2dfaa', [x - 9, 212], [x + 9, 212], [x + 7, 252], [x - 8, 252]).poly('#fff4d6', [x - 15, 164 + dip], [x + 12, 162 + dip], [x + 14, 214], [x - 13, 214]).oval(x - 4, 152 + dip, 9, 11, '#e8b088').box(x - 12, 140 + dip, 17, 7, '#d8d2c4');
+    k.line(x - 12, 172 + dip, x - 25, 200, '#fff4d6', 6).line(x - 26, 198, x - 28, 252, '#2a1c14', 3).box(x - 32, 194, 10, 5, '#d8d2c4');
+    heads(k);
   },
   night_porch(k, t) {
     k.fade(0, 0, W, H, '#0b1214', '#1d2a4a').box(0, 270, W, 90, '#2a1c14').box(230, 70, 180, 200, '#4a3020').box(242, 82, 156, 188, '#6e4a2e').box(256, 96, 56, 70, '#4a3020').box(328, 96, 56, 70, '#4a3020').box(380, 176, 7, 7, '#c9a24b');

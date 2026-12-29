@@ -223,3 +223,13 @@ export function village_ice(k, open) {
 export function porch_plates(k, open) {
   if (open) for (const x of [12, 34, 56, 78]) k.oval(x, 12, 10, 4, '#fff4d6').oval(x, 11, 7, 2.6, '#8f2f27').oval(x + 1, 10, 3, 1.4, '#d8d2c4').line(x + 7, 12, x + 11, 8, '#a39f96');
 }
+
+// Thursday night at the Police Jury: a full room and one microphone.
+export function jury_session(k, open) {
+  if (!open) return;
+  const skin = ['#5c3a2c', '#e8b088', '#c28a68', '#6e4a2e', '#e0b97e'];
+  const wear = ['#2f4a7a', '#5a1f1f', '#d8d2c4', '#3f6b4f', '#6b6a68', '#8f2f27'];
+  for (let i = 0; i < 9; i++) k.box(6 + i * 22, 24, 14, 34, wear[(i * 5 + 2) % 6]).oval(13 + i * 22, 17, 5, 7, skin[(i * 2) % 5]).box(8 + i * 22, 9, 10, 4, i % 3 ? '#0b1214' : '#a39f96');
+  for (let i = 0; i < 7; i++) { const x = 14 + i * 27; k.box(x, 48, 18, 24, wear[(i * 5) % 6]).oval(x + 9, 41, 6, 7, skin[(i * 3 + 1) % 5]).box(x + 3, 33, 12, 4, i % 2 ? '#4a3020' : '#0b1214').box(x - 2, 62, 22, 14, '#3b3b3f').box(x - 1, 76, 2, 10, '#3b3b3f').box(x + 17, 76, 2, 10, '#3b3b3f'); }
+  k.box(217, 42, 3, 78, '#a39f96').box(208, 119, 21, 4, '#3b3b3f').line(218, 42, 210, 36, '#a39f96', 2).oval(208, 35, 4, 4, '#14232a');
+}

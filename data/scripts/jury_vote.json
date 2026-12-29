@@ -1,0 +1,57 @@
+{
+  "id": "jury_vote",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "jury_room", "ms": 900 },
+        {
+          "op": "caption",
+          "byFlag": "jury_said",
+          "options": {
+            "ran": "\"Run,\" says Tolliver, from the last row. He says it the way you'd say the name of somebody who had died. \"Well. I'd better come up there.\"",
+            "xray": "\"Whose name is on it?\" says the woman. You tell her. It belongs to a man who drowned in 1927. Somebody laughs, and is sorry. \"I'd better come up there,\" says Tolliver.",
+            "ask": "\"That's only fair,\" says Tolliver, from the last row. \"They've asked me, and I'll come. You all keep your seats.\"",
+            "dunno": "\"Now, that's an honest answer,\" says Tolliver, from the last row. \"I'd better come up there and help them.\""
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "long_walk", "ms": 1500 },
+        { "op": "caption", "text": "The microphone is at the front. He is at the back." },
+        { "op": "taps", "pattern": "limp" },
+        { "op": "caption", "text": "A man gets up to take his arm. Tolliver shakes his head. He would like to do it himself." },
+        { "op": "taps", "pattern": "limp" }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "caption", "text": "He stops halfway, with one hand on the back of a chair. The child in the chair holds very still for him." },
+        { "op": "taps", "pattern": "limp" },
+        { "op": "caption", "text": "It takes a very long time. Nobody coughs. You are standing at the microphone, and there is nowhere to put your hands." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "jury_room", "ms": 600 },
+        { "op": "say", "name": "B.J. Tolliver", "text": "\"Mr. Landry taught school,\" he says, when he has his breath back. \"I never had enough of it to say. These young people are grieving, and they want it to be somebody. I won't hear a word against them.\"" },
+        { "op": "caption", "text": "Someone brings him a chair. Someone else brings him water. Nobody in the room looks at you." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "caption", "text": "Item two. Wendell calls the roll as if somebody else had written it. Six say yes. He has to say his own name last, and then he has to answer it." },
+        { "op": "caption", "text": "The Low Ground is condemned, seven to nothing. By the door, eleven people are still standing up." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "night_porch", "ms": 900 },
+        { "op": "caption", "text": "You were right. You said it out loud, and you watched it not matter. They have all seen him walk." },
+        { "op": "caption", "text": "There was one thing nobody in that room asked. Four people on that boat heard somebody walking." }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "jury_lost" }, { "op": "startVote", "vote": "act2_walker" } ]
+    }
+  ]
+}

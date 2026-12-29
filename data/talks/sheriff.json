@@ -117,7 +117,7 @@
     "wednesday": {
       "speaker": "sheriff_mouton",
       "name": "Sheriff Mouton",
-      "text": "\"Wednesday. Go home, kids.\"",
+      "text": "\"Go home, kids.\"",
       "choices": [ { "label": "Goodbye.", "next": null } ]
     }
   }

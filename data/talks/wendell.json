@@ -1,7 +1,11 @@
 {
   "id": "wendell",
   "start": "hello",
-  "starts": [ { "if": { "clue": "heard_wendell" }, "node": "after" } ],
+  "starts": [
+    { "if": { "flag": "jury_lost" }, "node": "adjourned" },
+    { "if": { "flag": "jury_signed" }, "node": "presiding" },
+    { "if": { "clue": "heard_wendell" }, "node": "after" }
+  ],
   "nodes": {
     "hello": {
       "speaker": "wendell",
@@ -109,7 +113,48 @@
       "speaker": "wendell",
       "name": "Wendell Aucoin",
       "text": "\"Back again! Good, good. I was just sitting here. I wasn't thinking about anything.\"",
-      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Another time.", "next": null } ]
+      "choices": [
+        { "label": "Tell us about Sunday again.", "next": "supper" },
+        { "label": "We want to speak on Thursday.", "next": "agenda" },
+        { "label": "Another time.", "next": null }
+      ]
+    },
+    "agenda": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "\"Speak? At a meeting?\" He looks at the agenda, and then for some reason at the filing cabinet. \"The law says I've got to have a line for it. Nobody's ever wanted it.\" He finds you a pencil. \"Seven o'clock.\"",
+      "reads": {
+        "delphine": { "text": "He wants somebody to say it. He would give a lot for it not to be him." },
+        "maisie": { "text": "He could have told us it was full. It's a page with two things on it." }
+      },
+      "choices": [ { "label": "Pick up the pencil.", "next": "pencil" }, { "label": "Not yet.", "next": null } ]
+    },
+    "pencil": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "Once your names are on it, it's Thursday night. The rest of town will keep. What you've got when you stand up is what you've got.",
+      "choices": [
+        {
+          "label": "Sign it. Thursday night.",
+          "next": null,
+          "effects": [ { "op": "flag", "flag": "jury_signed" }, { "op": "startScript", "script": "jury_open" } ]
+        },
+        { "label": "Put the pencil down.", "next": null }
+      ]
+    },
+    "presiding": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "text": "\"Evening! Evening. Full house.\" He has shaken your hand twice already. \"Microphone's right there. Whenever you're ready. Or, you know. If you're not.\"",
+      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "In a minute.", "next": null } ]
+    },
+    "adjourned": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "text": "The chairs are folded and stacked, and he is still behind the desk. \"Well, it passed!\" he says. \"That's what it was for.\" The gavel is in his hand. He doesn't seem to know it.",
+      "reads": { "delphine": { "text": "He wanted us to win. He voted yes, and he wanted us to win." } },
+      "choices": [ { "label": "Tell us about Sunday again.", "next": "supper" }, { "label": "Good night, Wendell.", "next": null } ]
     }
   }
 }

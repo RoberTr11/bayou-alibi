@@ -1,76 +1,108 @@
 [
   {
     "id": "hire",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "There is a woman by the carnival truck. See what she wants.",
     "hint": "Tap Madame Zelda at the right side of the Drive-In and choose Talk.",
     "done": { "flag": "hired" }
   },
   {
     "id": "tray",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Get a look at the evidence the sheriff has on Gideon.",
     "hint": "At the jail one townie uses the lobby payphone and stays there. While the sheriff answers his desk, another townie looks in the evidence tray.",
     "done": { "flag": "tray_seen" }
   },
   {
     "id": "wallet",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "That wallet does not fit. Work it out on the corkboard.",
     "hint": "Pin \"The wallet is dry\" and Zelda's \"The wagon stood open\" at the Drive-In, then tie them together.",
     "done": { "deduced": "wallet_planted" }
   },
   {
     "id": "confront",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Put it to the sheriff.",
     "hint": "Talk to the sheriff. Page to the statement about the wallet and present \"The wallet was planted.\"",
     "done": { "flag": "gideon_open" }
   },
   {
     "id": "gideon",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "You have five minutes with Gideon.",
     "hint": "Talk to the big man in the cell.",
     "done": { "flag": "gideon_met" }
   },
   {
     "id": "landing",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Gideon found him at the Old Landing. Look around. Somebody lives there.",
     "hint": "Take the path from the Square. Remy should look at the planks, Delphine at the end of the pier. Talk to Sarge.",
     "done": { "flag": "sarge_met" }
   },
   {
     "id": "tolliver",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "A white Cadillac just stopped in the Square. Bring everybody.",
     "hint": "Talk to the man in white by the reviewing stand. Each townie there notices something different.",
     "done": { "flag": "tolliver_met" }
   },
   {
     "id": "crypt",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Gideon's key fits something old.",
     "hint": "Take the oil from the toolbox at the Drive-In. Remy combines it with the key. Then try the crypt in the cemetery.",
     "done": { "flag": "crypt_open" }
   },
   {
     "id": "cards",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Whose shoebox is that? Somebody in the graveyard might know the handwriting.",
     "hint": "Take the shoebox from the crypt. Give it to Delphine, talk to the Green Ghost and present it.",
     "done": { "flag": "shard_1" }
   },
   {
     "id": "nine",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Nine o'clock Sunday does not add up. Get it on the board.",
     "hint": "Pin Delphine's \"A cane on the pier\" and \"Tolliver was on the boat\", then tie them together at the Drive-In.",
     "done": { "deduced": "two_places" }
   },
   {
     "id": "vote",
+    "if": { "not": { "actAtLeast": 2 } },
     "text": "Everybody writes down a name.",
     "hint": "Pick a suspect. It is allowed to be wrong.",
     "done": { "flag": "act1_cane_done" }
   },
   {
-    "id": "mail",
+    "id": "witnesses",
     "if": { "actAtLeast": 2 },
-    "text": "Read your mail.",
-    "hint": "Check the envelopes delivered to your room.",
-    "done": { "flag": "never" }
+    "text": "Four people swear he never left that boat. Go and hear them say it.",
+    "hint": "Ma on the Lucky Delta Lady, Tad at Magnolia Rest, Doc at the clinic, Wendell at the Police Jury. Press each one on what they heard, and pin it.",
+    "done": { "any": [ { "flag": "jury_signed" }, { "clue": "heard_ma" }, { "clue": "heard_tad" }, { "clue": "heard_doc" }, { "clue": "heard_wendell" } ] }
   },
-  { "id": "end", "text": "Read your mail.", "hint": "That is the end of Episode 1.", "done": { "flag": "never" } }
+  {
+    "id": "agenda",
+    "if": { "actAtLeast": 2 },
+    "text": "The Police Jury votes on Thursday night. When you have your case, get on the agenda.",
+    "hint": "The Police Jury office is off Plant Row. Hear Wendell out about Sunday, then talk to him again and ask to speak. The rest of town stays open afterwards.",
+    "done": { "flag": "jury_signed" }
+  },
+  {
+    "id": "session",
+    "if": { "actAtLeast": 2 },
+    "text": "The Police Jury is in session. Bring everybody.",
+    "hint": "Go to the Police Jury office, off Plant Row, and use the microphone.",
+    "done": { "flag": "jury_lost" }
+  },
+  {
+    "id": "walker",
+    "if": { "actAtLeast": 2 },
+    "text": "Everybody writes down a name.",
+    "hint": "Who was walking on the boat? It is allowed to be wrong.",
+    "done": { "flag": "act2_walker_done" }
+  },
+  { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "That is the end of Episode 2. The corkboard still takes string.", "done": { "flag": "never" } }
 ]

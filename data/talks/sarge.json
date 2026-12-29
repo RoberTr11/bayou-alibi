@@ -76,7 +76,7 @@
     "wednesday": {
       "speaker": "sarge",
       "name": "Sarge Tillery",
-      "text": "Wednesday. The river doesn't care what day it is.",
+      "text": "The river doesn't care what day it is.",
       "choices": [ { "label": "See you, Sarge.", "next": null } ]
     }
   }

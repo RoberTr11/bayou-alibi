@@ -1,0 +1,12 @@
+{
+  "id": "jury_open",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "jury_room", "ms": 1200 },
+        { "op": "caption", "text": "Thursday, July 18, 1991. Seven o'clock.", "ms": 3600 },
+        { "op": "caption", "text": "Every chair in the Police Jury office is taken. Somebody has tied a ribbon on the map. There is one microphone, and your names are on the agenda in pencil." }
+      ]
+    }
+  ]
+}

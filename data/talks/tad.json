@@ -71,7 +71,7 @@
     "wednesday": {
       "speaker": "tad",
       "name": "Tad Beaumont-Clarke",
-      "text": "Wednesday. The humidity is historically offensive.",
+      "text": "The humidity is historically offensive.",
       "choices": [ { "label": "About supper on Sunday.", "next": "supper" }, { "label": "Good day.", "next": null } ]
     },
     "supper": {

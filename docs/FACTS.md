@@ -14,6 +14,7 @@ Nothing in Act 2 may say these:
 - **Percy, the Green Ghost.** (Robert) He remembers the invitation. On a Friday he took a paper to a man, to give him the chance to put it right. "Sunday week, nine o'clock, the old pier. Come alone. We'll fix it quietly." He can hear the voice; he cannot see the face, and he does not name the man.
 - Told he was dead in Act 1 (`percy_told`), Percy is already formal about it. Not told, he works it out in Act 2 ("You might have said") and still does not know his name. Either way he says no more fun facts, and the one about Vermont will "keep" for the finale.
 - **Wendell Aucoin.** (Robert) He left the plate at the cabin door on Sunday, then brought it back. It sits untouched on the filing cabinet in his office. Tolliver's offer to Trey and Wendell's testimony are both true as written.
+- **Wendell, after.** He put the party on the agenda as item one and a half, in pencil, because he wanted somebody to say it. He voted yes, last.
 - **Lyle Pruitt.** At seven on Monday morning he bought two tins of rope salve, exact change, left-handed. His own hands had no marks.
 - **Gideon.** At the Fabres' from six on Sunday until before light on Monday, so his wagon was empty all night. He wears seventeens.
 - **Zelda.** At the Drive-In in Act 1 only; behind the carnival lot from Act 2. At 5:35 on Monday she heard boots on Gideon's step, took them for his, and did not look. She says only that she played this town once, with another show.
@@ -28,3 +29,9 @@ Nothing in Act 2 may say these:
 - **The print on Gideon's step** is about an eleven, in wet stone dust that set hard. An echo there has one big man, alone, saying "Nothing against you" to the empty bunk. No clue names him.
 - **The ghost-ear charm** lets nobody new hear ghosts. It helps Delphine pick one voice when many talk at once. At Ma's safe it only saves a guess.
 - **The name Kaishta** is spoken once, in `data/talks/celestine_porch.json`. The sensitivity read is still to do.
+
+## Thursday night, the Police Jury
+- **The way in.** (Robert) Somebody hears Wendell out about Sunday, then asks him to speak. Signing sets `jury_signed` and makes it Thursday night. All of Act 2 stays open, before and after.
+- **The loss.** Whatever the party has, a woman in the second row asks how, "not unkindly". `jury_said` keeps their answer: `ran`, `xray`, `ask` or `dunno`. The Low Ground is condemned, seven to nothing. `jury_lost` marks it.
+- **Tolliver** said the party was grieving and that he would not hear a word against them. Pruitt stood behind the last row, and nobody mentioned him.
+- **The second ballot** is `act2_walker`: `tolliver`, `boo`, `wendell` or `pruitt`. (Robert) Friday's paper prints the answer, right or wrong, then `episode_over` shows the end of Episode 2. The act stays 2. Act 3 will start from the end of `headline_friday`.

@@ -64,7 +64,7 @@
     "wednesday": {
       "speaker": "gideon",
       "name": "Gideon",
-      "text": "Wednesday. Still here, and the coffee's colder.",
+      "text": "Still here, and the coffee's colder.",
       "choices": [
         { "if": { "flag": "back_room_interrupted" }, "label": "Are you alright?", "next": "interrupted_talk" },
         { "if": { "not": { "flag": "back_room_interrupted" } }, "label": "Are you alright?", "next": "uninterrupted_talk" }
