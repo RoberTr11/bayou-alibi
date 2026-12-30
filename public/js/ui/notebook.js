@@ -116,7 +116,9 @@ export function notebook(app) {
 
   function finale(e) {
     const shut = () => s.remove();
-    const s = sheet(e.title, shut, el('p', {}, e.text), el('p', {}, el('b', {}, `You tied ${e.found} of ${e.total} strings. `), e.found < e.total ? 'The rest are still out there: other eyes, other places, other pairs of notes. You can keep looking around.' : 'That is all of them. Maisie would like a word about a job.'), el('button.main', { onclick: shut }, 'Keep looking around'));
+    const over = app.view.act >= 3; // an Episode 2 save still has places to go
+    const rest = over ? "You don't need the rest. But the corkboard's right there, if you'd like to stay up a while." : 'The rest are still out there: other eyes, other places, other pairs of notes. You can keep looking around.';
+    const s = sheet(e.title, shut, el('p', {}, e.text), el('p', {}, el('b', {}, `You tied ${e.found} of ${e.total} strings. `), e.found < e.total ? rest : 'That is all of them. Maisie would like a word about a job.'), el('button.main', { onclick: shut }, over ? 'Stay a while' : 'Keep looking around'));
     document.body.append(s);
   }
 
