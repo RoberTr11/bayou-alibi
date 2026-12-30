@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import { EV, TOWNIE_IDS } from '../../shared/protocol.js';
 import { guide2, playAct2 } from './act2.js';
 import { charm } from './act2scenes.js';
+import { here as stretchHere, wayThrough } from '../../game/river.js';
+
+export const stretchOf = (g) => stretchHere({ content: g.engine.content }, g.party);
 
 /** Whoever the conversation is waiting for says the first thing they can. Prefers showing something to letting it go. */
 export function trial(g, pick = (t) => t.choices[0]) {
@@ -19,6 +22,15 @@ export function trial(g, pick = (t) => t.choices[0]) {
   }
   assert.ok(g.party.flags.trial_done, `it never ended: ${heard.slice(-5)}`);
   return heard;
+}
+
+/** Down the river the right way, reading it off the data. tests/river.test.js does it by talking. */
+export function sail(g, steer = (way) => way) {
+  for (let i = 0; i < 9 && g.party.river; i++) {
+    const { speed, side } = steer(wayThrough(stretchOf(g)));
+    for (const action of [speed, side]) assert.ok(g.as('remy', EV.RIVER_DO, { action }).ok, action);
+  }
+  assert.equal(g.party.river, null);
 }
 
 const STEPS = {
@@ -124,6 +136,12 @@ const STEPS = {
     if (!x.did('saturday')) { x.at('trey', 'town_square', 'exercises', 'use'); x.say('trey', 'Pick up the pencil.', 'Write it in. Go to Saturday.'); g.skipFilms(); }
     if (!x.did('trial_done')) { x.act('trey', 'microphone', 'use'); trial(g); }
     assert.ok(x.did('trial_done'), 'he should walk');
+  },
+  river(g, x) {
+    if (x.did('river_run')) return;
+    if (!g.party.river) { x.act('trey', 'bo_fontaine', 'talk'); x.say('trey', 'Can we borrow it?', 'Go after him.'); g.skipFilms(); }
+    sail(g); g.skipFilms();
+    assert.ok(x.did('river_run'), 'they should come out the far end');
   },
 };
 

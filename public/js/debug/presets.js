@@ -116,7 +116,14 @@ export const DEBUG_PRESETS = [
     episode: 'E3',
     act: 3,
     chapter: 'River',
-    name: 'The river (two test stretches)',
-    payload: { act: 3, locationId: 'courthouse_steps', flags: { jury_signed: true, jury_lost: true, saturday: true, trial_done: true }, scriptId: 'river_stub' }
+    name: 'The river (no help)',
+    payload: { act: 3, locationId: 'courthouse_steps', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true }, scriptId: 'all_aboard' }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'River',
+    name: 'The river (Percy told, the 10-33, the call to Tulsa)',
+    payload: { act: 3, locationId: 'courthouse_steps', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, percy_told: true, cb_1033: true, josie_called: true }, scriptId: 'all_aboard' }
   }
 ];

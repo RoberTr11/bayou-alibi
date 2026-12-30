@@ -171,7 +171,14 @@
     "id": "river",
     "if": { "flag": "trial_done" },
     "text": "He's headed for the river, and everybody saw him go.",
-    "hint": "This is as far as the story goes for now. The river comes next.",
+    "hint": "Captain Fontaine is at the bottom of the courthouse steps, and he has a boat. Ask him for it. On the water, each of you sees something the others can't, so say it out loud. An even answer is port, which is left. An odd one is starboard, which is right.",
+    "done": { "flag": "river_run" }
+  },
+  {
+    "id": "bar",
+    "if": { "flag": "river_run" },
+    "text": "The Lucky Delta Lady isn't going anywhere, and neither is he.",
+    "hint": "This is as far as the story goes for now. What happens on the sand comes next.",
     "done": { "flag": "never" }
   },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The Mayor is under the old oak in the Square, if nobody has asked after her headache. Zelda has played this town before, and somebody might ask who left with her. Maisie would like a look in the sheriff's bottom drawer while he's on the phone. The corkboard still takes string. When you've got what you want, write your names on the order of exercises in the Square. Friday won't come back after that.", "done": { "flag": "never" } }

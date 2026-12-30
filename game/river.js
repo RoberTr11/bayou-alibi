@@ -2,7 +2,8 @@
 // and an odd one is starboard. The light and the radio say how fast. It cannot be failed; it can only cost paint.
 import { ERR, EV, LIMITS } from '../shared/protocol.js';
 import { fail, ok, connected } from './state.js';
-import { applyEffects } from './effects.js';
+import { applyEffects, condContext } from './effects.js';
+import { evaluate } from '../shared/conditions.js';
 
 export const PAINT = 10;
 export const COST = Object.freeze({ side: 2, speed: 1, drift: 2 });
@@ -10,7 +11,16 @@ export const STATION = Object.freeze({ remy: 'wheel', delphine: 'bow', maisie: '
 const JOB = { port: 'wheel', starboard: 'wheel', slow: 'wheel', full: 'wheel', light_port: 'light', light_starboard: 'light', hail: 'radio' };
 
 const fresh = () => ({ light: null, hailed: false, until: null });
-const here = (g, party) => g.content.river.stretches[party.river.stretch];
+
+/** A stretch with its changes laid over it: each one that holds replaces the parts it names, whole. */
+export const laid = (s, holds) => (s.changes ?? []).filter((c) => holds(c.if)).reduce((out, c) => ({ ...out, ...c }), s);
+
+// This party's own version of the stretch they are in. Out here a note counts, whoever is carrying it.
+export function here(g, party) {
+  const ctx = condContext(party, party.river.who);
+  ctx.notes = Object.values(party.townies).flatMap((t) => t.notes);
+  return laid(g.content.river.stretches[party.river.stretch], (cond) => evaluate(cond, ctx));
+}
 
 /** The one right way through a stretch. Somebody on the radio decides the speed; if nobody is, a snag on the clear side does. */
 export function wayThrough(s) {
@@ -27,8 +37,11 @@ export function startRiver(g, party, who) {
 // The next stretch, or the end of the river. `why` is a line from the stretch: clean, side, speed or drift.
 function pass(g, party, why, cost) {
   const r = party.river;
-  const left = Math.max(0, r.paint - cost);
-  r.log.push({ stretch: r.stretch, text: here(g, party).lines[why], cost: r.paint - left });
+  const s = here(g, party);
+  const left = Math.max(0, r.paint - Math.min(cost, s.most ?? cost)); // help never makes a mistake free, only smaller
+  r.log.push({ stretch: r.stretch, text: s.lines[why], cost: r.paint - left });
+  // The panel closes on the last stretch, so the film after it says how that one went.
+  party.flags.river_last = s.lines === g.content.river.stretches[r.stretch].lines ? why : `helped_${why}`;
   Object.assign(r, { paint: left, stretch: r.stretch + 1, ...fresh() });
   if (r.stretch < g.content.river.stretches.length) return;
   g.cancel(party, 'river');

@@ -67,9 +67,10 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
   - `light: { port: { text, snag? }, starboard: { text, snag? } }`. She sees only the side she points at, for as long as she points at it.
   - `radio: { call, reply, speed? }`. `call` is what Trey hears first, `reply` comes after he hails. `speed` is `slow` or `full`, if somebody out there needs it, and the `reply` has to say so in words.
   - `lines: { clean, side, speed, drift }`: what happened, read by everybody afterwards.
+  - `changes?: [{ if, bow?, light?, radio?, lines?, most? }]`: what is different for a party that did something earlier. Every one whose `if` holds is laid over the stretch, in order, and each part it names is replaced whole. `most` is the most paint one mistake can cost there. It is never 0, or one station would be enough. A `clue` in an `if` counts whoever is carrying it. The checker tries every mixture.
 - **The right speed:** the radio's, if it gives one. If not, slow when there is a `snag` on the clear side, and full when there is not. Then exactly one side needs a `snag`, or the light would settle it alone.
 - **What it costs:** wrong side 2, wrong speed 1, nobody steering for 45 seconds 2. Paint starts at ten and stops at nothing.
-- **`grades`:** `[{ id, atLeast }]`, from the most paint down to 0. The one they end on becomes the value of the flag `river_paint`, so a film can use `byFlag`: see `river_stub_end.json`.
+- **`grades`:** `[{ id, atLeast }]`, from the most paint down to 0. The one they end on becomes the value of the flag `river_paint`, so a film can use `byFlag`: see `river_end.json`. `river_last` is how the last stretch went (`clean`, `side`, `speed`, `drift`, or `helped_` and one of those, if a change replaced its `lines`). The panel closes before anybody can read that line, so `river_end.json` repeats it, word for word.
 
 ## `votes.json`, `objectives.json`, `items.json`, `townies.json`, `game.json`
 - **Vote:** `question`, `note`, `tieBreaker`, `options [{ id, label, sub, effects }]`, `effects`. Sets the flags `<vote>_<option>` and `<vote>_done` (value: the option).

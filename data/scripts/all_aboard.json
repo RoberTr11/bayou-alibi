@@ -1,0 +1,26 @@
+{
+  "id": "all_aboard",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "river_tug", "ms": 1600 },
+        { "op": "caption", "text": "The Dolores Ann is a tugboat, thirty years old, and as red as a fire truck. Captain Fontaine did her over in the spring." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "It's noon, in July, and there's fog on the river. Nobody has ever seen that before.",
+            "delphine": "It's noon, in July, and there's fog on the river. Nobody has ever seen that before. You have. It isn't all fog."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "river_fog", "ms": 1600 },
+        { "op": "caption", "text": "The Lucky Delta Lady is somewhere up ahead. You can hear the wheel going around. Junior Gaudet is driving, for cash." },
+        { "op": "caption", "text": "The Dolores Ann has a wheel, a bow, a searchlight and a radio. That's one each, and you can't see any of them from the others. You'll have to shout." }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "aboard" }, { "op": "startRiver" } ]
+    }
+  ]
+}

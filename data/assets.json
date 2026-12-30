@@ -813,6 +813,33 @@
       "note": "Film card: Tolliver going down the courthouse steps, fast. The cane is behind him on the rail, and a man at the bottom is holding out an arm"
     },
     {
+      "id": "card/river_tug",
+      "kind": "card",
+      "file": "card/river_tug.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: a red tugboat tied up at the landing, freshly painted, with fog coming in behind her"
+    },
+    {
+      "id": "card/river_fog",
+      "kind": "card",
+      "file": "card/river_fog.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: nothing but fog, and two lines of dark water. Far off, one row of lit windows"
+    },
+    {
+      "id": "card/river_lady",
+      "kind": "card",
+      "file": "card/river_lady.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the fog lifting off the Lucky Delta Lady, stopped, with her wheel still turning"
+    },
+    {
       "id": "card/tulsa_dial",
       "kind": "card",
       "file": "card/tulsa_dial.png",
@@ -1218,13 +1245,22 @@
       "note": "Saturday, 11:40: a white courthouse with four columns and a clock at eleven-forty, six steps and a rail. Folding chairs on the left, all taken. The Low Ground on the right, standing, beside chairs nobody is using"
     },
     {
-      "id": "bg/river_chase",
+      "id": "bg/dolores_ann",
       "kind": "backdrop",
-      "file": "bg/river_chase.png",
+      "file": "bg/dolores_ann.png",
       "size": [ 640, 360 ],
       "episode": "E3",
       "status": "graybox",
-      "note": "Tug deck, scrolling river"
+      "note": "The deck of the Dolores Ann, noon, the fog gone: a white wheelhouse with a searchlight on the roof and a radio by the door. Off the bow, the Lucky Delta Lady, stopped. No paint missing that anybody could count"
+    },
+    {
+      "id": "sheet/bo_fontaine",
+      "kind": "sheet",
+      "file": "sheet/bo_fontaine.png",
+      "size": [ 192, 96 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Captain Bo Fontaine: gray hair, cap, dark red work shirt. 3 frames of 64x96, facing right"
     },
     {
       "id": "bg/freedmens_bar",

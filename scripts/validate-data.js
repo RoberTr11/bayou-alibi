@@ -14,7 +14,7 @@ let c;
 try { c = loadContent(DIR); } catch (e) { console.error(`[DATA] ${e.message}`); process.exit(1); }
 
 const learned = new Set();
-const flagsSet = new Set(Object.values(c.votes).flatMap((v) => [`${v.id}_done`, ...v.options.map((o) => `${v.id}_${o.id}`)]).concat('cb_used', 'never', 'episode_over', 'river_paint', TOWNIE_IDS.flatMap((t) => [`offer_${t}_taken`, `offer_${t}_refused`])));
+const flagsSet = new Set(Object.values(c.votes).flatMap((v) => [`${v.id}_done`, ...v.options.map((o) => `${v.id}_${o.id}`)]).concat('cb_used', 'never', 'episode_over', 'river_paint', 'river_last', TOWNIE_IDS.flatMap((t) => [`offer_${t}_taken`, `offer_${t}_refused`])));
 const flagsRead = new Map();
 const holdsMade = new Set();
 const holdsRead = new Map();
@@ -60,17 +60,30 @@ function river() {
   effects('river.onComplete', onComplete);
   if (!stretches?.length) err('river', 'needs a stretch');
   if (grades?.at(-1)?.atLeast !== 0 || grades.some((x, i) => i && x.atLeast >= grades[i - 1].atLeast)) err('river.grades', 'go from the most paint down, and the last one is "atLeast": 0');
+  // A party can turn up with any mixture of the help, so every mixture has to be a stretch that works.
   (stretches ?? []).forEach((s) => {
-    const w = `river/${s.id}`;
-    if (!s.bow?.text || !s.bow.question) err(w, 'the bow needs "text" and a "question"');
-    if (!Number.isInteger(s.bow?.answer) || s.bow.answer < 0) { err(w, 'the answer must be a whole number: even is port, odd is starboard'); return; }
-    for (const x of ['port', 'starboard']) if (!s.light?.[x]?.text) { err(w, `the light finds nothing to say on the ${x} side`); return; }
-    if (!s.radio?.call || !s.radio.reply) { err(w, 'the radio needs a "call" and a "reply"'); return; }
-    if (![undefined, 'slow', 'full'].includes(s.radio.speed)) err(w, 'radio "speed" is "slow", "full", or left out');
-    if (!s.radio.speed && Boolean(s.light.port.snag) === Boolean(s.light.starboard.snag)) err(w, 'nobody on the radio gives a speed, so exactly one side needs a "snag"');
-    if (s.radio.speed === 'full' && s.light[s.bow.answer % 2 ? 'starboard' : 'port'].snag) err(w, 'the radio says full, and there is a snag on the clear side');
-    for (const k of ['clean', 'side', 'speed', 'drift']) if (!s.lines?.[k]) err(w, `needs a line for "${k}"`);
+    const changes = s.changes ?? [];
+    changes.forEach((x, i) => {
+      const w = `river/${s.id}.changes[${i}]`;
+      cond(w, x.if);
+      if (!x.if) err(w, 'needs an "if"');
+      for (const k of Object.keys(x)) if (!['if', 'bow', 'light', 'radio', 'lines', 'most'].includes(k)) err(w, `cannot change "${k}"`);
+      if (x.most !== undefined && !(Number.isInteger(x.most) && x.most > 0)) err(w, '"most" is 1 or more: if a mistake is free, one station is enough');
+    });
+    for (let mix = 0; mix < 2 ** changes.length; mix++) stretch(changes.reduce((out, x, i) => (mix & (1 << i) ? { ...out, ...x } : out), s));
   });
+}
+
+function stretch(s) {
+  const w = `river/${s.id}`;
+  if (!s.bow?.text || !s.bow.question) err(w, 'the bow needs "text" and a "question"');
+  if (!Number.isInteger(s.bow?.answer) || s.bow.answer < 0) { err(w, 'the answer must be a whole number: even is port, odd is starboard'); return; }
+  for (const x of ['port', 'starboard']) if (!s.light?.[x]?.text) { err(w, `the light finds nothing to say on the ${x} side`); return; }
+  if (!s.radio?.call || !s.radio.reply) { err(w, 'the radio needs a "call" and a "reply"'); return; }
+  if (![undefined, 'slow', 'full'].includes(s.radio.speed)) err(w, 'radio "speed" is "slow", "full", or left out');
+  if (!s.radio.speed && Boolean(s.light.port.snag) === Boolean(s.light.starboard.snag)) err(w, 'nobody on the radio gives a speed, so exactly one side needs a "snag"');
+  if (s.radio.speed === 'full' && s.light[s.bow.answer % 2 ? 'starboard' : 'port'].snag) err(w, 'the radio says full, and there is a snag on the clear side');
+  for (const k of ['clean', 'side', 'speed', 'drift']) if (!s.lines?.[k]) err(w, `needs a line for "${k}"`);
 }
 
 for (const [id, loc] of Object.entries(c.locations)) {

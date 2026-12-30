@@ -34,6 +34,9 @@ const CASES = [
   ['a stretch of river with no whole-number answer', 'river.json', (x) => x.replace('"answer": 14', '"answer": 14.5'), /whole number/],
   ['a stretch where nobody says how fast', 'river.json', (x) => x.replace(', "snag": true', ''), /exactly one side needs a "snag"/],
   ['a barge that sends the boat into a snag', 'river.json', (x) => x.replace('on the near side."', 'on the near side.", "snag": true'), /a snag on the clear side/],
+  ['help that makes a mistake free', 'river.json', (x) => x.replace('"most": 1', '"most": 0'), /one station is enough/],
+  ['help with nothing to earn it', 'river.json', (x) => x.replace('"if": { "flag": "cb_1033" },', ''), /needs an "if"/],
+  ['help that asks about a flag nobody sets', 'river.json', (x) => x.replace('"cb_1033"', '"cb_1034"'), /that nothing ever sets/],
   ['a missing comma', 'clues.json', (s) => s.replace(',', ''), /clues\.json/],
 ];
 

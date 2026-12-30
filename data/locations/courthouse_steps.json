@@ -4,7 +4,7 @@
   "size": { "w": 960, "h": 360 },
   "backdrop": "bg/courthouse_steps",
   "mood": "day",
-  "gathers": { "if": { "flag": "saturday" }, "locked": "It's Saturday. Everybody in town is right here, and so are you." },
+  "gathers": { "if": { "all": [ { "flag": "saturday" }, { "not": { "flag": "aboard" } } ] }, "locked": "It's Saturday. Everybody in town is right here, and so are you." },
   "walk": { "cell": 8, "polys": [ [ [ 24, 284 ], [ 936, 284 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
   "map": [ 170, 124 ],
@@ -149,6 +149,26 @@
     }
   ],
   "npcs": [
+    {
+      "id": "bo_fontaine",
+      "name": "Captain Fontaine",
+      "sprite": "bo_fontaine",
+      "pos": [ 636, 306 ],
+      "approach": [ 600, 318 ],
+      "facing": "left",
+      "if": { "flag": "trial_done" },
+      "fresh": { "flag": "trial_done" },
+      "look": [
+        {
+          "say": {
+            "default": "A man in a towboat cap and rubber boots, at the bottom of the steps, eating a peach. He's looking at the river, not at the crowd.",
+            "remy": "Captain Fontaine. He's wearing his good boots.",
+            "trey": "Bo Fontaine. He's got the towboat Remy works on. He buys his bait by the pound, and he doesn't say what for."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "bo_fontaine" } ] } ]
+    },
     {
       "id": "tolliver",
       "name": "B.J. Tolliver",

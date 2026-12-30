@@ -18,18 +18,24 @@ const wait = (g) => g.advance(LIMITS.RIVER_DRIFT_MS + 1);
 function aboard(who = ALL, use = content) {
   const g = localGame(who, use);
   g.as(who[0], EV.PARTY_START); g.skipFilms();
-  g.as(who[0], EV.DEBUG_JUMP, { act: 3, scriptId: 'river_stub' }); g.skipFilms();
+  g.as(who[0], EV.DEBUG_JUMP, { act: 3, scriptId: 'all_aboard' }); g.skipFilms();
   assert.ok(g.party.river, 'the film should put them aboard');
   return g;
 }
 // The answers a player would have to know. Kept here, because no view may ever hold them.
-const KNOWN = { 'Vermont was its own country. For how many years?': 14, 'How many stripes on the flag?': 13 };
+const KNOWN = {
+  'Fun fact: Vermont was its own country. For how many years?': 14,
+  'How many stripes on the flag?': 13,
+  "1841 and 1867. How many years from St. Jude's Bend to Free Hope?": 26,
+  '1978 to now. How many years has the sheriff been wrong about Josie?': 13,
+  'Last one. How many people at that supper table actually saw him?': 0,
+};
 /** Play one stretch from what the four stations are shown, and nothing else. */
 function byTalking(g) {
   const side = KNOWN[(g.as('delphine', EV.HINT_ASK), river(g, 'delphine').question)] % 2 ? 'starboard' : 'port';
   pull(g, 'hail'); const { reply } = river(g, 'trey');
   pull(g, `light_${side}`); const { seen } = river(g, 'maisie');
-  pull(g, /full ahead/.test(reply) ? 'full' : /stump/i.test(seen) ? 'slow' : 'full');
+  pull(g, /full ahead/.test(reply) ? 'full' : /\bslow\b/.test(reply) || /sticking up/.test(seen) ? 'slow' : 'full');
   assert.ok(pull(g, side).ok);
 }
 function restart(g) {
@@ -57,7 +63,7 @@ for (const n of [1, 2, 3, 4]) {
   test(`${n} player${s} who never touch anything still come out the far end`, () => {
     const g = aboard(ALL.slice(0, n));
     stretches.forEach((x, i) => { assert.equal(g.party.river.stretch, i); wait(g); });
-    over(g, 'scratched');
+    over(g, 'bare');
   });
 }
 
@@ -74,7 +80,7 @@ test('nobody can answer for another station', () => {
 test('no one station is enough: each sees exactly the same thing on a river that goes another way', () => {
   const twist = {
     // the same question, and different water or a different voice: the bow does not know how fast
-    bow: (x) => { const s = structuredClone(x); if (s.radio.speed) s.radio.speed = 'slow'; else { const { port, starboard } = s.light; s.light = { port: starboard, starboard: port }; } return s; },
+    bow: (x) => { const s = structuredClone(x); if (s.radio.speed) s.radio.speed = s.radio.speed === 'slow' ? 'full' : 'slow'; else { const { port, starboard } = s.light; s.light = { port: starboard, starboard: port }; } return s; },
     // the same water and the same voice, and another answer: neither of these knows which side
     light: (x) => ({ ...structuredClone(x), bow: { ...x.bow, answer: x.bow.answer + 1 } }),
     radio: (x) => ({ ...structuredClone(x), bow: { ...x.bow, answer: x.bow.answer + 1 } }),
@@ -131,7 +137,7 @@ test('paint stops at nothing, she stays afloat, and the last line knows', () => 
   const g = aboard(['remy'], long); for (let i = 0; i < 8; i++) wait(g);
   over(g, 'bare');
   for (const [paint, grade] of [[10, 'clean'], [9, 'scratched'], [6, 'scratched'], [5, 'worn'], [1, 'worn'], [0, 'bare']]) {
-    const h = aboard(['remy']); h.party.river.stretch = 1; h.party.river.paint = paint; h.party.river.throttle = 'full'; pull(h, 'starboard'); over(h, grade);
+    const h = aboard(['remy']); h.party.river.stretch = stretches.length - 1; h.party.river.paint = paint; h.party.river.throttle = 'full'; pull(h, 'port'); over(h, grade);
   }
 });
 
@@ -152,7 +158,8 @@ test('somebody drops out at the wheel, and anybody without a friend in the way c
   g.engine.connect(g.party, g.tokens.remy);
   const back = Object.values(g.party.players).find((p) => p.name === 'P-remy');
   assert.ok(back.townieId && back.townieId !== 'remy'); assert.ok(g.engine.view(g.party, back.token).river.station);
-  byTalking(g); byTalking(g); assert.equal(g.party.river, null);
+  while (g.party.river) byTalking(g);
+  assert.equal(g.party.flags.river_paint, 'clean');
 });
 
 test('with nobody aboard the river waits, and whoever comes back gets the whole wait', () => {
@@ -168,7 +175,8 @@ test('the server can restart in the middle of any stretch', () => {
   pull(g, 'light_starboard'); pull(g, 'hail'); pull(g, 'full'); restart(g);
   assert.deepEqual([g.party.river.light, g.party.river.hailed, g.party.river.throttle], ['starboard', true, 'full']);
   byTalking(g); restart(g); assert.equal(g.party.river.stretch, 1);
-  wait(g); over(g, 'scratched');
+  while (g.party.river) { restart(g); wait(g); }
+  over(g, 'worn');
   const old = serialize(aboard(['remy']).party); old.river.stretch = 40; assert.equal(hydrate(content, old).river.stretch, stretches.length - 1);
   const before = serialize(aboard(['remy']).party); delete before.river; assert.equal(hydrate(content, before).river, null, 'a save from before the river');
   before.river = 'mud'; assert.equal(hydrate(content, before).river, null);
@@ -176,7 +184,7 @@ test('the server can restart in the middle of any stretch', () => {
 
 test('a film stops the current, and the river stops everything else', () => {
   const g = aboard(['remy']); g.advance(40000);
-  g.party.cutscene = { id: 'river_stub_end', who: 'remy', beat: 0, done: [], skips: [] }; g.engine.flush(g.party);
+  g.party.cutscene = { id: 'river_end', who: 'remy', beat: 0, done: [], skips: [] }; g.engine.flush(g.party);
   g.advance(20000); assert.equal(g.party.river.stretch, 0);
   g.skipFilms(); g.advance(44000); assert.equal(g.party.river.stretch, 0);
   for (const [ev, p] of [[EV.TRAVEL, { locationId: 'dixie_drive_in' }], [EV.MOVE_TO, { x: 300, y: 300 }], [EV.ACT, { targetId: 'x', verb: 'look' }]]) assert.equal(g.as('remy', ev, p).code, ERR.LOCKED);
@@ -199,7 +207,7 @@ test('two people at once, or random hands everywhere, never get it stuck', () =>
       if (g.party.river) assert.ok(g.party.river.paint >= 0 && g.party.river.paint <= PAINT);
     }
     for (const p of Object.values(g.party.players)) g.engine.connect(g.party, p.token);
-    for (let i = 0; i < 3; i++) wait(g);
+    for (let i = 0; i <= stretches.length; i++) wait(g);
     assert.equal(g.party.river, null, `run ${run}`); assert.ok(g.party.flags.river_run);
   }
 });

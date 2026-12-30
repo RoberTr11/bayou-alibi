@@ -57,6 +57,8 @@ A film is a list of beats. The engine sends one beat, browsers play it and answe
 ### The river
 `startRiver` sets `party.river`. Stations belong to townies: Remy the wheel, Delphine the bow, Maisie the searchlight, Trey the radio. To change station, take the townie. `riverView` is the only thing that decides what a station sees; `tests/river.test.js` changes the answer behind each station's back and checks that its view stays the same.
 
+A stretch can have `changes`, laid over it by `laid` for a party that earned them. `here` works that out fresh each time, so nothing about it is saved.
+
 `until` is when the current takes over. `settleRiver` runs in every flush and starts the wait whenever `until` is empty. It is emptied by a new stretch, a change of station, a film, a restart, and the last player leaving, so nobody comes back to a boat that went without them. While the river is on, everything but the river, chat and swapping is refused.
 
 ## 6. Reconnects, saves, restarts
@@ -103,5 +105,7 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **Some places gather everybody.** While a place's `gathers` is true, `flush` moves all four townies there and travel is refused. If two are ever true at once the first file wins, so the next place must end the last one's `if`. An exit out of it needs its own `if`: only the map is refused.
 - **Saturday closes Friday.** Once `saturday` is set nobody can get back to finish anything, and `won_silver` and `won_gold` are decided at the end of the trial. A test that walks around town must stop at `{ until: 'order' }`.
 - **A film sets flags in `onComplete`,** which runs for skipped beats too. Set a result in an early beat and the flag that moves the story on in the last one: see `he_walks.json`.
+- **Fog has to be flat too.** A `glow` between two light grays comes out green, like a `fade` does. See `bank` in `cardsRiver.js`.
+- **The river panel shuts on the last stretch.** Its line in the log is never seen. Anything the players must read there goes in the film after it.
 - **A timer does not survive a restart.** Keep the deadline in `party`, empty it in `hydrate`, and start it again from `flush`. See `until` in `game/river.js`.
 - **Three notes are told only in Act 1**: `rope_burn` and `pedestal_call` (Remy and Trey, each only if standing there when Tolliver arrives in the Square) and `chisel_man` (Sarge). A party can start Act 2 without them, and then `monday_salve`, `pruitt_hunting` or `same_dust` can never be made. They are `ACT1_ONLY` in `tests/helpers/act2.js`. Never hang anything `needed` on them, and do not add to that list to turn a test green. `limp_tape` used to be a fourth: `reviewing_stand` in the Square is its second chance.

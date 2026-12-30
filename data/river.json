@@ -1,49 +1,193 @@
 {
   "stretches": [
     {
-      "id": "stub_one",
+      "id": "vermont",
       "bow": {
-        "text": "Fog. Percy is out ahead, walking on the water in his cardigan.",
-        "question": "Vermont was its own country. For how many years?",
+        "text": "Fog. Percy is out ahead of you, walking on the water in his cardigan. He stops, and he looks back to see if this is all right. Then he says it, for the first time in days. You've been leaving him room for it.",
+        "question": "Fun fact: Vermont was its own country. For how many years?",
         "answer": 14
       },
       "light": {
-        "port": { "text": "A cypress stump, low in the water. There's room to get by it, if you creep.", "snag": true },
-        "starboard": { "text": "Flat brown water. Nothing on it." }
+        "port": { "text": "A cypress stump, sticking up out of the water. There's room to get by it, if you creep.", "snag": true },
+        "starboard": { "text": "Flat brown water. There's nothing on it at all." }
       },
       "radio": {
         "call": "Static on channel 19. If anybody's out there, they're waiting to be asked.",
-        "reply": "Nobody comes back. The channel's all yours."
+        "reply": "Nobody comes back. There's no traffic here. This stretch is all yours."
       },
       "lines": {
         "clean": "The stump goes by, close enough to pat.",
         "side": "The flat water was flat because it was four inches deep.",
-        "speed": "She finds the stump at full ahead.",
+        "speed": "She finds the stump at full ahead. The stump was there first.",
         "drift": "Nobody steers, so the river does. It finds the stump."
-      }
+      },
+      "changes": [
+        {
+          "if": { "flag": "percy_told" },
+          "bow": {
+            "text": "Fog. Percy is out ahead of you, walking on the water in his cardigan. He doesn't stop, and he doesn't look back. He knows who he is, and he knows this river. Then he says it, for the first time in days. You've been leaving him room for it.",
+            "question": "Fun fact: Vermont was its own country. For how many years?",
+            "answer": 14
+          },
+          "lines": {
+            "clean": "Percy doesn't hesitate, because Delphine told him the truth. The stump goes by, close enough to pat.",
+            "side": "The flat water is four inches deep. Percy knew that. Delphine told him the truth, and he's back to wave you off before you've done more than kiss the mud.",
+            "speed": "She's coming at the stump too fast. Percy is standing on it already, waving both arms. That's what you get for telling a man the truth. She only brushes it.",
+            "drift": "Nobody steers. Percy doesn't hesitate. He walks in close by the stump, Delphine hollers where he is, and the current only gets to scrape you."
+          },
+          "most": 1
+        }
+      ]
     },
     {
-      "id": "stub_two",
+      "id": "stripes",
       "bow": {
-        "text": "Percy has stopped to look back at you. He's standing on one foot.",
+        "text": "Percy has stopped in the middle of the river. He's standing up very straight, with one hand on his cardigan, over the heart.",
         "question": "How many stripes on the flag?",
         "answer": 13
       },
       "light": {
-        "port": { "text": "A dock with no house. Clean water past it." },
-        "starboard": { "text": "A long black wall, sliding this way. Barges. There's clean water on the near side." }
+        "port": { "text": "Pilings sticking up, two by two, where there used to be a dock. There's room between them, if you creep.", "snag": true },
+        "starboard": { "text": "A little white ferry, tied up at the bank. A steel cable goes down off the front of it and into the water." }
       },
       "radio": {
-        "call": "Somebody's breathing on channel 19. He sounds busy.",
-        "reply": "\"I've got six barges coming around, and I can't stop them. Come by me now, full ahead, and we'll both be happy.\"",
+        "call": "\"Hello?\" says channel 19. \"Hello? Is somebody coming down on my ferry?\"",
+        "reply": "\"I've let my cable down on the bottom for you, and it won't stay there. If you're coming over it, come full ahead, and come now.\"",
         "speed": "full"
       },
       "lines": {
-        "clean": "Six barges go by like a street. Somebody on the last one waves.",
-        "side": "The dock had a house once. Its chimney is still down there.",
-        "speed": "Slow is polite. The last barge isn't.",
-        "drift": "Nobody steers. The barges lean on her a little, going by."
+        "clean": "You go over the ferry cable with about a hand to spare. The ferryman takes his cap off.",
+        "side": "That dock had a house once. The chimney is still down there.",
+        "speed": "Slow is polite. The ferry cable comes back up when it said it would, right along the bottom of the boat.",
+        "drift": "Nobody steers. The ferry cable plays her like a banjo."
       }
+    },
+    {
+      "id": "free_hope",
+      "bow": {
+        "text": "Percy is walking backward now, so he can see you. He says two years out loud, the way you'd pat your pocket for your keys.",
+        "question": "1841 and 1867. How many years from St. Jude's Bend to Free Hope?",
+        "answer": 26
+      },
+      "light": {
+        "port": { "text": "A long black wall with rust on it, as long as a street. Barges. There's a strip of clean water on the near side." },
+        "starboard": { "text": "A gap in the cypress, with flat water going off through it. It looks like a shortcut." }
+      },
+      "radio": {
+        "call": "Somebody's breathing on channel 19. He sounds busy.",
+        "reply": "\"I've got six barges coming around this bend, and I can't stop them. If you're out there, go slow, and let me get by you first.\"",
+        "speed": "slow"
+      },
+      "lines": {
+        "clean": "Six barges go by like a street. You wait at the corner.",
+        "side": "The gap in the trees was somebody's back yard. It has a swing set in it.",
+        "speed": "You and six barges get to the bend at the same time. They don't notice.",
+        "drift": "Nobody steers. The barges lean on her, going by, one at a time, all six."
+      },
+      "changes": [
+        {
+          "if": { "flag": "cb_1033" },
+          "radio": {
+            "call": "\"Bait Boy, is that you?\" says channel 19. There are a lot of people listening, and they're all being quiet about it.",
+            "reply": "\"Eleven of us drove out to mile marker forty for that ten-thirty-three, and there wasn't a thing there. Then we heard about the big fella, and what you did it for.\" Somebody blows a horn. \"I'm holding six barges. Come by me now, full ahead.\"",
+            "speed": "full"
+          },
+          "lines": {
+            "clean": "Six barges are backing up in the fog, all at once, for a tugboat. \"That's for the ten-thirty-three,\" says channel 19. Somebody on the last one waves.",
+            "side": "The gap in the trees was somebody's back yard. The regulars on channel 19 talk you back out of it, all eleven at once. That's for the ten-thirty-three. You only lose a little on the swing set.",
+            "speed": "The barges give way, for the ten-thirty-three. They can't give way all day. The last one gives you a nudge.",
+            "drift": "Nobody steers. The barges give way, for the ten-thirty-three, and a man on the last one walks you by him with a pole."
+          },
+          "most": 1
+        }
+      ]
+    },
+    {
+      "id": "sheriff",
+      "bow": {
+        "text": "Percy isn't smiling at this one. He looks back up the river, toward the landing, and he asks it quietly.",
+        "question": "1978 to now. How many years has the sheriff been wrong about Josie?",
+        "answer": 13
+      },
+      "light": {
+        "port": { "text": "Open water, still rocking from the steamer. She's just been through here." },
+        "starboard": { "text": "A whole cypress trunk, sticking up on a slant, with an egret on top. There's room to get by it, if you creep.", "snag": true }
+      },
+      "radio": {
+        "call": "There's a woman on channel 19. She isn't saying anything. It's how she plays cards.",
+        "reply": "\"I've got nothing to say about my boat,\" says Ma Gaudet, from the landing. \"It's a good boat.\" And she hasn't."
+      },
+      "lines": {
+        "clean": "The trunk goes by. The egret watches you the whole way, like a teacher.",
+        "side": "The steamer's wake was hiding a duck blind. It isn't hiding it now.",
+        "speed": "She climbs the trunk. She thinks about it. She climbs back down. The egret hasn't moved.",
+        "drift": "Nobody steers. She goes around once, all the way, and sits down on the trunk."
+      },
+      "changes": [
+        {
+          "if": { "flag": "josie_called" },
+          "bow": {
+            "text": "Percy is holding one hand up to his ear, like a receiver. He looks back up the river, toward the landing. He's smiling at this one.",
+            "question": "To call somebody up in another state, how many numbers do you dial? Count the one in front.",
+            "answer": 11
+          }
+        },
+        {
+          "if": { "any": [ { "pinned": "offer_remy" }, { "pinned": "offer_maisie" }, { "pinned": "offer_trey" }, { "pinned": "offer_delphine" } ] },
+          "radio": {
+            "call": "\"Is this thing on?\" somebody yells, on channel 19. It's Ma Gaudet, down at the landing, and it's on.",
+            "reply": "\"You all told on yourselves, so I'll tell on my boat!\" Ma yells. \"That back wheel's been throwing boards since Easter, and I knew it! Go slow, and let them float by you! And Junior, stand up straight!\"",
+            "speed": "slow"
+          },
+          "lines": {
+            "clean": "Four red boards float by, one behind the other, right where Ma said they'd be. You told on yourselves, and she told on her boat. The egret is standing on the last one.",
+            "side": "The steamer's wake was hiding a duck blind. Ma's still yelling. You told on yourselves, so she tells you exactly what you've hit, and how to get off it.",
+            "speed": "\"I said they'd be there!\" yells Ma. You told on yourselves, and she told on her boat, and then you ran over it.",
+            "drift": "Nobody steers. A red board off the steamer bumps you, and then Ma does the steering, over the radio, by yelling. You did tell on yourselves. She feels she owes you."
+          },
+          "most": 1
+        }
+      ]
+    },
+    {
+      "id": "supper",
+      "bow": {
+        "text": "Percy has stopped walking. He waits until you're close. He isn't trying to be funny, and he isn't in any hurry.",
+        "question": "Last one. How many people at that supper table actually saw him?",
+        "answer": 0
+      },
+      "light": {
+        "port": { "text": "Red boards and a white rail, going up into the fog like the side of a house. It's the Lucky Delta Lady. There's black water right alongside her." },
+        "starboard": { "text": "The far bank, a good way off, and a lot of room." }
+      },
+      "radio": {
+        "call": "Somebody's humming on channel 19, the way you'd hum to a horse.",
+        "reply": "\"He paid me to go, so I'm going,\" says Junior Gaudet. \"I'm fixing to swing her over. You'd better come by me full ahead, before I do. I'm real sorry about it.\"",
+        "speed": "full"
+      },
+      "lines": {
+        "clean": "Nobody. That's zero, and zero is even. You come up alongside with an inch to spare, and the only way left for the Lady to go is straight on.",
+        "side": "Nobody saw him. That's zero, and zero is even. The far bank isn't, and you go along quite a lot of it.",
+        "speed": "Nobody saw him, and nobody told Junior you'd be late. The Lady swings over, and her back wheel goes down your side like a potato peeler.",
+        "drift": "Nobody steers. The Lady swings over, and the two boats lean on each other like people going home from a wedding."
+      },
+      "changes": [
+        {
+          "if": { "all": [ { "flag": "tolliver_met" }, { "clue": "limp_tape" } ] },
+          "radio": {
+            "call": "Maisie's Tuesday tape is going out over the loudhailer. \"A town isn't the folks in it,\" says B.J. Tolliver, all the way across the river. \"A town is the deeds. Everything else is weather.\" The humming on channel 19 has stopped.",
+            "reply": "\"He means Mama,\" says Junior Gaudet. He's quiet for a while. \"He means me. I'm easing her off. You come up slow, now, so I don't bump you.\"",
+            "speed": "slow"
+          },
+          "lines": {
+            "clean": "Nobody. That's zero, and zero is even. \"Everything else is weather,\" says the loudhailer, one more time, and Junior eases off. You come up alongside like you'd been invited.",
+            "side": "Nobody saw him. That's zero, and zero is even. You go looking for the far bank, and you find it. Junior heard what that man said about weather, and he's eased off. He waits for you.",
+            "speed": "Junior eases off, on account of the weather. You don't. \"I said slow,\" says Junior, very politely, from about a foot away.",
+            "drift": "Nobody steers. \"Everything else is weather,\" says the loudhailer. Junior eases off, and leans out, and pulls you in by the rail with one hand."
+          },
+          "most": 1
+        }
+      ]
     }
   ],
   "grades": [
@@ -54,6 +198,6 @@
   ],
   "onComplete": [
     { "op": "flag", "flag": "river_run" },
-    { "op": "startScript", "script": "river_stub_end" }
+    { "op": "startScript", "script": "river_end" }
   ]
 }

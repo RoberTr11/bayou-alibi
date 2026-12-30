@@ -1,0 +1,87 @@
+{
+  "id": "dolores_ann",
+  "name": "The Dolores Ann",
+  "size": { "w": 640, "h": 360 },
+  "backdrop": "bg/dolores_ann",
+  "mood": "day",
+  "gathers": { "if": { "flag": "aboard" }, "locked": "You're on a boat. The road is over there, and there's a river in between." },
+  "walk": { "cell": 8, "polys": [ [ [ 32, 288 ], [ 608, 288 ], [ 608, 352 ], [ 32, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
+  "map": [ 262, 168 ],
+  "props": [],
+  "spawns": { "default": [ 230, 322 ] },
+  "exits": [],
+  "hotspots": [
+    {
+      "id": "the_lady",
+      "name": "The Lucky Delta Lady",
+      "rect": [ 380, 84, 220, 110 ],
+      "approach": [ 480, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "Her wheel is still going around, and she isn't. Nobody on her has said anything yet.",
+            "remy": "She's hard aground. You could wait for high water, or you could wait for Christmas.",
+            "maisie": "Two people are up on the top deck. One of them has sat down.",
+            "trey": "Junior's waving. Somebody ought to wave back. I'm waving back.",
+            "delphine": "Percy's right out in front of her. He's looking at his feet, and he's so pleased."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wheelhouse",
+      "name": "The wheelhouse",
+      "rect": [ 74, 130, 150, 130 ],
+      "approach": [ 150, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "A wheel, a throttle, and one window with fog still running down it.",
+            "remy": "I never saw the river. Not once. I only heard about it.",
+            "maisie": "There's a note taped by the throttle, in capitals. WASH YOUR HANDS. BO.",
+            "delphine": "He did what I told him every time I told him. I don't think that's ever happened to me before."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "She's where she's going. You leave the key in, and you take your hand off it.", "remy": "I take my hand off the key. Then I put it back for a second. Then I take it off." } } ]
+    },
+    {
+      "id": "searchlight",
+      "name": "The searchlight",
+      "rect": [ 132, 84, 40, 40 ],
+      "approach": [ 176, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "It's still on. You can't tell, now that the sun is out.",
+            "maisie": "It only ever shows you one side of a thing. I write for a newspaper. I'm used to it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tug_radio",
+      "name": "The radio",
+      "rect": [ 234, 196, 34, 34 ],
+      "approach": [ 250, 296 ],
+      "look": [ { "say": { "default": "Channel 19. It's gone quiet. Everybody on it is waiting to hear.", "trey": "There are thirty people on this, and not one of them is talking. I didn't know they could do that." } } ],
+      "use": [ { "say": { "default": "\"Well?\" says channel 19. You tell them you'll call back.", "trey": "\"Well?\" says channel 19. \"Hold on,\" I tell them. \"It's not my turn yet.\"" } } ]
+    },
+    {
+      "id": "the_paint",
+      "name": "The paint",
+      "rect": [ 32, 262, 340, 22 ],
+      "approach": [ 320, 296 ],
+      "look": [
+        {
+          "say": {
+            "default": "You don't have to count it. Captain Fontaine is on the bank, and he's counting it.",
+            "remy": "Two coats, in April, with a brush. I know, because I was the brush."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": []
+}

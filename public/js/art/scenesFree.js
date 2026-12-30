@@ -1,5 +1,6 @@
 // Placeholder paintings: Free Hope, on the Low Ground. And the courthouse steps, on Saturday.
 import { rng } from './kit.js';
+import { lady } from './scenesDark.js';
 
 const notice = (k, x, y) => k.box(x, y, 12, 15, '#fff4d6').box(x + 2, y + 3, 8, 2, '#c4472e').box(x + 2, y + 7, 8, 1, '#6b6a68').box(x + 2, y + 10, 6, 1, '#6b6a68').box(x - 1, y - 1, 4, 2, '#a39f96').box(x + 9, y - 1, 4, 2, '#a39f96');
 
@@ -110,4 +111,23 @@ export function steps_mic(k, open) {
 export function left_cane(k, open) {
   if (!open) return;
   k.line(8, 8, 16, 65, '#2a1c14', 4).box(2, 3, 13, 7, '#d8d2c4').box(12, 5, 5, 3, '#d8d2c4').box(5, 4, 2, 2, '#c4472e');
+}
+
+/** On the deck of the Dolores Ann, once the fog is off the river. */
+export function dolores_ann(k, w) {
+  k.fade(0, 0, w, 200, '#5a7fae', '#93b5d1', '#f2dfaa').trees(0, w, 196, 58, '#5f8f5e', 37).fade(0, 190, w, 90, '#5a7fae', '#2f4a7a');
+  const r = rng(29);
+  for (let i = 0; i < 70; i++) k.box(r() * w, 196 + r() * 70, 8 + r() * 24, 1, i % 4 ? '#93b5d1' : '#fff4d6');
+  k.poly('#e0b97e', [330, 212], [420, 198], [640, 196], [640, 222], [430, 224]);
+  lady(k, 392, 146, 0.8);
+  // the wheelhouse, a light on its roof, the radio by the door
+  k.box(74, 128, 150, 140, '#fff4d6').box(66, 122, 166, 8, '#c4472e').box(74, 180, 150, 4, '#d8d2c4').box(86, 138, 52, 34, '#6b6a68').box(89, 141, 46, 28, '#93b5d1').box(148, 138, 64, 130, '#8f2f27').box(154, 144, 52, 34, '#93b5d1').box(200, 206, 4, 8, '#c9a24b');
+  k.oval(110, 224, 21, 21, '#4a3020').oval(110, 224, 15, 15, '#fff4d6').line(92, 224, 128, 224, '#4a3020', 4).line(110, 206, 110, 242, '#4a3020', 4);
+  k.box(149, 108, 5, 16, '#6b6a68').box(134, 88, 34, 24, '#6b6a68').oval(168, 100, 5, 12, '#f2dfaa');
+  k.box(236, 198, 30, 30, '#3b3b3f').box(240, 203, 22, 9, '#f2dfaa').oval(245, 220, 3, 3, '#a39f96').oval(257, 220, 3, 3, '#a39f96').line(262, 226, 272, 250, '#14232a', 2).box(246, 228, 8, 40, '#6b6a68');
+  // deck, and a red rail all the way round
+  k.planks(0, 268, w, 92, '#a39f96', '#6b6a68', 12).box(0, 262, w, 8, '#c4472e').box(0, 270, w, 3, '#8f2f27');
+  for (let x = 290; x < w; x += 58) k.box(x, 232, 5, 34, '#c4472e');
+  k.box(286, 230, w - 286, 5, '#c4472e').box(286, 247, w - 286, 3, '#c4472e');
+  k.oval(556, 292, 26, 7, '#e0b97e').oval(556, 288, 26, 7, '#c08e56').oval(556, 288, 13, 3, '#6b6a68');
 }

@@ -63,6 +63,7 @@
     "sarge": { "hair": "#6b6a68", "skin": "#5c3a2c", "top": "#3f6b4f", "legs": "#2b4a45", "cane": "#96693e" },
     "general": { "hair": "#c3d19a", "skin": "#c3d19a", "top": "#3f6b4f", "legs": "#2b4a45", "ghost": true, "wide": true },
     "claire": { "hair": "#4a3020", "skin": "#e0b97e", "top": "#5a7fae", "legs": "#3b3b3f", "skirt": true, "glasses": true },
+    "bo_fontaine": { "hair": "#a39f96", "skin": "#c28a68", "top": "#8f2f27", "legs": "#3b3b3f", "hat": "cap", "wide": true },
     "hattie": { "hair": "#a39f96", "skin": "#5c3a2c", "top": "#d8d2c4", "legs": "#2f4a7a", "skirt": true, "glasses": true },
     "mayor": { "hair": "#d8d2c4", "skin": "#e0b97e", "top": "#e8795a", "legs": "#e8795a", "skirt": true },
     "green_ghost": { "hair": "#8fb27a", "skin": "#c3d19a", "top": "#5f8f5e", "legs": "#3f6b4f", "ghost": true, "glasses": true }

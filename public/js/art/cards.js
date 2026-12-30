@@ -5,6 +5,7 @@ import { RUN_CARDS } from './cardsRun.js';
 import { PAGE_CARDS } from './cardsPage.js';
 import { TULSA_CARDS } from './cardsTulsa.js';
 import { TRIAL_CARDS } from './cardsTrial.js';
+import { RIVER_CARDS } from './cardsRiver.js';
 
 const W = 640;
 const H = 360;
@@ -74,6 +75,7 @@ export const CARDS = {
   ...PAGE_CARDS,
   ...TULSA_CARDS,
   ...TRIAL_CARDS,
+  ...RIVER_CARDS,
   quiz_show(k, t) {
     screen(k, t, () => {
       k.fade(70, 22, 500, 246, '#2f4a7a', '#5a7fae').box(70, 226, 500, 42, '#4a3020');

@@ -1,0 +1,65 @@
+{
+  "id": "river_end",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "river_fog", "ms": 900 },
+        {
+          "op": "caption",
+          "byFlag": "river_last",
+          "options": {
+            "clean": "Nobody. That's zero, and zero is even. You come up alongside with an inch to spare, and the only way left for the Lady to go is straight on.",
+            "side": "Nobody saw him. That's zero, and zero is even. The far bank isn't, and you go along quite a lot of it.",
+            "speed": "Nobody saw him, and nobody told Junior you'd be late. The Lady swings over, and her back wheel goes down your side like a potato peeler.",
+            "drift": "Nobody steers. The Lady swings over, and the two boats lean on each other like people going home from a wedding.",
+            "helped_clean": "Nobody. That's zero, and zero is even. \"Everything else is weather,\" says the loudhailer, one more time, and Junior eases off. You come up alongside like you'd been invited.",
+            "helped_side": "Nobody saw him. That's zero, and zero is even. You go looking for the far bank, and you find it. Junior heard what that man said about weather, and he's eased off. He waits for you.",
+            "helped_speed": "Junior eases off, on account of the weather. You don't. \"I said slow,\" says Junior, very politely, from about a foot away.",
+            "helped_drift": "Nobody steers. \"Everything else is weather,\" says the loudhailer. Junior eases off, and leans out, and pulls you in by the rail with one hand."
+          },
+          "text": "That's the last of the bends."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "river_lady", "ms": 1800 },
+        { "op": "caption", "text": "Then the fog gets up off the water, all at once, like somebody asked it to. The Lucky Delta Lady is right in front of you. Her wheel is still going around, and she isn't going anywhere." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine is looking at the water in front of the Lady. \"Thank you,\" she tells it.",
+            "delphine": "Percy is standing in front of her with his hands behind his back. His shoes are dry. He's been walking you here the whole time."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "caption", "text": "Captain Fontaine rode down the levee road with the sheriff. He gets out of the cruiser, and he looks at his tug for a while." },
+        {
+          "op": "caption",
+          "byFlag": "river_paint",
+          "options": {
+            "clean": "The Dolores Ann has every bit of her paint.",
+            "scratched": "The Dolores Ann has most of her paint.",
+            "worn": "The Dolores Ann has some of her paint. It's mostly on the side away from him.",
+            "bare": "The Dolores Ann is bare metal from one end to the other, and she shines like a new dime. There's a mailbox on the front of her. It isn't hers."
+          },
+          "text": "The Dolores Ann is still floating."
+        },
+        {
+          "op": "caption",
+          "byFlag": "river_paint",
+          "options": {
+            "clean": "\"Huh,\" he says. \"That is cleaner than I gave it to you.\"",
+            "scratched": "\"I can live with that,\" he says.",
+            "worn": "\"That was a red boat,\" he says.",
+            "bare": "\"Well,\" he says. \"I've been meaning to strip that boat since 1974.\" He thinks about it some more. \"Did you get the bottom?\""
+          },
+          "text": "\"She floats,\" he says."
+        }
+      ]
+    }
+  ]
+}

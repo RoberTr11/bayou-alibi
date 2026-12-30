@@ -1,0 +1,33 @@
+{
+  "id": "bo_fontaine",
+  "while": { "all": [ { "flag": "trial_done" }, { "not": { "flag": "aboard" } } ] },
+  "start": "boat",
+  "nodes": {
+    "boat": {
+      "speaker": "bo_fontaine",
+      "name": "Captain Fontaine",
+      "text": "\"He's got a boat,\" says Bo Fontaine. \"The parish hasn't got one.\" He finishes his peach, and he looks around for somewhere to put the stone. \"I've got one.\"",
+      "reads": {
+        "remy": { "text": "That's my captain. That's the most I've heard him say since Mardi Gras." },
+        "trey": { "text": "He came for the parade. He's got a folding chair in his truck, and he hasn't even unfolded it." }
+      },
+      "choices": [
+        { "label": "Can we borrow it?", "next": "keys" },
+        { "label": "Give us a minute.", "next": null }
+      ]
+    },
+    "keys": {
+      "speaker": "bo_fontaine",
+      "name": "Captain Fontaine",
+      "text": "He takes a ring of keys off his belt and throws it to Remy, without looking to see if Remy's ready. \"The Dolores Ann. She's the red one,\" he says. \"Bring her back with the paint on.\"",
+      "reads": {
+        "remy": { "text": "I've scrubbed that boat, and I've painted that boat. He's never once let me hold the keys." },
+        "maisie": { "text": "He said it to Remy. He looked at the other three of us when he got to the part about the paint." }
+      },
+      "choices": [
+        { "label": "Go after him.", "next": null, "effects": [ { "op": "startScript", "script": "all_aboard" } ] },
+        { "label": "Give us a minute.", "next": null }
+      ]
+    }
+  }
+}

@@ -98,6 +98,17 @@ July 20, 1991, the courthouse steps, 11:40. Every party gets from here to the ri
 - **He walks** (`trial_done`). He leans the cane on the rail, says "Delmar. Don't," and goes down the steps on his own two legs. Pruitt follows him. The cane is still on the rail. The steamer has steam up at the landing.
 - **The result** is `won_silver` (the picture and the page) and `won_gold` (those, the register, the call to Josie, and nobody still keeping quiet). Asking him for time does not count as keeping quiet. Players are never told.
 
+## The river
+Saturday, about noon. `aboard` from the moment they cast off, `river_run` once they are down it.
+- **Captain Bo Fontaine** owns the *Dolores Ann* and is Remy's captain. He says very little, wears rubber boots, and came to the parade with a chair he never unfolded. He had never let Remy hold the keys. He throws them to Remy whoever asks.
+- **The *Dolores Ann*** is a red tug, thirty years old. Remy gave her two coats in April, with a brush. Captain Fontaine has been meaning to strip her since 1974.
+- **The fog** came up at noon in July, which nobody has ever seen. Delphine says it isn't all fog. It leaves all at once.
+- **Percy** says "fun fact" once, for the Vermont question. It is the first in days and there are no more. He walks the whole way ahead of them and ends up standing in front of the steamer, with dry shoes.
+- **His answers:** Vermont 14 (January 1777 to March 1791); stripes 13 (4 U.S.C. 1, and the law since 1818); 1841 to 1867, 26; the sheriff and Josie 13 (1978 to 1991); the supper table 0. If `josie_called`, he asks how many numbers you dial to call another state instead: 11, counting the 1. All true in July 1991. The crawfish question (8) was left out, because five questions fill the five stretches.
+- **Help they earned:** `percy_told`; `cb_1033` (eleven of the regulars drove out to mile marker forty for the fake call, and found out later it was for Gideon); any `offer_<townie>` on the board (Ma, at the landing: the back wheel has been throwing boards since Easter); `tolliver_met` and the note `limp_tape`, in anybody's notebook (Tuesday's tape over the loudhailer: "Everything else is weather"). The last two were settled by Robert. He never calls the boat a toy.
+- **Junior Gaudet** has the steamer's wheel, for cash, and is sorry about it. If he hears the tape he eases off.
+- **At the end** the *Lucky Delta Lady* has stopped with her wheel still turning. Nobody has said why, or named the bar. Captain Fontaine and the sheriff are on the bank, by the cruiser. The party is on the deck of the tug.
+
 ## What the Offers cost
 Seen by anybody who looks, once `jury_signed` is set. Nothing shows for a townie who asked for time or never answered. Confessing later turns the gift into the cost.
 - **Remy**, his mother's house on Plant Row. Taken: a new roof, and half a bundle of shingles by the step with a slip that says PAID. Refused: the tarp is gone, UNSIGHTLY MATERIALS REMOVED, and four bricks in a row on the porch.
