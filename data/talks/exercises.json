@@ -1,0 +1,56 @@
+{
+  "id": "exercises",
+  "while": { "not": { "flag": "saturday" } },
+  "start": "sheet",
+  "nodes": {
+    "sheet": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "FOUNDERS' DAY, SATURDAY, JULY 20. The parade forms at nine. At eleven-thirty, on the courthouse steps, remarks by Mr. B.J. Tolliver. Under that, in pencil: \"11:40. Public comment.\" The line next to it is blank. There's a pencil, on a string.",
+      "reads": {
+        "maisie": { "text": "Everything else on that sheet is typed. That's twice this week they've put us down in pencil." },
+        "trey": { "text": "That's Wendell's pencil. I'd know those teeth anywhere." }
+      },
+      "choices": [
+        {
+          "if": { "all": [ { "here": "remy" }, { "here": "maisie" }, { "here": "trey" }, { "here": "delphine" } ] },
+          "label": "Pick up the pencil.",
+          "next": "pencil"
+        },
+        {
+          "if": { "not": { "all": [ { "here": "remy" }, { "here": "maisie" }, { "here": "trey" }, { "here": "delphine" } ] } },
+          "label": "Pick up the pencil.",
+          "next": "apart"
+        },
+        { "label": "Not yet.", "next": null }
+      ],
+      "onEnter": [ { "op": "flag", "flag": "order_read" } ]
+    },
+    "pencil": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "Once your names are on it, it's Saturday. On Thursday, the rest of town kept. This time it won't. Friday doesn't come back. Whatever you've found by now is what you've got.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "saturday" }, { "op": "startScript", "script": "saturday_open" } ],
+          "label": "Write it in. Go to Saturday.",
+          "next": null
+        },
+        { "label": "Put the pencil down.", "next": null }
+      ]
+    },
+    "apart": {
+      "speaker": "remy",
+      "name": "Remy",
+      "text": "Once your names are on it, it's Saturday, and Friday doesn't come back. Whatever you've found by now is what you've got. And you aren't all standing here. It'll be Saturday for the rest of you, too, wherever they are.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "saturday" }, { "op": "startScript", "script": "saturday_open" } ],
+          "label": "Write it in. Go to Saturday.",
+          "next": null
+        },
+        { "label": "Put the pencil down.", "next": null }
+      ]
+    }
+  }
+}

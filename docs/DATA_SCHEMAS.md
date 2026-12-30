@@ -33,7 +33,8 @@ The whole story is in `data/`. `npm run check` catches misspelled ids, dead-end 
 A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. Give the important ones four voices.
 
 ## `locations/<id>.json`
-`id`, `name`, `size`, `backdrop`, `mood` (`day`, `dusk`, `night`, `inside`), `walk { cell, polys, blockers }`, `scale { yFar, yNear, far, near }`, `spawns`, `exits`, `hotspots`, `npcs`, `props?`, `triggers?`.
+`id`, `name`, `size`, `backdrop`, `mood` (`day`, `dusk`, `night`, `inside`), `walk { cell, polys, blockers }`, `scale { yFar, yNear, far, near }`, `spawns`, `exits`, `hotspots`, `npcs`, `props?`, `triggers?`, `gathers?`.
+- **`gathers: { if, locked }`**: while `if` is true, every townie is moved here, the absent ones too, and nobody can travel away. `locked` is what they are told if they try. Only one place may gather at a time. See `courthouse_steps.json`.
 - **Exit:** `id`, `label`, `rect`, `to`, `spawn` (a spawn name in the *other* place), `if?`, `locked?` (what to say when it is).
 - **Hotspot / NPC:** `id`, `name`, `rect` or `pos` + `sprite`, `approach` (where to stand), `if?`, `fresh?` (shows a "!"), and rule lists `look`, `use`, `talk`, `take`, plus `items: { itemId: [rules] }`.
 - **Rule list:** the first rule whose `if` passes wins. End with one that has no `if`. A rule is `{ if?, say?, who?, effects? }`.
@@ -48,7 +49,8 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
 
 ## `talks/<id>.json`
 `start`, `starts?: [{ if, node }]` (first match wins), `only?` (a townie; the rest see `outside`), `while?` (a condition: the conversation closes by itself, for everybody, once it stops being true), `nodes`.
-- **Conversation node:** `speaker`, `name`, `text`, `mood?` (`calm`, `hard`, `sad`), `reads?`, `onEnter?`, `choices`, `present?`, `wrong?`, `mustFinish?`, `outside?`.
+- **Conversation node:** `speaker`, `name`, `text`, `mood?` (`calm`, `hard`, `sad`), `reads?`, `onEnter?`, `choices`, `present?`, `wrong?`, `mustFinish?`, `outside?`, `asks?`.
+- **`asks: "<townie>"`**: the floor goes to whoever is playing that townie, and nobody else can take it for 45 seconds. If nobody plays them, or they drop out, anybody can go on. So the node needs a choice with `"if": { "not": { "townie": "<townie>" } }`, and the validator checks. It does not hold for a townie tagging along. See `letters.json`.
 - **Read:** `reads: { remy: { text, clue?, item? } }`. One or two per line, never four. A read is what that person would notice.
 - **Choice:** `label`, `next` (`null` ends it), `if?`, `once?`, `effects?`. At least one must always be there.
 - **Present:** `[{ id, next, effects? }]`: a clue, a deduction or an item.

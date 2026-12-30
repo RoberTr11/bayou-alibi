@@ -5,7 +5,7 @@ import { EV, ERR } from '../shared/protocol.js';
 import { validatePayload } from '../shared/validate.js';
 import { fail, ok, connected, takeTownie, setConnected, townieOf, controllerOf } from './state.js';
 import { applyEffects } from './effects.js';
-import { worldHandlers } from './world.js';
+import { worldHandlers, gather } from './world.js';
 import { talkHandlers, start as startTalk, tidyTalks } from './talk.js';
 import { boardHandlers, voteHandlers, startVote, countVote } from './board.js';
 import { scriptHandlers, startScript, settleCutscene, beatFor, audience } from './script.js';
@@ -86,6 +86,7 @@ export function createEngine(content, io) {
   };
 
   function flush(party) {
+    gather(g, party);
     tidyTalks(g, party);
     countVote(g, party);
     settleCutscene(g, party);

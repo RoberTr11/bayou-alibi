@@ -1,0 +1,19 @@
+{
+  "id": "saturday_open",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_steps", "ms": 1400 },
+        { "op": "caption", "text": "Saturday, July 20, 1991. The courthouse steps, eleven-forty.", "ms": 3600 },
+        {
+          "op": "caption",
+          "text": "The town is a hundred and fifty years old today, and all of it is here. There are two hundred folding chairs, and the band, and a baby in a crown. The Low Ground came up together, and they're standing along the side."
+        },
+        {
+          "op": "caption",
+          "text": "The sheriff had nobody to leave Gideon with, so Gideon's here, too. He has the bottom step. Your names are on the sheet, in pencil."
+        }
+      ]
+    }
+  ]
+}

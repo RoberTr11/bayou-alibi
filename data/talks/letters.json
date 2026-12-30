@@ -1,0 +1,379 @@
+{
+  "id": "letters",
+  "while": { "all": [ { "flag": "said_pier" }, { "not": { "flag": "letters_done" } } ] },
+  "start": "none",
+  "starts": [
+    { "if": { "all": [ { "flag": "offer_remy_taken" }, { "not": { "flag": "letter_remy" } } ] }, "node": "letter_remy" },
+    { "if": { "all": [ { "flag": "offer_maisie_taken" }, { "not": { "flag": "letter_maisie" } } ] }, "node": "letter_maisie" },
+    { "if": { "all": [ { "flag": "offer_trey_taken" }, { "not": { "flag": "letter_trey" } } ] }, "node": "letter_trey" },
+    {
+      "if": { "all": [ { "flag": "offer_delphine_taken" }, { "not": { "flag": "letter_delphine" } } ] },
+      "node": "letter_delphine"
+    },
+    { "if": { "all": [ { "pinned": "offer_remy" }, { "not": { "flag": "letter_remy" } } ] }, "node": "stand_remy" },
+    { "if": { "all": [ { "pinned": "offer_maisie" }, { "not": { "flag": "letter_maisie" } } ] }, "node": "stand_maisie" },
+    { "if": { "all": [ { "pinned": "offer_trey" }, { "not": { "flag": "letter_trey" } } ] }, "node": "stand_trey" },
+    { "if": { "all": [ { "pinned": "offer_delphine" }, { "not": { "flag": "letter_delphine" } } ] }, "node": "stand_delphine" },
+    {
+      "if": {
+        "any": [ { "flag": "letter_remy" }, { "flag": "letter_maisie" }, { "flag": "letter_trey" }, { "flag": "letter_delphine" } ]
+      },
+      "node": "enough"
+    }
+  ],
+  "nodes": {
+    "none": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mood": "hard",
+      "mustFinish": true,
+      "text": "B.J. Tolliver puts a hand inside his coat. He pats around in there, and he brings it out again with nothing in it. \"I'd hoped to have something to read to you,\" he says. \"It seems nobody signed.\" \"Signed what?\" says the woman from Thursday.",
+      "reads": { "maisie": { "text": "He's never had to say that sentence before. He doesn't know where to put the end of it." } },
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letters_done" }, { "op": "startTalk", "talk": "trial" } ],
+          "label": "Signed what?",
+          "next": null
+        }
+      ]
+    },
+    "enough": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mood": "hard",
+      "mustFinish": true,
+      "text": "It's quiet. He was waiting for them to be angry, and they are, a little, but it's going past you. \"He's got one of those on me,\" says a man under the clock, to his shoes. \"I've got one,\" says somebody's grandmother. Then there's a hand up, and another one behind it.",
+      "reads": {
+        "trey": { "text": "Twenty-two hands. I know what about nine of them are for. I thought I knew all of them." },
+        "delphine": { "text": "Each one of them thought it was only them." }
+      },
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letters_done" }, { "op": "startTalk", "talk": "trial" } ],
+          "label": "Let them.",
+          "next": null
+        }
+      ]
+    },
+    "letter_remy": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "asks": "remy",
+      "text": "He puts on his glasses, and he reads it like a birthday card. \"'To Mr. Remy Thibodeaux. One roof, and one note at the bank, both paid. In return, a number off a winch stays off the corkboard until Sunday.'\" He turns it around, so they can see the bottom. \"He said yes. These are the young folks who'd like you to believe them.\"",
+      "choices": [
+        { "if": { "townie": "remy" }, "label": "I said yes. She's dry.", "next": "remy_yes" },
+        { "if": { "townie": "remy" }, "label": "He can have the shingles back.", "next": "remy_back" },
+        {
+          "if": { "all": [ { "townie": "remy" }, { "clue": "winch_counter" } ] },
+          "label": "It says 118. The log stops at 116.",
+          "next": "remy_number"
+        },
+        { "if": { "not": { "townie": "remy" } }, "label": "Let Remy answer.", "next": "remy_yes" }
+      ]
+    },
+    "remy_yes": {
+      "speaker": "remy",
+      "name": "Remy",
+      "mustFinish": true,
+      "text": "\"I said yes,\" says Remy. \"My mother's dry. I'm not going to stand here and be sorry about that part.\" \"I'd have took it,\" says the man in work boots. Then he thinks about it. \"What's he want with a winch?\"",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_remy" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "remy_back": {
+      "speaker": "remy",
+      "name": "Remy",
+      "mustFinish": true,
+      "text": "\"You can have the shingles back,\" says Remy. \"I'll carry them down myself. She'll hold the ladder.\" A few people laugh. Somebody in the back calls out, \"What was the number?\"",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_remy" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "remy_number": {
+      "speaker": "remy",
+      "name": "Remy",
+      "mustFinish": true,
+      "text": "\"It says 118,\" says Remy. \"The log stops at 116. That's a skiff going down once and coming up once, and nobody wrote it in.\" Junior Gaudet takes off his captain's hat. \"I never took it out,\" he says. \"Not after five.\"",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_remy" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "letter_maisie": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "asks": "maisie",
+      "text": "He has another one. \"'To Miss Maisie Dupree. A desk at the Baton Rouge paper. In return, what a certain gentleman told her about Sunday stays in her notebook a few days longer.'\" He holds it out at arm's length, to admire it. \"She said yes. I thought she'd want it to be accurate.\"",
+      "choices": [
+        { "if": { "townie": "maisie" }, "label": "I said yes. I want that job.", "next": "maisie_yes" },
+        { "if": { "townie": "maisie" }, "label": "I'm printing that.", "next": "maisie_print" },
+        {
+          "if": { "all": [ { "townie": "maisie" }, { "clue": "heard_wendell" } ] },
+          "label": "Wendell, you never saw him.",
+          "next": "maisie_note"
+        },
+        { "if": { "not": { "townie": "maisie" } }, "label": "Let Maisie answer.", "next": "maisie_yes" }
+      ]
+    },
+    "maisie_yes": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "text": "\"I said yes,\" says Maisie. \"I've written to that paper eleven times. I'd have said yes to the parking lot.\" Nobody boos. Wendell Aucoin has his hand up, like it's school. \"What did I say?\" says Wendell. \"What did I say that's worth a whole desk?\"",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_maisie" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "maisie_print": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "text": "\"That's a good clear letter,\" says Maisie. \"I'm printing it. All of it, with my name in.\" She holds out her hand. He's so used to handing people things that he very nearly gives it to her.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_maisie" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "maisie_note": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "text": "She finds the page and reads it out, with the time. \"'Five to nine. He hollered. Nobody hollered back.'\" \"He always hollers back,\" says Wendell Aucoin. He's told her that before. This time he hears it.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_maisie" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "letter_trey": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "asks": "trey",
+      "text": "There's one for Trey. \"'To Mr. Trey Washington. One bait shop, and the lot it stands on, for one dollar. In return, he doesn't mention a supper plate until Sunday.'\" He smiles around at everybody. \"He said yes. And it's a nice lot.\"",
+      "choices": [
+        { "if": { "townie": "trey" }, "label": "I said yes. It's our shop.", "next": "trey_yes" },
+        { "if": { "townie": "trey" }, "label": "I'd like my dollar back.", "next": "trey_dollar" },
+        {
+          "if": { "all": [ { "townie": "trey" }, { "clue": "untouched_plate" } ] },
+          "label": "There was gumbo on it. Nobody ate it.",
+          "next": "trey_plate"
+        },
+        { "if": { "not": { "townie": "trey" } }, "label": "Let Trey answer.", "next": "trey_yes" }
+      ]
+    },
+    "trey_yes": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "text": "\"I said yes,\" says Trey. \"My daddy's daddy shook hands on that lot. I wanted it on paper one time.\" All along the side, nobody says a word, and it isn't the bad kind. \"A plate?\" says the lady with the fan. \"What plate?\"",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_trey" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "trey_dollar": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "text": "\"I'd like my dollar back,\" says Trey. People laugh, and B.J. Tolliver's hand goes to his pocket before he can stop it. \"Trey,\" says his auntie. That's all she says. He'll hear the rest of it at home.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_trey" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "trey_plate": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "text": "\"It had gumbo on it,\" says Trey. \"Ma's. It went up to his door hot, and it came home full, and the spoon was clean.\" Ma Gaudet stands all the way up. In her whole life, nobody has sent back her gumbo.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_trey" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "letter_delphine": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "asks": "delphine",
+      "text": "He takes his time over this one. \"'To Miss Delphine Marchand. A doctor in New Orleans, who won't laugh. One train ticket. In return, whatever she hears in the cemetery she keeps to herself until Sunday.'\" He takes his glasses off. \"She said yes. I don't hold it against her. My own mother heard voices.\"",
+      "choices": [
+        { "if": { "townie": "delphine" }, "label": "I hear them. I always have.", "next": "delphine_yes" },
+        { "if": { "townie": "delphine" }, "label": "I didn't get on the train.", "next": "delphine_train" },
+        {
+          "if": { "all": [ { "townie": "delphine" }, { "clue": "ghost_remembers" } ] },
+          "label": "Come alone, he said. Nine o'clock.",
+          "next": "delphine_heard"
+        },
+        { "if": { "not": { "townie": "delphine" } }, "label": "Let Delphine answer.", "next": "delphine_yes" }
+      ]
+    },
+    "delphine_yes": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mustFinish": true,
+      "text": "\"I hear them,\" says Delphine, right into the microphone. \"I always have. I said yes because he was nice about it.\" Nobody laughs. Half of them have bought a candle from her. \"What do they say?\" says a very small girl.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_delphine" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "delphine_train": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mustFinish": true,
+      "text": "\"I didn't get on the train,\" says Delphine. \"I went to work.\" In the third row, Mama Odalie stands up. She doesn't say anything. She looks at the people on both sides of her until they've each remembered what they owe her.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_delphine" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "delphine_heard": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mustFinish": true,
+      "text": "\"'Sunday week, nine o'clock, the old pier,'\" says Delphine. \"'Come alone. We'll fix it quietly.'\" She does it in the voice. She doesn't mean to. Every head goes around to look at whose it is.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_delphine" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "stand_remy": {
+      "speaker": "remy",
+      "name": "Remy",
+      "mustFinish": true,
+      "asks": "remy",
+      "text": "Remy gets up. Nobody has read anything out about him. He could have stayed where he was, and the pin's on the corkboard for anybody to see.",
+      "choices": [
+        { "if": { "townie": "remy" }, "label": "He offered me my mother's house.", "next": "told_remy" },
+        { "if": { "not": { "townie": "remy" } }, "label": "Let Remy say it.", "next": "told_remy" }
+      ]
+    },
+    "told_remy": {
+      "speaker": "remy",
+      "name": "Remy",
+      "mustFinish": true,
+      "text": "\"He offered me my mother's house,\" says Remy. \"All paid. I only had to keep a number to myself. I said yes, and it got heavy, so I told my friends.\" \"What number?\" says the man in work boots. He's asking Tolliver.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_remy" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "stand_maisie": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "asks": "maisie",
+      "text": "Maisie gets up, and pushes her glasses back. She's written up everybody in this town at the end, when they couldn't argue. She's never had to be in one herself.",
+      "choices": [
+        { "if": { "townie": "maisie" }, "label": "He offered me a desk in Baton Rouge.", "next": "told_maisie" },
+        { "if": { "not": { "townie": "maisie" } }, "label": "Let Maisie say it.", "next": "told_maisie" }
+      ]
+    },
+    "told_maisie": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "text": "\"He offered me a desk in Baton Rouge,\" says Maisie, \"to leave something out. I said yes. Then I read it to my friends, and it was a terrible sentence.\" \"Leave what out?\" says a lady with a fan. She has put the fan down.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_maisie" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "stand_trey": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "asks": "trey",
+      "text": "Trey gets up. He has a story for everybody in those chairs. He's told most of them. He hasn't told this one, except to three people.",
+      "choices": [
+        { "if": { "townie": "trey" }, "label": "He sold me the bait shop for a dollar.", "next": "told_trey" },
+        { "if": { "not": { "townie": "trey" } }, "label": "Let Trey say it.", "next": "told_trey" }
+      ]
+    },
+    "told_trey": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "text": "\"He sold me the bait shop for a dollar,\" says Trey, \"so I wouldn't talk. Me.\" That gets a laugh, and he waits for it to be over. \"I said yes. Then I went and talked.\" His auntie has her arms folded. She unfolds them.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_trey" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    },
+    "stand_delphine": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mustFinish": true,
+      "asks": "delphine",
+      "text": "Delphine gets up. There's a space on both sides of her, the way there usually is. She looks at it, and then she goes and stands in the middle of the step.",
+      "choices": [
+        { "if": { "townie": "delphine" }, "label": "He offered me a doctor who wouldn't laugh.", "next": "told_delphine" },
+        { "if": { "not": { "townie": "delphine" } }, "label": "Let Delphine say it.", "next": "told_delphine" }
+      ]
+    },
+    "told_delphine": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mustFinish": true,
+      "text": "\"He offered me a doctor who wouldn't laugh,\" says Delphine, \"and I'd stop saying what I hear. I said yes. Then I told my friends, and they didn't laugh either.\" \"What did you hear?\" says a very small girl. Her mother doesn't hush her.",
+      "choices": [
+        {
+          "effects": [ { "op": "flag", "flag": "letter_delphine" }, { "op": "startTalk", "talk": "letters" } ],
+          "label": "Go on.",
+          "next": null
+        }
+      ]
+    }
+  }
+}

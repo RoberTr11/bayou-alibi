@@ -76,3 +76,11 @@ export function light_pole(k, open) {
   for (let i = 0; i < 9; i++) k.box(13 + (i % 3) * 3, 86 + Math.floor(i / 3) * 3, 2, 2, '#d8d2c4');
   k.line(9, 98, 12, 112, '#a39f96').line(12, 112, 17, 103, '#a39f96');
 }
+
+/** The order of exercises, on the courthouse wall in the Square. */
+export function exercises(k, open) {
+  if (!open) return;
+  k.box(1, 1, 20, 30, '#a39f96').box(2, 2, 18, 28, '#fff4d6').box(5, 5, 12, 2, '#c4472e');
+  for (let y = 10; y < 22; y += 3) k.box(4, y, 13, 1, '#6b6a68');
+  k.box(4, 24, 6, 1, '#a39f96').box(11, 25, 7, 1, '#2f4a7a').line(20, 3, 22, 26, '#d8d2c4').box(21, 25, 2, 7, '#c9a24b');
+}

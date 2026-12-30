@@ -5,6 +5,22 @@ import { EV, TOWNIE_IDS } from '../../shared/protocol.js';
 import { guide2, playAct2 } from './act2.js';
 import { charm } from './act2scenes.js';
 
+/** Whoever the conversation is waiting for says the first thing they can. Prefers showing something to letting it go. */
+export function trial(g, pick = (t) => t.choices[0]) {
+  const heard = [];
+  for (let i = 0; i < 90 && !g.party.flags.trial_done; i++) {
+    if (g.party.cutscene) { heard.push(g.party.cutscene.id); g.skipFilms(); continue; }
+    const talk = g.party.talks.courthouse_steps;
+    assert.ok(talk, `the trial stopped after ${heard.at(-1)}`);
+    const view = g.view(talk.floor).talk;
+    heard.push(talk.node);
+    const c = pick(view, talk.floor);
+    assert.ok(g.as(talk.floor, EV.TALK_CHOOSE, { index: c.i }).ok, `${talk.floor}: ${c.label}`);
+  }
+  assert.ok(g.party.flags.trial_done, `it never ended: ${heard.slice(-5)}`);
+  return heard;
+}
+
 const STEPS = {
   opened(g, x) {
     assert.equal(g.party.act, 3, 'it should be Friday');
@@ -102,6 +118,12 @@ const STEPS = {
     x.show('trey', 'unsigned_form'); x.say('trey', 'She did come to you.', 'How long before she left?', 'Wait.', 'Yes, sir.', 'Somebody has the number. You\'d have to ask her for it.');
     g.skipFilms();
     assert.ok(x.did('josie_called') && !x.did('josie_book'), 'she should have picked up');
+  },
+  order(g, x) { x.at('trey', 'town_square', 'exercises', 'look'); assert.ok(x.did('order_read')); },
+  trial(g, x) {
+    if (!x.did('saturday')) { x.at('trey', 'town_square', 'exercises', 'use'); x.say('trey', 'Pick up the pencil.', 'Write it in. Go to Saturday.'); g.skipFilms(); }
+    if (!x.did('trial_done')) { x.act('trey', 'microphone', 'use'); trial(g); }
+    assert.ok(x.did('trial_done'), 'he should walk');
   },
 };
 

@@ -58,6 +58,17 @@ function place(g, party, t, locationId, spawn, offset) {
   if (!isWalkable(g.content.grids[locationId], t.x, t.y)) t.y = y;
 }
 
+// A place that `gathers` has everybody in it for as long as its condition is true, and nobody can leave: Saturday, on the
+// courthouse steps. The absent come too, and so does anybody who was told to stay put.
+export const gatheredAt = (g, party) => Object.values(g.content.locations).find((l) => l.gathers && passes(party, 'remy', l.gathers.if)) ?? null;
+
+export function gather(g, party) {
+  const loc = gatheredAt(g, party);
+  if (!loc) return;
+  Object.values(party.townies).forEach((t, i) => { if (t.locationId !== loc.id) place(g, party, t, loc.id, 'default', i); });
+  if (!party.visited.includes(loc.id)) party.visited.push(loc.id);
+}
+
 export function enter(g, party, t, locationId, spawn) {
   const leader = Object.values(party.players).find((p) => p.townieId === t.id);
   const pack = leader ? followersOf(party, leader.pid, t.locationId) : [];
@@ -131,6 +142,8 @@ export const worldHandlers = {
   [EV.TRAVEL](g, party, player, { locationId }) {
     const t = townieOf(party, player);
     if (!party.visited.includes(locationId)) return fail(ERR.LOCKED, 'Nobody has found the way there yet.');
+    const only = gatheredAt(g, party);
+    if (only && only.id !== locationId) return fail(ERR.LOCKED, only.gathers.locked);
     if (t.locationId !== locationId) enter(g, party, t, locationId, 'default');
     return ok();
   },

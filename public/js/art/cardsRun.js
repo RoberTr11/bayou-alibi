@@ -19,7 +19,7 @@ function bees(k, t, x, y, n, spread) {
 }
 
 // B.J. Tolliver in white linen. `s` is his size, `go` swings the legs, `hat` puts it in his hand.
-function linen(k, x, y, s, go, hat) {
+export function linen(k, x, y, s, go, hat) {
   const l = Math.sin(go) * 22 * s;
   k.line(x, y - 34 * s, x + l * 0.7, y - 18 * s, '#d8d2c4', 9 * s).line(x + l * 0.7, y - 18 * s, x + l * 1.2 + 6 * s, y - 2 * s, '#d8d2c4', 7 * s).line(x, y - 34 * s, x - l * 0.7, y - 18 * s, '#f2dfaa', 9 * s).line(x - l * 0.7, y - 18 * s, x - l * 1.2 + 6 * s, y - 2 * s, '#f2dfaa', 7 * s);
   k.poly('#fff4d6', [x - 13 * s, y - 72 * s], [x + 11 * s, y - 72 * s], [x + 13 * s, y - 32 * s], [x - 13 * s, y - 32 * s]).box(x - 8 * s, y - 70 * s, 3 * s, 20 * s, '#8f2f27').oval(x - 3 * s, y - 83 * s, 9 * s, 11 * s, '#e8b088').box(x - 4 * s, y - 95 * s, 13 * s, 7 * s, '#d8d2c4').box(x - 10 * s, y - 85 * s, 3 * s, 3 * s, '#14232a');

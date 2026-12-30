@@ -9,6 +9,7 @@
   "map": [ 170, 150 ],
   "props": [
     { "key": "news_box", "x": 884, "y": 232, "w": 24, "h": 38, "openWhen": "news_box" },
+    { "key": "exercises", "x": 360, "y": 212, "w": 24, "h": 34, "openWhen": "exercises" },
     { "key": "golf_cart", "x": 1138, "y": 218, "w": 84, "h": 62, "openWhen": "golf_cart" },
     { "key": "stand_hive", "x": 1034, "y": 236, "w": 26, "h": 40, "openWhen": "stand_hive" },
     { "key": "bunting_box", "x": 736, "y": 254, "w": 32, "h": 26, "openWhen": "bunting_box" }
@@ -270,6 +271,28 @@
           }
         }
       ]
+    },
+    {
+      "id": "exercises",
+      "name": "Order of exercises",
+      "rect": [ 360, 212, 24, 34 ],
+      "approach": [ 372, 292 ],
+      "if": { "all": [ { "actAtLeast": 3 } ] },
+      "fresh": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "order_read" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "A typed sheet on the courthouse wall. FOUNDERS' DAY, SATURDAY, ORDER OF EXERCISES. There's a line in pencil near the bottom, and a pencil on a string.",
+            "remy": "Four thumbtacks, and it's level. That's the Mayor. The pencil line isn't level. That's Wendell.",
+            "maisie": "Typed, with one line in pencil. I read the pencil first. You always read the pencil first.",
+            "trey": "Remarks by Mr. Tolliver. Then a blank line. I've never seen anybody put a blank line after Mr. Tolliver.",
+            "delphine": "It's only paper. It feels like the top of a long set of stairs."
+          },
+          "effects": [ { "op": "flag", "flag": "order_read" } ]
+        }
+      ],
+      "use": [ { "effects": [ { "op": "startTalk", "talk": "exercises" } ] } ],
+      "take": [ { "say": { "default": "Somebody has to read it. Everybody does, by the look of the thumbprints." } } ]
     },
     {
       "id": "news_box",

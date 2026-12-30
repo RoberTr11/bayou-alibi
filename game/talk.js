@@ -1,7 +1,7 @@
 // Conversations and testimony. One per location, so a split party can talk in two places at once.
 // Everyone present sees the same node. Each townie also gets a private READ that only they notice.
 import { ERR, EV, LIMITS } from '../shared/protocol.js';
-import { fail, ok, townieOf, towniesAt, connected, packOf } from './state.js';
+import { fail, ok, townieOf, towniesAt, connected, controllerOf, packOf } from './state.js';
 import { applyEffects, learn, giveItem, passes } from './effects.js';
 
 const nodeOf = (g, talk) => g.content.talks[talk.id].nodes[talk.node];
@@ -16,7 +16,7 @@ export function start(g, party, who, talkId) {
 
 function go(g, party, talk, nodeId) {
   if (!nodeId) { delete party.talks[talk.loc]; return; }
-  Object.assign(talk, { node: nodeId, page: 0, reply: null, suggest: {}, pressed: [] });
+  Object.assign(talk, { node: nodeId, page: 0, reply: null, suggest: {}, pressed: [], askedAt: g.now() });
   const node = nodeOf(g, talk);
   if (node.statements) talk.patience = node.patience ?? 4;
   grantReads(g, party, talk);
@@ -45,6 +45,14 @@ function mine(g, party, player) {
 export const openChoices = (party, talk, node) => (node.choices ?? [])
   .map((c, i) => ({ ...c, i }))
   .filter((c) => passes(party, talk.floor, c.if) && !(c.once && party.once.includes(`${talk.id}:${talk.node}:${c.i}`)));
+
+// A node that `asks` one townie waits for whoever is playing them, for as long as anybody may hold the floor.
+// Nobody playing them, or they drop out, or they sit there too long: then anybody may move it on.
+function askedOf(g, party, talk) {
+  const id = nodeOf(g, talk).asks;
+  if (!id || g.now() - talk.askedAt >= LIMITS.FLOOR_IDLE_MS) return null;
+  return controllerOf(party, id)?.connected && party.townies[id].locationId === talk.loc ? id : null;
+}
 
 function takeFloor(g, talk, t) {
   if (talk.floor === t.id) return true;
@@ -116,6 +124,8 @@ export const talkHandlers = {
   [EV.TALK_FLOOR](g, party, player) {
     const { t, talk } = mine(g, party, player);
     if (!talk) return fail(ERR.WRONG_STATE);
+    const asked = askedOf(g, party, talk);
+    if (asked && asked !== t.id) return fail(ERR.NOT_FLOOR, `Give ${g.content.townies[asked].name.split(' ')[0]} a minute.`);
     Object.assign(talk, { floor: t.id, floorAt: g.now(), suggest: {} });
     return ok();
   },
@@ -143,6 +153,10 @@ export function tidyTalks(g, party) {
     if (!passes(party, talk.floor, g.content.talks[talk.id].while)) { delete party.talks[talk.loc]; continue; }
     const here = connected(party).filter((p) => p.townieId && party.townies[p.townieId].locationId === talk.loc);
     if (here.length === 0) delete party.talks[talk.loc];
-    else if (!here.some((p) => p.townieId === talk.floor)) talk.floor = here[0].townieId;
+    else {
+      const asked = askedOf(g, party, talk);
+      if (asked && talk.floor !== asked) Object.assign(talk, { floor: asked, floorAt: g.now(), suggest: {} });
+      else if (!here.some((p) => p.townieId === talk.floor)) talk.floor = here[0].townieId;
+    }
   }
 }

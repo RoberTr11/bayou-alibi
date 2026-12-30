@@ -26,7 +26,7 @@ function seatsOf(party, player) {
 
 /** The meeting on this player's screen: an undecided one first, then one they asked time for. */
 export function meetingFor(party, player) {
-  if (party.act < 2 || !player.townieId) return null;
+  if (party.act < 2 || !player.townieId || party.flags.saturday) return null; // on Saturday he has stopped asking
   const seats = seatsOf(party, player);
   const id = seats.find((s) => stateOf(party, s) === 'pending') ?? seats.find((s) => stateOf(party, s) === 'wait');
   return id ? { townieId: id, state: stateOf(party, id) } : null;

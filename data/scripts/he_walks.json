@@ -1,0 +1,64 @@
+{
+  "id": "he_walks",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_cane", "ms": 1800 },
+        {
+          "op": "caption",
+          "text": "B.J. Tolliver sighs. He looks tired, and it might be the first true thing he has done all day. He leans the cane on the rail."
+        },
+        { "op": "say", "name": "B.J. Tolliver", "text": "\"Delmar,\" he says. \"Don't.\"" }
+      ],
+      "onComplete": [
+        { "if": { "all": [ { "flag": "tolliver_ran" }, { "flag": "page_found" } ] }, "op": "flag", "flag": "won_silver" },
+        {
+          "if": {
+            "all": [
+              { "flag": "won_silver" },
+              { "flag": "register_open" },
+              { "flag": "josie_called" },
+              { "not": { "flag": "offer_remy_taken" } },
+              { "not": { "flag": "offer_maisie_taken" } },
+              { "not": { "flag": "offer_trey_taken" } },
+              { "not": { "flag": "offer_delphine_taken" } }
+            ]
+          },
+          "op": "flag",
+          "flag": "won_gold"
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_walk", "ms": 2200 },
+        { "op": "caption", "text": "Then he walks away. He goes down the courthouse steps, fast, on his own two legs." },
+        {
+          "op": "caption",
+          "byFlag": "tolliver_ran",
+          "options": { "true": "They've seen it once already, three inches wide. It's different at this size." },
+          "text": "Nobody could answer him about the pier. He's answering it now."
+        },
+        {
+          "op": "caption",
+          "text": "A man at the bottom has his arm out, to help him down the last one. He's had it out since before he thought about it. B.J. Tolliver goes right by."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_cane", "ms": 900 },
+        {
+          "op": "caption",
+          "text": "Everybody who ever held a door for him watches him go. \"Well, baby,\" says the woman from Thursday. \"That's how.\""
+        },
+        {
+          "op": "caption",
+          "text": "Lyle Pruitt gets up off the steps. He looks at the cane, and he leaves it where it is. Then he puts his cap on and goes after him, because that's what he does."
+        },
+        { "op": "caption", "text": "They're headed for the river. Down at the landing, the Lucky Delta Lady has steam up." }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "trial_done" } ]
+    }
+  ]
+}

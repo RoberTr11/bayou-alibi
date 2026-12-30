@@ -1,0 +1,40 @@
+{
+  "id": "trial_tapes",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_deck", "ms": 1400 },
+        {
+          "op": "caption",
+          "text": "Tuesday first. \"Check, check,\" says the sound man. Then a cane goes up three steps and over the boards."
+        },
+        { "op": "taps", "pattern": "limp" },
+        {
+          "op": "caption",
+          "text": "People smile. They'd know that anywhere. They've been getting up to hold the door for it for years."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_deck", "ms": 700 },
+        { "op": "caption", "text": "Now Sunday. Spoons, and rain on a tin roof, and somebody walking up and down overhead." },
+        { "op": "taps", "pattern": "boat" },
+        { "op": "caption", "text": "Nobody says anything. You don't, either." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_steps", "ms": 900 },
+        {
+          "op": "caption",
+          "text": "In the third row, a boy of about nine has been doing it on his knee. First the one, and then the other. \"That's not Mr. Tolliver,\" he says."
+        },
+        {
+          "op": "caption",
+          "text": "His mother goes to put her hand over his. She stops. \"That isn't B.J.,\" she says to the lady next to her. It goes back through the chairs a row at a time, and then it's out in the street."
+        }
+      ]
+    }
+  ]
+}

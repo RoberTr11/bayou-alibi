@@ -1,4 +1,4 @@
-// Placeholder paintings: Free Hope, on the Low Ground. There is room here for E3.9.
+// Placeholder paintings: Free Hope, on the Low Ground. And the courthouse steps, on Saturday.
 import { rng } from './kit.js';
 
 const notice = (k, x, y) => k.box(x, y, 12, 15, '#fff4d6').box(x + 2, y + 3, 8, 2, '#c4472e').box(x + 2, y + 7, 8, 1, '#6b6a68').box(x + 2, y + 10, 6, 1, '#6b6a68').box(x - 1, y - 1, 4, 2, '#a39f96').box(x + 9, y - 1, 4, 2, '#a39f96');
@@ -62,4 +62,52 @@ export function free_hope(k, w) {
   ['#a39f96', '#c4472e', '#a39f96', '#5a7fae'].forEach((c, i) => k.box(1105 + i * 17, 222, 14, 12, c).box(1105 + i * 17, 220, 12, 3, c).box(1107 + i * 17, 227, 9, 2, '#fff4d6').box(1118 + i * 17, 218, 1, 6, '#c4472e'));
   for (let i = 0; i < 8; i++) { const x = 1186 + i * 11; k.box(x, 226, 2, 36, '#96693e'); for (let j = 0; j < 4; j++) k.oval(x + (j % 2 ? 4 : -2), 232 + j * 8, 4, 3, j % 2 ? '#3f6b4f' : '#5f8f5e'); }
   k.box(1217, 214, 5, 48, '#f2dfaa').box(1207, 218, 25, 9, '#fff4d6').box(1210, 222, 19, 1, '#3b3b3f').line(1220, 215, 1234, 211, '#e8795a', 3).line(1220, 216, 1231, 220, '#e8795a', 2);
+}
+
+const SKIN = ['#5c3a2c', '#6e4a2e', '#4a3020', '#e8b088', '#c28a68', '#e0b97e'];
+const head = (k, x, y, skin, wear, hat) => k.box(x - 7, y + 6, 15, 24, wear).oval(x, y, 5, 6, skin).box(x - 5, y - 7, 10, 4, hat);
+
+/** The front of the courthouse: six steps, four columns, a clock. Film cards use it too. */
+export function courthouse(k, w, cx) {
+  k.fade(0, 0, w, 236, '#5a7fae', '#93b5d1', '#f2dfaa').trees(0, w, 244, 74, '#5f8f5e', 13).trees(0, w, 248, 44, '#3f6b4f', 29);
+  k.box(0, 240, w, 20, '#5f8f5e').ground(0, 256, w, 104, '#8fb27a', '#5f8f5e', '#c3d19a', 17);
+  k.box(cx - 190, 104, 380, 126, '#d8d2c4').poly('#a39f96', [cx - 206, 108], [cx, 34], [cx + 206, 108]).poly('#d8d2c4', [cx - 176, 103], [cx, 41], [cx + 176, 103]).box(cx - 206, 106, 412, 7, '#a39f96');
+  k.oval(cx, 80, 21, 21, '#6b6a68').oval(cx, 80, 18, 18, '#fff4d6').line(cx, 80, cx - 13, 85, '#0b1214', 2).line(cx, 80, cx - 7, 74, '#0b1214', 3);
+  k.text('ST. JUDE PARISH', cx, 133, 11, '#3b3b3f', 'center', 'Georgia, serif');
+  for (const x of [cx - 150, cx + 112]) k.box(x, 146, 38, 62, '#fff4d6').box(x + 3, 149, 32, 56, '#2f4a7a').box(x + 18, 149, 2, 56, '#fff4d6').box(x + 3, 176, 32, 2, '#fff4d6');
+  k.box(cx - 36, 140, 72, 90, '#fff4d6').box(cx - 32, 144, 64, 86, '#4a3020').box(cx - 1, 144, 2, 86, '#2a1c14').box(cx - 7, 188, 3, 5, '#c9a24b').box(cx + 4, 188, 3, 5, '#c9a24b');
+  for (const x of [cx - 182, cx - 78, cx + 62, cx + 166]) k.box(x, 113, 16, 117, '#fff4d6').box(x + 12, 113, 4, 117, '#a39f96').box(x - 3, 111, 22, 5, '#fff4d6').box(x - 3, 225, 22, 5, '#fff4d6');
+  for (let i = 0; i < 6; i++) k.box(cx - 196 - i * 10, 230 + i * 9, 392 + i * 20, 9, i % 2 ? '#d8d2c4' : '#fff4d6').box(cx - 196 - i * 10, 238 + i * 9, 392 + i * 20, 1, '#a39f96');
+  for (let i = 0; i < 12; i++) k.oval(cx - 176 + i * 32, 116, 16, 9, i % 2 ? '#fff4d6' : (i % 4 ? '#c4472e' : '#2f4a7a'));
+  // the rail, down one side
+  k.line(cx + 60, 196, cx + 118, 252, '#3b3b3f', 3);
+  for (const [x, y] of [[62, 198], [89, 224], [116, 250]]) k.box(cx + x, y, 3, 32, '#3b3b3f');
+}
+
+export function courthouse_steps(k, w) {
+  courthouse(k, w, 480);
+  k.poly('#c08e56', [404, 284], [560, 284], [640, 360], [320, 360]);
+  // folding chairs, all taken; and the Low Ground, standing
+  const wear = ['#2f4a7a', '#5a1f1f', '#fff4d6', '#e0527a', '#6b6a68', '#c9a24b', '#93b5d1', '#8f2f27'];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) {
+    const x = 42 + i * 26 + (r % 2) * 9; const y = 186 + r * 24;
+    k.box(x - 9, y + 16, 19, 17, '#3b3b3f'); head(k, x, y, SKIN[(i * 5 + r * 2) % 6], wear[(i * 3 + r) % 8], ['#fff4d6', '#4a3020', '#a39f96', '#0b1214'][(i + r) % 4]); k.box(x - 9, y + 31, 2, 9, '#3b3b3f').box(x + 8, y + 31, 2, 9, '#3b3b3f');
+  }
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 8; i++) {
+    const x = 716 + i * 27 + (r % 2) * 10; const y = 172 + r * 20;
+    k.box(x - 6, y + 28, 5, 22, '#2a1c14').box(x + 2, y + 28, 5, 22, '#2a1c14'); head(k, x, y, SKIN[(i + r) % 3], ['#0b1214', '#fff4d6', '#1d2a4a', '#3b3b3f', '#d8d2c4'][(i * 2 + r) % 5], ['#0b1214', '#a39f96', '#fff4d6'][(i + r * 2) % 3]);
+  }
+  head(k, 750, 212, '#6e4a2e', '#c9a24b', '#3b3b3f');
+  for (let i = 0; i < 4; i++) k.box(740 + i * 40, 248, 18, 3, '#3b3b3f').box(740 + i * 40, 234, 2, 28, '#3b3b3f').box(756 + i * 40, 248, 2, 14, '#3b3b3f'); // chairs, and nobody in them
+}
+
+export function steps_mic(k, open) {
+  if (!open) return;
+  k.box(11, 12, 3, 58, '#a39f96').box(3, 69, 18, 4, '#3b3b3f').line(12, 12, 6, 7, '#a39f96', 2).oval(5, 6, 4, 4, '#14232a').box(9, 30, 7, 5, '#f2dfaa');
+}
+
+/** What he left on the rail. Both eyes are in it if somebody put one back; from here you cannot tell. */
+export function left_cane(k, open) {
+  if (!open) return;
+  k.line(8, 8, 16, 65, '#2a1c14', 4).box(2, 3, 13, 7, '#d8d2c4').box(12, 5, 5, 3, '#d8d2c4').box(5, 4, 2, 2, '#c4472e');
 }

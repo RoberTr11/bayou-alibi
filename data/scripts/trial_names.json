@@ -1,0 +1,62 @@
+{
+  "id": "trial_names",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_steps", "ms": 900 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"'Act of sale,'\" Trey reads. \"'April 6, 1867. The Low Ground, paid in full.'\" He gets as far as the first name, and he stops. Rev. Hattie Moss is coming down the side with a choir robe over her arm. There's a book in it.",
+            "trey": "\"'Act of sale,'\" you read. \"'April 6, 1867. The Low Ground, paid in full.'\" You get as far as the first name, and it won't come out. Rev. Hattie Moss is coming down the side with a choir robe over her arm. There's a book in it."
+          }
+        },
+        {
+          "op": "say",
+          "name": "Rev. Hattie Moss",
+          "text": "\"I knocked on every door on that road,\" she says. \"It took me until ten last night. They told me yes.\""
+        },
+        {
+          "op": "caption",
+          "text": "Somebody has started up the steps with a chair for Mr. Tolliver. \"No, sir,\" says Rev. Hattie. \"Leave him stand.\""
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_book", "ms": 1400 },
+        { "op": "say", "name": "Rev. Hattie Moss", "text": "\"'April 7, 1867. Met this day on our own ground.'\"" },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"Hester Washington,\" she reads. \"Here,\" says Trey's auntie. Nobody told her to.",
+            "trey": "\"Hester Washington,\" she reads. \"Here,\" says your auntie. Nobody told her to."
+          }
+        },
+        { "op": "caption", "text": "\"Isaac Moss.\" Rev. Hattie waits a moment after that one. Then she goes on." },
+        {
+          "op": "caption",
+          "text": "\"Celeste Batiste. Antoine Narcisse.\" There's nobody on the road by those names now. The whole road says it for them."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "trial_book", "ms": 500 },
+        {
+          "op": "caption",
+          "text": "\"Lucinda Carter.\" \"Here,\" says Viola Carter. She's eighty-one. They found her a chair, and she's holding on to the back of it."
+        },
+        {
+          "op": "caption",
+          "text": "\"Ambrose Joseph.\" \"Here.\" \"Viney Reed.\" That's two voices, at the same time. \"Solomon Hill.\" \"Here.\""
+        },
+        {
+          "op": "say",
+          "name": "Rev. Hattie Moss",
+          "text": "\"That's eight,\" she says. \"You'll find us on the map where it says VACANT.\""
+        }
+      ]
+    }
+  ]
+}

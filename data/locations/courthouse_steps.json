@@ -1,0 +1,315 @@
+{
+  "id": "courthouse_steps",
+  "name": "Courthouse Steps",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/courthouse_steps",
+  "mood": "day",
+  "gathers": { "if": { "flag": "saturday" }, "locked": "It's Saturday. Everybody in town is right here, and so are you." },
+  "walk": { "cell": 8, "polys": [ [ [ 24, 284 ], [ 936, 284 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
+  "map": [ 170, 124 ],
+  "props": [
+    { "key": "steps_mic", "x": 452, "y": 158, "w": 24, "h": 74, "openWhen": "microphone" },
+    { "key": "left_cane", "x": 536, "y": 168, "w": 24, "h": 66, "openWhen": "left_cane" }
+  ],
+  "spawns": { "default": [ 400, 320 ] },
+  "exits": [
+    {
+      "id": "to_town_square",
+      "label": "The Square",
+      "rect": [ 0, 276, 26, 76 ],
+      "to": "town_square",
+      "spawn": "default",
+      "if": { "flag": "never" },
+      "locked": "There are two hundred folding chairs that way, and somebody in every one. You're not going anywhere until this is done."
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "microphone",
+      "name": "Microphone",
+      "rect": [ 450, 156, 28, 74 ],
+      "approach": [ 462, 292 ],
+      "if": { "not": { "flag": "trial_done" } },
+      "fresh": { "not": { "flag": "trial_done" } },
+      "look": [
+        {
+          "say": {
+            "default": "The same microphone. It came over from the Police Jury with its tape still on.",
+            "remy": "Somebody turned it up. That's Wendell's knob, and Wendell doesn't turn things up.",
+            "maisie": "Public comment. In pencil, but on the sheet.",
+            "trey": "Everybody I ever sold bait to, and the ones I didn't. All right. All right.",
+            "delphine": "It's humming again. It sounds more like a question this time."
+          }
+        }
+      ],
+      "use": [ { "effects": [ { "op": "startTalk", "talk": "trial" } ] } ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "trial" } ] } ],
+      "take": [ { "say": { "default": "It isn't yours to take. It's yours to use." } } ]
+    },
+    {
+      "id": "left_cane",
+      "name": "The cane",
+      "rect": [ 532, 164, 32, 70 ],
+      "approach": [ 548, 292 ],
+      "if": { "flag": "trial_done" },
+      "fresh": { "flag": "trial_done" },
+      "look": [
+        {
+          "say": {
+            "default": "A black cane with a silver alligator on top, leaning on the rail. Nobody has touched it.",
+            "remy": "It's heavier than it looks. He's been carrying that around for years for no reason at all.",
+            "maisie": "I've got one frame of him, and none of this. I don't need it. Everybody was looking.",
+            "trey": "I held the door for that thing. I've held the door for it in the rain.",
+            "delphine": "It isn't sorry. It's only quiet. I don't think I ever heard it quiet before."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "You don't want it. That's how all of this got started, somebody picking it up." } } ],
+      "take": [
+        {
+          "say": {
+            "default": "\"Leave that right there, hon,\" says the sheriff. \"That's evidence.\" He says it like he's trying the word on."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chairs",
+      "name": "The folding chairs",
+      "rect": [ 30, 176, 220, 92 ],
+      "approach": [ 150, 300 ],
+      "look": [
+        {
+          "if": { "flag": "trial_done" },
+          "say": {
+            "default": "They're all still sitting there. It's the longest this town has ever been quiet.",
+            "trey": "Nobody's told anybody anything. They were all here. I don't know what I'm going to do with myself.",
+            "delphine": "They're going back over it. Every door. You can hear them counting."
+          }
+        },
+        {
+          "say": {
+            "default": "Two hundred folding chairs, church hats, and cardboard fans. Ma Gaudet has the second row, with Doc and Tad on either side of her. They aren't talking.",
+            "remy": "The chairs went to the wrong church first. Somebody carried them all over here by hand.",
+            "maisie": "There's a lady from Lafayette in the back row, by herself. She clapped for the band. She didn't clap for him.",
+            "trey": "That's the woman from Thursday, front and center. She got here early. She wants to hear how.",
+            "delphine": "They came for a parade. Some of them came for something else, and they don't know what."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "trial_done" },
+          "say": "\"Hush,\" says a lady with a fan. There isn't anything to hush. She's talking to herself."
+        },
+        { "say": "\"Go on up, baby,\" says the woman from Thursday. \"I saved my place so I could hear you.\"" }
+      ]
+    },
+    {
+      "id": "low_ground_side",
+      "name": "The Low Ground",
+      "rect": [ 706, 170, 226, 98 ],
+      "approach": [ 800, 300 ],
+      "look": [
+        {
+          "if": { "flag": "trial_done" },
+          "say": {
+            "default": "They're still standing. They've started to look at each other.",
+            "trey": "My auntie has got her hand flat on the back of a chair, like it's a horse that might go."
+          }
+        },
+        {
+          "say": {
+            "default": "Thirty or so people from the Low Ground, along the side, in what they wear to funerals. There are chairs. This time somebody brought them chairs.",
+            "remy": "Somebody pressed every one of those shirts this morning. In this heat.",
+            "maisie": "There were eleven of them on Thursday. I'm at thirty-one, and there's more coming up the path.",
+            "trey": "That's my auntie in the yellow. She shut the school up behind her, and she brought the key.",
+            "delphine": "They came up here all together, and they didn't say anything the whole way. It was loud."
+          }
+        }
+      ],
+      "talk": [ { "say": "\"We'll stand, thank you,\" says Viola Carter, to somebody who hasn't asked yet." } ]
+    },
+    {
+      "id": "courthouse_clock",
+      "name": "Courthouse clock",
+      "rect": [ 452, 60, 56, 44 ],
+      "approach": [ 500, 292 ],
+      "look": [
+        { "if": { "flag": "trial_done" }, "say": "It still says eleven-forty. It has to be later than that. It stopped, or everybody did." },
+        {
+          "say": {
+            "default": "Eleven-forty. It's been right all morning, and people have been checking.",
+            "remy": "I set that in the spring. It loses a minute a week. Today it's holding on.",
+            "maisie": "Eleven-forty. That's us. That's the time it says, next to our names."
+          }
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tolliver",
+      "name": "B.J. Tolliver",
+      "sprite": "tolliver",
+      "pos": [ 522, 238 ],
+      "approach": [ 512, 292 ],
+      "facing": "left",
+      "if": { "not": { "flag": "trial_done" } },
+      "look": [
+        {
+          "say": {
+            "default": "White linen, on top of the courthouse steps, with the sun behind him. Somebody helped him up there. Several people tried to.",
+            "remy": "Six steps, and he had a man on each arm. They're the ones out of breath.",
+            "maisie": "He has both hands on top of that cane. I can't see the alligator's face.",
+            "trey": "He's called about forty people by name already. He's asked every one of them about something that hurts.",
+            "delphine": "He isn't afraid. He's having a lovely day. That's the part I can't stand up next to."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "trial" } ] } ]
+    },
+    {
+      "id": "pruitt",
+      "name": "Lyle Pruitt",
+      "sprite": "pruitt",
+      "pos": [ 628, 246 ],
+      "approach": [ 628, 292 ],
+      "facing": "left",
+      "if": { "not": { "flag": "trial_done" } },
+      "look": [
+        {
+          "say": {
+            "default": "He's standing behind a column. It isn't quite wide enough.",
+            "remy": "Pressed shirt. He did it himself. He missed the back.",
+            "trey": "I said hello. He looked behind him to see who I meant."
+          }
+        }
+      ],
+      "talk": [ { "who": "pruitt", "say": "He takes his cap off for you, and then he doesn't know what to do with it." } ]
+    },
+    {
+      "id": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "sprite": "sheriff_mouton",
+      "pos": [ 384, 262 ],
+      "approach": [ 384, 300 ],
+      "facing": "right",
+      "look": [
+        {
+          "if": { "flag": "trial_done" },
+          "say": { "default": "He's looking down the road toward the landing. He's working something out, and it's a boat." }
+        },
+        {
+          "if": { "flag": "josie_called" },
+          "say": {
+            "default": "He's standing where he can see everybody. He keeps on ending up looking at Gideon.",
+            "maisie": "He read the paper out loud to that man again this morning. I could hear it from the street.",
+            "delphine": "He has the key to the cell in his hand, and nobody's in the cell."
+          }
+        },
+        {
+          "say": {
+            "default": "He's standing where he can see everybody. There's a plastic bag in his shirt pocket, with bottle caps in it."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "trial_done" },
+          "who": "sheriff_mouton",
+          "say": "\"Thirteen years I've been looking for the wrong thing,\" says the sheriff. \"The parish hasn't got a boat. We never needed one.\""
+        },
+        {
+          "who": "sheriff_mouton",
+          "say": "\"It's public comment,\" says the sheriff. \"Go on up and comment. I'd like to hear it from the front, this time.\""
+        }
+      ]
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon",
+      "sprite": "gideon",
+      "pos": [ 312, 290 ],
+      "approach": [ 340, 308 ],
+      "facing": "right",
+      "look": [
+        {
+          "say": {
+            "default": "He has the whole bottom step. The cuffs won't close on him, so the sheriff only asked him to stay put, and he's staying.",
+            "remy": "Somebody found him a shirt that fits. It's a tablecloth. It's a good job of work.",
+            "trey": "Three kids have come up to look at him. He's showing them how to whistle with a bottle cap.",
+            "delphine": "It's the first time he's been outdoors since Monday. He's got his face turned up, like a plant."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "trial_done" },
+          "who": "gideon",
+          "say": "\"He left his stick,\" says Gideon. \"Somebody ought to run after him with it. ...He runs pretty good, though.\""
+        },
+        { "who": "gideon", "say": "\"It's nice out,\" says Gideon. \"You all go ahead. I'll clap if it's all right to clap.\"" }
+      ]
+    },
+    {
+      "id": "hattie",
+      "name": "Rev. Hattie Moss",
+      "sprite": "hattie",
+      "pos": [ 690, 292 ],
+      "approach": [ 712, 308 ],
+      "facing": "left",
+      "look": [
+        {
+          "if": { "all": [ { "flag": "register_open" }, { "not": { "flag": "trial_done" } } ] },
+          "say": {
+            "default": "She's got a choir robe folded over one arm, and it has a corner to it, like a book.",
+            "trey": "Those are her knocking shoes. She's been up and down that whole road in them."
+          }
+        },
+        {
+          "say": {
+            "default": "A small woman in church shoes and reading glasses. They've left some room around her, the way you do for somebody who's about to say something.",
+            "trey": "That's Rev. Hattie Moss. She taught me Sunday school. She only stands like that when somebody's about to be asked a question."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "trial_done" },
+          "who": "hattie",
+          "say": "\"He asked for a reason,\" says Rev. Hattie. \"I've been waiting a long time for one of them to ask.\""
+        },
+        { "who": "hattie", "say": "\"I'm only standing here,\" says Rev. Hattie Moss. She has both feet planted to do it." }
+      ]
+    },
+    {
+      "id": "wendell",
+      "name": "Wendell Aucoin",
+      "sprite": "wendell",
+      "pos": [ 262, 290 ],
+      "approach": [ 240, 308 ],
+      "facing": "right",
+      "look": [
+        {
+          "say": {
+            "default": "He has a pencil behind each ear, and he's shaking hands with nobody.",
+            "trey": "Two hundred voters, and he's standing still. I'm worried about him."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "trial_done" },
+          "who": "wendell",
+          "say": "\"I've got to call a meeting,\" says Wendell. \"Can you un-vote something? I'm asking. I don't know.\""
+        },
+        {
+          "who": "wendell",
+          "say": "\"Eleven-forty,\" says Wendell Aucoin. \"I put you down in between him and lunch. It's the best spot there is.\""
+        }
+      ]
+    }
+  ]
+}

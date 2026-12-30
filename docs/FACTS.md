@@ -81,9 +81,22 @@ Nothing in Act 2 may say these:
 - **Alexandria.** Four days after Josie left, he caught up with the show and asked had they seen a girl who'd been taken. Zelda said, "No, sir." It was true, and she has been over it ever since.
 - **Jo Hayes** has a boy; nobody has said his name or his age. Zelda has her number by heart. She would dial it if he asked her himself, and he had never asked anybody whether Josie was living.
 - **The call** (`josie_called`). From a payphone on the light pole behind the tent, hooked up on Friday. He says "Yes, ma'am." Then he gives her Tim's number on Plant Row, from memory. Tim has been by to see him since. Gideon is still in the cell.
+- **The order of exercises** (`order_read`). On the courthouse wall in the Square. The parade forms at nine, Tolliver speaks at eleven-thirty, and "11:40. Public comment" is in pencil, Wendell's. Signing it sets `saturday`, and Friday is over for everybody.
 - All of Free Hope is invented, on the pattern of real places. The sensitivity read is still to do.
 - **Lyle Pruitt** fishes for sac-a-lait with little crickets, and draws the river bottom very well. He had never told anybody about his stump. He had his back turned, and saw nothing.
 - **Delphine's ticket** is dated Thursday, but Tolliver no longer says so out loud, because a party can take it later than that.
+
+## Saturday, the trial
+July 20, 1991, the courthouse steps, 11:40. Every party gets from here to the river.
+- **He makes four statements**: the boat, the pier, why, and the cane. Each has a piece that breaks it, and somebody from town who gets halfway without it. Either way it goes on.
+- **Who carries what.** Delphine plays the tapes, Maisie passes the picture down the front row, Trey reads the page, Remy fits the stone. If nobody is playing them, anybody can say so for them.
+- **The bees.** The town had been told he stood up for bees. The woman from Thursday works it out in her chair: "Well, baby. That's how."
+- **The register.** Rev. Hattie knocked on every door on the road until ten on Friday night, and they told her yes. She reads it only if the party has seen it. Isaac Moss is one of eight names, and nobody remarks on it.
+- **The letters.** Each townie who took his money and never told has it read out, and answers for themselves. Those who told their friends stand up before he can. So on Saturday the town does hear it, from him or from them. Nobody holds it against them: twenty-two other hands go up.
+- **The red stone** came out of the cane. If Remy fitted it, the cane has both its eyes again. If not, it still has one, and the sheriff has the stone in his hand. Gideon found it between the boards of the pier.
+- **Lyle Pruitt** says "I did it." He is asked what Percy was carrying, and says his hat. Gideon says it was cards, all in the water with him. Nobody lets Pruitt have it. That Tolliver taught him the walk, and "Took a week", are still unsaid until the sandbar.
+- **He walks** (`trial_done`). He leans the cane on the rail, says "Delmar. Don't," and goes down the steps on his own two legs. Pruitt follows him. The cane is still on the rail. The steamer has steam up at the landing.
+- **The result** is `won_silver` (the picture and the page) and `won_gold` (those, the register, the call to Josie, and nobody still keeping quiet). Asking him for time does not count as keeping quiet. Players are never told.
 
 ## What the Offers cost
 Seen by anybody who looks, once `jury_signed` is set. Nothing shows for a townie who asked for time or never answered. Confessing later turns the gift into the cost.

@@ -1,0 +1,447 @@
+{
+  "id": "trial",
+  "while": { "all": [ { "flag": "saturday" }, { "not": { "flag": "trial_done" } } ] },
+  "start": "open",
+  "starts": [
+    { "if": { "flag": "said_behind" }, "node": "pruitt" },
+    { "if": { "flag": "said_why" }, "node": "behind" },
+    { "if": { "flag": "letters_done" }, "node": "why" },
+    { "if": { "flag": "said_pier" }, "node": "coat" },
+    { "if": { "flag": "said_boat" }, "node": "pier" },
+    { "if": { "flag": "trial_begun" }, "node": "boat" }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": false,
+      "text": "\"Happy Founders' Day,\" says B.J. Tolliver, and they clap for him. He looks at the sheet. \"It says here some young friends of mine have a comment.\" He moves over at the microphone, and he makes it look like it hurts. \"Go right ahead. I've got nowhere to be.\"",
+      "reads": {
+        "maisie": { "text": "It's the same microphone. Somebody has turned it up since Thursday." },
+        "delphine": { "text": "They're not against us. They heard this on Thursday, and they went home and slept on it." }
+      },
+      "choices": [
+        { "effects": [ { "op": "flag", "flag": "trial_begun" } ], "label": "You killed Percy Landry.", "next": "boat" },
+        { "label": "Give us a minute.", "next": null }
+      ]
+    },
+    "boat": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "present": [
+        { "id": "wrong_walk", "next": "tapes" },
+        { "id": "boat_tape", "next": "one_sunday" },
+        { "id": "limp_tape", "next": "one_tuesday" },
+        { "id": "nobody_saw", "next": "plate" },
+        { "id": "cold_supper", "next": "plate" },
+        { "id": "heard_wendell", "next": "plate" },
+        { "id": "heard_ma", "next": "plate" },
+        { "id": "heard_tad", "next": "plate" },
+        { "id": "heard_doc", "next": "plate" }
+      ],
+      "wrong": [
+        "Somebody in the front reads it, and passes it back. \"That's not about the boat,\" he says. He isn't being rude.",
+        "\"He was on the boat, hon,\" says a lady with a fan. \"We all know he was.\""
+      ],
+      "text": "\"They're grieving,\" he tells the chairs. \"I'll say it again for them, as often as they need. Sunday night I was on Mrs. Gaudet's boat, for supper. I never left that boat.\" Four people out there nod. They'd swear to it.",
+      "reads": { "trey": { "text": "Ma, Tad, Doc and Wendell. They aren't covering for him. They're agreeing with each other." } },
+      "choices": [
+        { "if": { "deduced": "wrong_walk" }, "label": "Play both tapes.", "next": "tapes" },
+        { "label": "Who saw him there?", "next": "plate" }
+      ]
+    },
+    "one_sunday": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "present": [ { "id": "limp_tape", "next": "tapes" }, { "id": "wrong_walk", "next": "tapes" } ],
+      "wrong": [ "That isn't a tape." ],
+      "text": "The label says SUNDAY. Ma Gaudet looks at it from the second row. She looks at it for a while, because it's her handwriting. One tape by itself is only somebody walking. You'd want his own walk to lay down next to it.",
+      "choices": [ { "label": "Who saw him there?", "next": "plate" } ]
+    },
+    "one_tuesday": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "present": [ { "id": "boat_tape", "next": "tapes" }, { "id": "wrong_walk", "next": "tapes" } ],
+      "wrong": [ "That isn't a tape." ],
+      "text": "Tuesday, on the reviewing stand. Half of them were there. They'd know that cane anywhere, and one tape by itself only proves he owns it. You'd want Sunday to lay down next to it.",
+      "choices": [ { "label": "Who saw him there?", "next": "plate" } ]
+    },
+    "tapes": {
+      "speaker": "delphine",
+      "name": "Delphine",
+      "mustFinish": true,
+      "asks": "delphine",
+      "text": "Maisie puts her recorder down by the microphone. Delphine has the other tape in her apron pocket, rolled up in a dish towel. It got very quiet when they saw the label.",
+      "choices": [
+        {
+          "if": { "townie": "delphine" },
+          "effects": [ { "op": "flag", "flag": "said_boat" }, { "op": "startScript", "script": "trial_tapes" } ],
+          "label": "Press the button.",
+          "next": "walking"
+        },
+        {
+          "if": { "not": { "townie": "delphine" } },
+          "effects": [ { "op": "flag", "flag": "said_boat" }, { "op": "startScript", "script": "trial_tapes" } ],
+          "label": "Let Delphine press it.",
+          "next": "walking"
+        }
+      ]
+    },
+    "walking": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "text": "\"Well, somebody was walking,\" says B.J. Tolliver. \"I never told anybody it was me they heard.\" That's true. He never did. Four people turn around and look at each other. They'd each been saying it for him.",
+      "reads": {
+        "delphine": { "text": "Doc has let go of something. He looks ten years older, and he looks better." },
+        "trey": { "text": "Everybody's looking at Tolliver. Lyle Pruitt is looking at his own shoes." }
+      },
+      "choices": [ { "label": "Then where were you?", "next": "pier" } ]
+    },
+    "plate": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mood": "sad",
+      "mustFinish": true,
+      "present": [
+        { "id": "wrong_walk", "next": "tapes" },
+        { "id": "boat_tape", "next": "one_sunday" },
+        { "id": "limp_tape", "next": "one_tuesday" }
+      ],
+      "wrong": [ "Wendell looks at it. \"I'm still on the plate,\" he says." ],
+      "text": "Wendell Aucoin stands up. Nobody has called on him. \"I left a plate,\" he says. He has to say it again, louder. \"I left a plate. I never saw him.\" He looks at the other three. \"Did you?\"",
+      "reads": {
+        "trey": { "text": "Four elections, and that was his first speech." },
+        "delphine": { "text": "He's been carrying that since Sunday. It weighed more than the plate." }
+      },
+      "choices": [
+        { "if": { "deduced": "wrong_walk" }, "label": "Play both tapes.", "next": "tapes" },
+        { "effects": [ { "op": "flag", "flag": "said_boat" } ], "label": "Did anybody?", "next": "nobody" }
+      ]
+    },
+    "nobody": {
+      "speaker": "wendell",
+      "name": "Wendell Aucoin",
+      "mustFinish": true,
+      "text": "Ma Gaudet says she had a ladle in her hand. Tad says one doesn't need to see him. He hears how that sounds, and he stops. Doc doesn't say anything. It goes back through the chairs, row by row. Nobody saw him.",
+      "reads": { "maisie": { "text": "I asked all of them that, one at a time. It takes them being in one place to hear it." } },
+      "choices": [ { "label": "So where were you?", "next": "pier" } ]
+    },
+    "pier": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "present": [ { "id": "running_photo", "next": "photo" }, { "id": "cannot_run", "next": "photo" } ],
+      "wrong": [
+        "\"Running?\" says the man in work boots. \"I'd have to see that.\"",
+        "The woman from Thursday looks at it for you. She does try. \"But how, baby?\" she says."
+      ],
+      "text": "\"Say I wasn't on the boat.\" He knocks on his bad leg with the alligator. \"That old pier's nothing but loose boards. I couldn't cross that pier if it were on fire.\" People laugh. They've all held a door for him. The woman from Thursday isn't laughing. \"He can't get up my front step, baby,\" she says to you. \"I told you that.\"",
+      "reads": { "remy": { "text": "He's got his weight on the bad one. He forgot, for a second. Nobody else would look." } },
+      "choices": [
+        { "if": { "flag": "tolliver_ran" }, "label": "Maisie has a picture.", "next": "photo" },
+        {
+          "if": { "not": { "flag": "tolliver_ran" } },
+          "effects": [ { "op": "flag", "flag": "said_pier" } ],
+          "label": "We can't show you that.",
+          "next": "standing"
+        }
+      ]
+    },
+    "photo": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "asks": "maisie",
+      "text": "It's a Polaroid. It's about three inches wide, and it's the whole town out there. He can see that Maisie has something in her hand. He doesn't know what it is.",
+      "reads": { "delphine": { "text": "That's the first thing all week he hasn't known about." } },
+      "choices": [
+        {
+          "if": { "townie": "maisie" },
+          "effects": [ { "op": "flag", "flag": "said_pier" } ],
+          "label": "Pass it down the front row.",
+          "next": "bees"
+        },
+        {
+          "if": { "not": { "townie": "maisie" } },
+          "effects": [ { "op": "flag", "flag": "said_pier" } ],
+          "label": "Let Maisie show them.",
+          "next": "bees"
+        }
+      ]
+    },
+    "bees": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mood": "hard",
+      "mustFinish": true,
+      "text": "It goes along the front row by its edges, and then the second. Both feet off the ground, and his hat in his hand. The woman from Thursday has it the longest. \"There were bees,\" says B.J. Tolliver.",
+      "reads": {
+        "trey": { "text": "Nobody asked him about bees. It's not on the picture. He just told on himself about bees." },
+        "maisie": { "text": "One frame. I'd carried it since Easter." }
+      },
+      "choices": [ { "effects": [ { "op": "startTalk", "talk": "letters" } ], "label": "That's how.", "next": null } ]
+    },
+    "standing": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "text": "Nobody has an answer for that. You don't, either. \"Well, there it is,\" says B.J. Tolliver, kindly. It just stands there, out in the sun, with everybody looking at it.",
+      "reads": { "delphine": { "text": "They want one. Nobody wanted one on Thursday." } },
+      "choices": [ { "effects": [ { "op": "startTalk", "talk": "letters" } ], "label": "Go on.", "next": null } ]
+    },
+    "coat": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "text": "\"Where were we?\" says B.J. Tolliver. He has one hand inside his coat.",
+      "choices": [ { "effects": [ { "op": "startTalk", "talk": "letters" } ], "label": "Go on.", "next": null } ]
+    },
+    "why": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mustFinish": true,
+      "present": [
+        { "id": "minute_page", "next": "page" },
+        { "id": "same_eight", "next": "page" },
+        { "id": "date_to_beat", "next": "page" },
+        { "id": "free_hope_register", "next": "page" }
+      ],
+      "wrong": [ "\"I don't see what that's got to do with a schoolteacher,\" says somebody. They're leaning in, though." ],
+      "text": "He folds up his glasses. \"I'll ask you all just one thing. Why would I hurt that man? He taught my grand-niece. I hardly knew him.\" It's a good question, and he gives it plenty of room.",
+      "reads": {
+        "trey": {
+          "text": "The Low Ground is all along that side, standing. Somebody brought them chairs this time. They said thank you, and they stayed up."
+        }
+      },
+      "choices": [
+        { "if": { "flag": "page_found" }, "label": "We found what Mr. Landry hid.", "next": "page" },
+        { "label": "Ask the Low Ground.", "next": "always" }
+      ]
+    },
+    "page": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "asks": "trey",
+      "text": "One page, in wax paper. It's been behind an apostrophe on the General's monument, right across the street, and every one of them has walked by it all week. Trey has it by the edges.",
+      "reads": {
+        "trey": { "text": "Hester Washington. She's first. I'm going to have to say that one out loud." },
+        "maisie": { "text": "He knows what it is. He's looking at the wax paper, not at us." }
+      },
+      "choices": [
+        {
+          "if": { "all": [ { "townie": "trey" }, { "flag": "register_open" } ] },
+          "effects": [ { "op": "flag", "flag": "said_why" }, { "op": "startScript", "script": "trial_names" } ],
+          "label": "Read it to them.",
+          "next": "eight"
+        },
+        {
+          "if": { "all": [ { "not": { "townie": "trey" } }, { "flag": "register_open" } ] },
+          "effects": [ { "op": "flag", "flag": "said_why" }, { "op": "startScript", "script": "trial_names" } ],
+          "label": "Let Trey read it.",
+          "next": "eight"
+        },
+        {
+          "if": { "all": [ { "townie": "trey" }, { "not": { "flag": "register_open" } } ] },
+          "effects": [ { "op": "flag", "flag": "said_why" } ],
+          "label": "Read it to them.",
+          "next": "alone"
+        },
+        {
+          "if": { "all": [ { "not": { "townie": "trey" } }, { "not": { "flag": "register_open" } } ] },
+          "effects": [ { "op": "flag", "flag": "said_why" } ],
+          "label": "Let Trey read it.",
+          "next": "alone"
+        }
+      ]
+    },
+    "eight": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mustFinish": true,
+      "text": "Rev. Hattie Moss shuts the book, and she keeps a finger in it. She doesn't go and sit down. \"That's why,\" she says to him. \"You asked.\"",
+      "reads": {
+        "delphine": { "text": "She's still scared. She got to the end, and it's still there, and she's standing on it." },
+        "remy": { "text": "That fellow with the chair has sat down in it himself." }
+      },
+      "choices": [ { "label": "That's why.", "next": "behind" } ]
+    },
+    "alone": {
+      "speaker": "trey",
+      "name": "Trey",
+      "mustFinish": true,
+      "text": "\"'Act of sale,'\" Trey reads. \"'April 6, 1867. The Low Ground, paid in full.'\" Then there are eight names. He starts with Hester Washington, and he has to start twice. \"That's my family,\" he tells the microphone. Along the side, some people have taken off their hats. Rev. Hattie Moss is looking at the trunk of her car.",
+      "reads": { "remy": { "text": "Tolliver didn't ask what it was. Anybody would've asked what it was." } },
+      "choices": [ { "label": "That's why.", "next": "behind" } ]
+    },
+    "always": {
+      "speaker": "hattie",
+      "name": "Rev. Hattie Moss",
+      "mood": "hard",
+      "mustFinish": true,
+      "present": [
+        { "id": "minute_page", "next": "page" },
+        { "id": "same_eight", "next": "page" },
+        { "id": "date_to_beat", "next": "page" },
+        { "id": "free_hope_register", "next": "page" }
+      ],
+      "wrong": [ "\"That's not the paper,\" says Rev. Hattie." ],
+      "text": "Rev. Hattie Moss, from the church at Free Hope, comes down to the front. She has knocked on every door on that road since Thursday, and they told her to go on up. \"I'll say what we've always said. We bought it. 1867, and we paid. Somebody always asks us where the paper is.\" She looks at him. \"That schoolteacher asked me in May. He was going to go and find it.\"",
+      "reads": {
+        "delphine": { "text": "She's frightened all the way down. She came up here with it." },
+        "trey": { "text": "I've heard that my whole life. I never heard it through a microphone." }
+      },
+      "choices": [
+        { "if": { "flag": "page_found" }, "label": "We found it.", "next": "page" },
+        {
+          "if": { "not": { "flag": "page_found" } },
+          "effects": [ { "op": "flag", "flag": "said_why" } ],
+          "label": "And then he was dead.",
+          "next": "behind"
+        }
+      ]
+    },
+    "behind": {
+      "speaker": "tolliver",
+      "name": "B.J. Tolliver",
+      "mood": "hard",
+      "mustFinish": true,
+      "present": [
+        { "id": "cut_garnet", "next": "bag" },
+        { "id": "red_bead", "next": "bag" },
+        { "id": "two_in_march", "next": "bag" },
+        { "id": "bank_eyes", "next": "march" }
+      ],
+      "wrong": [ "\"That's not mine,\" says B.J. Tolliver. He's right about that one.", "\"I said one thing,\" says B.J. Tolliver." ],
+      "text": "\"Then show me one thing.\" He isn't saying it to the town now. \"All this talk. You show me one thing I left behind.\" He has both hands on top of the cane.",
+      "reads": { "maisie": { "text": "That isn't a question. That's the first order he's given all day." } },
+      "choices": [
+        {
+          "if": { "any": [ { "pinned": "cut_garnet" }, { "pinned": "red_bead" }, { "deduced": "two_in_march" } ] },
+          "label": "The red one, in the bag.",
+          "next": "bag"
+        },
+        { "label": "Ask Gideon what he found.", "next": "may_i" }
+      ]
+    },
+    "march": {
+      "speaker": "maisie",
+      "name": "Maisie",
+      "mustFinish": true,
+      "present": [ { "id": "cut_garnet", "next": "bag" }, { "id": "red_bead", "next": "bag" }, { "id": "two_in_march", "next": "bag" } ],
+      "wrong": [ "\"Hold on,\" says somebody. \"I'm counting eyes.\"" ],
+      "text": "They can see the bank window from here. The ribbon cutting, in March. It has nine people in it, and six of them are here. They look at the alligator in the picture, and then they all look at the alligator. He moves one hand, so it's over the eyes.",
+      "choices": [ { "label": "Where's the other one?", "next": "may_i" } ]
+    },
+    "bag": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mustFinish": true,
+      "asks": "remy",
+      "text": "The sheriff has Gideon's things in his shirt pocket. He'd meant to give them back today. He shakes the bag out into his palm: bottle caps, a doubloon, and the red one. \"It's a bead,\" says the sheriff. He doesn't sound sure.",
+      "reads": { "remy": { "text": "There's an empty socket on that alligator, and a nick in the silver. I know what goes in there." } },
+      "choices": [
+        {
+          "if": { "townie": "remy" },
+          "effects": [ { "op": "flag", "flag": "said_behind" } ],
+          "label": "It came out of something. Hold still.",
+          "next": "fits"
+        },
+        {
+          "if": { "not": { "townie": "remy" } },
+          "effects": [ { "op": "flag", "flag": "said_behind" } ],
+          "label": "Let Remy see it.",
+          "next": "fits"
+        }
+      ]
+    },
+    "fits": {
+      "speaker": "remy",
+      "name": "Remy",
+      "mustFinish": true,
+      "text": "Remy doesn't ask for the cane. He holds the red one up to the alligator, and turns it a little, and pushes. It clicks. Now it has both its eyes, and it's looking at everybody. \"It winked at me,\" says Gideon. \"It was down between the boards, on the pier.\"",
+      "reads": {
+        "delphine": { "text": "The sun likes them both the same again." },
+        "trey": { "text": "You could hear that click in the back row. I watched it get there." }
+      },
+      "choices": [ { "label": "On the pier.", "next": "pruitt" } ]
+    },
+    "may_i": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "mustFinish": true,
+      "present": [ { "id": "cut_garnet", "next": "bag" }, { "id": "red_bead", "next": "bag" }, { "id": "two_in_march", "next": "bag" } ],
+      "wrong": [ "\"That's nice, too,\" says Gideon. \"But it's the red one I meant.\"" ],
+      "text": "Gideon has his hand up. He's had it up for some time. \"Excuse me,\" he says. \"Can I have my red one back?\" The sheriff gets the bag out of his shirt pocket. He looks at the red one. Then he looks at the alligator, which only has the one eye.",
+      "reads": { "maisie": { "text": "He told that man all about it on Monday. It's in the report, under JUNK." } },
+      "choices": [
+        {
+          "if": { "any": [ { "pinned": "cut_garnet" }, { "pinned": "red_bead" }, { "deduced": "two_in_march" } ] },
+          "label": "Try it.",
+          "next": "bag"
+        },
+        { "effects": [ { "op": "flag", "flag": "said_behind" } ], "label": "Where did you find it, Gideon?", "next": "boards" }
+      ]
+    },
+    "boards": {
+      "speaker": "gideon",
+      "name": "Gideon",
+      "mustFinish": true,
+      "text": "\"On the pier,\" says Gideon. \"Stuck down between the boards. It winked at me.\" The sheriff closes his hand on it. B.J. Tolliver has moved his own hand up over the alligator's face. Nobody says to try it. They're all standing there trying it.",
+      "reads": { "remy": { "text": "It would fit. I can see it from here." } },
+      "choices": [ { "label": "On the pier.", "next": "pruitt" } ]
+    },
+    "pruitt": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "mood": "sad",
+      "mustFinish": true,
+      "text": "\"I did it,\" says Lyle Pruitt. He has come around to the front, with his cap in his hand. Most of them hadn't noticed he was here. \"It was me. All of it.\" \"Lyle,\" says B.J. Tolliver, very gently. He doesn't say no.",
+      "reads": {
+        "delphine": { "text": "He isn't lying to get out of anything. He's lying to pay for something." },
+        "trey": { "text": "He's looking at me. He's an honest man about fish. Somebody ask him about the river." }
+      },
+      "choices": [
+        { "label": "What was Mr. Landry carrying?", "next": "carrying" },
+        { "label": "How deep was it on Sunday?", "next": "deep" },
+        { "label": "Say nothing.", "next": "easy" }
+      ]
+    },
+    "easy": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "hard",
+      "mustFinish": true,
+      "text": "Nobody says anything. It would be so easy. Nobody here ever held a door for Lyle Pruitt, and you can feel the whole town getting ready to let it be him. The sheriff has a hand on his cuffs. He's done this once already this week. He looks at you.",
+      "choices": [
+        { "label": "He didn't. Ask him what Mr. Landry was carrying.", "next": "carrying" },
+        { "label": "He didn't. Ask him how deep it was.", "next": "deep" }
+      ]
+    },
+    "carrying": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "mustFinish": true,
+      "text": "He thinks about it. \"His hat,\" says Lyle Pruitt. \"It was cards,\" says Gideon, from the bottom step. He's sorry to have to say it. \"He had them all in the water with him. I didn't know if I should pick them up.\"",
+      "choices": [ { "label": "You weren't there, Lyle.", "next": "sit" } ]
+    },
+    "deep": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "mustFinish": true,
+      "text": "\"Depends,\" says Lyle Pruitt, and he's got the pencil out before he knows it. He could draw you that whole river. He looks at it, down past the end of the street. \"I don't know,\" he says. \"I wasn't down there Sunday.\" Then he hears that.",
+      "choices": [ { "label": "You weren't there, Lyle.", "next": "sit" } ]
+    },
+    "sit": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mustFinish": true,
+      "text": "\"Sit down, Lyle,\" says the sheriff. He isn't rough about it. Lyle Pruitt sits down on the courthouse steps, like a man who tried to pay for something and had his money handed back. That only leaves the one person standing up there.",
+      "choices": [ { "effects": [ { "op": "startScript", "script": "he_walks" } ], "label": "Mr. Tolliver.", "next": null } ]
+    }
+  }
+}

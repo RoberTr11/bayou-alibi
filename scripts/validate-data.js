@@ -59,6 +59,8 @@ for (const [id, loc] of Object.entries(c.locations)) {
   const grid = c.grids[id];
   if (loc.id !== id) err(w, `id "${loc.id}" must match the file name`);
   const home = loc.spawns.default;
+  cond(`${w}.gathers`, loc.gathers?.if);
+  if (loc.gathers && (!loc.gathers.if || !loc.gathers.locked)) err(w, '"gathers" needs an "if" and a "locked" line');
   for (const [n, [x, y]] of Object.entries(loc.spawns)) if (!isWalkable(grid, x, y)) err(w, `spawn ${n} is not walkable`);
   for (const e of loc.exits) {
     const to = c.locations[e.to];
@@ -97,6 +99,8 @@ for (const [id, talk] of Object.entries(c.talks)) {
     if (!c.townies[node.speaker] && !c.game.sprites[node.speaker]) err(w, `speaker "${node.speaker}" has no face`);
     effects(`${w}.onEnter`, node.onEnter);
     reads(w, node.reads);
+    if (node.asks && !TOWNIE_IDS.includes(node.asks)) err(w, `asks unknown townie "${node.asks}"`);
+    if (node.asks && !node.choices?.some((x) => JSON.stringify(x.if ?? {}).includes(`{"not":{"townie":"${node.asks}"}}`))) err(w, `asks ${node.asks}, so it needs a choice for when nobody is playing them`);
     const slots = node.statements ?? [node];
     if (node.statements) { go(w, node.onFail); if (!node.onFail) err(w, 'testimony needs onFail'); if (!slots.some((s) => s.present)) err(w, 'testimony can never be cracked'); }
     for (const s of slots) {

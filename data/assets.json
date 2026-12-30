@@ -768,6 +768,51 @@
       "note": "Film card: a brown page opened on wax paper, folds showing. A date, 1867, one signature, and seven X's with a name beside each"
     },
     {
+      "id": "card/trial_steps",
+      "kind": "card",
+      "file": "card/trial_steps.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: Tolliver at the microphone on the courthouse steps, over the backs of two rows of heads. One cardboard fan is moving"
+    },
+    {
+      "id": "card/trial_deck",
+      "kind": "card",
+      "file": "card/trial_deck.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: Maisie's tape recorder on a stone step, with the reels going around"
+    },
+    {
+      "id": "card/trial_book",
+      "kind": "card",
+      "file": "card/trial_book.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the first page of the Free Hope register, open on a choir robe, and one finger going down eight names"
+    },
+    {
+      "id": "card/trial_cane",
+      "kind": "card",
+      "file": "card/trial_cane.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the alligator cane leaning on the courthouse rail, and a white sleeve leaving"
+    },
+    {
+      "id": "card/trial_walk",
+      "kind": "card",
+      "file": "card/trial_walk.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: Tolliver going down the courthouse steps, fast. The cane is behind him on the rail, and a man at the bottom is holding out an arm"
+    },
+    {
       "id": "card/tulsa_dial",
       "kind": "card",
       "file": "card/tulsa_dial.png",
@@ -811,6 +856,33 @@
       "episode": "E3",
       "status": "graybox",
       "note": "Square, Friday: a small white beehive with a ribbon on it. The shut state is empty"
+    },
+    {
+      "id": "prop/exercises_open",
+      "kind": "prop",
+      "file": "prop/exercises_open.png",
+      "size": [ 24, 34 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Square, Friday: a typed sheet on the courthouse wall, with one line in pencil and a pencil on a string. The shut state is empty"
+    },
+    {
+      "id": "prop/steps_mic_open",
+      "kind": "prop",
+      "file": "prop/steps_mic_open.png",
+      "size": [ 24, 74 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Courthouse steps: the microphone from the Police Jury. The shut state is empty"
+    },
+    {
+      "id": "prop/left_cane_open",
+      "kind": "prop",
+      "file": "prop/left_cane_open.png",
+      "size": [ 24, 66 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Courthouse steps: the alligator cane, leaning on the rail after he has gone. The shut state is empty"
     },
     {
       "id": "prop/bunting_box_open",
@@ -1143,7 +1215,7 @@
       "size": [ 960, 360 ],
       "episode": "E3",
       "status": "graybox",
-      "note": "The trial"
+      "note": "Saturday, 11:40: a white courthouse with four columns and a clock at eleven-forty, six steps and a rail. Folding chairs on the left, all taken. The Low Ground on the right, standing, beside chairs nobody is using"
     },
     {
       "id": "bg/river_chase",

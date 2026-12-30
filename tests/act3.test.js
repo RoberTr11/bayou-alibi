@@ -34,7 +34,7 @@ for (const n of [1, 2, 3, 4]) {
     const g = localGame(['trey', 'maisie', 'remy', 'delphine'].slice(0, n));
     playAct2(g);
     assert.equal(g.view('trey').objective.id, 'friday');
-    playAct3(g);
+    playAct3(g, { until: 'order' }); // Saturday closes Friday, so this stops before it
     assert.equal(g.view('trey').objective.id, 'end');
     assert.equal(g.view('trey').ending, null);
     for (const place of ['dixie_drive_in', 'town_square', 'dixie_drive_in']) { guide(g).go('trey', place); g.skipFilms(); }
