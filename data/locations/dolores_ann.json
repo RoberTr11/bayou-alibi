@@ -4,7 +4,7 @@
   "size": { "w": 640, "h": 360 },
   "backdrop": "bg/dolores_ann",
   "mood": "day",
-  "gathers": { "if": { "flag": "aboard" }, "locked": "You're on a boat. The road is over there, and there's a river in between." },
+  "gathers": { "if": { "all": [ { "flag": "aboard" }, { "not": { "flag": "on_bar" } } ] }, "locked": "You're on a boat. The road is over there, and there's a river in between." },
   "walk": { "cell": 8, "polys": [ [ [ 32, 288 ], [ 608, 288 ], [ 608, 352 ], [ 32, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
   "map": [ 262, 168 ],
@@ -12,6 +12,23 @@
   "spawns": { "default": [ 230, 322 ] },
   "exits": [],
   "hotspots": [
+    {
+      "id": "the_sand",
+      "name": "The sand",
+      "rect": [ 330, 196, 306, 30 ],
+      "approach": [ 540, 296 ],
+      "fresh": { "flag": "river_run" },
+      "look": [
+        {
+          "say": {
+            "default": "A long yellow sandbar, and it goes right up to the rail. That's what she's sitting on. You could step down onto it.",
+            "remy": "I know that bar. There's a chart of it over the wheel.",
+            "delphine": "It's very old, and it's in a good mood. Percy's standing on it."
+          }
+        }
+      ],
+      "use": [ { "effects": [ { "op": "startScript", "script": "step_off" } ] } ]
+    },
     {
       "id": "the_lady",
       "name": "The Lucky Delta Lady",
@@ -22,7 +39,7 @@
           "say": {
             "default": "Her wheel is still going around, and she isn't. Nobody on her has said anything yet.",
             "remy": "She's hard aground. You could wait for high water, or you could wait for Christmas.",
-            "maisie": "Two people are up on the top deck. One of them has sat down.",
+            "maisie": "Two people are up on the top deck, and they aren't talking.",
             "trey": "Junior's waving. Somebody ought to wave back. I'm waving back.",
             "delphine": "Percy's right out in front of her. He's looking at his feet, and he's so pleased."
           }

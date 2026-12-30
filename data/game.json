@@ -50,6 +50,7 @@
       "cane": "#c9a24b",
       "wide": true
     },
+    "tolliver_no_cane": { "hair": "#d8d2c4", "skin": "#e8b088", "top": "#fff4d6", "legs": "#f2dfaa", "hat": "planter", "wide": true },
     "doc_boudreaux": { "hair": "#d8d2c4", "skin": "#e0b97e", "top": "#6b6a68", "legs": "#3b3b3f", "bag": true },
     "pruitt": { "hair": "#2a1c14", "skin": "#c28a68", "top": "#3b3b3f", "legs": "#14232a", "hat": "cap" },
     "tad": { "hair": "#c08e56", "skin": "#fff4d6", "top": "#93b5d1", "legs": "#d8d2c4", "cravat": true },

@@ -107,5 +107,8 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **A film sets flags in `onComplete`,** which runs for skipped beats too. Set a result in an early beat and the flag that moves the story on in the last one: see `he_walks.json`.
 - **Fog has to be flat too.** A `glow` between two light grays comes out green, like a `fade` does. See `bank` in `cardsRiver.js`.
 - **The river panel shuts on the last stretch.** Its line in the log is never seen. Anything the players must read there goes in the film after it.
+- **Browsers are told a film's id.** `beat` sends `scriptId`, and a hidden result in the name is a leak. See `bank_wades.json`.
+- **A silence belongs inside its `keep` beat.** Put the `wait` after the line, in the same beat. In a beat of its own, a majority can skip it. See `pruitt_tells.json`.
+- **A person who sits down needs a prop, not a pose.** Swap the NPC for a hotspot with a painted prop, under another id, and set the flag in the choice, so a restart reopens the right half of the talk. See `pruitt_sitting` in `freedmens_bar.json`.
 - **A timer does not survive a restart.** Keep the deadline in `party`, empty it in `hydrate`, and start it again from `flush`. See `until` in `game/river.js`.
 - **Three notes are told only in Act 1**: `rope_burn` and `pedestal_call` (Remy and Trey, each only if standing there when Tolliver arrives in the Square) and `chisel_man` (Sarge). A party can start Act 2 without them, and then `monday_salve`, `pruitt_hunting` or `same_dust` can never be made. They are `ACT1_ONLY` in `tests/helpers/act2.js`. Never hang anything `needed` on them, and do not add to that list to turn a test green. `limp_tape` used to be a fourth: `reviewing_stand` in the Square is its second chance.

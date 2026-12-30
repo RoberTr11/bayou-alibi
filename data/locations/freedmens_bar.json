@@ -1,0 +1,321 @@
+{
+  "id": "freedmens_bar",
+  "name": "Freedmen's Bar",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/freedmens_bar",
+  "mood": "day",
+  "gathers": { "if": { "flag": "on_bar" }, "locked": "There's water on every side of you. You're staying until this is done." },
+  "walk": { "cell": 8, "polys": [ [ [ 104, 284 ], [ 632, 284 ], [ 632, 352 ], [ 104, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
+  "map": [ 276, 160 ],
+  "props": [
+    { "key": "levee_crowd", "x": 704, "y": 146, "w": 256, "h": 62, "openWhen": "levee_crowd" },
+    { "key": "pruitt_sits", "x": 150, "y": 190, "w": 56, "h": 92, "openWhen": "pruitt_sitting" },
+    { "key": "white_hat", "x": 662, "y": 282, "w": 34, "h": 18, "openWhen": "white_hat" }
+  ],
+  "spawns": { "default": [ 300, 322 ] },
+  "exits": [],
+  "hotspots": [
+    {
+      "id": "the_sand",
+      "name": "The sand",
+      "rect": [ 300, 284, 320, 70 ],
+      "approach": [ 440, 316 ],
+      "look": [
+        {
+          "say": {
+            "default": "Yellow sand, a long way out from anybody's front door. It's packed down hard. It's been here a good while.",
+            "remy": "I've steered around this my whole life. There's a pole to tell you where it is. I thought it was only in the way.",
+            "maisie": "FREEDMEN'S BAR, on every chart for eighty years. You can lose a page out of a book. It's harder to lose a sandbar.",
+            "trey": "This is ours. This is as far as it goes, right out to here. My auntie always said so, and I always said yes, ma'am.",
+            "delphine": "There are a lot of feet in it. They aren't sad. They're standing where they said they would."
+          }
+        }
+      ]
+    },
+    {
+      "id": "the_lady",
+      "name": "The Lucky Delta Lady",
+      "rect": [ 270, 80, 330, 170 ],
+      "approach": [ 440, 292 ],
+      "look": [
+        {
+          "if": { "flag": "arrested" },
+          "say": {
+            "default": "Her wheel has stopped. Without it, you can hear how much of the noise all week was her.",
+            "remy": "She'll want two tugs and a spring flood. Or she can stay. She looks all right there.",
+            "trey": "Junior's sitting on the top step with his captain's hat in his lap. I waved. He waved the hat."
+          }
+        },
+        {
+          "say": {
+            "default": "She's a lot bigger when she's out of the water. Her wheel's still going, and it's throwing sand.",
+            "remy": "She drew four feet, and there's two under her. That's all there is to it.",
+            "maisie": "The top deck's empty. That's the one they heard him walking on.",
+            "trey": "Junior's up in the pilothouse, holding on to the wheel. He's looking straight ahead, like it's a test."
+          }
+        }
+      ]
+    },
+    {
+      "id": "the_tug",
+      "name": "The Dolores Ann",
+      "rect": [ 0, 170, 100, 110 ],
+      "approach": [ 112, 300 ],
+      "look": [ { "say": { "default": "The Dolores Ann, with her nose on the sand. She looks like she's waiting to be told she did all right.", "remy": "\"You did all right,\" I tell her." } } ]
+    },
+    {
+      "id": "pruitt_sitting",
+      "name": "Lyle Pruitt",
+      "rect": [ 150, 190, 56, 92 ],
+      "approach": [ 284, 300 ],
+      "if": { "flag": "pruitt_sat" },
+      "look": [
+        {
+          "say": {
+            "default": "He's sitting on the front of the deck with his boots hanging over. The cigarette has burned most of the way down. He's forgotten he has it.",
+            "trey": "From there he can see the whole river. He's looking at it like somebody's going to ask him about it.",
+            "delphine": "It's quiet in there. I don't think he knows yet that he's allowed to get up."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "not": { "flag": "week_said" } }, "effects": [ { "op": "startTalk", "talk": "pruitt" } ] },
+        { "who": "pruitt", "say": "\"I'd have to write all that down, I guess,\" says Lyle Pruitt. He thinks about it. \"I can write it down.\"" }
+      ]
+    },
+    {
+      "id": "shallows",
+      "name": "The water",
+      "rect": [ 640, 304, 70, 48 ],
+      "approach": [ 624, 320 ],
+      "look": [
+        {
+          "if": { "flag": "arrested" },
+          "say": { "default": "There's a line of footprints down to it. They're straight, and deep, and far apart.", "remy": "Same as the pier. Straight, and deep, and far apart." }
+        },
+        { "say": { "default": "There's a strip of brown water between you and the bank. You could wade it. Anybody could.", "remy": "Knee deep. Anybody could walk it who could walk." } }
+      ]
+    },
+    {
+      "id": "white_hat",
+      "name": "A white hat",
+      "rect": [ 658, 278, 42, 24 ],
+      "approach": [ 624, 296 ],
+      "if": { "flag": "arrested" },
+      "look": [
+        {
+          "say": {
+            "default": "It's going around in a slow circle. Nobody's gone in after it.",
+            "maisie": "I'm out of film. It's all right. I don't think this one's for the paper.",
+            "delphine": "Percy's watching it. He knows a good deal about things that float."
+          }
+        }
+      ],
+      "take": [ { "say": { "default": "You let it go around." } } ]
+    },
+    {
+      "id": "levee",
+      "name": "The levee road",
+      "rect": [ 704, 150, 256, 54 ],
+      "approach": [ 624, 292 ],
+      "if": { "not": { "flag": "arrested" } },
+      "look": [
+        {
+          "say": {
+            "default": "A long way back toward town, there's something on the levee road. It's moving, and it has a lot of hats.",
+            "remy": "That's folks walking. It's a mile and a half, in the heat, in church shoes.",
+            "maisie": "That's everybody. The sheriff and the captain had the car. The rest of them just got up and followed him.",
+            "trey": "That's my auntie in the yellow. She's out in front."
+          }
+        }
+      ]
+    },
+    {
+      "id": "levee_crowd",
+      "name": "The town",
+      "rect": [ 704, 146, 256, 58 ],
+      "approach": [ 624, 292 ],
+      "if": { "flag": "arrested" },
+      "look": [
+        {
+          "say": {
+            "default": "They walked the whole way, in church shoes. Some of them brought their chairs, and nobody has sat down.",
+            "remy": "Somebody's carried a chair a mile and a half, and now he's holding it like a hat.",
+            "maisie": "I keep waiting for somebody to say what they always knew. Nobody's saying it.",
+            "trey": "The Low Ground's at the front. There isn't a side to stand on, out here. My auntie's looking at where I'm standing.",
+            "delphine": "They're all going back over the same week. Every one of them said good morning to him."
+          }
+        }
+      ],
+      "talk": [ { "say": "\"A week,\" says the woman from Thursday. She isn't saying it to you. \"I took that man a pie.\"" } ]
+    },
+    {
+      "id": "cruiser",
+      "name": "The cruiser",
+      "rect": [ 806, 206, 134, 58 ],
+      "approach": [ 624, 300 ],
+      "look": [
+        {
+          "if": { "all": [ { "flag": "arrested" }, { "flag": "josie_called" } ] },
+          "say": {
+            "default": "Gideon has the front seat, with his elbow out of the window. He's showing B.J. Tolliver a bottle cap. He's holding it up so he can see it through the wire.",
+            "delphine": "That car's never had anybody happy in it before. It doesn't know what to do."
+          }
+        },
+        {
+          "if": { "all": [ { "flag": "arrested" }, { "flag": "josie_book" } ] },
+          "say": {
+            "default": "The sheriff's in the front, with the book open on the wheel. B.J. Tolliver's in the back. One of them is reading.",
+            "maisie": "He's got one finger on the page. That's how you read a thing you don't want to lose your place in.",
+            "delphine": "He's gone back to the start again."
+          }
+        },
+        {
+          "if": { "flag": "arrested" },
+          "say": { "default": "B.J. Tolliver is in the back seat, with no hat on. He looks like somebody's grandfather. He looks like he's waiting to be driven home." }
+        },
+        { "say": { "default": "The parish cruiser, pulled up on the grass with both its front doors open. The light's going around, and there's no siren." } }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "pruitt",
+      "name": "Lyle Pruitt",
+      "sprite": "pruitt",
+      "pos": [ 180, 256 ],
+      "approach": [ 284, 300 ],
+      "facing": "right",
+      "if": { "not": { "flag": "pruitt_sat" } },
+      "fresh": { "not": { "flag": "pruitt_sat" } },
+      "look": [
+        {
+          "say": {
+            "default": "He's come down to the front of the deck, behind B.J. Tolliver. He's standing where he always stands.",
+            "remy": "His boots are dry. He could've been over the side and gone by now. He's waiting to be told.",
+            "delphine": "He's trying to remember the last thing he did that was his own idea. It was sitting down on some steps."
+          }
+        }
+      ],
+      "talk": [ { "effects": [ { "op": "startTalk", "talk": "pruitt" } ] } ]
+    },
+    {
+      "id": "tolliver",
+      "name": "B.J. Tolliver",
+      "sprite": "tolliver_no_cane",
+      "pos": [ 236, 256 ],
+      "approach": [ 300, 300 ],
+      "facing": "right",
+      "if": { "not": { "flag": "arrested" } },
+      "look": [
+        {
+          "say": {
+            "default": "White linen, with no cane. He keeps moving his right hand to where the top of it would be.",
+            "remy": "He's standing with his weight on both legs. It looks good on him. It's a shame about the rest of it.",
+            "maisie": "He's already picked who he's going to talk to, and it isn't any of us.",
+            "trey": "He called me by name. First time all week I didn't answer.",
+            "delphine": "He can't hear the sand at all. It's being so loud."
+          }
+        }
+      ],
+      "talk": [ { "say": "He looks over the top of your head, at the bank. He's working out how far it is." } ]
+    },
+    {
+      "id": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "sprite": "sheriff_mouton",
+      "pos": [ 766, 292 ],
+      "approach": [ 624, 300 ],
+      "facing": "left",
+      "if": { "not": { "all": [ { "flag": "arrested" }, { "flag": "josie_book" } ] } },
+      "look": [
+        { "if": { "flag": "arrested" }, "say": { "default": "He's looking at his hands. He's got one of them holding on to the other one." } },
+        { "say": { "default": "He's standing on the bank with a paper cup of coffee. He's as close to the water as you can get and still be dry." } }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "arrested" },
+          "who": "sheriff_mouton",
+          "say": "\"I've held a door for him myself,\" says the sheriff. \"Every time. I never once wondered how he got in when I wasn't there.\""
+        },
+        { "who": "sheriff_mouton", "say": "\"I can hear you all fine from here,\" says the sheriff, across the water. \"I can hear all of you.\"" }
+      ]
+    },
+    {
+      "id": "bo_fontaine",
+      "name": "Captain Fontaine",
+      "sprite": "bo_fontaine",
+      "pos": [ 878, 316 ],
+      "approach": [ 624, 316 ],
+      "facing": "left",
+      "look": [
+        {
+          "say": {
+            "default": "He's found himself a stump to stand next to. He's looking at where the Lady is, and at where the water is.",
+            "remy": "He's nodding. It's only a small one. You'd have to have worked for him."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "flag": "arrested" }, "who": "bo_fontaine", "say": "\"High water's in April,\" says Captain Fontaine. He's looking at the Lady. \"She can think about it.\"" },
+        { "who": "bo_fontaine", "say": "\"My granddaddy called it that,\" says Captain Fontaine. He means the sand. \"Freedmen's.\"" }
+      ]
+    },
+    {
+      "id": "zelda",
+      "name": "Zelda",
+      "sprite": "zelda",
+      "pos": [ 816, 306 ],
+      "approach": [ 624, 308 ],
+      "facing": "left",
+      "if": { "flag": "arrested" },
+      "look": [
+        {
+          "say": {
+            "default": "She walked down with everybody else. She's standing by the cruiser, with her arms folded, like it's her truck.",
+            "trey": "People have made room for her. Tuesday they'd have crossed the road."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "flag": "josie_called" }, "who": "zelda", "say": "\"Look at him,\" says Zelda. She means Gideon. \"Front seat. I'll never get him back in the truck.\"" },
+        { "if": { "flag": "josie_book" }, "who": "zelda", "say": "\"He hasn't asked me for the number,\" says Zelda. \"That's all right. He's only on July.\"" },
+        { "if": { "flag": "book_given" }, "who": "zelda", "say": "She has a black date book under her arm. \"He still hasn't asked,\" says Zelda. \"I brought it, in case today was the day.\"" },
+        { "who": "zelda", "say": "\"I've played a lot of towns,\" says Zelda. \"I never heard one go this quiet.\"" }
+      ]
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon",
+      "sprite": "gideon",
+      "pos": [ 744, 326 ],
+      "approach": [ 624, 328 ],
+      "facing": "left",
+      "if": { "all": [ { "flag": "arrested" }, { "not": { "flag": "josie_called" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "He's sitting on the bank with his boots in the river. Nobody told him to stay put, so he came with everybody else.",
+            "delphine": "He's looking for shiny things. He's found two already."
+          }
+        }
+      ],
+      "talk": [ { "who": "gideon", "say": "\"Nobody's said I can go,\" says Gideon. \"But nobody's said I can't, and it's been a while.\"" } ]
+    },
+    {
+      "id": "green_ghost",
+      "name": "The Green Ghost",
+      "sprite": "green_ghost",
+      "pos": [ 560, 300 ],
+      "approach": [ 524, 312 ],
+      "facing": "left",
+      "if": { "townie": "delphine" },
+      "look": [ { "say": { "default": "Sand.", "delphine": "I'm only looking at the sand. Some of it's wearing a cardigan." } } ],
+      "talk": [
+        { "if": { "flag": "arrested" }, "say": { "default": "Sand.", "delphine": "\"I know,\" I say. \"I heard him too.\" We don't say anything else for a while. He's good at it, now." } },
+        { "say": { "default": "Sand.", "delphine": "\"Yes, I see it,\" I say. \"It's very nice sand. You were right about all of it.\"" } }
+      ]
+    }
+  ]
+}

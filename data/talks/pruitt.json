@@ -1,0 +1,37 @@
+{
+  "id": "pruitt",
+  "while": { "all": [ { "flag": "on_bar" }, { "not": { "flag": "week_said" } } ] },
+  "start": "told",
+  "starts": [ { "if": { "flag": "pruitt_sat" }, "node": "sat" } ],
+  "nodes": {
+    "told": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "mood": "sad",
+      "mustFinish": true,
+      "text": "B.J. Tolliver has a hand on the back of Lyle Pruitt's neck. He tells him to say he did it. He says it out loud, with the sheriff standing right over there on the bank. Lyle Pruitt takes his cap off, and you can see him getting ready to.",
+      "reads": {
+        "maisie": { "text": "On the steps, that was his own idea. This time somebody told him to, and we all heard who." },
+        "trey": { "text": "Water carries. The sheriff got every word of that. He's put his coffee down." }
+      },
+      "choices": [
+        { "label": "You weren't there, Lyle.", "next": "sat", "effects": [ { "op": "flag", "flag": "pruitt_sat" } ] },
+        { "label": "Say nothing.", "next": "sat", "effects": [ { "op": "flag", "flag": "pruitt_sat" } ] }
+      ]
+    },
+    "sat": {
+      "speaker": "pruitt",
+      "name": "Lyle Pruitt",
+      "mustFinish": true,
+      "text": "Lyle Pruitt sits down. Nobody told him to. He sits down on the front of the deck with his boots hanging over, and he finds a cigarette, and he lights it. B.J. Tolliver tells him again. Lyle Pruitt shakes the match out, and he looks for somewhere to put it.",
+      "reads": {
+        "remy": { "text": "I've never seen that man sit down while the other one was standing up." },
+        "delphine": { "text": "He's waiting for the part of him that always gets up. It isn't getting up." }
+      },
+      "choices": [
+        { "label": "Go ahead, Lyle.", "next": null, "effects": [ { "op": "startScript", "script": "pruitt_tells" } ] },
+        { "label": "Wait.", "next": null, "effects": [ { "op": "startScript", "script": "pruitt_tells" } ] }
+      ]
+    }
+  }
+}

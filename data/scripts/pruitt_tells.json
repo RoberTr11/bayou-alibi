@@ -1,0 +1,55 @@
+{
+  "id": "pruitt_tells",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "bar_deck", "ms": 1600 },
+        { "op": "say", "name": "Lyle Pruitt", "text": "\"Mr. Tolliver taught me to read when I was thirty-one. I figured I'd never be done paying for that.\"" },
+        { "op": "caption", "text": "He looks across at the bank. It's the sheriff he's talking to." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "bar_deck", "ms": 900 },
+        { "op": "say", "name": "Lyle Pruitt", "text": "\"He taught me to walk like him, too. Said it was a joke, for the roast.\"" },
+        { "op": "say", "name": "Lyle Pruitt", "text": "\"Took a week.\"" },
+        { "op": "wait", "ms": 5000 }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_still", "ms": 1800 },
+        { "op": "caption", "text": "Up in the pilothouse, Junior Gaudet shuts off the wheel. It goes around twice more, and it stops." },
+        { "op": "caption", "text": "Nobody needs a week to lose his temper." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine has put her hand out, low down, the way you would if somebody next to you had sat down hard.",
+            "delphine": "Percy has sat down on the sand. \"'Sunday week,' he told me,\" says Percy. \"I thought he wanted the time to find the papers.\""
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "act2_walker_done",
+          "options": { "pruitt": "You wrote his name down on Thursday night, and it was in the paper. Nobody looks at you. You're glad they don't." },
+          "text": "So that's who was up on the top deck on Sunday. Four people heard him, and they told you just what they heard."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_wade", "ms": 1800 },
+        { "op": "caption", "text": "B.J. Tolliver looks around for somebody to say something. Then he climbs over the rail, in his white linen, and he wades for the bank." },
+        { "op": "caption", "text": "It's up to his knees. He doesn't limp. His hat comes off halfway across, and he doesn't go back for it." }
+      ],
+      "onComplete": [
+        { "op": "flag", "flag": "week_said" },
+        { "if": { "flag": "won_gold" }, "op": "startScript", "script": "bank_wades" },
+        { "if": { "all": [ { "flag": "won_silver" }, { "not": { "flag": "won_gold" } } ] }, "op": "startScript", "script": "bank_waits" },
+        { "if": { "not": { "any": [ { "flag": "won_silver" }, { "flag": "won_gold" } ] } }, "op": "startScript", "script": "bank_door" }
+      ]
+    }
+  ]
+}

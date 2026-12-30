@@ -178,7 +178,14 @@
     "id": "bar",
     "if": { "flag": "river_run" },
     "text": "The Lucky Delta Lady isn't going anywhere, and neither is he.",
-    "hint": "This is as far as the story goes for now. What happens on the sand comes next.",
+    "hint": "Step over the rail of the tug, onto the sand. Then go and talk to Lyle Pruitt. He's on the front of the steamer, standing where he always stands.",
+    "done": { "flag": "arrested" }
+  },
+  {
+    "id": "dusk",
+    "if": { "flag": "arrested" },
+    "text": "It's still Founders' Day. Nobody knows what to do with it.",
+    "hint": "This is as far as the story goes for now. What happens at sunset comes next.",
     "done": { "flag": "never" }
   },
   { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The Mayor is under the old oak in the Square, if nobody has asked after her headache. Zelda has played this town before, and somebody might ask who left with her. Maisie would like a look in the sheriff's bottom drawer while he's on the phone. The corkboard still takes string. When you've got what you want, write your names on the order of exercises in the Square. Friday won't come back after that.", "done": { "flag": "never" } }

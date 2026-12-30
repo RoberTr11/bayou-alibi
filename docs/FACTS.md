@@ -107,7 +107,18 @@ Saturday, about noon. `aboard` from the moment they cast off, `river_run` once t
 - **His answers:** Vermont 14 (January 1777 to March 1791); stripes 13 (4 U.S.C. 1, and the law since 1818); 1841 to 1867, 26; the sheriff and Josie 13 (1978 to 1991); the supper table 0. If `josie_called`, he asks how many numbers you dial to call another state instead: 11, counting the 1. All true in July 1991. The crawfish question (8) was left out, because five questions fill the five stretches.
 - **Help they earned:** `percy_told`; `cb_1033` (eleven of the regulars drove out to mile marker forty for the fake call, and found out later it was for Gideon); any `offer_<townie>` on the board (Ma, at the landing: the back wheel has been throwing boards since Easter); `tolliver_met` and the note `limp_tape`, in anybody's notebook (Tuesday's tape over the loudhailer: "Everything else is weather"). The last two were settled by Robert. He never calls the boat a toy.
 - **Junior Gaudet** has the steamer's wheel, for cash, and is sorry about it. If he hears the tape he eases off.
-- **At the end** the *Lucky Delta Lady* has stopped with her wheel still turning. Nobody has said why, or named the bar. Captain Fontaine and the sheriff are on the bank, by the cruiser. The party is on the deck of the tug.
+- **At the end** the *Lucky Delta Lady* has stopped with her wheel still turning. Nobody has said why, or named the bar, until they step off. Captain Fontaine and the sheriff are on the bank, by the cruiser. The party is on the deck of the tug.
+
+## Freedmen's Bar
+Saturday, early afternoon. `on_bar` from the moment they step off the tug, `week_said` once Pruitt has told it, `arrested` once it is done.
+- **The bar** is on every chart from 1870 to 1950. The new ones only say SHOAL. The chart in the *Dolores Ann* is from 1931. Captain Fontaine's grandfather called it Freedmen's. Trey's auntie always said it was theirs, and he had never stood on it.
+- **Lyle Pruitt** is ordered to say he did it (told, not quoted). At the trial it was his own idea. This time he sits down without being told (`pruitt_sat`) and lights a cigarette. "Mr. Tolliver taught me to read when I was thirty-one." "He taught me to walk like him, too. Said it was a joke, for the roast." "Took a week." (Robert) The line comes last, with five seconds after it.
+- **Percy** says only Delphine's line: "'Sunday week,' he told me. I thought he wanted the time to find the papers." So he knows now who it was.
+- **Junior** shut off the steamer's wheel. She is still on the bar, for good or until high water.
+- **Tolliver** says one thing, "I kept this town alive, Delmar," and the sheriff says one thing back. He wades without a limp. His hat came off and is still floating. The cane is still on the courthouse rail.
+- **The town** (Robert) walked down the levee road from the courthouse, a mile and a half, in all three endings. With `won_gold` the sheriff wades in to meet him; with `won_silver` he waits on the bank. With neither, the town gets there first, and the man who had his arm out at the courthouse opens the back door of the cruiser and holds it. Nobody shouts.
+- **Afterwards goes by Josie, not by the result.** `josie_called`: the sheriff gives Gideon back his bag, without the red stone, and the front seat, and cannot say it. `josie_book`: Zelda gives him the black book, to keep, and he reads it in the front of the cruiser. Neither: she still has it. He has not asked her for the number.
+- **Nobody has driven anywhere yet.** Tolliver is in the back of the cruiser. The road is full of people.
 
 ## What the Offers cost
 Seen by anybody who looks, once `jury_signed` is set. Nothing shows for a townie who asked for time or never answered. Confessing later turns the gift into the cost.

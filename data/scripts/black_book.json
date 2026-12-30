@@ -1,0 +1,22 @@
+{
+  "id": "black_book",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_book", "ms": 1600},
+        { "op": "caption", "text": "Zelda comes down off the levee, by herself. She has a black date book with a rubber band around it. She looks at who's in the back of the cruiser, and then she holds the book out to the sheriff." },
+        { "op": "say", "name": "Zelda", "text": "\"That's yours,\" says Zelda. \"You can keep it.\"" },
+        { "op": "caption", "text": "He takes his hat off to take it." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "bar_page", "ms": 1600},
+        { "op": "caption", "text": "The road's full of people, so nobody's driving anywhere yet. He gets in the front, and he shuts the door, and he takes the rubber band off. It falls open at the week of July 17, 1978." },
+        { "op": "caption", "text": "He reads every line of it. Tickets, gas, ice, tickets. He goes down the sums with one finger, and he stops at the bottom of each one, where she carried." },
+        { "op": "caption", "text": "B.J. Tolliver asks him what he's got there. The sheriff turns the page." }
+      ]
+    }
+  ]
+}

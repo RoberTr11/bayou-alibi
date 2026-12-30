@@ -1,4 +1,4 @@
-// Placeholder paintings: Free Hope, on the Low Ground. And the courthouse steps, on Saturday.
+// Placeholder paintings: Free Hope, on the Low Ground. And Saturday: the courthouse steps, the tug, Freedmen's Bar.
 import { rng } from './kit.js';
 import { lady } from './scenesDark.js';
 
@@ -130,4 +130,64 @@ export function dolores_ann(k, w) {
   for (let x = 290; x < w; x += 58) k.box(x, 232, 5, 34, '#c4472e');
   k.box(286, 230, w - 286, 5, '#c4472e').box(286, 247, w - 286, 3, '#c4472e');
   k.oval(556, 292, 26, 7, '#e0b97e').oval(556, 288, 26, 7, '#c08e56').oval(556, 288, 13, 3, '#6b6a68');
+}
+
+/** The parish cruiser, side on, facing left. Film cards use it too. */
+export function cruiser(k, x, y, s = 1) {
+  const B = (a, b, w, h, c) => k.box(x + a * s, y + b * s, w * s, h * s, c);
+  k.poly('#d8d2c4', [x + 30 * s, y + 20 * s], [x + 42 * s, y], [x + 90 * s, y], [x + 104 * s, y + 20 * s]).poly('#14232a', [x + 36 * s, y + 19 * s], [x + 45 * s, y + 4 * s], [x + 64 * s, y + 4 * s], [x + 64 * s, y + 19 * s]).poly('#14232a', [x + 68 * s, y + 19 * s], [x + 68 * s, y + 4 * s], [x + 87 * s, y + 4 * s], [x + 98 * s, y + 19 * s]);
+  B(0, 19, 130, 22, '#d8d2c4'); B(0, 28, 130, 5, '#c9a24b'); B(34, 20, 32, 20, '#3b3b3f'); B(68, 20, 30, 20, '#3b3b3f'); B(0, 39, 130, 4, '#6b6a68'); B(0, 22, 5, 6, '#f2dfaa'); B(125, 22, 5, 7, '#c4472e');
+  B(58, -5, 10, 5, '#c4472e'); B(68, -5, 10, 5, '#2f4a7a'); B(60, 24, 5, 2, '#d8d2c4'); B(92, 24, 5, 2, '#d8d2c4');
+  for (const a of [24, 106]) k.oval(x + a * s, y + 42 * s, 11 * s, 11 * s, '#0b1214').oval(x + a * s, y + 42 * s, 5 * s, 5 * s, '#a39f96');
+}
+
+/** The sand, with the steamer up on it, a strip of water, and the bank. */
+export function freedmens_bar(k, w) {
+  k.fade(0, 0, w, 200, '#5a7fae', '#93b5d1', '#f2dfaa');
+  for (const [x, y, s] of [[180, 50, 1.2], [690, 40, 1]]) k.oval(x, y, 60 * s, 9 * s, '#fff4d6').oval(x + 20 * s, y - 8 * s, 30 * s, 9 * s, '#fff4d6');
+  k.trees(0, w, 206, 56, '#5f8f5e', 37).fade(0, 200, w, 160, '#5a7fae', '#2f4a7a');
+  const r = rng(53);
+  for (let i = 0; i < 90; i++) k.box(r() * w, 206 + r() * 150, 8 + r() * 26, 1, i % 4 ? '#93b5d1' : '#fff4d6');
+  // the bank and the levee
+  k.poly('#5f8f5e', [690, 212], [w, 200], [w, 262], [690, 262]).poly('#c08e56', [690, 210], [w, 198], [w, 206], [690, 217]).poly('#8fb27a', [712, 262], [w, 250], [w, 360], [736, 360], [716, 310]).poly('#96693e', [706, 262], [716, 262], [722, 310], [742, 360], [730, 360], [710, 310]);
+  for (let i = 0; i < 80; i++) k.box(746 + r() * 210, 264 + r() * 92, 2, 4, i % 2 ? '#5f8f5e' : '#c3d19a');
+  k.box(894, 300, 22, 14, '#6e4a2e').oval(905, 300, 11, 4, '#c08e56');
+  cruiser(k, 806, 216);
+  // the sand: flat color in bands, or the palette turns it green
+  k.poly('#c08e56', [70, 300], [130, 262], [360, 246], [600, 254], [648, 290], [642, 340], [600, 360], [84, 360]).poly('#e0b97e', [84, 302], [140, 266], [360, 251], [590, 259], [634, 292], [628, 338], [590, 360], [98, 360]).poly('#f2dfaa', [150, 300], [260, 284], [480, 282], [590, 298], [520, 312], [250, 314]);
+  for (let i = 0; i < 150; i++) k.box(120 + r() * 480, 272 + r() * 84, 5 + r() * 16, 1, i % 3 ? '#c08e56' : '#fff4d6');
+  k.box(606, 218, 4, 74, '#6e4a2e').box(598, 218, 20, 12, '#fff4d6').box(601, 222, 14, 4, '#c4472e'); // the pole that tells you where it is
+  // the steamer, up on it, and the front of her deck
+  lady(k, 232, 160, 1.34);
+  k.poly('#8f2f27', [140, 262], [250, 250], [250, 264], [160, 282]).planks(138, 250, 124, 10, '#c08e56', '#96693e', 4).box(138, 259, 124, 4, '#4a3020');
+  for (const x of [142, 200, 256]) k.box(x, 222, 3, 30, '#fff4d6');
+  k.box(142, 222, 117, 3, '#fff4d6');
+  for (let i = 0; i < 26; i++) k.box(236 + i * 14 + r() * 8, 250 + r() * 7, 12, 5, i % 2 ? '#e0b97e' : '#c08e56'); // sand, up around her
+  // the tug's nose
+  k.poly('#8f2f27', [0, 236], [78, 224], [96, 222], [80, 280], [0, 286]).poly('#c4472e', [0, 236], [78, 224], [96, 222], [92, 238], [0, 250]).box(0, 276, 82, 5, '#14232a').box(0, 186, 34, 50, '#fff4d6').box(0, 180, 40, 7, '#c4472e').box(8, 194, 20, 16, '#93b5d1').box(16, 168, 18, 12, '#6b6a68').text('ANN', 60, 246, 11, '#fff4d6', 'center');
+  for (const y of [254]) for (const x of [16, 46]) k.oval(x, y + 6, 8, 8, '#0b1214').oval(x, y + 6, 3, 3, '#3b3b3f');
+}
+
+/** The town, along the top of the levee. */
+export function levee_crowd(k, open) {
+  if (!open) return;
+  const wear = ['#fff4d6', '#2f4a7a', '#5a1f1f', '#e0527a', '#0b1214', '#c9a24b', '#93b5d1', '#1d2a4a'];
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 15; i++) {
+    const x = 10 + i * 17 + row * 8; const y = 21 + row * 9 - i * 0.6;
+    k.box(x - 4, y + 25, 3, 8, '#2a1c14').box(x + 2, y + 25, 3, 8, '#2a1c14'); head(k, x, y, SKIN[(i * 5 + row) % 6], wear[(i * 3 + row * 2) % 8], ['#fff4d6', '#0b1214', '#a39f96', '#4a3020'][(i + row) % 4]);
+    if (i % 5 === 2 && row) k.box(x + 6, y + 12, 9, 2, '#3b3b3f').line(x + 7, y + 6, x + 14, y + 24, '#3b3b3f', 2);
+  }
+}
+
+/** On the front of the deck, with his boots hanging over. */
+export function pruitt_sits(k, open) {
+  if (!open) return;
+  k.poly('#3b3b3f', [16, 30], [36, 30], [39, 60], [14, 60]).box(13, 57, 27, 9, '#14232a').box(17, 64, 8, 18, '#14232a').box(30, 64, 8, 18, '#0b1214').box(15, 80, 12, 5, '#0b1214').box(29, 80, 12, 5, '#0b1214');
+  k.oval(27, 19, 8, 10, '#c28a68').box(18, 9, 17, 5, '#2a1c14').box(30, 18, 2, 3, '#0b1214').line(34, 36, 44, 46, '#3b3b3f', 6).line(44, 46, 40, 28, '#c28a68', 4).box(38, 24, 8, 2, '#fff4d6').box(45, 24, 2, 2, '#e8795a').box(4, 58, 12, 5, '#3b3b3f');
+  for (let i = 0; i < 5; i++) k.box(47 + (i % 2) * 2, 19 - i * 4, 2, 3, '#d8d2c4');
+}
+
+export function white_hat(k, open) {
+  if (!open) return;
+  k.oval(17, 12, 16, 4, '#93b5d1').oval(17, 10, 14, 4, '#fff4d6').box(10, 2, 14, 8, '#fff4d6').box(10, 7, 14, 3, '#8f2f27');
 }

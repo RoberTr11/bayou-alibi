@@ -1,0 +1,38 @@
+{
+  "id": "bank_door",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_bank", "ms": 1600},
+        { "op": "caption", "text": "The sheriff is standing on it. He puts a hand out, to help him up the bank. He's done it for years. Then he sees his own hand, and it stops where it is." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_door", "ms": 1600},
+        { "op": "caption", "text": "There are church hats all along the top of the levee. The whole town has walked down the levee road, and some of them have brought their chairs. Nobody shouts. Nobody says anything at all." },
+        { "op": "caption", "text": "A man comes down to the cruiser. He's the one who had his arm out, at the bottom of the courthouse steps. He opens the back door, and he holds it." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "bar_door", "ms": 600},
+        { "op": "say", "name": "B.J. Tolliver", "text": "\"I kept this town alive, Delmar.\"" },
+        { "op": "caption", "text": "The sheriff looks at all those people. He looks at the door." },
+        { "op": "say", "name": "Sheriff Mouton", "text": "\"That's what I told myself.\"" }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_cuffs", "ms": 1600},
+        { "op": "caption", "text": "He gets the cuffs off his belt. His hands aren't steady, and it takes him two tries. The man holds the door the whole time." }
+      ],
+      "onComplete": [
+        { "op": "flag", "flag": "arrested" },
+        { "if": { "flag": "josie_called" }, "op": "startScript", "script": "front_seat" },
+        { "if": { "all": [ { "flag": "josie_book" }, { "not": { "flag": "josie_called" } } ]}, "op": "startScript", "script": "black_book" }
+      ]
+    }
+  ]
+}

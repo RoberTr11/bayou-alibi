@@ -1,0 +1,18 @@
+{
+  "id": "front_seat",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_seat", "ms": 1600},
+        { "op": "caption", "text": "The road's full of people, so nobody's driving anywhere yet. The sheriff goes around to the front of the cruiser, and he puts the other seat back as far as it goes. Then he opens that door, and he looks at Gideon." },
+        { "op": "caption", "text": "He gives him his plastic bag. It has the bottle caps in it, and the doubloon. He opens his mouth, and he shuts it again. Gideon waits, to be polite." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_seat", "ms": 600},
+        { "op": "caption", "text": "\"Is it all right if I have the window down?\" says Gideon. The sheriff nods. He shuts the door for him, and he checks that it's caught. In the back, B.J. Tolliver has to move his knees." }
+      ]
+    }
+  ]
+}

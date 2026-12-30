@@ -1,0 +1,33 @@
+{
+  "id": "step_off",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_chart", "ms": 1600 },
+        { "op": "caption", "text": "There's a chart rolled up over the wheel of the Dolores Ann. It's from 1931, and somebody has had a coffee cup on it. Right where you are now, there's a sandbar, and the sandbar has a name." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "FREEDMEN'S BAR. \"It's on every one of the old charts,\" says Remy. \"1870 to 1950. The new ones only say SHOAL.\"",
+            "remy": "FREEDMEN'S BAR. It's on every one of the old charts, 1870 to 1950. The new ones only say SHOAL. You've gone around it a thousand times, and you never asked."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "river_lady", "ms": 1400 },
+        { "op": "caption", "text": "That's what the Lucky Delta Lady is sitting on. She can turn her wheel all she wants." },
+        {
+          "op": "caption",
+          "text": {
+            "default": "You climb over the rail, and you step down onto it. It holds.",
+            "trey": "You climb over the rail, and you step down onto it in your good shoes. It holds. They've been telling you about this ground your whole life, and you've never once stood on it.",
+            "delphine": "You climb over the rail, and you step down onto it. It holds. Percy moves over, to make room."
+          }
+        }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "on_bar" } ]
+    }
+  ]
+}

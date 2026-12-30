@@ -6,6 +6,7 @@ import { playAct3, trial, sail, stretchOf } from './helpers/act3.js';
 import { HERE, SETS, saturday, say, labels, restart } from './helpers/trial.js';
 import { localGame } from './helpers/local.js';
 import { EV, ERR, LIMITS, TOWNIE_IDS } from '../shared/protocol.js';
+import { passes } from '../game/effects.js';
 import { wayThrough, STATION, PAINT } from '../game/river.js';
 import { CARDS } from '../public/js/art/cards.js';
 import { brush } from '../public/js/art/kit.js';
@@ -57,7 +58,7 @@ test('only one place gathers at a time, and nobody needs Remy for the keys', () 
   assert.ok(!g.party.flags.aboard); assert.equal(g.view('delphine').locationId, HERE);
   w.act('delphine', 'bo_fontaine', 'talk'); say(g, 'delphine', 'Can we borrow it?', 'Go after him.');
   restart(g); assert.ok(g.party.river); assert.equal(g.party.townies.trey.locationId, 'dolores_ann');
-  assert.equal(Object.values(content.locations).filter((l) => l.gathers).length, 2);
+  assert.deepEqual(Object.values(content.locations).filter((l) => l.gathers && passes(g.party, 'remy', l.gathers.if)).map((l) => l.id), ['dolores_ann']);
 });
 
 test('there is no Captain Fontaine until he has walked', () => {

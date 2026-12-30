@@ -1,0 +1,31 @@
+{
+  "id": "bank_waits",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_bank", "ms": 1600},
+        { "op": "caption", "text": "The sheriff is standing on it. He's seen the picture, and he's heard the page. He doesn't hold a hand out. He waits." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "bar_bank", "ms": 600},
+        { "op": "say", "name": "B.J. Tolliver", "text": "\"I kept this town alive, Delmar.\"" },
+        { "op": "say", "name": "Sheriff Mouton", "text": "\"That's what I told myself.\"" }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "bar_cuffs", "ms": 1600},
+        { "op": "caption", "text": "He gets the cuffs off his belt. His hands aren't steady, and it takes him two tries." },
+        { "op": "caption", "text": "When you look up, there are church hats all along the top of the levee. The whole town has walked down the levee road. Nobody claps." }
+      ],
+      "onComplete": [
+        { "op": "flag", "flag": "arrested" },
+        { "if": { "flag": "josie_called" }, "op": "startScript", "script": "front_seat" },
+        { "if": { "all": [ { "flag": "josie_book" }, { "not": { "flag": "josie_called" } } ]}, "op": "startScript", "script": "black_book" }
+      ]
+    }
+  ]
+}

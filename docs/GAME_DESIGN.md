@@ -178,7 +178,7 @@ Also open: the **Indian Village** (Gideon's alibi, if you are decent guests), th
 | 10 | Chief Blue Heron's Authentic Indian Village (shop, porch) | 2 | **playable** |
 | 11 | Free Hope AME and the Low Ground | 3 | **playable** |
 | 12 | Mama Odalie's Botanica (shop, back room) | 2, 3 | **playable** |
-| 13 | Courthouse steps, the river, Freedmen's Bar | 3 | steps built, the rest to write |
+| 13 | Courthouse steps, the river, Freedmen's Bar | 3 | **playable** |
 
 ## 12. Voice
 Four voices for every important Look line. The monument: **Remy** reads the chisel marks. **Maisie** reads the grammar. **Trey** likes the pigeons. **Delphine** is being glared at, and not by the statue. Jokes come from character. Ghosts are funny and sad. Short lines: this is read on phones.

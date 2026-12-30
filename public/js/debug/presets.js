@@ -125,5 +125,26 @@ export const DEBUG_PRESETS = [
     chapter: 'River',
     name: 'The river (Percy told, the 10-33, the call to Tulsa)',
     payload: { act: 3, locationId: 'courthouse_steps', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, percy_told: true, cb_1033: true, josie_called: true }, scriptId: 'all_aboard' }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Bar',
+    name: "Freedmen's Bar (nothing found, nobody told him about Josie)",
+    payload: { act: 3, locationId: 'dolores_ann', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'tolliver', act2_walker_tolliver: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, river_paint: 'clean' } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Bar',
+    name: "Freedmen's Bar (the picture and the page, the route book)",
+    payload: { act: 3, locationId: 'dolores_ann', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'boo', act2_walker_boo: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, river_paint: 'clean', tolliver_ran: true, page_found: true, won_silver: true, book_given: true, josie_book: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Bar',
+    name: "Freedmen's Bar (everything, and the call to Tulsa)",
+    payload: { act: 3, locationId: 'dolores_ann', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, river_paint: 'clean', tolliver_ran: true, page_found: true, register_open: true, won_silver: true, won_gold: true, josie_called: true } }
   }
 ];

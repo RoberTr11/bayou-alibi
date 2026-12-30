@@ -143,6 +143,14 @@ const STEPS = {
     sail(g); g.skipFilms();
     assert.ok(x.did('river_run'), 'they should come out the far end');
   },
+  bar(g, x) {
+    if (x.did('arrested')) return;
+    if (!x.did('on_bar')) { x.act('trey', 'the_sand', 'use'); g.skipFilms(); }
+    x.act('trey', x.did('pruitt_sat') ? 'pruitt_sitting' : 'pruitt', 'talk');
+    if (!x.did('pruitt_sat')) x.say('trey', "You weren't there, Lyle.");
+    x.say('trey', 'Go ahead, Lyle.'); g.skipFilms();
+    assert.ok(x.did('arrested'), 'he should be in the back of the cruiser');
+  },
 };
 
 /** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done. Other options go to playAct2. */

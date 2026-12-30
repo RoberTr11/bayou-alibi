@@ -1269,7 +1269,133 @@
       "size": [ 960, 360 ],
       "episode": "E3",
       "status": "graybox",
-      "note": "Sandbar, grounded steamer"
+      "note": "Freedmen's Bar, noon: a long yellow sandbar with a marker pole. Left, the nose of the red tug. Middle, the Lucky Delta Lady up on the sand, with her front deck low enough to talk to. Right, a strip of brown water, then the bank with the parish cruiser and the levee road behind it. No people in the painting"
+    },
+    {
+      "id": "card/bar_chart",
+      "kind": "card",
+      "file": "card/bar_chart.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: an old river chart, 1931. A finger comes up to a sandbar, lettered FREEDMEN'S BAR. A coffee ring"
+    },
+    {
+      "id": "card/bar_deck",
+      "kind": "card",
+      "file": "card/bar_deck.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: Lyle Pruitt sitting on the front of the deck, boots hanging over, cigarette lit. Tolliver standing behind him in white linen, with no cane. At the right edge the paddle wheel is turning"
+    },
+    {
+      "id": "card/bar_still",
+      "kind": "card",
+      "file": "card/bar_still.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the same as bar_deck, but the wheel has stopped and the smoke goes straight up"
+    },
+    {
+      "id": "card/bar_wade",
+      "kind": "card",
+      "file": "card/bar_wade.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: Tolliver up to his knees in brown water, going for the bank. The sheriff is standing on it"
+    },
+    {
+      "id": "card/bar_bank",
+      "kind": "card",
+      "file": "card/bar_bank.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the two of them, face to face at the edge of the water. The cruiser behind"
+    },
+    {
+      "id": "card/bar_cuffs",
+      "kind": "card",
+      "file": "card/bar_cuffs.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: close on two pairs of hands and a pair of handcuffs. The hands doing it are shaking"
+    },
+    {
+      "id": "card/bar_door",
+      "kind": "card",
+      "file": "card/bar_door.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the cruiser with its back door open, and a man in a green shirt holding it. The town along the levee behind him, not moving"
+    },
+    {
+      "id": "card/bar_seat",
+      "kind": "card",
+      "file": "card/bar_seat.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the cruiser from the front, through the windshield. Gideon in the passenger seat with an arm out of the window and a bottle cap in his hand. Tolliver behind the wire, with no hat"
+    },
+    {
+      "id": "card/bar_book",
+      "kind": "card",
+      "file": "card/bar_book.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: a black date book, 1978, with a rubber band around it, going from Zelda's hand to the sheriff's. His hat is in his other hand"
+    },
+    {
+      "id": "card/bar_page",
+      "kind": "card",
+      "file": "card/bar_page.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the date book open on the steering wheel at July 17, 1978. A finger goes down the sums. A small red 1, carried at the bottom"
+    },
+    {
+      "id": "prop/levee_crowd_open",
+      "kind": "prop",
+      "file": "prop/levee_crowd_open.png",
+      "size": [ 256, 62 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Freedmen's Bar: the whole town along the top of the levee, in church hats, some holding folding chairs. The shut state is empty"
+    },
+    {
+      "id": "prop/pruitt_sits_open",
+      "kind": "prop",
+      "file": "prop/pruitt_sits_open.png",
+      "size": [ 56, 92 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Freedmen's Bar: Lyle Pruitt sitting on the front of the deck with a cigarette, boots hanging over. The shut state is empty"
+    },
+    {
+      "id": "prop/white_hat_open",
+      "kind": "prop",
+      "file": "prop/white_hat_open.png",
+      "size": [ 34, 18 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Freedmen's Bar: a white planter's hat, floating. The shut state is empty"
+    },
+    {
+      "id": "sheet/tolliver_no_cane",
+      "kind": "sheet",
+      "file": "sheet/tolliver_no_cane.png",
+      "size": [ 192, 96 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "tolliver with no cane, for the river. It's still on the courthouse rail. 3 frames of 64x96, facing right"
     }
   ]
 }
