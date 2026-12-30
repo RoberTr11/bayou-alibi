@@ -162,7 +162,7 @@
       },
       "choices": [
         {
-          "if": { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] },
+          "if": { "all": [ { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] }, { "not": { "flag": "josie_called" } } ] },
           "label": "We came about Josie.",
           "effects": [ { "op": "startTalk", "talk": "route_book" } ],
           "next": null
@@ -180,7 +180,7 @@
       },
       "choices": [
         {
-          "if": { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] },
+          "if": { "all": [ { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] }, { "not": { "flag": "josie_called" } } ] },
           "label": "We came about Josie.",
           "effects": [ { "op": "startTalk", "talk": "route_book" } ],
           "next": null
@@ -195,7 +195,7 @@
       "text": "\"They tell me you spoke well last night.\" He straightens the tray, which is straight. \"Go home, kids.\"",
       "choices": [
         {
-          "if": { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] },
+          "if": { "all": [ { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] }, { "not": { "flag": "josie_called" } } ] },
           "label": "We came about Josie.",
           "effects": [ { "op": "startTalk", "talk": "route_book" } ],
           "next": null

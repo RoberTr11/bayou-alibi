@@ -27,7 +27,14 @@
           }
         }
       ],
-      "use": [ { "effects": [ { "op": "startScript", "script": "step_off" } ] } ]
+      "use": [
+        {
+          "effects": [
+            { "if": { "not": { "flag": "stepping_off" } }, "op": "startScript", "script": "step_off" },
+            { "op": "flag", "flag": "stepping_off" }
+          ]
+        }
+      ]
     },
     {
       "id": "the_lady",

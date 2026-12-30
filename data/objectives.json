@@ -113,42 +113,42 @@
   },
   {
     "id": "friday",
-    "if": { "actAtLeast": 3 },
+    "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
     "text": "It's Friday, and everybody has read the paper. See what they make of it.",
     "hint": "Tad is in the Square and Sarge is at the Old Landing. Ma and Wendell will have read it too.",
     "done": { "flag": "friday_heard" }
   },
   {
     "id": "claire",
-    "if": { "actAtLeast": 3 },
+    "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
     "text": "There's a lady you don't know at the Drive-In, with a videotape. Go and see.",
     "hint": "She's in front of the screen, by the projector. Ask her to play the tape. When it's over, let Delphine have a look around.",
     "done": { "any": [ { "flag": "claire_seen" }, { "flag": "quiz_shown" } ] }
   },
   {
     "id": "rehearsal",
-    "if": { "actAtLeast": 3 },
+    "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
     "text": "Tolliver is in the Square, rehearsing for the parade. Go and watch him do it.",
     "hint": "He's at the reviewing stand, with his driver. If you'd like to see him hurry: Remy can lift a beehive, Delphine can mix what bees like, Trey can talk to a driver, and Maisie has one frame left.",
     "done": { "any": [ { "flag": "rehearsal_seen" }, { "flag": "tolliver_ran" } ] }
   },
   {
     "id": "monument",
-    "if": { "actAtLeast": 3 },
+    "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
     "text": "There's writing on the General's monument. Go and read all of it.",
     "hint": "It's in the Square, and anybody can read it. Then have Maisie use it: she'll know which mark is wrong. Remy can get it off the stone.",
     "done": { "any": [ { "flag": "monument_read" }, { "flag": "mark_seen" }, { "flag": "page_found" } ] }
   },
   {
     "id": "free_hope",
-    "if": { "actAtLeast": 3 },
+    "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
     "text": "They put the notices up on the Low Ground. Go and see how people are.",
     "hint": "It's off the Square, down the footpath by the old oak. Rev. Hattie Moss is in the churchyard. If you've found anything with old names on it, show it to her.",
     "done": { "flag": "free_hope_seen" }
   },
   {
     "id": "window",
-    "if": { "actAtLeast": 3 },
+    "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
     "text": "There's a picture in the bank window, from back in March. Go and have a good look at it.",
     "hint": "It's in the Square, and Maisie wrote the caption, so let her look too. The sheriff still has Gideon's bag in his tray. Odalie keeps a glass in her back room for looking at small things, and somebody would have to be on the phone. If nobody has been in back yet, start with Delphine's apron.",
     "done": { "flag": "window_seen" }

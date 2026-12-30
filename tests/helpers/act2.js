@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { EV, ERR, TOWNIE_IDS } from '../../shared/protocol.js';
 import { canPin, stateOf } from '../../game/offers.js';
 import { guide, playAct1 } from './act1.js';
-import { village, charm, costs } from './act2scenes.js';
+import { village, charm, costs, percyHome } from './act2scenes.js';
 
 const PARENT = {
   clinic_records: 'clinic', magnolia_library: 'magnolia_rest', police_jury: 'plant_row', village_porch: 'indian_village', carnival_back: 'carnival_lot',
@@ -86,7 +86,7 @@ export function guide2(g) {
 }
 
 /** Answers every meeting still open. plan: { remy: 'take' | 'refuse' | 'wait' | 'confess' }. 'take' keeps quiet to the end. */
-function answerOffers(g, x, plan) {
+export function answerOffers(g, x, plan) {
   for (const t of TOWNIE_IDS) {
     x.seat(t);
     for (let i = 0; i < 8; i++) {
@@ -115,7 +115,7 @@ function heist(g, x) {
   if (x.offered('delphine', "The woman who's counting.")) x.say('delphine', "The woman who's counting.");
   x.say('delphine', 'Turn the dial.', 'Leave it how you found it.', 'Out the way we came.');
 }
-function ballot(g, vote) {
+export function ballot(g, vote) {
   if (!g.party.vote) return;
   const { options } = g.engine.content.votes[g.party.vote.id];
   const option = options.some((o) => o.id === vote) ? vote : options[0].id;
@@ -182,7 +182,7 @@ const STEPS = {
     x.need('boat_tape', () => heist(g, x));
     x.solve('wrong_walk');
   },
-  ghost(g, x) { x.need('ghost_remembers', () => { x.at('delphine', 'cemetery', 'green_ghost', 'talk'); x.talkOut('delphine'); }); },
+  ghost(g, x) { x.need('ghost_remembers', () => { percyHome(x); x.at('delphine', 'cemetery', 'green_ghost', 'talk'); x.talkOut('delphine'); }); },
   board(g, x) { for (const [id, c] of Object.entries(g.engine.content.clues)) if (c.act === 2 && !id.startsWith('offer_')) x.pin(id); },
   signed(g, x) {
     if (x.did('jury_signed')) return;

@@ -18,6 +18,10 @@ export function village(x) {
   x.say('trey', /nine o'clock|once more/);
   x.leave('trey');
 }
+/** Percy came to see his tape, and he is standing in the gravel. He has to be seen off before he can be found in the cemetery. */
+export function percyHome(x) {
+  if (x.did('quiz_shown') && !x.did('percy_home')) { x.at('delphine', 'dixie_drive_in', 'green_ghost', 'talk'); x.talkOut('delphine'); }
+}
 export function charm(g, x) {
   const holder = () => TOWNIE_IDS.find((t) => g.party.townies[t].inventory.includes('ghost_ear'));
   if (!x.did('odalie_back')) {

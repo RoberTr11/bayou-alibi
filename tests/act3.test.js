@@ -130,6 +130,37 @@ test('Friday gives nothing away, and nobody in it thinks it is Thursday', () => 
   for (const l of lines.slice(0, -1)) assert.doesNotMatch(l, /Thursday/, l);
 });
 
+const showings = (g, id) => g.got(g.tokens.trey, EV.BEAT).filter((b) => b.scriptId === id && b.beat === 0).length;
+/** One of them does a thing while the other is still walking over to do it too. Every film is then left to run. */
+function both(g, targetId, verb, first) {
+  g.as('maisie', EV.ACT, { targetId, verb });
+  first();
+  g.advance(12000);
+  for (let i = 0; i < 200 && g.party.cutscene; i++) g.advance(5000);
+}
+test('two people who get to the sand together step off the tug once (E3.14, found by the monkey)', () => {
+  const { g } = town({ flags: { saturday: true, trial_done: true, aboard: true, river_run: true } });
+  g.as('trey', EV.EMOTE_PLAY, { emote: 'wave' }); // everybody is on the tug
+  both(g, 'the_sand', 'use', () => g.as('trey', EV.ACT, { targetId: 'the_sand', verb: 'use' }));
+  assert.ok(g.party.flags.on_bar);
+  assert.equal(showings(g, 'step_off'), 1);
+});
+
+test('the sheriff rings her once, even if somebody else was on the way over to ask him (E3.14)', () => {
+  const { g, w } = town({ flags: { book_given: true, form_found: true, book_shown: true, form_shown: true, josie_book: true } });
+  const say = (label) => { const c = g.view('trey').talk.choices.find((y) => y.label === label); if (c) g.as('trey', EV.TALK_CHOOSE, { index: c.i }); return Boolean(c); };
+  const ask = () => say('We came about Josie.') && say('Yes, sir.') && say("Somebody has the number. You'd have to ask her for it.");
+  for (const t of ['trey', 'maisie']) w.go(t, 'parish_jail');
+  g.as('maisie', EV.MOVE_TO, { x: 60, y: 330 }); g.advance(12000);
+  w.act('trey', 'sheriff_mouton', 'talk');
+  both(g, 'sheriff_mouton', 'talk', () => assert.ok(ask()));
+  assert.ok(g.party.flags.josie_called);
+  assert.ok(g.view('trey').talk, 'she got there while the phone was ringing');
+  g.as('trey', EV.TALK_FLOOR); ask();
+  for (let i = 0; i < 200 && g.party.cutscene; i++) g.advance(5000);
+  assert.equal(showings(g, 'tulsa'), 1);
+});
+
 test('the film card has a painting', () => {
   let calls = 0;
   const ctx = new Proxy({}, { get: (o, k) => o[k] ?? (/Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : () => { calls += 1; }), set: (o, k, v) => { o[k] = v; return true; } });

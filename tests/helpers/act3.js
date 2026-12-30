@@ -2,8 +2,8 @@
 // Every step looks before it acts, so it can pick up a party in any state.
 import assert from 'node:assert/strict';
 import { EV, TOWNIE_IDS } from '../../shared/protocol.js';
-import { guide2, playAct2 } from './act2.js';
-import { charm } from './act2scenes.js';
+import { answerOffers, guide2, playAct2 } from './act2.js';
+import { charm, percyHome } from './act2scenes.js';
 import { here as stretchHere, wayThrough } from '../../game/river.js';
 
 export const stretchOf = (g) => stretchHere({ content: g.engine.content }, g.party);
@@ -38,6 +38,7 @@ const STEPS = {
     assert.equal(g.party.act, 3, 'it should be Friday');
     assert.ok(!x.did('episode_over'), 'nothing is over on Friday');
   },
+  offers: (g, x, { offers = {} }) => answerOffers(g, x, offers), // anybody who put him off, or whom the monkey answered for
   friday(g, x) {
     x.at('trey', 'old_landing', 'sarge', 'talk'); assert.match(g.view('trey').talk.key, /:fri/, 'Sarge should have read the paper'); x.leave('trey');
     assert.ok(x.did('friday_heard'), 'the first thing to do on Friday should be done');
@@ -49,7 +50,7 @@ const STEPS = {
       if (x.offered('trey', "What's on the tape?")) x.say('trey', "What's on the tape?");
       x.say('trey', 'Play it for us.'); g.skipFilms();
     }
-    if (!x.did('percy_home')) { x.at('delphine', 'dixie_drive_in', 'green_ghost', 'talk'); x.talkOut('delphine'); }
+    percyHome(x);
     assert.ok(x.did('percy_home'), 'Percy should get home');
     x.need('corrected_things', () => { x.at('trey', 'dixie_drive_in', 'claire', 'talk'); x.leave('trey'); });
   },
@@ -117,24 +118,31 @@ const STEPS = {
       x.say('trey', 'You must have had a reason.', 'Who was she to you?', "So what's in the box?", "What's the green one?", 'What were you going to do with them?', 'You could read it to them.', "We'll be in the front.");
     });
   },
-  book(g, x) {
+  book(g, x, { josie = 'called' }) { // 'book' stops once he has seen the route book, and never asks him to ring her
     if (x.did('josie_called')) return;
     x.need('unsigned_form', () => { x.go('maisie', 'parish_jail'); x.at('trey', 'parish_jail', 'payphone', 'use'); x.act('maisie', 'desk_drawer', 'use'); });
     x.pin('unsigned_form');
     x.need('route_book', () => { x.at('trey', 'carnival_back', 'zelda', 'talk'); x.say('trey', "You've played this town before.", 'Did anybody leave with you?'); x.show('trey', 'unsigned_form'); x.say('trey', 'You knew her.', 'Is she all right?', 'Thank you, Zelda.'); });
     x.pin('route_book');
-    x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); x.say('trey', 'We came about Josie.', 'Go ahead, Sheriff.');
-    x.show('trey', 'route_book'); x.say('trey', 'Somebody else did the sums. She carried her ones at the bottom.', 'Go on, Sheriff.');
-    for (const [note, on] of [['josie_echo', "There's more, Sheriff."], ['josie_hours', "There's more, Sheriff."], ['josie_radios', "There's more, Sheriff."]]) if (x.pinned(note)) { x.show('trey', note); x.say('trey', on); }
-    assert.ok(g.as('trey', EV.TALK_PAGE, { dir: 1 }).ok);
-    x.show('trey', 'unsigned_form'); x.say('trey', 'She did come to you.', 'How long before she left?', 'Wait.', 'Yes, sir.', 'Somebody has the number. You\'d have to ask her for it.');
+    x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); x.say('trey', 'We came about Josie.');
+    if (!x.did('book_shown') && !x.did('form_shown')) {
+      x.say('trey', 'Go ahead, Sheriff.'); x.show('trey', 'route_book'); x.say('trey', 'Somebody else did the sums. She carried her ones at the bottom.');
+      if (josie === 'book') { x.say('trey', "We'll leave it there."); assert.ok(x.did('josie_book')); return; }
+      x.say('trey', 'Go on, Sheriff.');
+    } else if (!x.did('form_shown')) x.say('trey', 'Can we go on?');
+    if (!x.did('form_shown')) {
+      for (const note of ['josie_echo', 'josie_hours', 'josie_radios']) if (x.pinned(note)) { x.show('trey', note); x.say('trey', "There's more, Sheriff."); }
+      assert.ok(g.as('trey', EV.TALK_PAGE, { dir: 1 }).ok);
+      x.show('trey', 'unsigned_form'); x.say('trey', 'She did come to you.', 'How long before she left?', 'Wait.');
+    }
+    x.say('trey', 'Yes, sir.', 'Somebody has the number. You\'d have to ask her for it.');
     g.skipFilms();
     assert.ok(x.did('josie_called') && !x.did('josie_book'), 'she should have picked up');
   },
   order(g, x) { x.at('trey', 'town_square', 'exercises', 'look'); assert.ok(x.did('order_read')); },
-  trial(g, x) {
+  trial(g, x, { pick }) {
     if (!x.did('saturday')) { x.at('trey', 'town_square', 'exercises', 'use'); x.say('trey', 'Pick up the pencil.', 'Write it in. Go to Saturday.'); g.skipFilms(); }
-    if (!x.did('trial_done')) { x.act('trey', 'microphone', 'use'); trial(g); }
+    if (!x.did('trial_done')) { if (!g.party.talks.courthouse_steps) x.act('trey', 'microphone', 'use'); trial(g, pick); }
     assert.ok(x.did('trial_done'), 'he should walk');
   },
   river(g, x) {
@@ -156,17 +164,33 @@ const STEPS = {
     if (!x.did('dusk_begun')) { x.act('trey', 'the_tug', 'use'); g.skipFilms(); }
     if (!x.did('parade_done')) { x.act('trey', 'sheriff_mouton', 'talk'); g.skipFilms(); }
     if (!x.did('names_read')) { x.act('trey', 'mayor', 'talk'); g.skipFilms(); }
-    x.act('trey', 'claire', 'talk'); x.say('trey', "It's his. It ought to go home with you."); g.skipFilms();
+    x.act('trey', 'claire', 'talk');
+    if (x.offered('trey', "We're sorry about your brother.")) x.say('trey', "We're sorry about your brother."); // nobody went to see her on Friday
+    x.say('trey', "It's his. It ought to go home with you."); g.skipFilms();
     assert.ok(x.did('episode_over'), 'they should be back at the Drive-In');
   },
 };
 
-/** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done. Other options go to playAct2. */
-export function playAct3(g, { until, ...act2 } = {}) {
-  if (g.party.act < 3) playAct2(g, act2);
+/** What has to be true after each step, whoever did it. */
+const LEAVES = {
+  claire: ['quiz_shown', 'percy_home'], run: ['tolliver_ran'], page: ['mark_seen', 'page_found'], register: ['register_open'], eye: ['stone_seen'], mayor: ['mayor_told'], book: ['form_found', 'book_given', 'book_shown'],
+  trial: ['saturday', 'trial_begun', 'said_boat', 'said_pier', 'letters_done', 'said_why', 'said_behind', 'trial_done'], river: ['aboard', 'river_last', 'river_paint', 'river_run'], bar: ['on_bar', 'pruitt_sat', 'week_said', 'arrested'],
+  dusk: ['dusk_begun', 'cart_key', 'parade_done', 'page_called', 'names_read', 'box_given', 'percy_gone', 'josie_end', 'card_end', 'land_end', 'episode_over'],
+};
+export const FRIDAY = Object.keys(STEPS).slice(0, Object.keys(STEPS).indexOf('order') + 1);
+/** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done, and `skip` leaves some
+ * out. Once somebody has signed, Friday is shut, and so are its steps. Other options go to the steps, and to playAct2. */
+export function playAct3(g, { until, skip = [], ...o } = {}) {
+  if (g.party.act < 3) playAct2(g, o);
   const x = guide2(g);
   g.skipFilms();
-  x.leaveTalks();
-  for (const [id, step] of Object.entries(STEPS)) { step(g, x, act2); if (id === until) return x; }
+  if (!x.did('saturday') || x.did('trial_done')) x.leaveTalks(); // nobody leaves the trial in the middle
+  for (const [id, step] of Object.entries(STEPS)) {
+    if (!skip.includes(id) && !(FRIDAY.includes(id) && x.did('saturday'))) {
+      step(g, x, o);
+      for (const f of LEAVES[id] ?? []) assert.ok(x.did(f), `${id} should leave ${f}`);
+    }
+    if (id === until) return x;
+  }
   return x;
 }
