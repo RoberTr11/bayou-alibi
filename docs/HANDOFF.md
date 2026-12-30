@@ -19,11 +19,9 @@ Updated December 29, 2026, after E3.14.
 - **E3.11 is built.** Captain Fontaine, five stretches, and the help they earned (`changes` in `river.json`, with Robert's yes). It ends on the deck of the *Dolores Ann*.
 - **E3.12 is built.** Freedmen's Bar, "Took a week", and three arrests. It ends on the sand, with Tolliver in the back of the cruiser.
 - **E3.13 is built.** The parade, the reading, Percy's goodbye, the epilogue and the end. The story now finishes, at the Drive-In, with `episode_over`. Where each loose end is closed is in `docs/ENDGAME.md` section 8.
-- **E3.14 is built.** The walkthrough and the monkey for Act 3, and three acts in one go. It fixed three bugs: two people could step off the tug twice, the sheriff could ring Tulsa twice, and a goal left undone on Friday stayed on the screen all through Saturday.
+- **E3.14 is built.** The walkthrough and the monkey for Act 3, and three acts in one go. It fixed four bugs: the jury film in Act 2 could play twice, two people could step off the tug twice, the sheriff could ring Tulsa twice, and a goal left undone on Friday stayed on the screen all through Saturday.
 - **Next: E3.15,** the release. It is Robert's own card: see `docs/BUILD_GUIDE.md` section 9.
 - **Assumed, and Robert has not objected:** the rows marked **(proposed)** in `INDEX.md`, "Act 3, settled for every card".
-
-**Known, not fixed.** In Act 2, if one player is still walking to the microphone when another finishes at the Police Jury, the podium opens again and `jury_vote` can be played a second time. The ballot itself only happens once. The fix should be a `while` on `data/talks/police_jury.json`, like the one on `trial.json`.
 
 **Open question, not blocking.** A party that puts Tolliver off until Friday can still accept Delphine's train ticket, which is dated Thursday.
 

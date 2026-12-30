@@ -1,6 +1,7 @@
 {
   "id": "police_jury",
   "start": "podium",
+  "while": { "not": { "flag": "jury_lost" } },
   "nodes": {
     "podium": {
       "speaker": "wendell",

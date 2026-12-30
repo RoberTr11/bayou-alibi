@@ -219,3 +219,16 @@ for (const n of [1, 2, 3, 4]) {
     assert.ok(g.party.act === 3 && flags(g).act2_walker_pruitt);
   });
 }
+
+test('somebody still on the way to the microphone does not make them lose twice', () => {
+  const { g, w } = inSession(['trey', 'maisie']);
+  accuse(g, w, 'trey');
+  g.as('maisie', EV.MOVE_TO, { x: 80, y: 330 }); g.advance(12000);
+  g.as('maisie', EV.ACT, { targetId: 'microphone', verb: 'use' }); // she sets off, and Trey finishes before she gets there
+  lose(g, 'trey');
+  for (let i = 0; i < 200 && g.party.cutscene; i++) g.advance(5000);
+  assert.ok(flags(g).jury_lost);
+  assert.equal(g.view('maisie').talk, null, 'the microphone is off');
+  assert.equal(g.got(g.tokens.trey, EV.BEAT).filter((b) => b.scriptId === 'jury_vote' && b.beat === 0).length, 1);
+  assert.equal(g.party.vote.id, 'act2_walker');
+});
