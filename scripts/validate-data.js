@@ -14,7 +14,7 @@ let c;
 try { c = loadContent(DIR); } catch (e) { console.error(`[DATA] ${e.message}`); process.exit(1); }
 
 const learned = new Set();
-const flagsSet = new Set(Object.values(c.votes).flatMap((v) => [`${v.id}_done`, ...v.options.map((o) => `${v.id}_${o.id}`)]).concat('cb_used', 'never', 'episode_over', TOWNIE_IDS.flatMap((t) => [`offer_${t}_taken`, `offer_${t}_refused`])));
+const flagsSet = new Set(Object.values(c.votes).flatMap((v) => [`${v.id}_done`, ...v.options.map((o) => `${v.id}_${o.id}`)]).concat('cb_used', 'never', 'episode_over', 'river_paint', TOWNIE_IDS.flatMap((t) => [`offer_${t}_taken`, `offer_${t}_refused`])));
 const flagsRead = new Map();
 const holdsMade = new Set();
 const holdsRead = new Map();
@@ -53,6 +53,25 @@ const reads = (where, r = {}) => Object.entries(r).forEach(([t, x]) => {
   if (x.clue) { learned.add(x.clue); if (!c.clues[x.clue]) err(where, `unknown clue "${x.clue}"`); }
   if (x.item && !c.items[x.item]) err(where, `unknown item "${x.item}"`);
 });
+
+// The river: every stretch has one way through, and no station can work it out alone.
+function river() {
+  const { stretches, grades, onComplete } = c.river;
+  effects('river.onComplete', onComplete);
+  if (!stretches?.length) err('river', 'needs a stretch');
+  if (grades?.at(-1)?.atLeast !== 0 || grades.some((x, i) => i && x.atLeast >= grades[i - 1].atLeast)) err('river.grades', 'go from the most paint down, and the last one is "atLeast": 0');
+  (stretches ?? []).forEach((s) => {
+    const w = `river/${s.id}`;
+    if (!s.bow?.text || !s.bow.question) err(w, 'the bow needs "text" and a "question"');
+    if (!Number.isInteger(s.bow?.answer) || s.bow.answer < 0) { err(w, 'the answer must be a whole number: even is port, odd is starboard'); return; }
+    for (const x of ['port', 'starboard']) if (!s.light?.[x]?.text) { err(w, `the light finds nothing to say on the ${x} side`); return; }
+    if (!s.radio?.call || !s.radio.reply) { err(w, 'the radio needs a "call" and a "reply"'); return; }
+    if (![undefined, 'slow', 'full'].includes(s.radio.speed)) err(w, 'radio "speed" is "slow", "full", or left out');
+    if (!s.radio.speed && Boolean(s.light.port.snag) === Boolean(s.light.starboard.snag)) err(w, 'nobody on the radio gives a speed, so exactly one side needs a "snag"');
+    if (s.radio.speed === 'full' && s.light[s.bow.answer % 2 ? 'starboard' : 'port'].snag) err(w, 'the radio says full, and there is a snag on the clear side');
+    for (const k of ['clean', 'side', 'speed', 'drift']) if (!s.lines?.[k]) err(w, `needs a line for "${k}"`);
+  });
+}
 
 for (const [id, loc] of Object.entries(c.locations)) {
   const w = `locations/${id}`;
@@ -121,6 +140,7 @@ for (const [id, s] of Object.entries(c.scripts)) s.beats.forEach((b, i) => {
   b.cmds.forEach((x) => { if (!CMD_OPS.includes(x.op)) err(`scripts/${id}[${i}]`, `unknown command "${x.op}"`); if (x.op === 'taps' && !c.game.taps[x.pattern]) err(`scripts/${id}[${i}]`, `unknown tap pattern "${x.pattern}"`); });
   effects(`scripts/${id}[${i}]`, b.onComplete);
 });
+river();
 effects('game.startEffects', c.game.startEffects);
 for (const [id, v] of Object.entries(c.votes)) { v.options.forEach((o) => effects(`votes/${id}`, o.effects)); effects(`votes/${id}`, v.effects); }
 const pairs = new Set();

@@ -31,6 +31,9 @@ const CASES = [
   ['a deduction that reuses a pair hidden in a linksAny', 'deductions.json', (s) => s.replace('"links": [ "josie_echo", "josie_flyer" ]', '"links": [ "heard_doc", "heard_ma" ]'), /already uses the pair heard_doc\+heard_ma/],
   ['a linksAny with only two notes', 'deductions.json', (s) => s.replace('"heard_tad", "heard_doc", "heard_wendell"', '"heard_tad"'), /needs three notes or more/],
   ['a note still marked "later" once somebody can learn it', 'clues.json', (s) => s.replace('"title": "Dents in the pier",', '"title": "Dents in the pier", "later": "E9.9",'), /take out "later"/],
+  ['a stretch of river with no whole-number answer', 'river.json', (x) => x.replace('"answer": 14', '"answer": 14.5'), /whole number/],
+  ['a stretch where nobody says how fast', 'river.json', (x) => x.replace(', "snag": true', ''), /exactly one side needs a "snag"/],
+  ['a barge that sends the boat into a snag', 'river.json', (x) => x.replace('on the near side."', 'on the near side.", "snag": true'), /a snag on the clear side/],
   ['a missing comma', 'clues.json', (s) => s.replace(',', ''), /clues\.json/],
 ];
 

@@ -96,3 +96,14 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; 
 
 #offer-tabs { position: fixed; z-index: 15; right: 8px; top: calc(64px + env(safe-area-inset-top)); display: grid; gap: 6px; }
 .offer { display: grid; gap: 10px; } .offer .face { width: 96px; border-radius: 8px; border: 2px solid var(--edge); } .offer p { margin: 0; line-height: 1.4; }
+
+.river .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .river .crew button { padding: 5px; text-align: center; font-size: 14px; line-height: 1.25; } .river .crew canvas { width: 44px; border-radius: 6px; display: block; margin: 0 auto 3px; }
+.river .sees { background: var(--ink); border: 2px solid var(--edge); border-radius: 10px; padding: 14px; display: grid; gap: 10px; font-size: 18px; min-height: 7.5em; align-content: center; } .river .sees p { margin: 0; }
+.river .ask { font: italic 21px/1.35 Georgia, serif; color: #9fd6c0; }
+.river .levers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .river .levers button { min-height: 64px; text-align: center; font-size: 18px; font-weight: 700; }
+.river .levers.one { grid-template-columns: 1fr; }
+.river .pull { height: 8px; border-radius: 4px; background: var(--ink); overflow: hidden; } .river .pull i { display: block; height: 100%; background: #5a7fae; }
+.river .paint { display: flex; gap: 4px; align-items: center; } .river .paint i { width: 16px; height: 16px; border-radius: 3px; border: 2px solid var(--edge); background: #a39f96; } .river .paint i.on { background: #c4472e; }
+.river .log { display: grid; gap: 4px; font-size: 15px; color: var(--dim); margin: 0; padding: 0; list-style: none; }
+.river form { display: flex; gap: 8px; }
+.river .heard { color: var(--text); font-size: 17px; } .river .heard b { color: var(--brass); } .river .heard:empty { display: none; }

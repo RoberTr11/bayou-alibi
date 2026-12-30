@@ -1,0 +1,9 @@
+{
+  "id": "river_stub",
+  "beats": [
+    {
+      "cmds": [ { "op": "caption", "text": "The Dolores Ann has a wheel, a bow, a searchlight and a radio. That's one each." } ],
+      "onComplete": [ { "op": "startRiver" } ]
+    }
+  ]
+}

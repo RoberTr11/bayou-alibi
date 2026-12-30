@@ -40,6 +40,7 @@ export function applyDebugJump(g, party, payload) {
   }
   party.talks = {};
   party.vote = null;
+  party.river = null;
   party.cutscene = null;
   if (payload.scriptId) {
     g.script.start(party, payload.scriptId);

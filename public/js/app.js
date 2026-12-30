@@ -7,6 +7,7 @@ import { talkPanel } from './ui/talk.js';
 import { notebook } from './ui/notebook.js';
 import { filmPlayer } from './ui/film.js';
 import { offerPanel } from './ui/offer.js';
+import { riverPanel } from './ui/river.js';
 import { createWorld } from './world/world.js';
 import { useContent } from './art/faces.js';
 import { saveSnapshot } from './net/session.js';
@@ -29,6 +30,7 @@ export function startApp(net, content) {
   app.film = filmPlayer(app);
   app.notebook = notebook(app);
   app.offer = offerPanel(app);
+  app.river = riverPanel(app);
   let table = null; // built when play starts
   let ended = false;
 
@@ -59,6 +61,7 @@ export function startApp(net, content) {
     if (Boolean(v.talk) !== table.talking) { table.talking = Boolean(v.talk); app.world.resize(); app.closeMenu(); }
     app.notebook.sync(v, before);
     app.offer.sync(v);
+    app.river.sync(v);
     if (!v.ending) ended = false; // an Episode 2 save opens up again on Friday
     if (v.ending && !v.film && !ended) { ended = true; app.notebook.finale(v.ending); }
   }
@@ -74,7 +77,7 @@ export function startApp(net, content) {
   net.on(EV.VIEW, onView);
   net.on(EV.NOTICE, (n) => NOTICE[n.kind]?.(n));
   net.on(EV.SAY, (s) => app.world?.say(s.who, s.text));
-  net.on(EV.CHAT, (c) => { if (c.radio) { sfx.radio(); toast(`CB: ${c.name}`, c.text); } else app.world?.say(c.who, c.text); });
+  net.on(EV.CHAT, (c) => { if (c.radio && app.river.heard(c)) sfx.radio(); else if (c.radio) { sfx.radio(); toast(`CB: ${c.name}`, c.text); } else app.world?.say(c.who, c.text); });
   net.on(EV.EMOTE, (e) => app.world?.say(e.who, { wave: 'Hey!', laugh: 'Ha!', shrug: 'Beats me.', point: 'That.', scared: 'Nope.', cheer: 'Yes!' }[e.emote]));
   net.on(EV.PING, (p) => app.world?.ping(p.x, p.y, p.who));
   net.on(EV.BEAT, (b) => app.film.play(b));

@@ -82,6 +82,7 @@ const OPS = {
   startTalk(g, party, who, fx) { g.talk.start(party, who, fx.talk); },
   startScript(g, party, who, fx) { g.script.start(party, fx.script, who); },
   startVote(g, party, who, fx) { g.vote.start(party, fx.vote); },
+  startRiver(g, party, who) { g.river.start(party, who); },
   advanceAct(g, party, who, fx) { party.act = fx.act; },
   hold(g, party, who, fx) { party.townies[who].hold = fx.hold; },
   cue(g, party, who, fx) { g.toLocation(party, party.townies[who].locationId, EV.CUE, { key: fx.key }); },

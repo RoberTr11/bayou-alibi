@@ -22,6 +22,7 @@ A handler returns `ok(data)` or `fail(ERR.X, 'Words a player can read.')`. A fai
 | `game/talk.js` | conversations, testimony, reads, the floor |
 | `game/board.js` | pins, links, deductions, ballots |
 | `game/script.js` | films |
+| `game/river.js` | the river: four stations, paint, the current. What each station may see |
 | `game/offers.js` | Tolliver's private offers: `party.offers`, the pin guard, confessing |
 | `game/effects.js` | every `op` the data can use |
 | `game/content.js` | indexes data; `publicContent` decides what browsers may download |
@@ -40,6 +41,7 @@ A handler returns `ok(data)` or `fail(ERR.X, 'Words a player can read.')`. A fai
   flags{}, states{}, visited[], once[],
   board:    { pins: [{ id, by, cb }], deductions[], proposal, coldPid },
   talks:    { [locationId]: { id, node, floor, page, reply, patience, suggest, pressed } },
+  river: null | { stretch, paint, throttle, light, hailed, until, log[], who },
   vote, cutscene, queue[], hints{} }
 ```
 - **Players are seats. Townies are bodies.** A player holds one townie. Pockets, notes and position belong to the townie.
@@ -51,6 +53,11 @@ The server plans the path, stores `{ path, speed, t0 }` and sets one timer for a
 
 ## 5. Films
 A film is a list of beats. The engine sends one beat, browsers play it and answer `script:done`. The next beat starts when everyone still connected has answered, or after 45 seconds. More than half can skip. A beat marked `keep` (a private letter) cannot be skipped for others. `audience: "townie:delphine"` plays only for whoever holds her.
+
+### The river
+`startRiver` sets `party.river`. Stations belong to townies: Remy the wheel, Delphine the bow, Maisie the searchlight, Trey the radio. To change station, take the townie. `riverView` is the only thing that decides what a station sees; `tests/river.test.js` changes the answer behind each station's back and checks that its view stays the same.
+
+`until` is when the current takes over. `settleRiver` runs in every flush and starts the wait whenever `until` is empty. It is emptied by a new stretch, a change of station, a film, a restart, and the last player leaving, so nobody comes back to a boat that went without them. While the river is on, everything but the river, chat and swapping is refused.
 
 ## 6. Reconnects, saves, restarts
 - A dropped player keeps their seat. Their townie follows the host and anyone may swap into it.
@@ -96,4 +103,5 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **Some places gather everybody.** While a place's `gathers` is true, `flush` moves all four townies there and travel is refused. If two are ever true at once the first file wins, so the next place must end the last one's `if`. An exit out of it needs its own `if`: only the map is refused.
 - **Saturday closes Friday.** Once `saturday` is set nobody can get back to finish anything, and `won_silver` and `won_gold` are decided at the end of the trial. A test that walks around town must stop at `{ until: 'order' }`.
 - **A film sets flags in `onComplete`,** which runs for skipped beats too. Set a result in an early beat and the flag that moves the story on in the last one: see `he_walks.json`.
+- **A timer does not survive a restart.** Keep the deadline in `party`, empty it in `hydrate`, and start it again from `flush`. See `until` in `game/river.js`.
 - **Three notes are told only in Act 1**: `rope_burn` and `pedestal_call` (Remy and Trey, each only if standing there when Tolliver arrives in the Square) and `chisel_man` (Sarge). A party can start Act 2 without them, and then `monday_salve`, `pruitt_hunting` or `same_dust` can never be made. They are `ACT1_ONLY` in `tests/helpers/act2.js`. Never hang anything `needed` on them, and do not add to that list to turn a test green. `limp_tape` used to be a fourth: `reviewing_stand` in the Square is its second chance.

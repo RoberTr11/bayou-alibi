@@ -54,7 +54,7 @@ export function offerPanel(app) {
   function sync(v) {
     const o = v.offer;
     const m = o?.meeting;
-    if (m?.state === 'pending' && !v.film && !v.talk && !reading && openFor !== m.townieId) meeting(m);
+    if (m?.state === 'pending' && !v.film && !v.talk && !v.river && !reading && openFor !== m.townieId) meeting(m);
     if (open && !reading && !m && !o?.confess) { open.remove(); open = null; openFor = null; }
     const buttons = [];
     if (m?.state === 'wait' && !open) buttons.push(el('button.small', { onclick: () => meeting(m) }, 'Mr. Tolliver is waiting'));

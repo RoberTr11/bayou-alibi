@@ -24,6 +24,7 @@ The whole story is in `data/`. `npm run check` catches misspelled ids, dead-end 
 | `giveItem` / `takeItem` | `item` | an item exists once; giving it twice does nothing |
 | `setState` | `target`, `state` | for art that changes |
 | `startTalk` / `startScript` / `startVote` | `talk` / `script` / `vote` | |
+| `startRiver` | | puts everybody on the *Dolores Ann*, at the first stretch of `river.json` |
 | `advanceAct` | `act` | |
 | `hold` | `hold` | lasts until this townie moves |
 | `say` | `text`, `who?` | out loud |
@@ -58,6 +59,17 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
 
 ## `scripts/<id>.json`
 `audience?` (`townie:<id>`), `beats: [{ cmds, onComplete?, keep? }]`. Commands: `card { art, ms }`, `caption { text }`, `say { name, text }`, `taps { pattern }`, `letter { text }`, `sfx { key }`, `wait { ms }`, `shake`. `byFlag` + `options` picks text by a flag's value. Text may be per townie.
+
+## `river.json`
+`stretches`, `grades`, `onComplete` (effects, once the last stretch is behind them).
+- **Stretch:** `id`, and what each station gets. The wheel gets nothing.
+  - `bow: { text, question, answer }`. `answer` is a whole number and is never sent to anybody. **Even is port, odd is starboard.** There is no field for the clear side, so the two cannot disagree.
+  - `light: { port: { text, snag? }, starboard: { text, snag? } }`. She sees only the side she points at, for as long as she points at it.
+  - `radio: { call, reply, speed? }`. `call` is what Trey hears first, `reply` comes after he hails. `speed` is `slow` or `full`, if somebody out there needs it, and the `reply` has to say so in words.
+  - `lines: { clean, side, speed, drift }`: what happened, read by everybody afterwards.
+- **The right speed:** the radio's, if it gives one. If not, slow when there is a `snag` on the clear side, and full when there is not. Then exactly one side needs a `snag`, or the light would settle it alone.
+- **What it costs:** wrong side 2, wrong speed 1, nobody steering for 45 seconds 2. Paint starts at ten and stops at nothing.
+- **`grades`:** `[{ id, atLeast }]`, from the most paint down to 0. The one they end on becomes the value of the flag `river_paint`, so a film can use `byFlag`: see `river_stub_end.json`.
 
 ## `votes.json`, `objectives.json`, `items.json`, `townies.json`, `game.json`
 - **Vote:** `question`, `note`, `tieBreaker`, `options [{ id, label, sub, effects }]`, `effects`. Sets the flags `<vote>_<option>` and `<vote>_done` (value: the option).

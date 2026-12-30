@@ -1,6 +1,6 @@
 // shared/protocol.js: single source of truth for event names, limits and vocabularies.
 // Editing this file is a CONTRACT CHANGE (see .kilocode/rules/02-contracts.md).
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 
 export const EV = Object.freeze({
   // server -> client. State always arrives as one full, filtered VIEW. The rest are one-off moments.
@@ -44,6 +44,7 @@ export const EV = Object.freeze({
   VOTE_CLOSE: 'vote:close',
   SCRIPT_DONE: 'script:done',
   SCRIPT_SKIP: 'script:skip',
+  RIVER_DO: 'river:do',
   HINT_ASK: 'hint:ask',
   CHAT_SAY: 'chat:say',
   EMOTE_PLAY: 'emote:play',
@@ -79,6 +80,7 @@ export const LIMITS = Object.freeze({
   RATE_PER_SEC: { default: 15, move: 8, chat: 3 },
   FLOOR_IDLE_MS: 45000, // after this anyone may take the floor in a conversation
   BEAT_TIMEOUT_MS: 45000, // a cutscene beat never waits longer than this
+  RIVER_DRIFT_MS: 45000, // nobody steers for this long, and the current does
   SNAPSHOT_EVERY_MS: 5000,
   PARTY_IDLE_EXPIRE_MS: 12 * 60 * 60 * 1000,
 });
@@ -87,12 +89,13 @@ export const TOWNIE_IDS = Object.freeze(['remy', 'maisie', 'trey', 'delphine']);
 export const FACINGS = Object.freeze(['left', 'right', 'up', 'down']);
 export const VERBS = Object.freeze(['look', 'use', 'talk', 'take']);
 export const OFFER_CHOICES = Object.freeze(['take', 'refuse', 'wait', 'confess']);
+export const RIVER_ACTIONS = Object.freeze(['port', 'starboard', 'slow', 'full', 'light_port', 'light_starboard', 'hail']);
 export const EMOTES = Object.freeze(['wave', 'laugh', 'shrug', 'point', 'scared', 'cheer']);
 
 // Allowed effect ops in data files (docs/DATA_SCHEMAS.md). Unknown ops fail validate-data.
 export const EFFECT_OPS = Object.freeze([
   'clue', 'pin', 'flag', 'unflag', 'giveItem', 'takeItem', 'setState', 'startTalk',
-  'startScript', 'startVote', 'advanceAct', 'hold', 'say', 'cue',
+  'startScript', 'startVote', 'startRiver', 'advanceAct', 'hold', 'say', 'cue',
 ]);
 
 // Allowed cutscene command ops in data/scripts/*.json. Unknown ops fail validate-data.

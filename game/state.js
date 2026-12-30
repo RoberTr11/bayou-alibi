@@ -1,5 +1,6 @@
 // Party state: plain JSON-serialisable objects. No clocks, no sockets.
 import { ERR, LIMITS, TOWNIE_IDS } from '../shared/protocol.js';
+import { mendRiver } from './river.js';
 
 export const SNAPSHOT_VERSION = 2;
 
@@ -17,7 +18,7 @@ export function createParty(content, { code, now }) {
     v: SNAPSHOT_VERSION, code, status: 'LOBBY', createdAt: now, hostPid: null, act: 1,
     players: {}, townies, flags: {}, states: {}, visited: [start], once: [],
     board: { pins: [], deductions: [], proposal: null, coldPid: null },
-    talks: {}, offers: {}, vote: null, cutscene: null, queue: [], hints: {},
+    talks: {}, offers: {}, vote: null, river: null, cutscene: null, queue: [], hints: {},
   };
 }
 
@@ -116,6 +117,7 @@ export function hydrate(content, snapshot) {
   party.board.pins = party.board.pins.filter((p) => content.clues[p.id]);
   party.board.deductions = party.board.deductions.filter((d) => content.deductions[d]);
   party.talks = {};
+  party.river = mendRiver(content, party.river);
   party.offers = Object.fromEntries(Object.entries(party.offers ?? {}).filter(([id]) => TOWNIE_IDS.includes(id) && content.offers[id]));
   for (const p of playerList(party)) p.connected = false;
   return party;

@@ -10,6 +10,7 @@ import { talkHandlers, start as startTalk, tidyTalks } from './talk.js';
 import { boardHandlers, voteHandlers, startVote, countVote } from './board.js';
 import { scriptHandlers, startScript, settleCutscene, beatFor, audience } from './script.js';
 import { offerHandlers } from './offers.js';
+import { riverHandlers, startRiver, settleRiver, changedStation } from './river.js';
 import { viewFor, currentObjective } from './view.js';
 import { applyDebugJump } from './debug.js';
 
@@ -21,7 +22,12 @@ const partyHandlers = {
     applyEffects(g, party, player.townieId, g.content.game.startEffects);
     return ok();
   },
-  [EV.TOWNIE_TAKE]: (g, party, player, { townieId }) => takeTownie(party, player, townieId),
+  [EV.TOWNIE_TAKE](g, party, player, { townieId }) {
+    const moved = player.townieId !== townieId;
+    const res = takeTownie(party, player, townieId);
+    if (res.ok && moved) changedStation(party);
+    return res;
+  },
   [EV.TOWNIE_FOLLOW](g, party, player, { townieId, follow }) {
     const t = party.townies[townieId];
     if (controllerOf(party, townieId)?.connected) return fail(ERR.WRONG_STATE);
@@ -55,10 +61,12 @@ const partyHandlers = {
   },
 };
 
-const HANDLERS = { ...partyHandlers, ...worldHandlers, ...talkHandlers, ...boardHandlers, ...voteHandlers, ...scriptHandlers, ...offerHandlers };
+const HANDLERS = { ...partyHandlers, ...worldHandlers, ...talkHandlers, ...boardHandlers, ...voteHandlers, ...scriptHandlers, ...offerHandlers, ...riverHandlers };
 const LOBBY_OK = new Set([EV.PARTY_START, EV.TOWNIE_TAKE, EV.DEBUG_JUMP]);
 // While a film plays for you, the world waits. These still work.
 const FILM_OK = new Set([EV.SCRIPT_DONE, EV.SCRIPT_SKIP, EV.CHAT_SAY, EV.EMOTE_PLAY, EV.TOWNIE_TAKE]);
+// On the river there is nowhere to walk to and nobody to talk to. The panel covers everything else.
+const RIVER_OK = new Set([...FILM_OK, EV.RIVER_DO, EV.HINT_ASK, EV.DEBUG_JUMP]);
 
 /**
  * io = { now(), epoch, schedule(partyCode, key, ms, fn), cancel(partyCode, key), send(token, event, payload), changed(party) }
@@ -72,6 +80,7 @@ export function createEngine(content, io) {
     talk: { start: (party, who, id) => startTalk(g, party, who, id) },
     script: { start: (party, id, who) => startScript(g, party, id, who) },
     vote: { start: (party, id) => startVote(g, party, id) },
+    river: { start: (party, who) => startRiver(g, party, who) },
     schedule: (party, key, ms, fn) => io.schedule(party.code, key, ms, () => { fn(); flush(party); }),
     cancel: (party, key) => io.cancel(party.code, key),
     toPlayer: (token, event, payload) => io.send(token, event, payload),
@@ -90,6 +99,7 @@ export function createEngine(content, io) {
     tidyTalks(g, party);
     countVote(g, party);
     settleCutscene(g, party);
+    settleRiver(g, party);
     for (const p of connected(party)) io.send(p.token, EV.VIEW, viewFor(g, party, p));
     io.changed?.(party);
   }
@@ -104,6 +114,7 @@ export function createEngine(content, io) {
     if (party.status === 'LOBBY' && !LOBBY_OK.has(event)) return fail(ERR.WRONG_STATE);
     if (!player.townieId && event !== EV.TOWNIE_TAKE) return fail(ERR.WRONG_STATE);
     if (party.cutscene && !FILM_OK.has(event) && audience(g, party).includes(player)) return fail(ERR.LOCKED);
+    if (party.river && !RIVER_OK.has(event)) return fail(ERR.LOCKED, 'Not out here. Mind the river.');
     const res = fn(g, party, player, checked.value);
     if (res.ok) flush(party);
     return res;

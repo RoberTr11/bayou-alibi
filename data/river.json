@@ -1,0 +1,59 @@
+{
+  "stretches": [
+    {
+      "id": "stub_one",
+      "bow": {
+        "text": "Fog. Percy is out ahead, walking on the water in his cardigan.",
+        "question": "Vermont was its own country. For how many years?",
+        "answer": 14
+      },
+      "light": {
+        "port": { "text": "A cypress stump, low in the water. There's room to get by it, if you creep.", "snag": true },
+        "starboard": { "text": "Flat brown water. Nothing on it." }
+      },
+      "radio": {
+        "call": "Static on channel 19. If anybody's out there, they're waiting to be asked.",
+        "reply": "Nobody comes back. The channel's all yours."
+      },
+      "lines": {
+        "clean": "The stump goes by, close enough to pat.",
+        "side": "The flat water was flat because it was four inches deep.",
+        "speed": "She finds the stump at full ahead.",
+        "drift": "Nobody steers, so the river does. It finds the stump."
+      }
+    },
+    {
+      "id": "stub_two",
+      "bow": {
+        "text": "Percy has stopped to look back at you. He's standing on one foot.",
+        "question": "How many stripes on the flag?",
+        "answer": 13
+      },
+      "light": {
+        "port": { "text": "A dock with no house. Clean water past it." },
+        "starboard": { "text": "A long black wall, sliding this way. Barges. There's clean water on the near side." }
+      },
+      "radio": {
+        "call": "Somebody's breathing on channel 19. He sounds busy.",
+        "reply": "\"I've got six barges coming around, and I can't stop them. Come by me now, full ahead, and we'll both be happy.\"",
+        "speed": "full"
+      },
+      "lines": {
+        "clean": "Six barges go by like a street. Somebody on the last one waves.",
+        "side": "The dock had a house once. Its chimney is still down there.",
+        "speed": "Slow is polite. The last barge isn't.",
+        "drift": "Nobody steers. The barges lean on her a little, going by."
+      }
+    }
+  ],
+  "grades": [
+    { "id": "clean", "atLeast": 10 },
+    { "id": "scratched", "atLeast": 6 },
+    { "id": "worn", "atLeast": 1 },
+    { "id": "bare", "atLeast": 0 }
+  ],
+  "onComplete": [
+    { "op": "flag", "flag": "river_run" },
+    { "op": "startScript", "script": "river_stub_end" }
+  ]
+}

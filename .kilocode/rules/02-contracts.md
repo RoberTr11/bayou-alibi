@@ -18,12 +18,13 @@
 | `vote:cast` / `vote:close` | `{option}` / `{}` |
 | `offer:choose` | `{choice: "take"\|"refuse"\|"wait"\|"confess"}`, acks `{ok, reply}` |
 | `script:done` / `script:skip` | `{scriptId, beat}` / `{}` |
+| `river:do` | `{action: "port"\|"starboard"\|"slow"\|"full"\|"light_port"\|"light_starboard"\|"hail"}` |
 | `hint:ask`, `chat:say`, `emote:play`, `ping:place` | `{}`, `{text, radio?}`, `{emote}`, `{x, y}` |
 
 ## Server to browser
 | Event | What |
 |---|---|
-| `view` | everything this player may know, complete, after every change |
+| `view` | everything this player may know, complete, after every change. `view.river` is different for every station |
 | `say`, `notice`, `cue`, `chat`, `emote`, `ping` | moments that are over once shown |
 | `beat` | one film beat to play |
 | `snapshot` | the save, host only |
