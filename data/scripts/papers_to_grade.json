@@ -1,0 +1,23 @@
+{
+  "id": "papers_to_grade",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_grass", "ms": 600 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"He says he has papers to grade,\" says Delphine. She goes on listening, for a while after that.",
+            "delphine": "\"Well,\" says Percy. \"I have papers to grade.\" He nods to Claire, and to each of you, the way he'd do it in a hallway."
+          }
+        },
+        { "op": "card", "art": "dusk_empty", "ms": 1200 },
+        { "op": "caption", "text": { "default": "Then she isn't listening to anybody.", "delphine": "Then there's only the grass." } },
+        { "op": "say", "name": "Claire Landry", "text": "\"He never could stay at a party,\" says Claire." },
+        { "op": "wait", "ms": 3500 }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "card_end", "value": "asked" }, { "op": "startScript", "script": "sealed" } ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ Nothing in Act 2 may say these:
 
 ## People
 - **Percy, the Green Ghost.** (Robert) He remembers the invitation. On a Friday he took a paper to a man, to give him the chance to put it right. "Sunday week, nine o'clock, the old pier. Come alone. We'll fix it quietly." He can hear the voice; he cannot see the face, and he does not name the man.
-- Told he was dead in Act 1 (`percy_told`), Percy is already formal about it. Not told, he works it out in Act 2 ("You might have said") and still does not know his name. Either way he says no more fun facts, and the one about Vermont will "keep" for the finale.
+- Told he was dead in Act 1 (`percy_told`), Percy is already formal about it. Not told, he works it out in Act 2 ("You might have said") and still does not know his name. Either way he says no more fun facts until Saturday, and the one about Vermont "keeps" for the finale. See "Dusk".
 - **Wendell Aucoin.** (Robert) He left the plate at the cabin door on Sunday, then brought it back. It sits untouched on the filing cabinet in his office. Tolliver's offer to Trey and Wendell's testimony are both true as written.
 - **Wendell, after.** He put the party on the agenda as item one and a half, in pencil, because he wanted somebody to say it. He voted yes, last.
 - **Lyle Pruitt.** At seven on Monday morning he bought two tins of rope salve, exact change, left-handed. His own hands had no marks.
@@ -41,7 +41,7 @@ Nothing in Act 2 may say these:
 - **The second ballot** is `act2_walker`: `tolliver`, `boo`, `wendell` or `pruitt`. (Robert) Friday's paper prints the answer, right or wrong, then `headline_friday` ends by opening Act 3.
 
 ## Friday
-- **How it opens.** `headline_friday` sets act 3 and plays `act3_open`. A save that finished Episode 2 before Act 3 existed has `episode_over`; walking into the Square or the Drive-In clears it and does the same. Nothing sets `episode_over` now until E3.13.
+- **How it opens.** `headline_friday` sets act 3 and plays `act3_open`. A save that finished Episode 2 before Act 3 existed has `episode_over`; walking into the Square or the Drive-In clears it and does the same. The last beat of `epilogue` sets `episode_over` again, in act 3. Anything that reads it to mean the end must also ask for act 3, so an old Episode 2 save still opens.
 - **Who has read the paper.** Sarge (four answers), Tad, Ma and Wendell (two each). Any one of them sets `friday_heard`, the first goal of the day.
 - **The night before.** Doc and Dale stood at the back. Dale would still say where Gideon was, and would wear a tie. The Jury went to Ma's afterwards and she charged them for the bread. Wendell snapped his pencils.
 - **Sheriff Mouton** reads Gideon the whole paper now, with the weather. He says only "They tell me you spoke well."
@@ -103,7 +103,7 @@ Saturday, about noon. `aboard` from the moment they cast off, `river_run` once t
 - **Captain Bo Fontaine** owns the *Dolores Ann* and is Remy's captain. He says very little, wears rubber boots, and came to the parade with a chair he never unfolded. He had never let Remy hold the keys. He throws them to Remy whoever asks.
 - **The *Dolores Ann*** is a red tug, thirty years old. Remy gave her two coats in April, with a brush. Captain Fontaine has been meaning to strip her since 1974.
 - **The fog** came up at noon in July, which nobody has ever seen. Delphine says it isn't all fog. It leaves all at once.
-- **Percy** says "fun fact" once, for the Vermont question. It is the first in days and there are no more. He walks the whole way ahead of them and ends up standing in front of the steamer, with dry shoes.
+- **Percy** says "fun fact" once, for the Vermont question. It is the first in days, and there are no more until dusk. He walks the whole way ahead of them and ends up standing in front of the steamer, with dry shoes.
 - **His answers:** Vermont 14 (January 1777 to March 1791); stripes 13 (4 U.S.C. 1, and the law since 1818); 1841 to 1867, 26; the sheriff and Josie 13 (1978 to 1991); the supper table 0. If `josie_called`, he asks how many numbers you dial to call another state instead: 11, counting the 1. All true in July 1991. The crawfish question (8) was left out, because five questions fill the five stretches.
 - **Help they earned:** `percy_told`; `cb_1033` (eleven of the regulars drove out to mile marker forty for the fake call, and found out later it was for Gideon); any `offer_<townie>` on the board (Ma, at the landing: the back wheel has been throwing boards since Easter); `tolliver_met` and the note `limp_tape`, in anybody's notebook (Tuesday's tape over the loudhailer: "Everything else is weather"). The last two were settled by Robert. He never calls the boat a toy.
 - **Junior Gaudet** has the steamer's wheel, for cash, and is sorry about it. If he hears the tape he eases off.
@@ -119,6 +119,22 @@ Saturday, early afternoon. `on_bar` from the moment they step off the tug, `week
 - **The town** (Robert) walked down the levee road from the courthouse, a mile and a half, in all three endings. With `won_gold` the sheriff wades in to meet him; with `won_silver` he waits on the bank. With neither, the town gets there first, and the man who had his arm out at the courthouse opens the back door of the cruiser and holds it. Nobody shouts.
 - **Afterwards goes by Josie, not by the result.** `josie_called`: the sheriff gives Gideon back his bag, without the red stone, and the front seat, and cannot say it. `josie_book`: Zelda gives him the black book, to keep, and he reads it in the front of the cruiser. Neither: she still has it. He has not asked her for the number.
 - **Nobody has driven anywhere yet.** Tolliver is in the back of the cruiser. The road is full of people.
+
+## Dusk
+Saturday, sunset. In order: `homeward` (the tug), `dusk_begun`, `cart_key`, `parade_done`, `page_called`, `names_read`, `box_given`, `percy_gone`, `episode_over`.
+- **`founders_dusk`** is a place of its own, not the Square, because the Square is still full of Friday.
+- **The walk back.** The town walks behind the cruiser. Tolliver gets the cell Gideon had. Pruitt asks for a pencil. Captain Fontaine has Remy bring the tug home, and sits with his eyes shut.
+- **The golf cart** (Robert) is evidence, and has to go across the Square to the jail. The sheriff gives Gideon the key: "Slowly." It never gets there. Pike's Pageant buys it in September, with the only bid.
+- **Sarge** keeps his ribbons in a drawer the rest of the year. He walks next to the cart, not in front.
+- **The Mayor** reads page one. With `mayor_told` she says she stole it, and holds up the green book for Monday. Without, she is caught with her foot on the box, Maisie helps her read, and nobody notices the green book until October.
+- **The oak's plaque** says MAMSELLE ODILE in marker that night, and in bronze by spring. The oak stops saying her name.
+- **The names.** With `register_open` they are read a second time and everybody stands. Without it the book stays in the car, and Rev. Hattie invites them to church: ten o'clock, down the footpath, bring a chair. Viola Carter is eighty-one.
+- **Percy and Claire** (Robert). If nobody had told him who she is, Delphine tells him there. She tells Claire only what is true: that he never was busy on Sundays, he let it go four rings; or, untold and without his name, "He doesn't remember all of it. He's glad you came." Claire used to count the rings.
+- **The card.** Percy wrote on the back in 1983, the night he got home. Players see the back only with `won_gold`. "Fun fact" twice: "You're all right," with `won_silver` or `won_gold`, and Vermont with `won_gold`.
+- **Percy without either flag** (Robert) sets it as homework, and says "You may go." He never gets his name back.
+- **The time capsule** is river pipe with Remy's lid, and says OPEN IN 2041. The card goes in last.
+- **Afterwards.** The steamer is auctioned; with `won_gold` she is a hot-dog stand in Lake Charles by 1994. Jo Hayes hears from her brother at Christmas 1991 (`josie_called`); he asks Zelda for the number around Labor Day (`josie_book`); or a postcard comes in August. Claire goes home to Lafayette with 399 cards.
+- **The end** is at the Drive-In, the same night. The R falls off the Gem. The board still takes string; the way to the Square is shut.
 
 ## What the Offers cost
 Seen by anybody who looks, once `jury_signed` is set. Nothing shows for a townie who asked for time or never answered. Confessing later turns the gift into the cost.

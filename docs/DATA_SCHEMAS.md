@@ -76,4 +76,4 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
 - **Vote:** `question`, `note`, `tieBreaker`, `options [{ id, label, sub, effects }]`, `effects`. Sets the flags `<vote>_<option>` and `<vote>_done` (value: the option).
 - **Objectives** are a list. Players see the first whose `done` is not met. Each needs a plain `hint`.
 - **Item:** `name`, `desc`, `icon`, `slots?`, `combine? [{ with, gives, townie?, say, refuse }]`.
-- **game.json** also holds rhythms (`taps`), fallback lines (`defaults`), NPC looks (`sprites`) and the ending.
+- **game.json** also holds rhythms (`taps`), fallback lines (`defaults`), NPC looks (`sprites`) and `ending`: a list of `{ if, title, text }`. The first one whose `if` passes is the only one browsers are sent. The last has no `if`.

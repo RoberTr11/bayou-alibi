@@ -70,14 +70,14 @@ export function crypt_door(k, open) {
   k.box(0, 20, 74, 3, '#6b6a68').box(0, 70, 74, 3, '#6b6a68').box(33, 46, 10, 12, '#c9a24b').box(35, 40, 6, 7, '#a39f96').box(37, 42, 2, 5, '#0b1214');
 }
 
-export function lady(k, x, y, s = 1) {
+export function lady(k, x, y, s = 1, neon = 0.45) {
   const B = (a, b, c, d, col) => k.box(x + a * s, y + b * s, c * s, d * s, col);
   B(0, 44, 250, 22, '#8f2f27'); B(6, 24, 236, 20, '#d8d2c4'); B(16, 6, 206, 18, '#a39f96'); B(74, -10, 90, 16, '#d8d2c4');
   B(98, -46, 9, 38, '#14232a'); B(134, -46, 9, 38, '#14232a'); B(95, -50, 15, 5, '#c9a24b'); B(131, -50, 15, 5, '#c9a24b');
   for (let i = 0; i < 14; i++) { B(14 + i * 16, 30, 7, 9, '#f2dfaa'); if (i < 12) B(24 + i * 16, 11, 7, 8, i % 3 ? '#f2dfaa' : '#6b6a68'); }
   B(242, 14, 34, 50, '#5a1f1f'); for (let i = 0; i < 5; i++) B(242, 18 + i * 10, 34, 3, '#c4472e');
   B(46, -30, 156, 15, '#5a1f1f');
-  k.text('LUCKY DELTA LADY', x + 124 * s, y - 18 * s, Math.max(7, 14 * s), '#e0527a', 'center').glow(x + 124 * s, y - 22 * s, 120 * s, '#e0527a', 0.45);
+  k.text('LUCKY DELTA LADY', x + 124 * s, y - 18 * s, Math.max(7, 14 * s), '#e0527a', 'center').glow(x + 124 * s, y - 22 * s, 120 * s, '#e0527a', neon);
 }
 
 export function old_landing(k, w) {

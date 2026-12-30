@@ -1,0 +1,53 @@
+{
+  "id": "page_one",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_box", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "The Mayor puts a cardboard box on a chair. It says BUNTING. She takes the bunting out, and folds it. Under it there's a brown book, with 1841 on the front."
+        },
+        { "op": "say", "name": "Mayor Fontenot", "text": "\"I stole this on Sunday,\" says the Mayor, into the microphone. \"I'd like to read you page one.\"" }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_book", "ms": 1200 },
+        { "op": "say", "name": "Mayor Fontenot", "text": "\"'Mlle. Odile Fontenot. One house, one oak. Not for sale.'\"" },
+        { "op": "caption", "text": "She gets to the end in one go. \"That's my great-great-grandmother,\" says the Mayor. \"You're all standing in her yard.\"" }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_book", "ms": 500 },
+        {
+          "op": "caption",
+          "text": "There's a green book in the box, too, and she doesn't read that one. She holds it up, so they can see the cover. PLANT DISCHARGE. A man from the Plant sits down."
+        },
+        { "op": "caption", "text": "\"This one's for Monday,\" says the Mayor." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_plaque", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "Then she goes over to the old oak, with the same marker that said BUNTING. The plaque's been blank for fifty years. She writes the name on it, and she presses hard."
+        },
+        {
+          "op": "caption",
+          "text": {
+            "default": "MAMSELLE ODILE. There isn't any wind, and every leaf on that tree turns over.",
+            "delphine": "MAMSELLE ODILE. \"Odile,\" says the oak, once. Then it's quiet. It's been saying that since before you could walk."
+          }
+        }
+      ],
+      "onComplete": [
+        { "if": { "flag": "register_open" }, "op": "startScript", "script": "the_names" },
+        { "if": { "not": { "flag": "register_open" } }, "op": "startScript", "script": "church_at_ten" }
+      ]
+    }
+  ]
+}

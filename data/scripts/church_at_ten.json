@@ -1,0 +1,28 @@
+{
+  "id": "church_at_ten",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_mic", "ms": 1500 },
+        { "op": "caption", "text": "Rev. Hattie Moss comes up to the microphone. She hasn't got anything in her hands." },
+        {
+          "op": "say",
+          "name": "Rev. Hattie Moss",
+          "text": "\"We have a book, too,\" she says. \"It's in the trunk of my car. It goes back in the church tonight. That's where it lives, and that's where it gets read.\""
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_mic", "ms": 500 },
+        {
+          "op": "say",
+          "name": "Rev. Hattie Moss",
+          "text": "\"We start at ten. It's down the footpath, by that tree. You've all seen the path. When you hear a bell, that's us.\""
+        },
+        { "op": "caption", "text": "Nobody knows what to say. \"Bring your own chair,\" says Viola Carter. She's eighty-one. Somebody laughs, and then it's all right." }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "names_read" } ]
+    }
+  ]
+}

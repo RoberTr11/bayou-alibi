@@ -1,0 +1,42 @@
+{
+  "id": "his_name",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_grass", "ms": 1000 },
+        {
+          "op": "caption",
+          "byFlag": "percy_told",
+          "options": {
+            "true": {
+              "default": "\"He's trying his name on,\" says Delphine. \"He says it isn't as good as Shiloh. He says it's better once you've worn it in.\"",
+              "delphine": "\"Percy,\" he says, to try it on. \"I did say it wasn't as good as Shiloh.\" He says it again. He's getting clearer, from the shoes up. \"It's better once you've worn it in.\""
+            }
+          },
+          "text": {
+            "default": "Delphine puts a hand over her mouth. \"Percy,\" she says. \"He's got it. He's been going alphabetically. He says he went right past it.\"",
+            "delphine": "\"She used to ring,\" he says. \"On Sundays, at six. I'd pick it up, and she'd say...\" He's getting clearer, from the shoes up. \"Percy. It's Percy! I've been going alphabetically. I went right past it.\""
+          }
+        },
+        { "op": "wait", "ms": 1500 }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_claire", "ms": 1000 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"He says he was never busy,\" Delphine tells her. \"When you rang on Sundays. He let it go four rings, so you'd think he was.\"",
+            "delphine": "\"Tell her I was never busy,\" says Percy. \"On Sundays. I let it go four rings, so she'd think I was.\" You tell her."
+          }
+        },
+        { "op": "say", "name": "Claire Landry", "text": "\"I know,\" says Claire. \"I used to count them.\"" },
+        { "op": "wait", "ms": 3000 }
+      ],
+      "onComplete": [ { "op": "startScript", "script": "the_question" } ]
+    }
+  ]
+}

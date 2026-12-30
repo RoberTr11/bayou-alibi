@@ -1,0 +1,45 @@
+{
+  "id": "wrong_box",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_box", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "There's supposed to be a reading, from the town's first records. The night man from the courthouse comes back without them. He says there's only a gap on the shelf. Then he looks at the Mayor. He held the ladder."
+        },
+        { "op": "caption", "text": "Mayor Fontenot has one foot on a cardboard box. It says BUNTING. She takes the foot off." },
+        { "op": "say", "name": "Mayor Fontenot", "text": "\"I've got it,\" says the Mayor. \"I've had it since Sunday.\"" }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_book", "ms": 1200 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "She opens the book to page one. She gets as far as \"Mlle.,\" and it won't come out. So Maisie takes the other side of it, and reads.",
+            "maisie": "She opens the book to page one. She gets as far as \"Mlle.,\" and it won't come out. So you take the other side of it, and you read."
+          }
+        },
+        { "op": "caption", "text": "\"'Mlle. Odile Fontenot. One house, one oak. Not for sale.'\"" },
+        { "op": "caption", "text": "\"That's my great-great-grandmother,\" says the Mayor." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_plaque", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "There's a blank plaque on the old oak. They've all walked by it every day of their lives. The Mayor finds a marker, and she goes over there, and she writes the name on it. MAMSELLE ODILE."
+        },
+        { "op": "caption", "text": "There's something else in the bottom of that box. It's green. Nobody looks." }
+      ],
+      "onComplete": [
+        { "if": { "flag": "register_open" }, "op": "startScript", "script": "the_names" },
+        { "if": { "not": { "flag": "register_open" } }, "op": "startScript", "script": "church_at_ten" }
+      ]
+    }
+  ]
+}

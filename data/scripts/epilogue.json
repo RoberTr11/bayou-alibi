@@ -1,0 +1,295 @@
+{
+  "id": "epilogue",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "after_river", "ms": 1500 },
+        { "op": "caption", "text": "July 1991. The Louisiana Riverboat Gaming Act takes effect. The state's first licensed boats won't open until 1993." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_cell", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "B.J. Tolliver is held without bail. He asks for a room on the ground floor, on account of his hip. The judge was on the courthouse steps."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_pages", "ms": 1500 },
+        { "op": "caption", "text": "Lyle Pruitt turns state's evidence. He writes it all out himself, eleven pages. There isn't a word spelled wrong." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_river", "ms": 800 },
+        {
+          "op": "caption",
+          "byFlag": "land_end",
+          "options": {
+            "record": "Ma Gaudet turns state's evidence. The Lucky Delta Lady is seized and sold at auction. By 1994 she's a hot-dog stand in Lake Charles. She still smells."
+          },
+          "text": "Ma Gaudet turns state's evidence. The Lucky Delta Lady is seized and sold at auction, as is, where is."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_river", "ms": 400 },
+        { "op": "caption", "text": "Boo Gaudet testifies, and he does the voices. Junior gets a pilot's license, and wears his captain's hat outdoors." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_pages", "ms": 800 },
+        { "op": "caption", "text": "Doc Boudreaux surrenders his license and testifies. The death certificate is amended. It takes one word." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_pages", "ms": 400 },
+        {
+          "op": "caption",
+          "text": "Deputy Hebert resigns. Somebody finds the pencil. Wendell Aucoin resigns from the Police Jury. He asks for a vote on it, and it passes."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_ledger", "ms": 1500 },
+        {
+          "op": "caption",
+          "byFlag": "mayor_told",
+          "options": { "true": "On Monday the Mayor takes the green ledger to the state environmental regulators. They have a laboratory. She makes them sign for it." },
+          "text": "In October a clerk goes to shelve the town's first records, and finds a green ledger in the bottom of the box. It goes to the state environmental regulators, by registered mail."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_plaque", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "In the spring there's a new plaque on the oak, in bronze. MAMSELLE ODILE FONTENOT. ONE HOUSE, ONE OAK. After nine days, people come by to check. It's still there."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_sign", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "The state comes to look at the pipe in the Fabres' woods, and keeps its equipment in the plywood teepee. Celestine Fabre repaints the sign. Under BLUE HERON it says LATANIER. The gift shop stays open, because it pays."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_piano", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "Magnolia Rest's library goes to the Free Hope archive. Tad Beaumont-Clarke keeps his mother's piano. He plays it with the windows open."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_register", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "The church register stays out now, under glass, open to the first page. Some mornings it's open to the second, and nobody at Free Hope has touched it.",
+            "delphine": "The General walks down to Free Hope every night, and reads the register standing up. He takes his hat off. He's on the second page."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_porch", "ms": 1500 },
+        {
+          "op": "caption",
+          "byFlag": "land_end",
+          "options": {
+            "record": "A judge stops the tax sales on the Low Ground, and orders the act of sale of April 6, 1867, entered in the record. The Clerk of Court copies it in by hand. It takes her ten minutes.",
+            "voided": "It turns out you can un-vote something. The condemnation is voided, seven to nothing, and the notices come down off the doors. Trey's auntie has hers framed."
+          },
+          "text": "The Police Jury tables the condemnation. That isn't the same as no. On the Low Ground, people keep the notices in a kitchen drawer, where they can find them."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_porch", "ms": 500 },
+        {
+          "op": "caption",
+          "byFlag": "land_end",
+          "options": { "record": "Rev. Hattie Moss's congregation is given the deed to the church lot. She reads it through twice, and she takes out a comma." },
+          "text": "That Sunday, some people come down the footpath at ten and stand at the back. The Sunday after that, somebody has brought them chairs."
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "after_desk", "ms": 1500 },
+        {
+          "op": "caption",
+          "byFlag": "josie_end",
+          "options": {
+            "called": "Christmas, 1991. A phone rings in Tulsa. It is not heavy at all.",
+            "book": "The sheriff gets to September by Labor Day. Then he goes and asks Zelda for the number himself. He keeps it in his hat."
+          },
+          "text": "In August a postcard comes to the jail, with an oil well on the front. On the back there's a phone number, and nothing else."
+        },
+        { "op": "wait", "ms": 1500 }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_desk", "ms": 400 },
+        {
+          "op": "caption",
+          "byFlag": "josie_end",
+          "options": {
+            "called": "The second call that night is for Tim Mouton, on Plant Row. He's late for bowling. Trey's whole team waits for him, and nobody minds."
+          },
+          "text": "Tim Mouton still bowls on Thursdays, on Trey's team. The sheriff has started coming to watch. He keeps score."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_cart", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "In September the parish auctions one golf cart, white, with a fringe. Pike's Pageant makes the only bid. In every town they play, Gideon goes first, slowly."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_kitchen", "ms": 1500 },
+        { "op": "caption", "text": "Claire Landry takes the shoebox home to Lafayette. On her way out she stops at the motel, and tells them about the sign." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_keys", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Captain Fontaine needs an apprentice pilot. He doesn't ask Remy. He just doesn't take the keys back.",
+            "remy": "Captain Fontaine needs an apprentice pilot. He doesn't ask you. He just doesn't take the keys back."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "roof_end",
+          "options": {
+            "taken": {
+              "default": "The roof was paid for by a man in a cell. Remy pays it back to the parish, eleven dollars at a time.",
+              "remy": "The roof was paid for by a man in a cell. You pay it back to the parish, eleven dollars at a time."
+            }
+          },
+          "text": {
+            "default": "He puts a new roof on his mother's house in October. She holds the ladder.",
+            "remy": "You put a new roof on your mother's house in October. She holds the ladder."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_front", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Maisie's story runs on the front page of the Picayune, and the wire picks it up. Percy Landry gets a good deal more than four lines.",
+            "maisie": "Your story runs on the front page of the Picayune, and the wire picks it up. Percy Landry gets a good deal more than four lines."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "desk_end",
+          "options": {
+            "taken": {
+              "default": "Baton Rouge calls about a desk. She asks whose idea it was, and then she says no, thank you.",
+              "maisie": "Baton Rouge calls about a desk. You ask whose idea it was, and then you say no, thank you."
+            }
+          },
+          "text": "The ads come back. The first one is the page that used to be the bank's."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_shop", "ms": 1500 },
+        {
+          "op": "caption",
+          "byFlag": "lot_end",
+          "options": {
+            "taken": {
+              "default": "Trey has a deed for a dollar, signed by a man in a cell. He gives it back at the courthouse. Then he waits for the tax sale, like anybody else.",
+              "trey": "You have a deed for a dollar, signed by a man in a cell. You give it back at the courthouse. Then you wait for the tax sale, like anybody else."
+            }
+          },
+          "text": {
+            "default": "The Plant's lease goes when its landlord does. It turns out B.J. Tolliver never paid the taxes on the bait-shop lot, either.",
+            "trey": "The Plant's lease goes when your landlord does. It turns out B.J. Tolliver never paid the taxes on the bait-shop lot, either."
+          }
+        },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Trey buys the lot for what was owing. He tapes the receipt up in the window, where people can read it.",
+            "trey": "You buy the lot for what was owing. You tape the receipt up in the window, where people can read it."
+          }
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_window", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine stops hiding it. There's a card in the botanica window that says so. Mama Odalie has added a word at the bottom. PARTNER.",
+            "delphine": "You stop hiding it. There's a card in the botanica window that says so. Mama Odalie has added a word at the bottom. PARTNER."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "ticket_end",
+          "options": {
+            "taken": {
+              "default": "The ticket to New Orleans was never punched. She uses it for a bookmark.",
+              "delphine": "The ticket to New Orleans was never punched. You use it for a bookmark."
+            }
+          },
+          "text": "People used to come in the back way to ask her. Now there's a line out front."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "after_drive_in", "ms": 1800 },
+        {
+          "op": "caption",
+          "text": "But that's later. Tonight's still Saturday, and the four of you walk back to the Drive-In. It's been yours since you were nine. Nobody has anything to pin up."
+        },
+        {
+          "op": "caption",
+          "text": {
+            "default": "A long way off, over in the Square, the R falls off the Gem.",
+            "trey": "A long way off, over in the Square, the R falls off the Gem. You still owe a screw ten dollars."
+          }
+        },
+        { "op": "wait", "ms": 1500 }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "episode_over" } ]
+    }
+  ]
+}

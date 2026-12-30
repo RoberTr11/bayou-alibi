@@ -1,0 +1,429 @@
+{
+  "id": "founders_dusk",
+  "name": "Founders' Day, Sunset",
+  "size": { "w": 960, "h": 360 },
+  "backdrop": "bg/founders_dusk",
+  "mood": "dusk",
+  "gathers": { "if": { "all": [ { "flag": "dusk_begun" }, { "not": { "flag": "episode_over" } } ] }, "locked": "Everybody's here. There isn't anywhere else to be." },
+  "walk": { "cell": 8, "polys": [ [ [ 24, 284 ], [ 936, 284 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
+  "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
+  "map": [ 170, 176 ],
+  "props": [
+    { "key": "steps_mic", "x": 236, "y": 204, "w": 24, "h": 74, "openWhen": "dusk_mic" },
+    { "key": "golf_cart", "x": 776, "y": 222, "w": 84, "h": 62, "openWhen": "golf_cart" },
+    { "key": "gideon_drives", "x": 322, "y": 200, "w": 92, "h": 84, "openWhen": "gideon_cart" },
+    { "key": "odile_plaque", "x": 98, "y": 196, "w": 40, "h": 22, "openWhen": "odile_plaque" },
+    { "key": "time_capsule", "x": 546, "y": 244, "w": 30, "h": 36, "openWhen": "time_capsule" }
+  ],
+  "spawns": { "default": [ 440, 322 ] },
+  "exits": [],
+  "hotspots": [
+    {
+      "id": "dusk_mic",
+      "name": "Microphone",
+      "rect": [ 234, 202, 28, 76 ],
+      "approach": [ 252, 296 ],
+      "look": [ { "say": { "default": "The same microphone. It's had a long week.", "trey": "Nobody's saying \"check, check.\" I kind of miss it." } } ],
+      "use": [
+        { "if": { "not": { "flag": "names_read" } }, "who": "mayor", "say": "\"After you,\" says the Mayor. Then she thinks about it. \"No,\" she says. \"After me.\"" },
+        { "say": { "default": "It's on. Everybody's said what they had to say.", "maisie": "I don't need it. I have a deadline." } }
+      ]
+    },
+    {
+      "id": "general_dusk",
+      "name": "The General",
+      "rect": [ 424, 78, 112, 200 ],
+      "approach": [ 480, 296 ],
+      "look": [
+        {
+          "if": { "flag": "page_found" },
+          "say": {
+            "default": "ST. JUDE'S BEND NEVER FORGETS ITS OWN. There's a round hole where the apostrophe was, and the sun's coming in low, right across it.",
+            "remy": "I've got the apostrophe in my shirt pocket. I'm going to give it to somebody. I don't know who yet.",
+            "maisie": "ITS OWN. People keep stopping to read it. You can see their lips move.",
+            "trey": "My auntie came by, and she stopped. She read it twice, and then she patted it.",
+            "delphine": "The General's around the back of his own statue. He's read the page. He won't come out."
+          }
+        },
+        {
+          "say": {
+            "default": "ST. JUDE'S BEND NEVER FORGETS IT'S OWN. The bronze goes gold for about a minute, this time of day. You can read it from anywhere in the Square.",
+            "maisie": "IT'S OWN. I've looked at that all my life. Something about it is still bothering me.",
+            "delphine": "The General's saluting. Nobody's saluting back. He keeps looking to see who's missing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "odile_plaque",
+      "name": "The old oak",
+      "rect": [ 58, 60, 140, 196 ],
+      "approach": [ 150, 296 ],
+      "if": { "flag": "names_read" },
+      "look": [
+        {
+          "say": {
+            "default": "MAMSELLE ODILE, in marker. It's a little crooked. Somebody has already put a jelly jar of zinnias under it.",
+            "remy": "I could do that in bronze. I know where there's some bronze.",
+            "maisie": "Marker. It took fifty years and one minute.",
+            "trey": "I said good evening to her. I'm going to keep doing that.",
+            "delphine": "It isn't knocking anymore. She's in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "oak_blank",
+      "name": "The old oak",
+      "rect": [ 58, 60, 140, 196 ],
+      "approach": [ 150, 296 ],
+      "if": { "not": { "flag": "names_read" } },
+      "look": [
+        {
+          "say": {
+            "default": "The plaque on the oak is blank. It was sanded smooth a long time ago.",
+            "delphine": "\"Odile,\" says the oak. It's louder than it was. It can tell there's a crowd."
+          }
+        }
+      ]
+    },
+    {
+      "id": "golf_cart",
+      "name": "Golf cart",
+      "rect": [ 776, 222, 84, 60 ],
+      "approach": [ 800, 312 ],
+      "if": { "not": { "flag": "parade_done" } },
+      "fresh": { "not": { "flag": "cart_key" } },
+      "look": [
+        {
+          "say": {
+            "default": "White, with a fringe on top. B.J.T., it says on the side. Somebody has hung a cardboard tag on the wheel: EVIDENCE.",
+            "remy": "The key's not in it. The sheriff has it. He looks like he'd rather it was somebody else.",
+            "maisie": "EVIDENCE, with a string through it, on a golf cart. I'm out of film. Of course I am."
+          }
+        }
+      ],
+      "use": [
+        { "who": "sheriff_mouton", "say": "\"That's evidence,\" says the sheriff. \"It's got to go across to the jail. I'm working out who's going to drive it.\"" }
+      ]
+    },
+    {
+      "id": "gideon_cart",
+      "name": "Gideon",
+      "rect": [ 322, 200, 92, 82 ],
+      "approach": [ 366, 300 ],
+      "if": { "flag": "parade_done" },
+      "look": [
+        {
+          "say": {
+            "default": "Gideon, in a golf cart, parked. His knees are up around his ears. He's still holding on to the wheel.",
+            "trey": "Every kid in town has asked him for a ride. He says he has to ask the sheriff. He's asked eleven times.",
+            "delphine": "He's brighter than the bronze is."
+          }
+        }
+      ],
+      "talk": [ { "who": "gideon", "say": "\"They clapped,\" says Gideon. \"I was going slow, so I heard all of it.\"" } ]
+    },
+    {
+      "id": "time_capsule",
+      "name": "Time capsule",
+      "rect": [ 544, 242, 34, 38 ],
+      "approach": [ 556, 300 ],
+      "look": [
+        {
+          "say": {
+            "default": "A piece of river pipe with a lid on it. OPEN IN 2041. There's a church fan in it, a bumper sticker, and a menu from the Plant cafeteria.",
+            "remy": "I made the lid. It'll hold. I won't be around to say I told you so, and I still will.",
+            "maisie": "I put in Friday's paper. All of it, with the corrections."
+          }
+        }
+      ],
+      "use": [ { "say": "It's not sealed until the sun's down. There's still room for something small." } ]
+    },
+    {
+      "id": "dusk_crowd",
+      "name": "The town",
+      "rect": [ 586, 150, 346, 62 ],
+      "approach": [ 660, 296 ],
+      "look": [
+        {
+          "if": { "flag": "names_read" },
+          "say": {
+            "default": "Nobody's gone home. They've started sitting next to people they don't usually sit next to.",
+            "trey": "The Low Ground's got the front row. Somebody just gave it to them, and nobody made a thing of it.",
+            "delphine": "It's loud. It's a good loud. I'm going to have a headache, and I don't mind."
+          }
+        },
+        {
+          "say": {
+            "default": "They brought the chairs back, and they've put them down any old way. There aren't any sides. Wendell's trying to make a row, and he's giving up.",
+            "remy": "Chairs from the wrong church and chairs from the right one, all mixed up. They'll never get that sorted out.",
+            "maisie": "Tad's got a chair next to Miss Earline. He's asked her what she thinks of the light."
+          }
+        }
+      ],
+      "talk": [ { "say": "\"I'm not leaving,\" says the woman from Thursday. \"Every time I sit down this week, I find something out.\"" } ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "mayor",
+      "name": "Mayor Fontenot",
+      "sprite": "mayor",
+      "pos": [ 286, 300 ],
+      "approach": [ 266, 314 ],
+      "facing": "left",
+      "fresh": { "all": [ { "flag": "parade_done" }, { "not": { "flag": "page_called" } } ] },
+      "look": [
+        {
+          "if": { "flag": "names_read" },
+          "say": { "default": "She's lost the clipboard somewhere. She hasn't noticed.", "delphine": "She's standing right by the tree, facing it." }
+        },
+        {
+          "say": {
+            "default": "Mayor Fontenot, by the microphone, with one foot on a box marked BUNTING. All the bunting's up.",
+            "maisie": "She's got something to read. She keeps wetting her lips, and then not."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "all": [ { "flag": "parade_done" }, { "not": { "flag": "page_called" } } ] },
+          "effects": [
+            { "op": "flag", "flag": "page_called" },
+            { "if": { "flag": "mayor_told" }, "op": "startScript", "script": "page_one" },
+            { "if": { "not": { "flag": "mayor_told" } }, "op": "startScript", "script": "wrong_box" }
+          ]
+        },
+        {
+          "if": { "not": { "flag": "parade_done" } },
+          "who": "mayor",
+          "say": "\"There's a reading,\" says the Mayor. \"After the parade. Somebody has to get that cart moving first.\""
+        },
+        {
+          "who": "mayor",
+          "say": "\"Somebody asked me what else we've got wrong,\" says the Mayor. She looks happier than she has all week. \"I said, pull up a chair.\""
+        }
+      ]
+    },
+    {
+      "id": "hattie",
+      "name": "Rev. Hattie Moss",
+      "sprite": "hattie",
+      "pos": [ 196, 300 ],
+      "approach": [ 212, 316 ],
+      "facing": "right",
+      "look": [
+        {
+          "say": {
+            "default": "She still has her church shoes on. She's looking at all of them as if she's counting the house.",
+            "trey": "She taught me Sunday school. She's got the same face on as when somebody finally knew the verse."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "names_read" },
+          "who": "hattie",
+          "say": "\"That schoolteacher came to see me in May,\" says Rev. Hattie. \"He told me I had a comma I didn't need. I believe I'd have got to like that man.\""
+        },
+        { "who": "hattie", "say": "\"I'm in no hurry,\" says Rev. Hattie. \"I've been standing up since noon, and I like the view.\"" }
+      ]
+    },
+    {
+      "id": "claire",
+      "name": "Claire Landry",
+      "sprite": "claire",
+      "pos": [ 596, 300 ],
+      "approach": [ 560, 314 ],
+      "facing": "left",
+      "if": { "not": { "flag": "percy_gone" } },
+      "fresh": { "all": [ { "flag": "names_read" }, { "not": { "flag": "box_given" } } ] },
+      "look": [
+        {
+          "say": {
+            "default": "Claire Landry, in her good shoes, on the grass. She's found a place to stand where she isn't in anybody's way.",
+            "maisie": "She's reading the monument. She got to the end, and she touched her glasses.",
+            "delphine": "She's left a space next to her. She doesn't know she's done it."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "all": [ { "flag": "names_read" }, { "not": { "flag": "box_given" } } ] }, "effects": [ { "op": "startTalk", "talk": "claire_dusk" } ] },
+        { "who": "claire", "say": "\"Go on,\" says Claire Landry. \"I'd like to see the rest of it. He'd have wanted to know how it came out.\"" }
+      ]
+    },
+    {
+      "id": "green_ghost",
+      "name": "The Green Ghost",
+      "sprite": "green_ghost",
+      "pos": [ 648, 296 ],
+      "approach": [ 626, 318 ],
+      "facing": "left",
+      "if": { "all": [ { "townie": "delphine" }, { "not": { "flag": "percy_gone" } } ] },
+      "look": [ { "say": { "default": "Grass.", "delphine": "I'm looking at the grass. It has on its good cardigan." } } ],
+      "talk": [
+        {
+          "if": { "not": { "flag": "names_read" } },
+          "say": {
+            "default": "Grass.",
+            "delphine": "\"Not yet,\" he says. \"I should like to hear the end of this.\" He has his hands behind his back, to keep them still."
+          }
+        },
+        { "say": { "default": "Grass.", "delphine": "\"I think it's getting to be time,\" he says. He isn't sad about it. He's looking at the box." } }
+      ]
+    },
+    {
+      "id": "sarge",
+      "name": "Sarge Tillery",
+      "sprite": "sarge_ribbons",
+      "pos": [ 700, 306 ],
+      "approach": [ 680, 320 ],
+      "facing": "left",
+      "look": [
+        {
+          "say": {
+            "default": "Sarge, with a pressed shirt on, and two rows of ribbons. He's standing up very straight, on the cane.",
+            "remy": "Somebody ironed that shirt. There's an iron-shaped place on the tail.",
+            "trey": "I've sold that man crickets for three years. I never knew any of that.",
+            "delphine": "There's some other fellows with him. They've got their hats off."
+          }
+        }
+      ],
+      "talk": [
+        { "if": { "flag": "parade_done" }, "who": "sarge", "say": "\"They asked me to walk in front,\" says Sarge. \"I told them I'd walk next to.\"" },
+        {
+          "who": "sarge",
+          "say": "\"They're in a drawer the other three hundred and sixty-four days,\" says Sarge. He means the ribbons. \"Don't look at them too hard.\""
+        }
+      ]
+    },
+    {
+      "id": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "sprite": "sheriff_mouton",
+      "pos": [ 748, 300 ],
+      "approach": [ 728, 316 ],
+      "facing": "right",
+      "fresh": { "not": { "flag": "cart_key" } },
+      "look": [
+        {
+          "if": { "not": { "flag": "cart_key" } },
+          "say": {
+            "default": "He has a small key in his hand, on a big brass tag. He's looking at the golf cart, and then at Gideon, and then at the golf cart.",
+            "delphine": "He's been trying to think how to say it since Tuesday. He's just worked out he won't have to."
+          }
+        },
+        { "say": { "default": "He's got his hat off, and he's holding it. The sun's in his eyes, and he's letting it." } }
+      ],
+      "talk": [
+        { "if": { "not": { "flag": "cart_key" } }, "effects": [ { "op": "flag", "flag": "cart_key" }, { "op": "startScript", "script": "slow_parade" } ] },
+        {
+          "if": { "flag": "josie_called" },
+          "who": "sheriff_mouton",
+          "say": "\"Tim's coming by for supper,\" says the sheriff. \"I'm cooking. I ought to have told him that.\""
+        },
+        {
+          "if": { "flag": "josie_book" },
+          "who": "sheriff_mouton",
+          "say": "\"I'm still on July,\" says the sheriff. He has the black book under his arm. \"She got a raise.\""
+        },
+        {
+          "who": "sheriff_mouton",
+          "say": "\"Thirteen years ago this week,\" says the sheriff. He doesn't say what. \"I ought to have asked more people. I ought to have asked different ones.\""
+        }
+      ]
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon",
+      "sprite": "gideon",
+      "pos": [ 888, 304 ],
+      "approach": [ 866, 322 ],
+      "facing": "left",
+      "if": { "not": { "flag": "parade_done" } },
+      "look": [
+        {
+          "say": {
+            "default": "Gideon is sitting on the grass by the golf cart. He's reading what it says on the side, out loud, a letter at a time.",
+            "trey": "Somebody's given him a snow cone. He's making it last."
+          }
+        }
+      ],
+      "talk": [ { "who": "gideon", "say": "\"It's got a fringe,\" says Gideon." } ]
+    },
+    {
+      "id": "zelda",
+      "name": "Zelda",
+      "sprite": "zelda",
+      "pos": [ 932, 312 ],
+      "approach": [ 908, 326 ],
+      "facing": "left",
+      "look": [
+        {
+          "say": {
+            "default": "Zelda, looking at the crowd the way other people look at a hand of cards.",
+            "maisie": "She's counting the house. She can't help it. It's a good house."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "parade_done" },
+          "who": "zelda",
+          "say": "\"I'd pay cash for that cart,\" says Zelda. \"Did you see them? Nobody's looked at him like that in a town since I've known him.\""
+        },
+        { "who": "zelda", "say": "\"I've played a lot of sunsets,\" says Zelda. \"I never got to stand in the crowd for one.\"" }
+      ]
+    },
+    {
+      "id": "odalie",
+      "name": "Mama Odalie",
+      "sprite": "odalie",
+      "pos": [ 130, 314 ],
+      "approach": [ 150, 328 ],
+      "facing": "right",
+      "look": [
+        {
+          "say": {
+            "default": "Mama Odalie shut the shop to be here. She brought the key with her, to make sure.",
+            "delphine": "She's looking at me. She's got that face on, like she's already decided something, and she's waiting for me to find out."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "who": "odalie",
+          "say": {
+            "default": "\"That girl's been hearing things since she was born,\" says Mama Odalie. \"It's about time somebody heard her.\"",
+            "delphine": "\"You go on and talk to him, right out loud,\" says Mama Odalie. \"Anybody looks at you funny, you send them to me.\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "celestine",
+      "name": "Celestine Fabre",
+      "sprite": "celestine",
+      "pos": [ 60, 306 ],
+      "approach": [ 84, 322 ],
+      "facing": "right",
+      "look": [
+        {
+          "say": {
+            "default": "Celestine Fabre, in a lawn chair she brought herself. Her grandson's behind her, with a tie on.",
+            "trey": "People are coming up to say hello to her. She's letting them. She's in no hurry about it."
+          }
+        }
+      ],
+      "talk": [
+        {
+          "if": { "flag": "names_read" },
+          "who": "celestine",
+          "say": "\"Longer than that,\" says Celestine Fabre. She means the brown book, with 1841 on it. She isn't cross. \"But it's a start.\""
+        },
+        { "who": "celestine", "say": "\"I closed early,\" says Celestine Fabre. \"I put a sign on the Chief. I wanted to see what they'd do with themselves.\"" }
+      ]
+    }
+  ]
+}

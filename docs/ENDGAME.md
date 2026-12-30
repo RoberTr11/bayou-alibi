@@ -128,6 +128,8 @@ The town gathers at the monument. Mayor Fontenot reads the first page of the sto
 - Delphine: "Longer ago than anybody wrote down."
 Percy: "Fun fact: you're all right. That's what makes it a town." He turns the card over. On the back, in his own hand, from 1983: "Which one? There were two." He hands it to Delphine. His sister Claire is standing right beside him and cannot see him. Delphine tells her what he says, word for word, including the one about Vermont, and Claire laughs, and that is the last thing he hears. Claire takes the shoebox home to Lafayette. The front card goes into the new time capsule, sealed at sunset.
 
+**As built (E3.13).** That is the gold version. With `won_silver` his name comes back and he asks the question, and then he has papers to grade; nobody turns the card over. With neither, he does not remember his name, and he does not ask it in front of a crowd: "It isn't a quiz. It's homework. Take your time." (Robert) It is Claire who turns the card over and puts it in the capsule, because it is a real card out of her box and Percy cannot hand anybody anything. The golf cart is evidence, on its way across the Square to the jail (Robert); the auction, and Pike's Pageant, come in the epilogue.
+
 ### 5.5 Safety nets
 Everything works for one to four players: stations nobody holds wait for a swap, a disconnected player is skipped, every wait times out, and the skip vote works on every cutscene.
 
@@ -151,41 +153,41 @@ Shared opening cards, then the tier cards. Keep each card to two lines.
 - **Delphine:** she stops hiding it. Mama Odalie makes her a partner.
 
 ## 8. Loose-ends ledger
-| Thread | Closed by | Where |
-|---|---|---|
-| Who killed Percy | The trial and the river | 5.1-5.3 |
-| Gideon's innocence | Garnet eye, Fabres' alibi, wallet, boot size | 1, 5.1 |
-| Gideon's roughing | Interruptible window, the sheriff's arc | 3 |
-| Josie | Five partial reasons, the unsigned form, the phone call | 4 |
-| Tim Mouton, the little brother | Grown, works at the Plant, on Trey's bowling team. In Gold he gets the second phone call | 4 |
-| The Offers | Confessed, refused, or read out loud | 5.1 |
-| The four witnesses | Honest and wrong; the tape clears them | 5.1 |
-| Percy's quiz show | The VHS, and the back of the card | 5.4 |
-| Sheriff's arc | He learns he was one of the reasons; arrests Tolliver; drives Gideon home | 4, 5.3 |
-| Free Hope land | Minute-book page, register, court order (tiered) | 6 |
-| Police Jury condemnation | Voided (Silver/Gold), tabled (Bronze) | 6 |
-| Tolliver's plant discharge | Ledger to state regulators | 6 |
-| Tolliver's "limp" | Dents, photograph, he walks away at the trial | 2, 5.1 |
-| Pruitt | "Took a week." Turns state's evidence | 5.3 |
-| Ma Gaudet and the boat | Turns state's evidence; boat seized | 5.2, 6 |
-| Junior and Boo Gaudet | Boo testifies; Junior eases off at the helm | 5.2 |
-| Doc Boudreaux | Surrenders license | 6 |
-| Deputy Hebert | Resigns | 6 |
-| Wendell Aucoin | Resigns | 6 |
-| Mayor Fontenot | Reads the stolen records; plaque restored | 5.4 |
-| Hanging Oak plaque | Restored with Odile's name | 5.4 |
-| Tad and Magnolia Rest | Library donated; piano kept | 6 |
-| General Beaumont's ghost | Humiliated by the minute book; reads the register nightly | 5.4 |
-| Percy's ghost | Name returns; goodbye; card in the capsule | 5.4 |
-| Claire Landry | Takes the shoebox home; laughs at Vermont | 5.4 |
-| Zelda | Tells the sheriff the truth | 4 |
-| Sarge | Grand marshal of the parade; ribbons on | 5.4 |
-| Dale and Celestine Fabre | Alibi; DEQ inspects the pipeline; the sign repainted | 9 |
-| Rev. Hattie | The register is read aloud | 5.4 |
-| Mama Odalie | Delphine becomes a partner | 7 |
-| Dixie Drive-In kids | Their HQ; the finale returns them there | 5.4 |
-| Founders' Day | Held, with new meaning | 5.4 |
-| Time capsule | Sealed with Percy's card | 5.4 |
+| Thread | Closed by | Where | On screen (E3.13; `epilogue` cards count from 0) |
+|---|---|---|---|
+| Who killed Percy | The trial and the river | 5.1-5.3 | `pruitt_tells`, and the exchange on the bar (`bank_wades`, `bank_waits`, `bank_door`) |
+| Gideon's innocence | Garnet eye, Fabres' alibi, wallet, boot size | 1, 5.1 | the `trial` talk (`fits`, `boards`, `carrying`). He drives in `slow_parade` |
+| Gideon's roughing | Interruptible window, the sheriff's arc | 3 | `back_room`; `front_seat` with `josie_called`; `sealed`: who takes him home |
+| Josie | Five partial reasons, the unsigned form, the phone call | 4 | `tulsa` or `black_book`; `epilogue` cards 14 and 15, by `josie_called`, `josie_book` or neither |
+| Tim Mouton, the little brother | Grown, works at the Plant, on Trey's bowling team. In Gold he gets the second phone call | 4 | `epilogue` card 15. The second call goes by `josie_called`, not by gold (E3.13's card) |
+| The Offers | Confessed, refused, or read out loud | 5.1 | the `letters` talk; a card line of its own for each townie who took one |
+| The four witnesses | Honest and wrong; the tape clears them | 5.1 | `trial_tapes` |
+| Percy's quiz show | The VHS, and the back of the card | 5.4 | `quiz_show`, `the_question`; the back of the card in `other_side` (gold only). Otherwise it is in the capsule with nobody having looked |
+| Sheriff's arc | He learns he was one of the reasons; arrests Tolliver; drives Gideon home | 4, 5.3 | `route_book`, the arrest on the bar, `slow_parade`, `sealed`, `epilogue` 14 |
+| Free Hope land | Minute-book page, register, court order (tiered) | 6 | `epilogue` 12 and 13, three versions |
+| Police Jury condemnation | Voided (Silver/Gold), tabled (Bronze) | 6 | `epilogue` 12: tabled, voided, or (gold) stopped by a judge |
+| Tolliver's plant discharge | Ledger to state regulators | 6 | `page_one`, or the bottom of the box in `wrong_box`; `epilogue` 7, by `mayor_told` |
+| Tolliver's "limp" | Dents, photograph, he walks away at the trial | 2, 5.1 | `make_him_run`, `he_walks`, and his "hip" in `epilogue` 1 |
+| Pruitt | "Took a week." Turns state's evidence | 5.3 | `pruitt_tells`; he writes it down in `walk_back`; `epilogue` 2 |
+| Ma Gaudet and the boat | Turns state's evidence; boat seized | 5.2, 6 | `epilogue` 3 |
+| Junior and Boo Gaudet | Boo testifies; Junior eases off at the helm | 5.2 | the river; `epilogue` 4 |
+| Doc Boudreaux | Surrenders license | 6 | `epilogue` 5 |
+| Deputy Hebert | Resigns | 6 | `epilogue` 6 |
+| Wendell Aucoin | Resigns | 6 | `epilogue` 6 |
+| Mayor Fontenot | Reads the stolen records; plaque restored | 5.4 | `page_one` or `wrong_box`; `epilogue` 8 |
+| Hanging Oak plaque | Restored with Odile's name | 5.4 | the end of `page_one` or `wrong_box`; the oak in `founders_dusk`; in bronze in `epilogue` 8 |
+| Tad and Magnolia Rest | Library donated; piano kept | 6 | `epilogue` 10 |
+| General Beaumont's ghost | Humiliated by the minute book; reads the register nightly | 5.4 | `epilogue` 11. Delphine sees him; the others see that the page has been turned |
+| Percy's ghost | Name returns; goodbye; card in the capsule | 5.4 | `shoebox` to `sealed`. With neither flag his name does not come back |
+| Claire Landry | Takes the shoebox home; laughs at Vermont | 5.4 | `shoebox` to `sealed`; `epilogue` 17. **Struck out unless gold:** the laugh at Vermont |
+| Zelda | Tells the sheriff the truth | 4 | `route_book`; at sunset she wants the cart; `epilogue` 16. **Struck out if nobody asks her:** then she sends a postcard, `epilogue` 14 |
+| Sarge | Grand marshal of the parade; ribbons on | 5.4 | `slow_parade`. He walks next to it, not in front, and says so |
+| Dale and Celestine Fabre | Alibi; DEQ inspects the pipeline; the sign repainted | 9 | `epilogue` 9 |
+| Rev. Hattie | The register is read aloud | 5.4 | `the_names`. **Struck out without `register_open`:** the town has not been shown the book, so in `church_at_ten` she asks them to come and hear it |
+| Mama Odalie | Delphine becomes a partner | 7 | `epilogue` 21 |
+| Dixie Drive-In kids | Their HQ; the finale returns them there | 5.4 | `epilogue` 22, and then they are standing in it |
+| Founders' Day | Held, with new meaning | 5.4 | `walk_back`, `slow_parade`, `founders_dusk` |
+| Time capsule | Sealed with Percy's card | 5.4 | `sealed` |
 
 ## 9. The invented nation: Latanier
 The family's people are the **Latanier** (lah-tahn-YAY). It is what the French called them, for the palmetto on their roofs, and they kept it. They have an older name of their own. Celestine says that it exists and nobody in town ever asked for it; the game never says the word, so never invent one. The town says "Indians." Backstage the Latanier are a family running the only tourist business the highway left them.

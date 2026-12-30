@@ -7,6 +7,7 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 936, 272 ], [ 936, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 45, 150 ],
+  "gathers": { "if": { "all": [ { "flag": "episode_over" }, { "actAtLeast": 3 } ] }, "locked": "It's late, and it's all right. There isn't anywhere you have to be." },
   "props": [
     { "key": "truck_card", "x": 874, "y": 206, "w": 30, "h": 22, "openWhen": "truck_card" },
     { "key": "tailgate_truck", "x": 428, "y": 212, "w": 162, "h": 66, "openWhen": "sheriff_mouton" },
@@ -31,7 +32,9 @@
       "label": "Town Square",
       "rect": [ 924, 270, 36, 82 ],
       "to": "town_square",
-      "spawn": "from_dixie_drive_in"
+      "spawn": "from_dixie_drive_in",
+      "if": { "not": { "all": [ { "flag": "episode_over" }, { "actAtLeast": 3 } ] } },
+      "locked": "The Square's asleep. It'll be there tomorrow."
     }
   ],
   "hotspots": [
@@ -143,7 +146,7 @@
       "name": "Video projector",
       "rect": [ 424, 218, 78, 58 ],
       "approach": [ 462, 296 ],
-      "if": { "actAtLeast": 3 },
+      "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
       "look": [
         {
           "say": {
@@ -161,7 +164,7 @@
       "name": "A cold spot",
       "rect": [ 654, 214, 52, 62 ],
       "approach": [ 722, 306 ],
-      "if": { "all": [ { "not": { "townie": "delphine" } }, { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } } ] },
+      "if": { "all": [ { "not": { "townie": "delphine" } }, { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } }, { "not": { "flag": "saturday" } } ] },
       "fresh": { "flag": "quiz_shown" },
       "look": [
         {
@@ -223,7 +226,7 @@
       "pos": [ 548, 290 ],
       "approach": [ 584, 304 ],
       "facing": "left",
-      "if": { "actAtLeast": 3 },
+      "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "saturday" } } ] },
       "fresh": { "not": { "flag": "quiz_shown" } },
       "look": [
         {
@@ -245,7 +248,7 @@
       "pos": [ 680, 292 ],
       "approach": [ 722, 306 ],
       "facing": "left",
-      "if": { "all": [ { "townie": "delphine" }, { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } } ] },
+      "if": { "all": [ { "townie": "delphine" }, { "flag": "quiz_shown" }, { "not": { "flag": "percy_home" } }, { "not": { "flag": "saturday" } } ] },
       "fresh": { "flag": "quiz_shown" },
       "look": [ { "say": { "default": "Gravel.", "delphine": "I'm just looking at the gravel. It's nice gravel." } } ],
       "talk": [ { "effects": [ { "op": "startTalk", "talk": "ghost_tape" } ] } ]

@@ -1,0 +1,61 @@
+{
+  "id": "sealed",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_capsule", "ms": 1600 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "There's a new time capsule. It's a piece of river pipe, and Remy made the lid. It says OPEN IN 2041.",
+            "remy": "There's a new time capsule. It's a piece of river pipe, and you made the lid. It says OPEN IN 2041. You measured twice."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "card_end",
+          "options": {
+            "turned": "Claire puts the card in last, with his side of it facing up. \"That one belongs here,\" she says. She has three hundred and ninety-nine more.",
+            "asked": "Claire puts the card in last, on top. \"That one belongs here,\" she says. She has three hundred and ninety-nine more."
+          },
+          "text": "Claire puts the card in last, with the question facing up. There's writing on the back. Nobody turns it over."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_down", "ms": 1800 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Remy turns the lid until it stops. The sun goes down behind the courthouse. The microphone's right there, and nobody goes near it.",
+            "remy": "You turn the lid until it stops, and then a hair more. The sun goes down behind the courthouse. The microphone's right there, and nobody goes near it."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "josie_end",
+          "options": {
+            "called": "The sheriff drives Gideon home himself. He gets out, and he opens the door for him, and he stands there, and he can't say it. \"That's all right,\" says Gideon.",
+            "book": "Zelda drives Gideon home in the truck. There's a light on at the jail when they go by. Somebody's still reading."
+          },
+          "text": "Gideon walks home. There's new canvas on his wagon. Nobody left a note with it, but it's tied down with a sheriff's knot."
+        }
+      ],
+      "onComplete": [
+        { "op": "flag", "flag": "percy_gone" },
+        { "op": "flag", "flag": "josie_end", "value": "none" },
+        { "if": { "flag": "josie_book" }, "op": "flag", "flag": "josie_end", "value": "book" },
+        { "if": { "flag": "josie_called" }, "op": "flag", "flag": "josie_end", "value": "called" },
+        { "op": "flag", "flag": "land_end", "value": "tabled" },
+        { "if": { "flag": "won_silver" }, "op": "flag", "flag": "land_end", "value": "voided" },
+        { "if": { "flag": "won_gold" }, "op": "flag", "flag": "land_end", "value": "record" },
+        { "if": { "flag": "offer_remy_taken" }, "op": "flag", "flag": "roof_end", "value": "taken" },
+        { "if": { "flag": "offer_maisie_taken" }, "op": "flag", "flag": "desk_end", "value": "taken" },
+        { "if": { "flag": "offer_trey_taken" }, "op": "flag", "flag": "lot_end", "value": "taken" },
+        { "if": { "flag": "offer_delphine_taken" }, "op": "flag", "flag": "ticket_end", "value": "taken" },
+        { "op": "startScript", "script": "epilogue" }
+      ]
+    }
+  ]
+}

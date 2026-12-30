@@ -1,0 +1,47 @@
+{
+  "id": "the_names",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_names", "ms": 1500 },
+        { "op": "caption", "text": "Rev. Hattie Moss has the choir robe over her arm, and the book in it." },
+        { "op": "say", "name": "Rev. Hattie Moss", "text": "\"At noon I read these to one man,\" she says. \"I'd like to read them again, and not to him.\"" }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_names", "ms": 500 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"Hester Washington.\" \"Here,\" says Trey. He hadn't planned to.",
+            "trey": "\"Hester Washington.\" \"Here,\" you say. You hadn't planned to."
+          }
+        },
+        {
+          "op": "caption",
+          "text": "\"Isaac Moss.\" Rev. Hattie waits a moment. Then she goes on. \"Celeste Batiste. Antoine Narcisse.\" The whole road says it for them."
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_names", "ms": 500 },
+        {
+          "op": "caption",
+          "text": "At noon, the Low Ground stood up by itself. Now the woman from Thursday gets to her feet. Then her row does, and the row behind that, until there isn't anybody sitting down."
+        },
+        { "op": "caption", "text": "\"Lucinda Carter. Ambrose Joseph. Viney Reed. Solomon Hill.\"" }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_names", "ms": 500 },
+        { "op": "say", "name": "Rev. Hattie Moss", "text": "\"Thank you,\" says Rev. Hattie. She shuts the book. \"You can sit. I know it's hot.\"" }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "names_read" } ]
+    }
+  ]
+}

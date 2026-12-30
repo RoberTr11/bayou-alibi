@@ -38,6 +38,7 @@ function figure(k, s, pose, ox, base) {
   box(cx - u(w / 2), top + 3, u(4), u(20), dark);
   if (s.top === '#fff4d6') box(cx + 3, top + 1, 2, u(12), '#8f2f27');
   if (s.cravat) k.oval(cx + 4, top + 3, 5, 3, '#e0527a');
+  if (s.ribbons) for (let i = 0; i < 6; i++) box(cx - 8 + (i % 3) * 3, top + 6 + (i > 2) * 3, 3, 2, ['#c4472e', '#fff4d6', '#2f4a7a', '#c9a24b', '#5f8f5e', '#c4472e'][i]);
   if (s.ghost) box(cx + 2, top, 2, u(23), '#c3d19a');
   if (s.hat === 'sheriff') k.oval(cx + 3, top + 8, 2.5, 2.5, '#f2dfaa');
   const swing = [0, 3, -3][pose];

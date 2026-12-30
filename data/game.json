@@ -62,6 +62,7 @@
     "dale": { "hair": "#0b1214", "skin": "#c28a68", "top": "#96693e", "legs": "#2f4a7a" },
     "odalie": { "hair": "#3b3b3f", "skin": "#6e4a2e", "top": "#8f2f27", "legs": "#1f3a3f", "skirt": true, "wide": true, "glasses": true },
     "sarge": { "hair": "#6b6a68", "skin": "#5c3a2c", "top": "#3f6b4f", "legs": "#2b4a45", "cane": "#96693e" },
+    "sarge_ribbons": { "hair": "#6b6a68", "skin": "#5c3a2c", "top": "#c08e56", "legs": "#4a3020", "cane": "#96693e", "ribbons": true },
     "general": { "hair": "#c3d19a", "skin": "#c3d19a", "top": "#3f6b4f", "legs": "#2b4a45", "ghost": true, "wide": true },
     "claire": { "hair": "#4a3020", "skin": "#e0b97e", "top": "#5a7fae", "legs": "#3b3b3f", "skirt": true, "glasses": true },
     "bo_fontaine": { "hair": "#a39f96", "skin": "#c28a68", "top": "#8f2f27", "legs": "#3b3b3f", "hat": "cap", "wide": true },
@@ -69,8 +70,25 @@
     "mayor": { "hair": "#d8d2c4", "skin": "#e0b97e", "top": "#e8795a", "legs": "#e8795a", "skirt": true },
     "green_ghost": { "hair": "#8fb27a", "skin": "#c3d19a", "top": "#5f8f5e", "legs": "#3f6b4f", "ghost": true, "glasses": true }
   },
-  "ending": {
-    "title": "End of Episode 2",
-    "text": "You were right, in front of everybody, and it passed seven to nothing. They didn't believe him over you. They believed their own eyes. A man who can't walk can't run. Tomorrow is Founders' Day, and somebody will have to show them something better."
-  }
+  "ending": [
+    {
+      "if": { "not": { "actAtLeast": 3 } },
+      "title": "End of Episode 2",
+      "text": "You were right, in front of everybody, and it passed seven to nothing. They didn't believe him over you. They believed their own eyes. A man who can't walk can't run. Tomorrow is Founders' Day, and somebody will have to show them something better."
+    },
+    {
+      "if": { "flag": "won_gold" },
+      "title": "The End",
+      "text": "There were two. He tried to say so in 1983, and they laughed. This week you went and found the other one, and you said it out loud, in the Square, and everybody got to their feet. That's the end of Bayou Alibi. Thank you for coming out. It's a long walk, in this heat."
+    },
+    {
+      "if": { "flag": "won_silver" },
+      "title": "The End",
+      "text": "One picture, three inches wide, and one page, folded up behind a mistake. That's what it took, and it was the four of you who went and looked. That's the end of Bayou Alibi. Thank you for coming out. It's a long walk, in this heat."
+    },
+    {
+      "title": "The End",
+      "text": "On Monday they had the wrong man, and it would have been so easy to leave it there. You didn't. There's a card in the ground with a question on it, and it isn't due until 2041. That's the end of Bayou Alibi. Thank you for coming out. It's a long walk, in this heat."
+    }
+  ]
 }

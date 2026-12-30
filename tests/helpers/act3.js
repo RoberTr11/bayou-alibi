@@ -151,6 +151,14 @@ const STEPS = {
     x.say('trey', 'Go ahead, Lyle.'); g.skipFilms();
     assert.ok(x.did('arrested'), 'he should be in the back of the cruiser');
   },
+  dusk(g, x) {
+    if (x.did('episode_over')) return;
+    if (!x.did('dusk_begun')) { x.act('trey', 'the_tug', 'use'); g.skipFilms(); }
+    if (!x.did('parade_done')) { x.act('trey', 'sheriff_mouton', 'talk'); g.skipFilms(); }
+    if (!x.did('names_read')) { x.act('trey', 'mayor', 'talk'); g.skipFilms(); }
+    x.act('trey', 'claire', 'talk'); x.say('trey', "It's his. It ought to go home with you."); g.skipFilms();
+    assert.ok(x.did('episode_over'), 'they should be back at the Drive-In');
+  },
 };
 
 /** Plays from wherever the party is now, Acts 1 and 2 included. `until` stops once that step is done. Other options go to playAct2. */

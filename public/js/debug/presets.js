@@ -146,5 +146,26 @@ export const DEBUG_PRESETS = [
     chapter: 'Bar',
     name: "Freedmen's Bar (everything, and the call to Tulsa)",
     payload: { act: 3, locationId: 'dolores_ann', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, river_paint: 'clean', tolliver_ran: true, page_found: true, register_open: true, won_silver: true, won_gold: true, josie_called: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Dusk',
+    name: 'Dusk (nothing found, Percy not told)',
+    payload: { act: 3, locationId: 'freedmens_bar', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'tolliver', act2_walker_tolliver: true, friday_heard: true, claire_seen: true, claire_met: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, on_bar: true, pruitt_sat: true, week_said: true, arrested: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Dusk',
+    name: 'Dusk (the picture and the page, the route book)',
+    payload: { act: 3, locationId: 'freedmens_bar', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'boo', act2_walker_boo: true, friday_heard: true, claire_seen: true, claire_met: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, on_bar: true, pruitt_sat: true, week_said: true, arrested: true, tolliver_ran: true, page_found: true, won_silver: true, percy_told: true, book_given: true, josie_book: true } }
+  },
+  {
+    episode: 'E3',
+    act: 3,
+    chapter: 'Dusk',
+    name: 'Dusk (everything, and the call to Tulsa)',
+    payload: { act: 3, locationId: 'freedmens_bar', flags: { gideon_met: true, tolliver_met: true, act1_cane_done: true, jury_signed: true, jury_lost: true, act2_walker_done: 'pruitt', act2_walker_pruitt: true, friday_heard: true, claire_seen: true, claire_met: true, rehearsal_seen: true, monument_read: true, free_hope_seen: true, window_seen: true, order_read: true, saturday: true, trial_done: true, aboard: true, river_run: true, on_bar: true, pruitt_sat: true, week_said: true, arrested: true, tolliver_ran: true, page_found: true, register_open: true, quiz_shown: true, percy_home: true, percy_told: true, mayor_told: true, won_silver: true, won_gold: true, josie_called: true } }
   }
 ];

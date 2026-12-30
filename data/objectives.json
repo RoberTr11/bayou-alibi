@@ -184,9 +184,37 @@
   {
     "id": "dusk",
     "if": { "flag": "arrested" },
-    "text": "It's still Founders' Day. Nobody knows what to do with it.",
-    "hint": "This is as far as the story goes for now. What happens at sunset comes next.",
+    "text": "It's still Founders' Day. The Dolores Ann will take you back to it.",
+    "hint": "Use the tug, at the left end of the sand. There's nothing you have to do here first.",
+    "done": { "flag": "dusk_begun" }
+  },
+  {
+    "id": "parade",
+    "if": { "flag": "dusk_begun" },
+    "text": "There's a golf cart in the Square, and nobody to drive it.",
+    "hint": "The sheriff is standing next to it, with the key in his hand. Talk to him.",
+    "done": { "flag": "parade_done" }
+  },
+  {
+    "id": "reading",
+    "if": { "flag": "parade_done" },
+    "text": "There's supposed to be a reading. Everybody has sat down again.",
+    "hint": "Talk to the Mayor, by the microphone.",
+    "done": { "flag": "names_read" }
+  },
+  {
+    "id": "shoebox",
+    "if": { "flag": "names_read" },
+    "text": "You still have his shoebox. There's somebody here it belongs to.",
+    "hint": "Claire Landry is by the General. Talk to her, and give it to her when everybody is ready.",
+    "done": { "flag": "percy_gone" }
+  },
+  {
+    "id": "home",
+    "if": { "flag": "percy_gone" },
+    "text": "You don't have to be anywhere.",
+    "hint": "That's all of it. The corkboard still takes string, if you'd like to stay up.",
     "done": { "flag": "never" }
   },
-  { "id": "end", "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The Mayor is under the old oak in the Square, if nobody has asked after her headache. Zelda has played this town before, and somebody might ask who left with her. Maisie would like a look in the sheriff's bottom drawer while he's on the phone. The corkboard still takes string. When you've got what you want, write your names on the order of exercises in the Square. Friday won't come back after that.", "done": { "flag": "never" } }
+  { "id": "end", "if": { "not": { "flag": "saturday" } }, "text": "Look around. Some of it is still out there.", "hint": "Everything from this week is still open, Ma's boat included. The Mayor is under the old oak in the Square, if nobody has asked after her headache. Zelda has played this town before, and somebody might ask who left with her. Maisie would like a look in the sheriff's bottom drawer while he's on the phone. The corkboard still takes string. When you've got what you want, write your names on the order of exercises in the Square. Friday won't come back after that.", "done": { "flag": "never" } }
 ]

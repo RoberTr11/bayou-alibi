@@ -1,0 +1,50 @@
+{
+  "id": "walk_back",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_road", "ms": 1800 },
+        {
+          "op": "caption",
+          "text": "Nobody says to go home. After a while people pick up their chairs, and the road starts to move. The cruiser goes along at the back, at the speed of the slowest person."
+        },
+        {
+          "op": "caption",
+          "byFlag": "josie_end",
+          "options": {
+            "called": "Gideon rides up front, with his elbow out of the window. Children keep coming up to shake his hand, and he lets every one of them.",
+            "book": "The sheriff drives with the black book on the seat next to him. At the stop sign by the Plant he reads another page. Nobody blows a horn."
+          },
+          "text": "Gideon walks with everybody else. He's carrying eleven chairs. Nobody asked him to."
+        }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_cell", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "Lyle Pruitt walks next to the car the whole way, with one hand on the roof. At the jail he asks for a pencil, and he sits down, and he starts to write."
+        },
+        { "op": "caption", "text": "B.J. Tolliver gets the cell Gideon had. Gideon left it very tidy." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_square", "ms": 1800 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Captain Fontaine has Remy bring the Dolores Ann home. He sits down on a coil of rope, and he shuts his eyes the whole way.",
+            "remy": "Captain Fontaine has you bring the Dolores Ann home. He sits down on a coil of rope, and he shuts his eyes the whole way. He's never done that before."
+          }
+        },
+        {
+          "op": "caption",
+          "text": "It's still Founders' Day. By the time the light goes gold, everybody's back in the Square. Nobody called them. They just weren't done."
+        }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "dusk_begun" } ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "the_question",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_card", "ms": 1200 },
+        {
+          "op": "caption",
+          "text": "She takes out the card at the front. It's older than the others, and its corners have gone soft. \"Q. In what year was St. Jude's Bend founded?\""
+        },
+        {
+          "op": "caption",
+          "byFlag": "quiz_shown",
+          "options": { "true": "It's the one from the tape." },
+          "text": "They asked him that on television once, in 1983. There was a buzzer."
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_card", "ms": 300 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"He'd like to ask you all something,\" says Delphine. She reads it out for him. Nobody has a buzzer.",
+            "delphine": "Percy clears his throat, and he reads it out. He looks at each of you over his glasses. He waits, the way a teacher does."
+          }
+        },
+        { "op": "caption", "text": { "default": "\"1841,\" says Remy. \"It's on the sign.\"", "remy": "\"1841,\" you say. \"It's on the sign.\"" } },
+        {
+          "op": "caption",
+          "text": { "default": "\"1841,\" says Maisie. \"The paper's been wrong before.\"", "maisie": "\"1841,\" you say. \"The paper's been wrong before.\"" }
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_card", "ms": 300 },
+        {
+          "op": "caption",
+          "text": { "default": "\"1867,\" says Trey, \"if you ask anyone on the Low Ground.\"", "trey": "\"1867,\" you say, \"if you ask anyone on the Low Ground.\"" }
+        },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine goes last. \"Longer ago than anybody wrote down,\" she says.",
+            "delphine": "You go last. \"Longer ago than anybody wrote down,\" you say."
+          }
+        },
+        { "op": "wait", "ms": 1500 }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_grass", "ms": 1000 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine listens. \"'Fun fact,'\" she says. \"'You're all right. That's what makes it a town.'\"",
+            "delphine": "\"Fun fact,\" says Percy. \"You're all right.\" He looks around the Square, at every bit of it. \"That's what makes it a town.\""
+          }
+        },
+        { "op": "wait", "ms": 2500 }
+      ],
+      "onComplete": [
+        { "if": { "flag": "won_gold" }, "op": "startScript", "script": "other_side" },
+        { "if": { "not": { "flag": "won_gold" } }, "op": "startScript", "script": "papers_to_grade" }
+      ]
+    }
+  ]
+}

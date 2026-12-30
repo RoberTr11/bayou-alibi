@@ -1,0 +1,40 @@
+{
+  "id": "shoebox",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_shoebox", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "Claire takes it in both hands, like a plate with something on it. She lifts the lid. \"Oh, look at that,\" she says. \"He crossed his sevens.\""
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_grass", "ms": 1200 },
+        {
+          "op": "caption",
+          "byFlag": "percy_told",
+          "options": {
+            "true": {
+              "default": "Delphine is looking at the grass next to Claire. She nods at it, as if it asked her something.",
+              "delphine": "Percy is standing next to her, with his hands behind his back. \"I should like to get it right,\" he says. \"I've had several goes at it.\""
+            }
+          },
+          "text": {
+            "default": "Delphine is looking at the grass next to Claire. \"That's your sister,\" she tells it, very quietly. \"Her name's Claire. I should have said.\" Then she waits.",
+            "delphine": "\"That's your sister,\" you tell him. \"Her name's Claire. I should have said.\" The Green Ghost looks at her for a long time. \"Is it?\" he says. \"She has very good posture.\""
+          }
+        },
+        { "op": "caption", "text": "Claire doesn't ask who Delphine's talking to. She moves the box over, to make room." }
+      ],
+      "onComplete": [
+        { "if": { "any": [ { "flag": "won_silver" }, { "flag": "won_gold" } ] }, "op": "startScript", "script": "his_name" },
+        { "if": { "not": { "any": [ { "flag": "won_silver" }, { "flag": "won_gold" } ] } }, "op": "startScript", "script": "homework" }
+      ]
+    }
+  ]
+}

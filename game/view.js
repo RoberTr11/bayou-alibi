@@ -67,6 +67,13 @@ export function currentObjective(g, party) {
   return g.content.objectives.find((o) => passes(party, who ?? 'remy', o.if) && !passes(party, who ?? 'remy', o.done)) ?? null;
 }
 
+// Only the ending that was won, and never the `if` that picked it. Saves from Episode 2 still have theirs.
+function endingView(g, party) {
+  if (!party.flags.episode_over) return null;
+  const { title, text } = g.content.game.ending.find((e) => passes(party, 'remy', e.if));
+  return { title, text, found: party.board.deductions.length, total: Object.keys(g.content.deductions).length };
+}
+
 export function viewFor(g, party, player) {
   const t = party.townies[player.townieId];
   const objective = currentObjective(g, party);
@@ -100,6 +107,6 @@ export function viewFor(g, party, player) {
     offer: offerView(g, party, player),
     river: riverView(g, party, player),
     film: party.cutscene ? { mine: audience(g, party).includes(player), skips: party.cutscene.skips.length } : null,
-    ending: party.flags.episode_over ? { ...g.content.game.ending, found: party.board.deductions.length, total: Object.keys(g.content.deductions).length } : null,
+    ending: endingView(g, party),
   };
 }

@@ -1,0 +1,33 @@
+{
+  "id": "claire_dusk",
+  "while": { "all": [ { "flag": "names_read" }, { "not": { "flag": "box_given" } } ] },
+  "start": "stranger",
+  "starts": [ { "if": { "any": [ { "flag": "claire_met" }, { "flag": "quiz_shown" } ] }, "node": "box" } ],
+  "nodes": {
+    "stranger": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "text": "\"I'm Claire Landry. I drove over from Lafayette.\" She shakes hands with all of you, one at a time. \"They tell me you stood up for my brother.\"",
+      "reads": { "maisie": { "text": "He had a sister. I wrote four lines about that man, and that wasn't in any of them." } },
+      "choices": [ { "label": "We're sorry about your brother.", "next": "box" } ]
+    },
+    "box": {
+      "speaker": "claire",
+      "name": "Claire Landry",
+      "mood": "sad",
+      "text": "\"I'm going home in the morning,\" says Claire Landry. She's looking at what you're carrying. It's his shoebox. There are four hundred cards in it. \"Is that his writing?\" she says. She can read it from there.",
+      "reads": {
+        "delphine": { "text": "He's right next to her. He's straightened his cardigan." },
+        "remy": { "text": "She's got her hands out already. She doesn't know it." }
+      },
+      "choices": [
+        {
+          "label": "It's his. It ought to go home with you.",
+          "next": null,
+          "effects": [ { "op": "flag", "flag": "box_given" }, { "op": "takeItem", "item": "percy_cards" }, { "op": "startScript", "script": "shoebox" } ]
+        },
+        { "label": "In a minute.", "next": null }
+      ]
+    }
+  }
+}

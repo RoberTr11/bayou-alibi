@@ -4,7 +4,7 @@
   "size": { "w": 960, "h": 360 },
   "backdrop": "bg/freedmens_bar",
   "mood": "day",
-  "gathers": { "if": { "flag": "on_bar" }, "locked": "There's water on every side of you. You're staying until this is done." },
+  "gathers": { "if": { "all": [ { "flag": "on_bar" }, { "not": { "flag": "dusk_begun" } } ] }, "locked": "There's water on every side of you. You're staying until this is done." },
   "walk": { "cell": 8, "polys": [ [ [ 104, 284 ], [ 632, 284 ], [ 632, 352 ], [ 104, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 236, "yNear": 350, "far": 0.84, "near": 1.04 },
   "map": [ 276, 160 ],
@@ -62,6 +62,20 @@
       "name": "The Dolores Ann",
       "rect": [ 0, 170, 100, 110 ],
       "approach": [ 112, 300 ],
+      "fresh": { "all": [ { "flag": "arrested" }, { "not": { "flag": "homeward" } } ] },
+      "use": [
+        {
+          "if": { "all": [ { "flag": "arrested" }, { "not": { "flag": "homeward" } } ] },
+          "effects": [
+            { "op": "flag", "flag": "homeward" },
+            { "op": "flag", "flag": "josie_end", "value": "none" },
+            { "if": { "flag": "josie_book" }, "op": "flag", "flag": "josie_end", "value": "book" },
+            { "if": { "flag": "josie_called" }, "op": "flag", "flag": "josie_end", "value": "called" },
+            { "op": "startScript", "script": "walk_back" }
+          ]
+        },
+        { "say": { "default": "Not yet. Nobody's finished here.", "remy": "She'll wait for us. She's good at it." } }
+      ],
       "look": [ { "say": { "default": "The Dolores Ann, with her nose on the sand. She looks like she's waiting to be told she did all right.", "remy": "\"You did all right,\" I tell her." } } ]
     },
     {

@@ -1,6 +1,7 @@
 // Placeholder paintings: Free Hope, on the Low Ground. And Saturday: the courthouse steps, the tug, Freedmen's Bar.
 import { rng } from './kit.js';
 import { lady } from './scenesDark.js';
+import { golf_cart } from './scenesProps.js';
 
 const notice = (k, x, y) => k.box(x, y, 12, 15, '#fff4d6').box(x + 2, y + 3, 8, 2, '#c4472e').box(x + 2, y + 7, 8, 1, '#6b6a68').box(x + 2, y + 10, 6, 1, '#6b6a68').box(x - 1, y - 1, 4, 2, '#a39f96').box(x + 9, y - 1, 4, 2, '#a39f96');
 
@@ -190,4 +191,49 @@ export function pruitt_sits(k, open) {
 export function white_hat(k, open) {
   if (!open) return;
   k.oval(17, 12, 16, 4, '#93b5d1').oval(17, 10, 14, 4, '#fff4d6').box(10, 2, 14, 8, '#fff4d6').box(10, 7, 14, 3, '#8f2f27');
+}
+
+/** Sunset. Blue and coral blend to gray in this palette, so there is a seam between them, with cloud on it. */
+export function sunset(k, w, h) {
+  const seam = Math.round(h * 0.44);
+  k.fade(0, 0, w, seam, '#1d2a4a', '#2f4a7a').fade(0, seam, w, h - seam, '#c4472e', '#e8795a', '#e0b97e', '#f2dfaa');
+  for (let i = 0; i < w / 34; i++) { const x = (i * 131) % w; const y = seam + ((i * 17) % 23) - 13; k.box(x, y, 46 + (i * 29) % 60, 3 + (i % 3), y < seam ? '#8f2f27' : '#2f4a7a'); }
+  return k;
+}
+export function general(k, x, y) {
+  k.box(x - 56, y - 10, 112, 12, '#a39f96').box(x - 44, y - 74, 88, 64, '#d8d2c4').box(x - 48, y - 80, 96, 8, '#fff4d6').box(x + 30, y - 72, 14, 62, '#a39f96');
+  for (let i = 0; i < 3; i++) k.box(x - 34, y - 58 + i * 13, 58 - i * 8, 4, '#c9a24b');
+  k.box(x - 12, y - 118, 10, 38, '#3f6b4f').box(x + 3, y - 118, 10, 38, '#2b4a45').poly('#3f6b4f', [x - 17, y - 158], [x + 17, y - 158], [x + 14, y - 114], [x - 14, y - 114]).oval(x, y - 168, 8, 10, '#5f8f5e').box(x - 15, y - 178, 30, 4, '#2b4a45').box(x - 8, y - 184, 16, 7, '#2b4a45').line(x + 15, y - 152, x + 30, y - 128, '#3f6b4f', 7).line(x + 30, y - 134, x + 26, y - 88, '#8fb27a', 2);
+}
+export function founders_dusk(k, w) {
+  sunset(k, w, 236).oval(716, 158, 34, 34, '#f2dfaa').oval(716, 158, 27, 27, '#fff4d6').trees(0, w, 242, 62, '#1f3a3f', 21);
+  // the courthouse, dark against it
+  k.box(610, 110, 200, 130, '#3b3b3f').poly('#3b3b3f', [598, 112], [710, 62], [822, 112]).oval(710, 94, 10, 10, '#f2dfaa');
+  for (let i = 0; i < 5; i++) k.box(622 + i * 40, 124, 12, 112, '#6b6a68').box(638 + i * 40, 144, 14, 26, i % 2 ? '#f2dfaa' : '#c9a24b');
+  k.box(0, 236, w, 40, '#3f6b4f').ground(0, 256, w, 104, '#5f8f5e', '#3f6b4f', '#8fb27a', 31).oak(128, 274, 1.5, '#4a3020', '#2b4a45', '#5f8f5e').box(98, 196, 40, 22, '#a39f96').box(101, 199, 34, 16, '#d8d2c4');
+  // string lights, and everybody
+  k.line(180, 128, 420, 150, '#2a1c14').line(536, 146, w, 116, '#2a1c14'); for (let i = 0; i < 28; i++) { const x = i < 11 ? 190 + i * 22 : 546 + (i - 11) * 24; k.oval(x, i < 11 ? 134 + i * 1.8 : 150 - (i - 11) * 1.7, 2, 3, '#fff4d6'); }
+  const wear = ['#2f4a7a', '#5a1f1f', '#fff4d6', '#e0527a', '#c9a24b', '#93b5d1', '#0b1214', '#8f2f27'];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 24; i++) {
+    const x = 204 + i * 32 + (r % 2) * 14; const y = 196 + r * 20; if (Math.abs(x - 480) < 62) continue;
+    k.box(x - 9, y + 16, 19, 17, '#3b3b3f'); head(k, x, y, SKIN[(i * 5 + r * 3) % 6], wear[(i * 3 + r * 5) % 8], ['#fff4d6', '#0b1214', '#a39f96', '#4a3020'][(i + r) % 4]);
+  }
+  general(k, 480, 278);
+}
+
+/** He can drive it. His knees are the trouble. */
+export function gideon_drives(k, open) {
+  if (!open) return;
+  k.ctx.save(); k.ctx.translate(4, 22); golf_cart(k, true); k.ctx.restore();
+  k.poly('#5a7fae', [42, 38], [70, 38], [72, 60], [40, 60]).oval(54, 28, 10, 12, '#e0b97e').poly('#2a1c14', [44, 28], [45, 16], [55, 13], [65, 17], [66, 30], [61, 21], [48, 21]).box(47, 27, 2, 3, '#0b1214').box(46, 34, 7, 1, '#5a1f1f').poly('#3b3b3f', [28, 48], [42, 44], [46, 62], [30, 62]).line(46, 42, 34, 46, '#5a7fae', 6).oval(33, 46, 4, 4, '#e0b97e');
+}
+
+export function odile_plaque(k, open) {
+  if (!open) return;
+  k.box(0, 0, 40, 22, '#a39f96').box(3, 3, 34, 16, '#fff4d6').text('MAMSELLE', 20, 10, 6, '#0b1214', 'center').text('ODILE', 20, 17, 7, '#0b1214', 'center');
+}
+
+export function time_capsule(k, open) {
+  if (!open) return;
+  k.oval(15, 33, 14, 3, '#1f3a3f').box(3, 6, 24, 28, '#6b6a68').box(3, 6, 5, 28, '#a39f96').box(1, 3, 28, 5, '#a39f96').box(6, 15, 18, 9, '#fff4d6').text('2041', 15, 22, 7, '#0b1214', 'center');
 }

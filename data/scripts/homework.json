@@ -1,0 +1,92 @@
+{
+  "id": "homework",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_claire", "ms": 1000 },
+        {
+          "op": "caption",
+          "byFlag": "percy_told",
+          "options": {
+            "true": {
+              "default": "\"He says he was never busy,\" Delphine tells her. \"When you rang on Sundays. He let it go four rings, so you'd think he was.\"",
+              "delphine": "\"Tell her I was never busy,\" says Percy. \"On Sundays. I let it go four rings, so she'd think I was.\" You tell her."
+            }
+          },
+          "text": {
+            "default": "\"He doesn't remember all of it,\" Delphine tells Claire. \"He's glad you came.\"",
+            "delphine": "\"I'm afraid I don't remember her,\" he says. \"I should like to. Would you say I'm glad she came?\" You don't make it any better than it is. You tell her."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "percy_told",
+          "options": { "true": "\"I know,\" says Claire. \"I used to count them.\"" },
+          "text": "\"That's all right,\" says Claire, to where Delphine's looking. \"I'll do the remembering.\""
+        },
+        { "op": "wait", "ms": 3000 }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_card", "ms": 1200 },
+        {
+          "op": "caption",
+          "text": "She takes out the card at the front. It's older than the others, and its corners have gone soft. \"Q. In what year was St. Jude's Bend founded?\""
+        },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Everybody waits. \"He isn't going to ask it,\" says Delphine. \"He says it's a rotten thing to do to somebody, in front of a crowd.\"",
+            "delphine": "He reads it over her shoulder. You wait for him to ask it. \"No,\" he says. \"I don't believe I will. It's a rotten thing to do to somebody, in front of a crowd.\""
+          }
+        }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_grass", "ms": 800 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"'It isn't a quiz,'\" says Delphine. She's giving it to you word for word. \"'It's homework.'\"",
+            "delphine": "\"It isn't a quiz,\" he says. \"It's homework.\" He's pleased with that. He stands up straight to say it."
+          }
+        },
+        {
+          "op": "caption",
+          "byFlag": "page_found",
+          "options": { "true": { "default": "\"'Take your time.'\"", "delphine": "\"Take your time,\" he says." } },
+          "text": {
+            "default": "\"'You might start with the spelling,'\" she says. \"'Take your time.'\"",
+            "delphine": "He looks up at the General, and at what it says there. \"You might start with the spelling,\" he says. \"Take your time.\""
+          }
+        },
+        { "op": "wait", "ms": 1500 }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_grass", "ms": 400 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine listens a little longer. \"He says we can go,\" she says.",
+            "delphine": "\"You may go,\" he says, to all of you. He must have said it every day, at ten past three."
+          }
+        },
+        { "op": "card", "art": "dusk_empty", "ms": 1200 },
+        {
+          "op": "caption",
+          "text": { "default": "Then she looks at the grass, and it's only grass. \"And then he went first.\"", "delphine": "Then he's the one who goes." }
+        },
+        { "op": "wait", "ms": 4000 }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "card_end", "value": "homework" }, { "op": "startScript", "script": "sealed" } ]
+    }
+  ]
+}

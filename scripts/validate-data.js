@@ -155,6 +155,8 @@ for (const [id, s] of Object.entries(c.scripts)) s.beats.forEach((b, i) => {
 });
 river();
 effects('game.startEffects', c.game.startEffects);
+c.game.ending.forEach((e, i) => { cond(`game.ending[${i}]`, e.if); if (!e.title || !e.text) err(`game.ending[${i}]`, 'needs a title and a text'); });
+if (c.game.ending.at(-1).if) err('game.ending', 'the last one needs no "if", so there is always an ending');
 for (const [id, v] of Object.entries(c.votes)) { v.options.forEach((o) => effects(`votes/${id}`, o.effects)); effects(`votes/${id}`, v.effects); }
 const pairs = new Set();
 for (const [id, d] of Object.entries(c.deductions)) {

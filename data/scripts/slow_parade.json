@@ -1,0 +1,47 @@
+{
+  "id": "slow_parade",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_key", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "B.J. Tolliver's golf cart is evidence. It has to go to the jail, and the jail's on the other side of the Square. The sheriff has been looking at the key for some time. Then he holds it out to Gideon."
+        },
+        { "op": "say", "name": "Sheriff Mouton", "text": "\"Slowly,\" says the sheriff." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_parade", "ms": 1800 },
+        {
+          "op": "caption",
+          "text": "Gideon goes slowly. He goes so slowly that a stroller gets out in front of him. There's a baby in it, in a crown. Somebody falls in behind, to be polite. Then somebody falls in behind them."
+        },
+        { "op": "caption", "text": "The band only knows the one long one, and they play it. By the second time around the General, it's a parade." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_ribbons", "ms": 1500 },
+        {
+          "op": "caption",
+          "text": "Sarge Tillery is walking by the front wheel, with his cane. He has a pressed shirt on, and two rows of ribbons. Nobody here ever saw them before. Nobody ever asked."
+        },
+        { "op": "caption", "text": "A man in the front row gets up out of his chair. Then the whole row does." }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "dusk_ribbons", "ms": 500 },
+        { "op": "say", "name": "Sarge Tillery", "text": "\"Well, don't hover,\" says Sarge. \"Walk.\"" },
+        {
+          "op": "caption",
+          "text": "They never do get as far as the jail. Gideon parks it next to the General, and puts the brake on, and gives the key back. \"That's close enough,\" says the sheriff."
+        }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "parade_done" } ]
+    }
+  ]
+}

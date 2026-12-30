@@ -1,0 +1,59 @@
+{
+  "id": "other_side",
+  "beats": [
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_card", "ms": 500 },
+        { "op": "caption", "text": { "default": "\"He says to turn it over,\" says Delphine.", "delphine": "\"Would you ask her to turn it over?\" says Percy." } },
+        { "op": "card", "art": "dusk_back", "ms": 2200 },
+        { "op": "caption", "text": "It's the same hand, and the ink's gone brown. He wrote it the night he got home, in 1983. \"Which one? There were two.\"" },
+        { "op": "say", "name": "Claire Landry", "text": "\"Which two?\" says Claire, to the grass. She could guess, by now. \"I never asked you.\"" }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_claire", "ms": 600 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"'1841,'\" says Delphine. \"'And 1867.' He says that's all he was going to say.\"",
+            "delphine": "\"1841,\" says Percy. \"And 1867.\" He takes his glasses off. \"That's all I was going to say.\" You tell her."
+          }
+        },
+        { "op": "say", "name": "Claire Landry", "text": "\"That was all?\" says Claire. \"Oh, Percy. That isn't even long.\"" },
+        { "op": "wait", "ms": 2500 }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_laugh", "ms": 800 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "\"There's one more, and I have to get it word for word,\" says Delphine. \"'Fun fact: Vermont was its own country for fourteen years.'\"",
+            "delphine": "\"One more,\" says Percy. \"I've been keeping it. Word for word, please.\" So you give it to her word for word. \"'Fun fact: Vermont was its own country for fourteen years.'\""
+          }
+        },
+        { "op": "caption", "text": "Claire laughs. It's a big one, and it gets away from her. She has to hold on to the box." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "dusk_empty", "ms": 1200 },
+        {
+          "op": "caption",
+          "text": {
+            "default": "Delphine turns around, to say something to the grass. Then she doesn't need to.",
+            "delphine": "That's the last thing he hears. You turn around to tell him it went over well, and there's only the grass."
+          }
+        },
+        { "op": "wait", "ms": 4000 }
+      ],
+      "onComplete": [ { "op": "flag", "flag": "card_end", "value": "turned" }, { "op": "startScript", "script": "sealed" } ]
+    }
+  ]
+}
