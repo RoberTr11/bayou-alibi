@@ -13,7 +13,7 @@ The lines are from `docs/BUILD_GUIDE.md` section 9.
 | Line | State |
 |---|---|
 | Three groups of strangers finished it without help | **Not done.** Needs Robert. The page to run it from is `docs/PLAYTEST.md` |
-| `npm run check` green, with a walkthrough and a monkey for every act | **Done** on Node 26, on this PC. Render is set to Node 20, which has not been tried |
+| `npm run check` green, with a walkthrough and a monkey for every act | **Done** on Node 20.20.2 (Render is set to 20) and Node 26, on this PC |
 | Sensitivity read; the invented name confirmed | **Not being done.** Robert's decision, December 29, 2026 |
 | Licences for the art models recorded | **Nothing to record yet.** No art model has been used: all 197 pictures are drawn in code. Open again with the first PNG |
 | No secrets in the repo | **Done.** Every file in every commit was searched, and none were found |

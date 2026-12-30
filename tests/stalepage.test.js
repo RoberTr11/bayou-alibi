@@ -16,8 +16,8 @@ const { socketNet } = await import(`data:text/javascript;base64,${Buffer.from(ou
 function page(t) {
   const on = {};
   const socket = { connected: true, on: (event, fn) => { on[event] = fn; }, timeout: () => ({ emit() {} }), emit() {}, connect() {} };
-  const before = { io: globalThis.io, document: globalThis.document };
-  Object.assign(globalThis, { io: () => socket, document: { addEventListener() {} } });
+  const before = { io: globalThis.io, document: globalThis.document, sessionStorage: globalThis.sessionStorage };
+  Object.assign(globalThis, { io: () => socket, document: { addEventListener() {} }, sessionStorage: { getItem: () => null } });
   t.after(() => Object.assign(globalThis, before));
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const seen = [];
