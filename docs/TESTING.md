@@ -17,6 +17,8 @@
 | `tests/act3pieces.test.js` | take out a key piece of Act 3, or a film, and the walkthrough notices |
 | `tests/rules.test.js` | private notes, holds, links, testimony, ballots, dropouts, secrets |
 | `tests/net.test.js` | the real server and sockets: join, late join, rejoin, floods, restore |
+| `tests/oldsaves.test.js` | six saves made by the code that was online before Act 3 lose nothing and reach the last card. They are in `tests/fixtures/episode2/`. Never remake them with newer code |
+| `tests/stalepage.test.js` | a page left open across a deploy asks to be reloaded, and an ordinary restart does not |
 | `tests/data.test.js` | the data checker catches real mistakes |
 | `tests/shared.test.js`, `tests/art.test.js` | helpers, art tools |
 

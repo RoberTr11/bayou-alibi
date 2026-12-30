@@ -13,6 +13,7 @@ net.onStatus((s) => show({
   waking: 'Waking the server. The free plan naps when nobody plays; this takes about a minute.',
   offline: 'Reconnecting...',
   lost: 'The server restarted and forgot this party. The host can reload this page and choose "Restore your save". Everyone else: just wait here.',
+  stale: 'The game has been updated. Reload this page to carry on. You keep your seat.',
 }[s] ?? ''));
 
 $('#app').append(el('.lobby', {}, el('h1', {}, 'Bayou Alibi'), el('p', {}, 'Opening the drive-in...')));

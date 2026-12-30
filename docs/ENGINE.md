@@ -65,6 +65,7 @@ A stretch can have `changes`, laid over it by `laid` for a party that earned the
 - A dropped player keeps their seat. Their townie follows the host and anyone may swap into it.
 - `rejoin` needs the token from `sessionStorage`. Lost it? Join again with the same name.
 - The host gets a `snapshot` at most every five seconds and keeps it in `localStorage`. Restoring rebuilds the party under the same code. Other browsers retry every four seconds by themselves.
+- **After a deploy, everybody reloads.** An open page is still the old page. It compares `server:hello` with its own `PROTOCOL_VERSION`, and a banner asks for a reload if they differ. A reload keeps the seat.
 
 ## 7. The solo demo
 `npm run demo` writes `dist/solo-demo.html`: same engine, same data, same interface, with `demo/local-net.js` instead of sockets. Use it to test content on your phone, or to show somebody. **It contains the solution in plain text**, so do not send it to a friend you want to surprise.
@@ -116,4 +117,5 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **`byFlag` reads only stored flags.** `offer_<townie>_taken` and the like are worked out for `if`s and are not in `party.flags`. Copy one to a flag first: see `sealed.json`.
 - **Blue into coral goes gray.** Use `sunset` in `scenesFree.js`, which puts a seam between them. A sky must also reach the ground: a gap in a card shows up as a black band.
 - **A timer does not survive a restart.** Keep the deadline in `party`, empty it in `hydrate`, and start it again from `flush`. See `until` in `game/river.js`.
+- **An open page outlives a deploy.** It does not know new places, and it crashes when the party walks into one. If a deploy adds a place, a panel or an event, raise `PROTOCOL_VERSION`, or the page will not know to ask for a reload. Pages from before December 29, 2026 never ask.
 - **Three notes are told only in Act 1**: `rope_burn` and `pedestal_call` (Remy and Trey, each only if standing there when Tolliver arrives in the Square) and `chisel_man` (Sarge). A party can start Act 2 without them, and then `monday_salve`, `pruitt_hunting` or `same_dust` can never be made. They are `ACT1_ONLY` in `tests/helpers/act2.js`. Never hang anything `needed` on them, and do not add to that list to turn a test green. `limp_tape` used to be a fourth: `reviewing_stand` in the Square is its second chance.

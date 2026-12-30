@@ -3,7 +3,7 @@
 Robert runs each card in a new session, to keep it short and focused. This page is what the last session knew that the repo does not say elsewhere. Keep it under two pages. **Replace old news; do not pile it up.**
 
 ## Where things stand
-Updated December 29, 2026, after E3.14.
+Updated December 29, 2026, after E3.15.
 
 - **Acts 1 and 2** are finished, cleaned up, and stay open all through Friday.
 - **E3.1 is built.** The second ballot leads to Friday's paper, a short film, then act 3. Old Episode 2 saves get in through the Square or the Drive-In.
@@ -20,7 +20,11 @@ Updated December 29, 2026, after E3.14.
 - **E3.12 is built.** Freedmen's Bar, "Took a week", and three arrests. It ends on the sand, with Tolliver in the back of the cruiser.
 - **E3.13 is built.** The parade, the reading, Percy's goodbye, the epilogue and the end. The story now finishes, at the Drive-In, with `episode_over`. Where each loose end is closed is in `docs/ENDGAME.md` section 8.
 - **E3.14 is built.** The walkthrough and the monkey for Act 3, and three acts in one go. It fixed four bugs: the jury film in Act 2 could play twice, two people could step off the tug twice, the sheriff could ring Tulsa twice, and a goal left undone on Friday stayed on the screen all through Saturday.
-- **Next: E3.15,** the release. It is Robert's own card: see `docs/BUILD_GUIDE.md` section 9.
+- **E3.15 is half built,** and the rest needs people. The game is **not released**. The checklist and what is left are in `docs/MILESTONES.md`.
+- **Old saves are safe.** 410 saves made with the code on `origin/main` (`4d8a727`, the end of Act 2) were restored here, and all reached the last card. Six are kept in `tests/fixtures/episode2/`.
+- **After any deploy, everybody reloads the page.** Pages opened before this one do not know to ask for it: see `docs/ENGINE.md` section 6.
+- **No sensitivity read.** Robert decided against it on December 29, 2026.
+- **Next: Robert.** Push, deploy, then the three groups in `docs/PLAYTEST.md`. No card comes after this one; the next work is what the players' notes say.
 - **Assumed, and Robert has not objected:** the rows marked **(proposed)** in `INDEX.md`, "Act 3, settled for every card".
 
 **Open question, not blocking.** A party that puts Tolliver off until Friday can still accept Delphine's train ticket, which is dated Thursday.
@@ -71,6 +75,6 @@ Start it with `PORT=3917 node server.js` and open `http://127.0.0.1:3917/?debug=
 4. Report in the format in `.kilocode/rules-code/execution-style.md`. Do not start the next card.
 
 ## The prompt
-Change the card number and paste it into a new session:
+There is no next card yet. After the playtest, write one from the notes (`docs/tasks/_TEMPLATE.md`), put its number in here, and paste this into a new session:
 
-> Read `AGENTS.md`, then `docs/HANDOFF.md`, then build card E3.15 and nothing else. Follow "Before you stop" in the handoff. If the full check passes, commit to `main`. Do not push. If the card needs a decision from me, ask before you build that part.
+> Read `AGENTS.md`, then `docs/HANDOFF.md`, then build card <ID> and nothing else. Follow "Before you stop" in the handoff. If the full check passes, commit to `main`. Do not push. If the card needs a decision from me, ask before you build that part.
