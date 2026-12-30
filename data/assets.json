@@ -768,6 +768,33 @@
       "note": "Film card: a brown page opened on wax paper, folds showing. A date, 1867, one signature, and seven X's with a name beside each"
     },
     {
+      "id": "card/tulsa_dial",
+      "kind": "card",
+      "file": "card/tulsa_dial.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: behind the tent. The sheriff with his hat in both hands, a payphone on a light pole, and Zelda holding the receiver out to him"
+    },
+    {
+      "id": "card/tulsa_line",
+      "kind": "card",
+      "file": "card/tulsa_line.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: one telephone wire going away over flat country, pole after pole, to a small house with one window lit"
+    },
+    {
+      "id": "card/tulsa_key",
+      "kind": "card",
+      "file": "card/tulsa_key.png",
+      "size": [ 640, 360 ],
+      "episode": "E3",
+      "status": "graybox",
+      "note": "Film card: the sheriff's blotter from above. The form with its blank line, and his hand turning one key over and over"
+    },
+    {
       "id": "prop/golf_cart_open",
       "kind": "prop",
       "file": "prop/golf_cart_open.png",

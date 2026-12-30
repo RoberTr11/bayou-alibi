@@ -67,3 +67,12 @@ export function bunting_box(k, open) {
   k.oval(16, 24, 15, 2, '#6e4a2e').box(1, 7, 30, 17, '#c08e56').box(1, 7, 30, 2, '#e0b97e').box(28, 9, 3, 15, '#96693e').box(3, 11, 24, 8, '#fff4d6').text('BUNTING', 15, 17, 6, '#2a1c14', 'center');
   ['#c4472e', '#fff4d6', '#2f4a7a', '#fff4d6', '#c4472e'].forEach((c, i) => k.oval(6 + i * 5, 6, 3, 3, c));
 }
+
+/** The payphone behind the tent, on its light pole. */
+export function light_pole(k, open) {
+  if (!open) return;
+  k.oval(14, 153, 10, 2, '#6e4a2e').box(12, 6, 4, 147, '#6e4a2e').box(12, 6, 1, 147, '#96693e').box(4, 4, 16, 3, '#3b3b3f').oval(6, 9, 4, 3, '#f2dfaa');
+  k.box(3, 72, 22, 34, '#2f4a7a').box(3, 72, 22, 3, '#5a7fae').box(6, 78, 16, 25, '#3b3b3f').box(7, 80, 4, 18, '#0b1214').box(13, 80, 8, 3, '#d8d2c4');
+  for (let i = 0; i < 9; i++) k.box(13 + (i % 3) * 3, 86 + Math.floor(i / 3) * 3, 2, 2, '#d8d2c4');
+  k.line(9, 98, 12, 112, '#a39f96').line(12, 112, 17, 103, '#a39f96');
+}

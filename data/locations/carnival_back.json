@@ -7,6 +7,7 @@
   "walk": { "cell": 8, "polys": [ [ [ 24, 272 ], [ 776, 272 ], [ 776, 352 ], [ 24, 352 ] ] ], "blockers": [] },
   "scale": { "yFar": 272, "yNear": 350, "far": 0.86, "near": 1.04 },
   "map": [ 130, 68 ],
+  "props": [ { "key": "light_pole", "x": 566, "y": 108, "w": 28, "h": 156, "openWhen": "light_pole" } ],
   "spawns": { "default": [ 76, 316 ] },
   "exits": [
     { "id": "to_carnival_lot", "label": "Out front", "rect": [ 0, 266, 34, 86 ], "to": "carnival_lot", "spawn": "from_carnival_back" }
@@ -114,6 +115,23 @@
       "take": [ { "say": { "default": "It's laid for somebody. Leave it laid." } } ]
     },
     {
+      "id": "light_pole",
+      "name": "Payphone",
+      "rect": [ 570, 112, 20, 150 ],
+      "approach": [ 580, 290 ],
+      "if": { "all": [ { "actAtLeast": 3 } ] },
+      "look": [
+        { "if": { "flag": "josie_called" }, "say": { "default": "The payphone on the light pole. Somebody has wiped off the receiver and hung it up straight." } },
+        {
+          "say": {
+            "default": "A payphone, bolted to the light pole. The phone company came out this morning and hooked it up. The show had paid for it on Monday.",
+            "trey": "Every show asks for one. You can't raise eight people on postcards."
+          }
+        }
+      ],
+      "use": [ { "say": { "default": "There's a dial tone. You don't have anybody to call from here." } } ]
+    },
+    {
       "id": "zelda_trailer",
       "name": "Zelda's trailer",
       "rect": [ 590, 112, 186, 126 ],
@@ -140,7 +158,12 @@
       "pos": [ 674, 290 ],
       "approach": [ 636, 306 ],
       "facing": "left",
-      "fresh": { "all": [ { "clue": "wagon_step" }, { "not": { "flag": "boots_told" } } ] },
+      "fresh": {
+        "any": [
+          { "all": [ { "clue": "wagon_step" }, { "not": { "flag": "boots_told" } } ] },
+          { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "book_given" } }, { "any": [ { "clue": "unsigned_form" }, { "deduced": "josie_reasons" } ] } ] }
+        ]
+      },
       "look": [
         {
           "say": {

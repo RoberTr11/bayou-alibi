@@ -1,0 +1,35 @@
+{
+  "id": "tulsa",
+  "beats": [
+    {
+      "cmds": [
+        { "op": "card", "art": "tulsa_dial", "ms": 1600 },
+        { "op": "caption", "text": "There's a payphone on the light pole behind the tent. The sheriff left his cruiser out by the road, and he walked in." },
+        { "op": "caption", "text": "He has his hat in his hand. He looks at Zelda, and he gets as far as \"Ma'am.\" Then he tries it again. \"Ma'am, I'd like to ask you for something.\"" },
+        { "op": "caption", "text": "Zelda gets a roll of quarters out of her apron. She dials it without looking it up, and she holds the receiver out." }
+      ]
+    },
+    {
+      "keep": true,
+      "cmds": [
+        { "op": "card", "art": "tulsa_line", "ms": 1600 },
+        { "op": "caption", "text": "It rings four times. Somebody says hello. He says his name, and it takes him two tries." },
+        { "op": "say", "name": "Josie", "text": "\"Uncle Del. Everybody always wants the one reason. It wasn't one. I was seventeen, and I was tired, and I asked you, and a truck was leaving.\"" },
+        { "op": "caption", "text": "A long breath on the line." },
+        { "op": "say", "name": "Josie", "text": "\"I'm all right. I've been all right a good while. Look after your town.\"" },
+        { "op": "caption", "text": "\"Yes, ma'am,\" says the sheriff." }
+      ],
+      "onComplete": [
+        { "op": "flag", "flag": "josie_called" },
+        { "op": "unflag", "flag": "josie_book" }
+      ]
+    },
+    {
+      "cmds": [
+        { "op": "card", "art": "tulsa_key", "ms": 1600 },
+        { "op": "caption", "text": "There's one more number she needs. It's Tim's, on Plant Row. He gives it to her, and he doesn't have to look it up either." },
+        { "op": "caption", "text": "Back at his desk, he takes the key to Gideon's cell off the ring. He turns it over in his hand for some time." }
+      ]
+    }
+  ]
+}

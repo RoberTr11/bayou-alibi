@@ -3,6 +3,7 @@
   "start": "hello",
   "starts": [
     { "if": { "all": [ { "flag": "banner_clean" }, { "not": { "flag": "banner_thanked" } } ] }, "node": "banner" },
+    { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "boots_told" }, { "flag": "josie_called" } ] }, "node": "he_asked" },
     { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "boots_told" } ] }, "node": "friday" },
     { "if": { "flag": "boots_told" }, "node": "after" }
   ],
@@ -115,6 +116,8 @@
       },
       "choices": [
         { "label": "What year was that?", "next": "year" },
+        { "if": { "all": [ { "actAtLeast": 3 }, { "not": { "flag": "book_given" } } ] }, "label": "Did anybody leave with you?", "next": "left" },
+        { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "book_given" } ] }, "label": "Could we see the book again?", "next": "book_again" },
         { "label": "Tell us about Monday morning.", "next": "monday" },
         { "label": "We'll look around.", "next": null }
       ]
@@ -145,6 +148,156 @@
       "speaker": "zelda",
       "name": "Zelda",
       "text": "\"Seven to nothing. I've worked rooms like that.\" The coffee is poured before you sit. \"You get your truck loaded, and you try the next town. Is he eating?\"",
+      "choices": [
+        { "label": "Tell the others about the boots.", "next": "boots" },
+        { "label": "Where is everybody?", "next": "crew" },
+        { "label": "You've played this town before.", "next": "before" },
+        { "label": "We're working on it.", "next": null }
+      ]
+    },
+    "left": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"People leave with shows,\" says Zelda. \"They leave with cousins. They leave with the Navy.\" She turns all the cup handles the same way. \"Whoever asks me that has the answer in their hand already. One answer. They'd just like me to hold it for them.\"",
+      "reads": {
+        "delphine": { "text": "That isn't no. She's looking to see how many we've got." },
+        "maisie": { "text": "The sheriff has a bottom drawer he puts his knee in front of. I've been meaning to have him look the other way." }
+      },
+      "wrong": [ "\"That's not it, hon. Drink your coffee.\"", "\"I couldn't use that one. Somebody might.\"" ],
+      "present": [
+        { "id": "josie_reasons", "next": "more" },
+        { "id": "unsigned_form", "next": "paper" },
+        { "id": "zelda_quiet", "next": "cup" },
+        { "id": "josie_echo", "next": "one" },
+        { "id": "josie_hours", "next": "one" },
+        { "id": "josie_radios", "next": "one" },
+        { "id": "josie_ran", "next": "one" }
+      ],
+      "choices": [
+        { "label": "Tell us about Monday morning.", "next": "monday" },
+        { "label": "We'll look around.", "next": null }
+      ]
+    },
+    "one": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"That's a good one,\" says Zelda. \"I expect it's true, too.\" She gives it back to you. \"That's what everybody does with it. They find one, and it fits, and they quit looking.\"",
+      "reads": { "trey": { "text": "One won't do it. She'd want to see two of them side by side, tied together." } },
+      "wrong": [ "\"That's not it, hon. Drink your coffee.\"", "\"I couldn't use that one. Somebody might.\"" ],
+      "present": [
+        { "id": "josie_reasons", "next": "more" },
+        { "id": "unsigned_form", "next": "paper" },
+        { "id": "zelda_quiet", "next": "cup" },
+        { "id": "josie_echo", "next": "one" },
+        { "id": "josie_hours", "next": "one" },
+        { "id": "josie_radios", "next": "one" },
+        { "id": "josie_ran", "next": "one" }
+      ],
+      "choices": [ { "label": "We'll keep looking.", "next": null } ]
+    },
+    "cup": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "She looks at her cup. It's full to the brim again. \"Well, look at that,\" says Zelda. She pours it out in the grass. \"I gave somebody my word. I wouldn't break it for anybody who thought it was simple.\"",
+      "wrong": [ "\"That's not it, hon. Drink your coffee.\"", "\"I couldn't use that one. Somebody might.\"" ],
+      "present": [
+        { "id": "josie_reasons", "next": "more" },
+        { "id": "unsigned_form", "next": "paper" },
+        { "id": "zelda_quiet", "next": "cup" },
+        { "id": "josie_echo", "next": "one" },
+        { "id": "josie_hours", "next": "one" },
+        { "id": "josie_radios", "next": "one" },
+        { "id": "josie_ran", "next": "one" }
+      ],
+      "choices": [ { "label": "We'll keep looking.", "next": null } ]
+    },
+    "more": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "mood": "sad",
+      "text": "\"That's two,\" says Zelda. She sits down. \"Nobody ever came in here with two.\" She's quiet for a bit. \"She had more than that. I asked her which it was, once. She said, 'Which what?'\"",
+      "choices": [ { "label": "You knew her.", "next": "book" } ]
+    },
+    "paper": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "mood": "sad",
+      "text": "Zelda reads down to the line at the bottom, and she stops there. \"She told me there was a paper,\" she says. \"She said he was nice about it. She said that was the worst part.\"",
+      "choices": [ { "label": "You knew her.", "next": "book" } ]
+    },
+    "book": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "She goes in the trailer and comes out with a black date book, held shut with a rubber band. She doesn't have to hunt for the page. \"She was the best ticket seller we ever had,\" says Zelda.",
+      "onEnter": [ { "op": "clue", "clue": "route_book", "to": "here" }, { "op": "flag", "flag": "book_given" } ],
+      "reads": { "remy": { "text": "That rubber band's new. The book's old, and it falls open right there." } },
+      "choices": [ { "label": "Is she all right?", "next": "now" } ]
+    },
+    "now": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"She's a nurse, in Tulsa. She goes by Jo Hayes. She's got a boy.\" Zelda puts the rubber band back on. \"He's never asked, you know. He asks who took her. If he ever asks is she living, you tell him yes. And if he asks me for the number, I'll dial it.\"",
+      "choices": [
+        { "label": "How did she come to leave with you?", "next": "tickets" },
+        { "label": "Why didn't you tell him?", "next": "told" },
+        { "label": "Could he see the book?", "next": "keep" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "tickets": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"She sat down at my table and put her two dollars on it, and she asked me what she could do. So I asked her. She said she could add.\" Zelda shrugs. \"I put her in the ticket window. I paid her on Friday, in her own name. She'd carried her own suitcase.\"",
+      "reads": { "trey": { "text": "She says that about a lot of people, I bet. She only says it like that about one." } },
+      "choices": [
+        { "label": "Is she all right?", "next": "now" },
+        { "label": "Why didn't you tell him?", "next": "told" },
+        { "label": "Could he see the book?", "next": "keep" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "told": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "mood": "sad",
+      "text": "\"She asked me not to, ever. He caught up with us in Alexandria, with his hat in his hands. He asked had we seen a girl who'd been taken. I said, no, sir.\" She looks at the cup. \"I've been over it and over it. It was true. I tell everybody the Dixie's a cheap lot. It isn't that cheap.\"",
+      "reads": { "delphine": { "text": "She parks where row nine starts. She has never once said why, and nobody has had to ask her." } },
+      "choices": [
+        { "label": "Is she all right?", "next": "now" },
+        { "label": "How did she come to leave with you?", "next": "tickets" },
+        { "label": "Could he see the book?", "next": "keep" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "keep": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"Not while he's got my boy in there. I might say something.\" She holds the book against her apron. \"You read him the line. When this is over he can have the whole thing. He can keep it.\"",
+      "choices": [
+        { "label": "Is she all right?", "next": "now" },
+        { "label": "How did she come to leave with you?", "next": "tickets" },
+        { "label": "Why didn't you tell him?", "next": "told" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "book_again": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "She gets the book out again, and takes off the rubber band. It opens to July. \"There she is,\" says Zelda.",
+      "onEnter": [ { "op": "clue", "clue": "route_book", "to": "here" } ],
+      "choices": [
+        { "label": "Is she all right?", "next": "now" },
+        { "label": "How did she come to leave with you?", "next": "tickets" },
+        { "label": "Why didn't you tell him?", "next": "told" },
+        { "label": "Could he see the book?", "next": "keep" },
+        { "label": "Thank you, Zelda.", "next": null }
+      ]
+    },
+    "he_asked": {
+      "speaker": "zelda",
+      "name": "Zelda",
+      "text": "\"He took his hat off,\" says Zelda. She has poured two coffees, and only filled them as far as they go. \"I had a lot of things I was going to say to that man. I gave him a quarter.\"",
+      "reads": { "delphine": { "text": "That's the other one put down. She keeps moving her shoulders, like there's more room." } },
       "choices": [
         { "label": "Tell the others about the boots.", "next": "boots" },
         { "label": "Where is everybody?", "next": "crew" },

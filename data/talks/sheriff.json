@@ -3,6 +3,8 @@
   "while": { "any": [ { "not": { "flag": "back_room_done" } }, { "flag": "jury_signed" } ] },
   "start": "brush",
   "starts": [
+    { "if": { "all": [ { "flag": "josie_called" }, { "flag": "tailgate_sat" } ] }, "node": "called_tailgate" },
+    { "if": { "flag": "josie_called" }, "node": "called" },
     { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "back_room_interrupted" } ] }, "node": "friday_stopped" },
     { "if": { "all": [ { "actAtLeast": 3 }, { "flag": "back_room_done" } ] }, "node": "friday_coffee" },
     { "if": { "actAtLeast": 3 }, "node": "friday" },
@@ -159,6 +161,12 @@
         "delphine": { "text": "There's something he wants to put down. He keeps picking up other things." }
       },
       "choices": [
+        {
+          "if": { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] },
+          "label": "We came about Josie.",
+          "effects": [ { "op": "startTalk", "talk": "route_book" } ],
+          "next": null
+        },
         { "label": "Goodbye.", "next": null }
       ]
     },
@@ -171,6 +179,12 @@
         "remy": { "text": "He washed both cups. He set them down with the handles the same way." }
       },
       "choices": [
+        {
+          "if": { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] },
+          "label": "We came about Josie.",
+          "effects": [ { "op": "startTalk", "talk": "route_book" } ],
+          "next": null
+        },
         { "label": "Goodbye.", "next": null }
       ]
     },
@@ -180,8 +194,34 @@
       "mood": "sad",
       "text": "\"They tell me you spoke well last night.\" He straightens the tray, which is straight. \"Go home, kids.\"",
       "choices": [
+        {
+          "if": { "any": [ { "flag": "book_given" }, { "flag": "form_found" } ] },
+          "label": "We came about Josie.",
+          "effects": [ { "op": "startTalk", "talk": "route_book" } ],
+          "next": null
+        },
         { "label": "Goodbye.", "next": null }
       ]
+    },
+    "called": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"My nephew came by,\" says the sheriff. \"Tim. He wanted to know was I sure it was her. I said she told me what to do, so I was pretty sure.\" He moves the telephone over, to where he can reach it. \"Go home, kids.\"",
+      "reads": {
+        "remy": { "text": "Mama works the line with Tim. She says he never talks about his sister. Everybody says it, and nobody ever told his uncle." }
+      },
+      "choices": [ { "label": "Goodbye, Sheriff.", "next": null } ]
+    },
+    "called_tailgate": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"My nephew came by,\" says the sheriff. \"Tim. He wanted to know was I sure it was her.\" There are two root beers on the blotter. They're both open, and they're both empty. \"Go home, kids.\"",
+      "reads": {
+        "remy": { "text": "Mama works the line with Tim. She says he never talks about his sister. Everybody says it, and nobody ever told his uncle." }
+      },
+      "choices": [ { "label": "Goodbye, Sheriff.", "next": null } ]
     }
   }
 }

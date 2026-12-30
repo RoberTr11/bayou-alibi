@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { localGame, content } from './helpers/local.js';
 import { guide, playAct1 } from './helpers/act1.js';
+import { beforeFriday } from './helpers/friday.js';
 import { EV, ERR, TOWNIE_IDS } from '../shared/protocol.js';
 import * as dark from '../public/js/art/scenesDark.js';
 
@@ -137,11 +138,11 @@ test('only Delphine sees that Zelda is keeping something, whoever asks', () => {
   assert.doesNotMatch(text(g, 'trey'), /\d/);
 });
 
-test('nothing here says what she is keeping', () => {
+test('nothing here says what she is keeping, until Friday', () => {
   const clues = ['wagon_step', 'zelda_boots', 'zelda_quiet'].map((id) => content.clues[id]);
   const cards = ['same_dust', 'not_gideon'].map((id) => content.deductions[id]);
   const card = dixie.hotspots.find((h) => h.id === 'truck_card');
-  assert.doesNotMatch(JSON.stringify([front, back, zelda, clues, cards, card]), SECRET);
+  assert.doesNotMatch(JSON.stringify([front, beforeFriday(back), beforeFriday(zelda), clues, cards, card]), SECRET);
   assert.ok(!Object.values(content.deductions).some((d) => (d.links ?? d.linksAny).includes('zelda_quiet')), 'the board does not work it out for them either');
 });
 

@@ -182,6 +182,36 @@
       ]
     },
     {
+      "id": "desk_drawer",
+      "name": "Bottom drawer",
+      "rect": [ 230, 254, 46, 28 ],
+      "approach": [ 246, 290 ],
+      "if": { "actAtLeast": 3 },
+      "fresh": { "all": [ { "townie": "maisie" }, { "not": { "flag": "form_found" } } ] },
+      "look": [
+        { "if": { "flag": "josie_called" }, "say": { "default": "It's open, about an inch. The form is lying on top. There's a name on the line now, in new ink. It isn't any good to anybody. He signed it anyway." } },
+        {
+          "say": {
+            "default": "The bottom drawer of the sheriff's desk. He can see you from there.",
+            "remy": "The rest of that desk is dusty. The handle on that one isn't.",
+            "maisie": "I've stood at this desk every Tuesday for six years. When I do, he puts his knee in front of that drawer."
+          }
+        }
+      ],
+      "use": [
+        { "if": { "flag": "josie_called" }, "say": "You leave it the way he left it." },
+        {
+          "if": { "all": [ { "held": "sheriff_phone" }, { "townie": "maisie" }, { "not": { "clue": "unsigned_form" } } ] },
+          "say": "His back is turned. Tax forms, and under the tax forms, one that isn't. I read it once. Then I put it back, under the same things, in the same order.",
+          "effects": [ { "op": "clue", "clue": "unsigned_form" }, { "op": "flag", "flag": "form_found" } ]
+        },
+        { "if": { "all": [ { "held": "sheriff_phone" }, { "flag": "form_found" } ] }, "say": { "default": "Maisie has seen what's in it. She put it back very carefully.", "maisie": "I know what's in it. I put it back very carefully." } },
+        { "if": { "held": "sheriff_phone" }, "say": { "default": "His back is turned. It's packed to the top with tax forms, and you'd never get them back in the same order. Maisie would." } },
+        { "who": "sheriff_mouton", "say": "\"That one sticks,\" he says. He moves his knee over." }
+      ],
+      "take": [ { "say": { "default": "He'd miss it. You can tell by the handle." } } ]
+    },
+    {
       "id": "desk_photo",
       "name": "Photograph on the desk",
       "rect": [ 318, 206, 30, 32 ],
@@ -212,7 +242,12 @@
       "approach": [ 340, 300 ],
       "facing": "left",
       "if": { "any": [ { "not": { "flag": "back_room_done" } }, { "flag": "jury_signed" } ] },
-      "fresh": { "all": [ { "deduced": "wallet_planted" }, { "not": { "flag": "gideon_open" } } ] },
+      "fresh": {
+        "any": [
+          { "all": [ { "deduced": "wallet_planted" }, { "not": { "flag": "gideon_open" } } ] },
+          { "all": [ { "actAtLeast": 3 }, { "flag": "book_given" }, { "not": { "flag": "book_shown" } } ] }
+        ]
+      },
       "look": [
         {
           "say": {

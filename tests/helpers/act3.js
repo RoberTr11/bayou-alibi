@@ -1,7 +1,7 @@
 // A walkthrough of Act 3 as code, on the pattern of act2.js. Every card adds its step to STEPS.
 // Every step looks before it acts, so it can pick up a party in any state.
 import assert from 'node:assert/strict';
-import { TOWNIE_IDS } from '../../shared/protocol.js';
+import { EV, TOWNIE_IDS } from '../../shared/protocol.js';
 import { guide2, playAct2 } from './act2.js';
 import { charm } from './act2scenes.js';
 
@@ -13,7 +13,7 @@ const STEPS = {
   friday(g, x) {
     x.at('trey', 'old_landing', 'sarge', 'talk'); assert.match(g.view('trey').talk.key, /:fri/, 'Sarge should have read the paper'); x.leave('trey');
     assert.ok(x.did('friday_heard'), 'the first thing to do on Friday should be done');
-    x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); assert.match(g.view('trey').talk.key, /:friday/, 'the sheriff should know what day it is'); x.leave('trey');
+    x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); assert.match(g.view('trey').talk.key, x.did('josie_called') ? /:called/ : /:friday/, 'the sheriff should know what day it is'); x.leave('trey');
   },
   claire(g, x) {
     if (!x.did('quiz_shown')) {
@@ -88,6 +88,20 @@ const STEPS = {
       if (!x.did('mayor_ladder')) x.say('trey', "How's your headache?", 'The night man says he held your ladder.');
       x.say('trey', 'You must have had a reason.', 'Who was she to you?', "So what's in the box?", "What's the green one?", 'What were you going to do with them?', 'You could read it to them.', "We'll be in the front.");
     });
+  },
+  book(g, x) {
+    if (x.did('josie_called')) return;
+    x.need('unsigned_form', () => { x.go('maisie', 'parish_jail'); x.at('trey', 'parish_jail', 'payphone', 'use'); x.act('maisie', 'desk_drawer', 'use'); });
+    x.pin('unsigned_form');
+    x.need('route_book', () => { x.at('trey', 'carnival_back', 'zelda', 'talk'); x.say('trey', "You've played this town before.", 'Did anybody leave with you?'); x.show('trey', 'unsigned_form'); x.say('trey', 'You knew her.', 'Is she all right?', 'Thank you, Zelda.'); });
+    x.pin('route_book');
+    x.at('trey', 'parish_jail', 'sheriff_mouton', 'talk'); x.say('trey', 'We came about Josie.', 'Go ahead, Sheriff.');
+    x.show('trey', 'route_book'); x.say('trey', 'Somebody else did the sums. She carried her ones at the bottom.', 'Go on, Sheriff.');
+    for (const [note, on] of [['josie_echo', "There's more, Sheriff."], ['josie_hours', "There's more, Sheriff."], ['josie_radios', "There's more, Sheriff."]]) if (x.pinned(note)) { x.show('trey', note); x.say('trey', on); }
+    assert.ok(g.as('trey', EV.TALK_PAGE, { dir: 1 }).ok);
+    x.show('trey', 'unsigned_form'); x.say('trey', 'She did come to you.', 'How long before she left?', 'Wait.', 'Yes, sir.', 'Somebody has the number. You\'d have to ask her for it.');
+    g.skipFilms();
+    assert.ok(x.did('josie_called') && !x.did('josie_book'), 'she should have picked up');
   },
 };
 

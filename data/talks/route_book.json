@@ -1,0 +1,357 @@
+{
+  "id": "route_book",
+  "while": { "actAtLeast": 3 },
+  "start": "open",
+  "starts": [
+    { "if": { "flag": "form_shown" }, "node": "living_again" },
+    { "if": { "flag": "book_shown" }, "node": "open_again" }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "He puts his pencil down, and lines it up with the blotter. \"Shut the door,\" says the sheriff. Then: \"All right. I'll tell it to you once.\"",
+      "reads": {
+        "delphine": { "text": "He hasn't got his voice ready for this one. He's using somebody else's." }
+      },
+      "choices": [
+        { "label": "Go ahead, Sheriff.", "next": "story" },
+        { "label": "Another time.", "next": null }
+      ]
+    },
+    "open_again": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"I thought you might be back,\" says the sheriff. He's written one word on the blotter, and he puts his cup down on top of it. \"Tulsa,\" he says anyway.",
+      "choices": [
+        { "label": "Can we go on?", "next": "rest" },
+        { "label": "Did she ever come to you?", "next": "kind" },
+        { "label": "Another time.", "next": null }
+      ]
+    },
+    "story": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "title": "What the sheriff knows",
+      "mustFinish": false,
+      "patience": 4,
+      "onFail": "asked_out",
+      "statements": [
+        {
+          "id": "took",
+          "text": "\"A carny took her. I caught up with that show in Alexandria, four days behind. I asked every one of them had they seen a girl who'd been taken.\"",
+          "mood": "hard",
+          "reads": {
+            "maisie": { "text": "He asked if they'd seen a girl who'd been taken. I wonder what they'd have said if he'd asked if they'd seen a girl." }
+          },
+          "press": { "text": "\"They said no, sir. All of them. And not one would look at me.\"" },
+          "present": [
+            { "id": "route_book", "next": "book" },
+            { "id": "josie_ran", "next": "bus" },
+            { "id": "unsigned_form", "next": "face_down" }
+          ]
+        },
+        {
+          "id": "reason",
+          "text": "\"She had no reason to go. She had a job, and a roof, and family. You don't walk off from that.\"",
+          "reads": {
+            "remy": { "text": "He said \"a job\" like it was something somebody gave her for her birthday." }
+          },
+          "press": { "text": "\"If there'd been a reason, somebody would have told me. I asked everybody.\"" },
+          "present": [
+            { "id": "josie_echo", "next": "bored" },
+            { "id": "josie_ran", "next": "bored" },
+            { "id": "josie_hours", "next": "tired" },
+            { "id": "josie_radios", "next": "radios" },
+            { "id": "josie_reasons", "next": "which" },
+            { "id": "unsigned_form", "next": "face_down" }
+          ]
+        },
+        {
+          "id": "come",
+          "text": "\"And if it was ever that bad, she'd have come to me. I'm her uncle. She'd have come to me.\"",
+          "mood": "sad",
+          "reads": {
+            "maisie": { "text": "He looked down when he said it. Left side of the desk, the bottom drawer." },
+            "delphine": { "text": "The other two, he told us. That one he's telling himself." }
+          },
+          "press": { "text": "\"She'd have come to me,\" he says again. It's not any louder." },
+          "present": [ { "id": "unsigned_form", "next": "face_down" } ]
+        }
+      ],
+      "wrong": [
+        "\"That's not about her. Put it away, please.\"",
+        "\"I've had thirteen years to look at everything. I've looked at that.\"",
+        "\"No, hon.\"",
+        "\"I know you mean it kindly.\""
+      ]
+    },
+    "bus": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"Bus money,\" says the sheriff. \"I went to the bus first. I was there when they opened the window. Nobody had sold her a ticket.\" He turns his hand over on the desk, and there's nothing in it. \"So where'd she go?\"",
+      "reads": {
+        "trey": { "text": "He's right about the bus. So who else was leaving town? I know one lady who's played here before." }
+      },
+      "choices": [
+        { "label": "Go on, Sheriff.", "next": "story" },
+        { "label": "We'll come back.", "next": null }
+      ]
+    },
+    "face_down": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "hard",
+      "text": "He turns it over, so the writing is against the desk, and he keeps two fingers on it. \"I said a carny took her,\" says the sheriff. \"You haven't said anything about that.\"",
+      "reads": {
+        "maisie": { "text": "He knew what it was from the back." },
+        "trey": { "text": "That has to wait until he knows where she went. If anybody in this town knows that, it's Zelda." }
+      },
+      "choices": [
+        { "label": "Go on, Sheriff.", "next": "story" },
+        { "label": "We'll come back.", "next": null }
+      ]
+    },
+    "book": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "You read it out to him. J. Mouton, tickets, the seventeenth of July, 1978. Left Tulsa, the thirtieth of September. \"Anybody can write down a name,\" says the sheriff. But he's holding on to the desk.",
+      "onEnter": [
+        { "op": "flag", "flag": "book_shown" },
+        { "op": "flag", "flag": "josie_book" }
+      ],
+      "reads": {
+        "maisie": { "text": "He hasn't asked whose book it is. I've never heard him not ask something so carefully." }
+      },
+      "choices": [ { "label": "Somebody else did the sums. She carried her ones at the bottom.", "next": "tickets" } ]
+    },
+    "tickets": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"At the bottom,\" says the sheriff. \"Her teacher used to take off for that.\" It's quiet enough to hear the clock. \"Tickets. She was selling them tickets.\"",
+      "reads": {
+        "delphine": { "text": "The girl he's been looking for was crying. He doesn't know what to do with one who was counting change." }
+      },
+      "choices": [
+        { "label": "Go on, Sheriff.", "next": "rest" },
+        { "label": "Did she ever come to you?", "next": "kind" },
+        { "label": "We'll leave it there.", "next": null }
+      ]
+    },
+    "rest": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "title": "What's left of it",
+      "mustFinish": false,
+      "patience": 4,
+      "onFail": "asked_out",
+      "statements": [
+        {
+          "id": "reason",
+          "text": "\"Nobody took her, then. She went. But she had no reason to go. She had a job, and a roof, and family.\"",
+          "mood": "sad",
+          "reads": {
+            "remy": { "text": "He's counting them off on his fingers. He gets to three, and he looks at the other two." }
+          },
+          "press": { "text": "\"I asked everybody. If there'd been a reason, somebody would have told me.\"" },
+          "present": [
+            { "id": "josie_echo", "next": "bored" },
+            { "id": "josie_ran", "next": "bored" },
+            { "id": "josie_hours", "next": "tired" },
+            { "id": "josie_radios", "next": "radios" },
+            { "id": "josie_reasons", "next": "which" },
+            { "id": "unsigned_form", "next": "a_school" }
+          ]
+        },
+        {
+          "id": "come",
+          "text": "\"If it was that bad, she'd have come to me. My door was open. She'd have come to me.\"",
+          "mood": "sad",
+          "reads": {
+            "maisie": { "text": "He looked down when he said it. Left side of the desk, the bottom drawer." }
+          },
+          "press": { "text": "\"She'd have come to me,\" he says again. It's not any louder." },
+          "present": [ { "id": "unsigned_form", "next": "form" } ]
+        }
+      ],
+      "wrong": [
+        "\"That's not about her. Put it away, please.\"",
+        "\"I've had thirteen years to look at everything. I've looked at that.\"",
+        "\"No, hon.\"",
+        "\"I know you mean it kindly.\""
+      ]
+    },
+    "bored": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"Everybody's bored at seventeen,\" says the sheriff. \"I was bored. I've been bored since.\" He's nearly pleased with that one. Then he says, \"Furniture,\" and he looks around at his.",
+      "reads": {
+        "trey": { "text": "Same desk, same chair, same hook for the hat. He's looking at them like they came in this morning." }
+      },
+      "choices": [
+        { "if": { "flag": "book_shown" }, "label": "There's more, Sheriff.", "next": "rest" },
+        { "if": { "not": { "flag": "book_shown" } }, "label": "There's more, Sheriff.", "next": "story" },
+        { "if": { "flag": "book_shown" }, "label": "Did she ever come to you?", "next": "kind" },
+        { "label": "We'll leave it there.", "next": null }
+      ]
+    },
+    "tired": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"Everybody was tired,\" says the sheriff. \"Everybody on that street worked.\" He does the thirty-one hours on the blotter, by the day, and he adds in school. \"She fell asleep in her plate one Sunday. We all laughed.\"",
+      "reads": {
+        "remy": { "text": "He went over the sum twice. It came out the same." }
+      },
+      "choices": [
+        { "if": { "flag": "book_shown" }, "label": "There's more, Sheriff.", "next": "rest" },
+        { "if": { "not": { "flag": "book_shown" } }, "label": "There's more, Sheriff.", "next": "story" },
+        { "if": { "flag": "book_shown" }, "label": "Did she ever come to you?", "next": "kind" },
+        { "label": "We'll leave it there.", "next": null }
+      ]
+    },
+    "radios": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"Everybody's daddy drank,\" says the sheriff. \"Mine did. Armand taught me to drive.\" He reaches over and turns the desk radio down. It wasn't on. \"I used to patrol that street with my window open. I thought it was a happy street.\"",
+      "reads": {
+        "trey": { "text": "They never told him, and they never told each other they hadn't. I only got it because Mama got up to do the dishes." }
+      },
+      "choices": [
+        { "if": { "flag": "book_shown" }, "label": "There's more, Sheriff.", "next": "rest" },
+        { "if": { "not": { "flag": "book_shown" } }, "label": "There's more, Sheriff.", "next": "story" },
+        { "if": { "flag": "book_shown" }, "label": "Did she ever come to you?", "next": "kind" },
+        { "label": "We'll leave it there.", "next": null }
+      ]
+    },
+    "which": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "You put them down side by side. He has an answer for the first one, and he gives it. He has an answer for the next one, too. He gets halfway. \"Well, which was it?\" says the sheriff.",
+      "reads": {
+        "delphine": { "text": "He'd take any one of them. He keeps picking one up to see if it's heavy enough." }
+      },
+      "choices": [
+        { "if": { "flag": "book_shown" }, "label": "There's more, Sheriff.", "next": "rest" },
+        { "if": { "not": { "flag": "book_shown" } }, "label": "There's more, Sheriff.", "next": "story" },
+        { "if": { "flag": "book_shown" }, "label": "Did she ever come to you?", "next": "kind" },
+        { "label": "We'll leave it there.", "next": null }
+      ]
+    },
+    "kind": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"She'd have come to me,\" says the sheriff. He isn't telling you. He looks from one of you to the next, in case somebody has something to say about it. Out in the lobby the clock gets through most of a minute.",
+      "reads": {
+        "maisie": { "text": "He looked down at the desk, left side, the bottom drawer. Then he moved his knee in front of it." },
+        "trey": { "text": "I could say something nice here. I've got four or five. I don't believe I will." }
+      },
+      "wrong": [
+        "\"That's all right,\" he says. \"You don't have to find something.\""
+      ],
+      "choices": [
+        { "label": "We don't know, Sheriff.", "next": "kind_end" },
+        { "label": "Can we go on?", "next": "rest" }
+      ],
+      "present": [ { "id": "unsigned_form", "next": "form" } ]
+    },
+    "kind_end": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"No,\" he says. \"I don't either.\" He gets up and goes around the desk and holds the door for you. He's never done that. \"September,\" says the sheriff. \"So she was all right in September.\"",
+      "reads": {
+        "remy": { "text": "He's got a hold of that one month like it's a rail." },
+        "trey": { "text": "There's one more thing he could have asked. He got right up to it, and he got the door instead." }
+      },
+      "choices": [ { "label": "Yes, sir. She was.", "next": null } ]
+    },
+    "a_school": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "text": "\"That's a school,\" says the sheriff, very fast. \"That's not a reason. If she'd wanted it that bad she'd have come to me, and she'd have...\" And then he hears it.",
+      "choices": [ { "label": "Put it down in front of him.", "next": "form" } ]
+    },
+    "form": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "It's on the blotter. He doesn't read it, and he doesn't ask where you got it. He straightens it, until the edge lines up with the edge of the desk. Then he takes his hand away.",
+      "onEnter": [ { "op": "flag", "flag": "form_shown" } ],
+      "reads": {
+        "maisie": { "text": "I had a question ready. I've put it away." },
+        "delphine": { "text": "He had something to say to all the others." }
+      },
+      "choices": [
+        { "label": "She did come to you.", "next": "asked" },
+        { "label": "Wait.", "next": "asked" }
+      ]
+    },
+    "asked": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"She stood right there,\" says the sheriff. \"She'd brought her own pen. I told her family comes first. I told her to be grateful for what she had.\" He's looking at the floor in front of the desk. \"She said, 'Yes, sir.' She took the pen home with her.\"",
+      "reads": {
+        "trey": { "text": "He's told this whole parish about that carnival. I don't think he's ever told anybody about the pen." }
+      },
+      "choices": [ { "label": "How long before she left?", "next": "july" } ]
+    },
+    "july": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "\"Nine days. I thought, let her be mad. She'll come around, and I'll sign it.\" He straightens the paper again. It was straight. \"I take it out every July. I get as far as the pen.\"",
+      "choices": [ { "label": "Wait.", "next": "living" } ]
+    },
+    "living": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "It's a good while before he says anything else. He says it to the blotter. \"Is she living?\"",
+      "choices": [
+        { "label": "Yes, sir.", "next": "number" },
+        { "label": "She's a nurse.", "next": "number" }
+      ]
+    },
+    "living_again": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "The form's where you left it. So is he. \"I didn't ask you,\" says the sheriff. \"I should have asked you first thing. Is she living?\"",
+      "choices": [
+        { "label": "Yes, sir.", "next": "number" },
+        { "label": "She's a nurse.", "next": "number" },
+        { "label": "We'll be right back.", "next": null }
+      ]
+    },
+    "number": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "He nods. He goes on nodding for some time. Then he gets up and takes his hat off the hook, and stands there with it, and doesn't put it on.",
+      "reads": {
+        "remy": { "text": "His keys are on the desk. He's patting his pockets for them." }
+      },
+      "choices": [
+        {
+          "label": "Somebody has the number. You'd have to ask her for it.",
+          "effects": [ { "op": "startScript", "script": "tulsa" } ],
+          "next": null
+        },
+        { "label": "Take your time, Sheriff.", "next": null }
+      ]
+    },
+    "asked_out": {
+      "speaker": "sheriff_mouton",
+      "name": "Sheriff Mouton",
+      "mood": "sad",
+      "text": "He stands up. He isn't mad. \"I'm going to ask you to go now,\" says the sheriff. \"You can come back. I just can't do any more of it right this minute.\"",
+      "choices": [ { "label": "Go, and pull the door to.", "next": null } ]
+    }
+  }
+}

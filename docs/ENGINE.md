@@ -87,6 +87,7 @@ Things that have cost a session time. Add to this list when one costs you some; 
 - **`present` has no `if`.** If showing something moves the story on, every node that takes it will take it again afterwards. Give the later conversation its own nodes without it: see `plates_after` in `data/talks/hattie.json`.
 - **A hold does not count for its own townie.** `held` looks at everybody except whoever has the floor, so a choice that needs one should name its speaker too: see `Now!` in `data/talks/last_frame.json`.
 - **Do not test that the next goal is `end`.** The next card puts one in between. Test that yours is done.
+- **A testimony's `present` cannot wait for a flag either.** When one answer opens the next, use two testimony nodes and give the way back two choices with the same label and opposite `if`s: see `story` and `rest` in `data/talks/route_book.json`.
 - **An unfinished objective blocks every later one.** Things a party can skip, like meeting Sarge, need an `if` that expires. Act 1's all stop at Act 2.
 - **Friday's secrets are checked by word, flag names too.** `tests/act3.test.js` reads all of `objectives.json`, so a goal cannot ask about a flag with "garnet" or "loupe" in its name.
 - **Name the date only when it cannot be wrong.** After `jury_signed` it is Thursday night, and every place is still open. `byFlag` with `"true"` picks a caption by a plain flag: see `back_room.json`.

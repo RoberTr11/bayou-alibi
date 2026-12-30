@@ -266,5 +266,15 @@
     "title": "A box marked BUNTING",
     "text": "In a box the Mayor signed out of the courthouse archive on Sunday, at 9:20 p.m.: the town's first record book, 1841, and a green ledger. PLANT DISCHARGE, POLICE JURY COPY. One line for every night, in gallons. Every page is stamped RECEIVED.",
     "act": 3
+  },
+  "unsigned_form": {
+    "title": "A line with no name on it",
+    "text": "In the sheriff's own desk, bottom drawer: a school of nursing in Lafayette, for the fall of 1978. Josephine Mouton, 17. In pencil, where it says PARENT OR GUARDIAN: \"Uncle Del.\" The line next to that is blank. The fold is worn nearly through.",
+    "act": 3
+  },
+  "route_book": {
+    "title": "Zelda's route book",
+    "text": "The summer of 1978, in Zelda Pike's hand, with everybody's pay. \"J. Mouton, tickets, 7/17/78, left Tulsa 9/30.\" From that week on somebody else has done the sums. They're neat, and the ones are carried at the bottom.",
+    "act": 3
   }
 }
