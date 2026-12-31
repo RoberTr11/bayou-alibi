@@ -1,6 +1,6 @@
 # Bayou Alibi: handoff to the 4090 PC
 
-Written December 31, 2026, from the brainstorming session on the old PC. It holds everything from that session that is not already in the repo. **It contains story spoilers**, so don't forward it to playtesters.
+Written December 31, 2026, from the brainstorming session on the old PC. It holds what that session worked out that the rest of the repo does not say. **It contains story spoilers**, so don't forward it to playtesters.
 
 - Part 1: set up the new PC
 - Part 2: what to paste into Claude first
@@ -11,12 +11,13 @@ Written December 31, 2026, from the brainstorming session on the old PC. It hold
 - Part 7: technical notes for whoever builds it
 - Part 8: models, effort and ultracode
 - Part 9: sources
+- Part 10: the original chat, pasted in by Robert. It is a record, so where it differs from Parts 1 to 9, they are right
 
 ---
 
 ## Part 1: Set up the new PC
 
-**All the work is on GitHub.** The local `main` and `origin/main` are both at commit `6d3da3a`, with nothing uncommitted except this file.
+**All the work is on GitHub,** on the `main` branch. This file is there too, so the clone brings it with it.
 
 1. Install Git, and Node.js. The checks have passed on Node 20.20.2 (what Render uses) and Node 26. `docs/BUILD_GUIDE.md` suggests Node 22.
 2. In PowerShell, one line at a time:
@@ -38,8 +39,7 @@ npm start
 ```
 
 3. Open `http://localhost:3000`. For debug tools, use `http://localhost:3000/?debug=1`.
-4. Copy this file into the project folder, so Claude can read it.
-5. Never run `npm install phaser`. The project is pinned to Phaser 3.90.0, and that command would replace it with version 4.
+4. Never run `npm install phaser`. The project is pinned to Phaser 3.90.0, and that command would replace it with version 4.
 
 **What does not come with the clone**
 
