@@ -10,10 +10,16 @@ export function pointInPolygon(x, y, poly) {
   return inside;
 }
 
+// The ground is seen almost edge on, so a step into the picture covers fewer pixels than a step across it.
+// One pixel up or down counts as this many pixels of walking.
+export const DEPTH = 2;
+const ground = ([ax, ay], [bx, by]) => Math.hypot(bx - ax, (by - ay) * DEPTH);
+
+/** Walking distance along a path, in sideways pixels. */
 export function pathLength(points) {
   let len = 0;
   for (let i = 1; i < points.length; i++) {
-    len += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+    len += ground(points[i - 1], points[i]);
   }
   return len;
 }
@@ -25,7 +31,7 @@ export function positionAlongPath(points, speed, elapsedMs) {
   for (let i = 1; i < points.length; i++) {
     const [ax, ay] = points[i - 1];
     const [bx, by] = points[i];
-    const seg = Math.hypot(bx - ax, by - ay);
+    const seg = ground(points[i - 1], points[i]);
     if (remaining <= seg) {
       const t = seg === 0 ? 1 : remaining / seg;
       return { x: ax + (bx - ax) * t, y: ay + (by - ay) * t, done: false, dx: bx - ax, dy: by - ay };

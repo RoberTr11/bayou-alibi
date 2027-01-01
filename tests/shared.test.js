@@ -4,7 +4,7 @@ import { EV, ALL_EVENTS } from '../shared/protocol.js';
 import { validatePayload } from '../shared/validate.js';
 import { evaluate } from '../shared/conditions.js';
 import { buildGrid, findPath, isWalkable } from '../shared/pathfinding.js';
-import { pointInPolygon, positionAlongPath } from '../shared/geometry.js';
+import { DEPTH, pathLength, pointInPolygon, positionAlongPath } from '../shared/geometry.js';
 
 const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
@@ -48,3 +48,14 @@ test('payload validation', () => {
 });
 
 test('event names are unique', () => assert.equal(ALL_EVENTS.size, Object.keys(EV).length));
+
+test('walking up or down the picture is slower than across it, and server and browser agree on arrival', () => {
+  const across = positionAlongPath([[0, 0], [100, 0]], 50, 1000);
+  const into = positionAlongPath([[0, 0], [0, 100]], 50, 1000);
+  assert.equal(across.x, 50);
+  assert.equal(into.y, 50 / DEPTH);
+  const path = [[0, 0], [60, 30], [60, 90], [10, 90]];
+  const ms = (pathLength(path) / 170) * 1000;
+  assert.equal(positionAlongPath(path, 170, ms - 1).done, false);
+  assert.equal(positionAlongPath(path, 170, ms + 1).done, true);
+});

@@ -49,7 +49,7 @@ A handler returns `ok(data)` or `fail(ERR.X, 'Words a player can read.')`. A fai
 - `follow` is a `pid`, or `"stay"`. `hold` is set by the `hold` effect and dropped the moment that townie moves.
 
 ## 4. Walking
-The server plans the path, stores `{ path, speed, t0 }` and sets one timer for arrival. Browsers animate from the same three values and the server clock. Nothing is sent while walking. An `intent` (use this, leave by that) runs on arrival and checks its conditions again.
+Up and down the picture is slower than across it (`DEPTH` in `shared/geometry.js`). The server plans the path, stores `{ path, speed, t0 }` and sets one timer for arrival. Browsers animate from the same three values and the server clock. Nothing is sent while walking. An `intent` (use this, leave by that) runs on arrival and checks its conditions again.
 
 ## 5. Films
 A film is a list of beats. The engine sends one beat, browsers play it and answer `script:done`. The next beat starts when everyone still connected has answered, or after 45 seconds. More than half can skip. A beat marked `keep` (a private letter) cannot be skipped for others. `audience: "townie:delphine"` plays only for whoever holds her.

@@ -141,10 +141,16 @@
       "id": "sheet/trey",
       "kind": "sheet",
       "file": "sheet/trey.png",
-      "size": [ 192, 96 ],
+      "size": [ 1536, 768 ],
       "episode": "E1",
-      "status": "graybox",
-      "note": "Trey Washington: 3 frames of 64x96, facing right: stand, step, step"
+      "status": "placeholder",
+      "walk": {
+        "dirs": [ "right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right" ],
+        "frames": 24,
+        "stand": [ "down_right_21", "down_right_21", "down_0", "down_left_9", "down_left_9", "up_left_6", "up_18", "up_right_9" ],
+        "loopMs": 600
+      },
+      "note": "Trey Washington: 8 directions of 24 walk frames, 64x96 each. Made by tools/art/walk-sheet.js"
     },
     {
       "id": "face/trey_calm",

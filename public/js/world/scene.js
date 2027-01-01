@@ -1,5 +1,5 @@
 // The Phaser scene: backdrop, props, people, camera, clicks. It draws the latest view and nothing else.
-import { positionAlongPath, facingFromDelta } from '/shared/geometry.js';
+import { positionAlongPath } from '/shared/geometry.js';
 import { canvas, brush } from '../art/kit.js';
 import { snap } from '../art/palette.js';
 import * as town from '../art/scenesTown.js';
@@ -7,7 +7,8 @@ import * as dark from '../art/scenesDark.js';
 import * as boat from '../art/scenesBoat.js';
 import * as free from '../art/scenesFree.js';
 import { paintSprite, FRAME } from '../art/people.js';
-import { artFile } from '../art/files.js';
+import { artFile, artWalk } from '../art/files.js';
+import { cells, heading, pose } from './gait.js';
 import { sfx, ambience } from '../audio/synth.js';
 
 const PAINT = { ...town, ...dark, ...boat, ...free };
@@ -52,7 +53,7 @@ export function makeScene(app) {
       const key = `sheet/${id}`;
       if (!this.textures.exists(key)) {
         const tex = this.textures.addCanvas(key, artFile(key) ?? paintSprite(spec));
-        for (let i = 0; i < 3; i++) tex.add(`f${i}`, 0, i * FRAME.w, 0, FRAME.w, FRAME.h);
+        for (const c of cells(artWalk(key))) tex.add(c.name, 0, c.col * FRAME.w, c.row * FRAME.h, FRAME.w, FRAME.h);
       }
       return key;
     }
@@ -79,8 +80,10 @@ export function makeScene(app) {
       for (const [id, d] of wanted) {
         let a = this.people.get(id);
         if (!a) {
-          a = { shade: this.add.ellipse(0, 0, d.spec.giant ? 70 : 30, 7, 0x0b1214, 0.4), img: this.add.sprite(0, 0, this.sheet(id, d.spec), 'f0').setOrigin(0.5, 0.98) };
+          a = { shade: this.add.ellipse(0, 0, d.spec.giant ? 70 : 30, 7, 0x0b1214, 0.4), img: this.add.sprite(0, 0, this.sheet(id, d.spec)).setOrigin(0.5, 0.98) };
           if (d.spec.ghost) { a.img.setAlpha(0.82); a.shade.setVisible(false); }
+          a.walk = artWalk(`sheet/${id}`);
+          a.dir = a.walk || d.facing === 'left' ? d.facing : 'right';
           this.people.set(id, a);
         }
         a.data = d;
@@ -93,23 +96,24 @@ export function makeScene(app) {
       const { scale } = this.loc;
       for (const [id, a] of this.people) {
         const d = a.data;
-        let { x, y, facing } = d;
-        let frame = 0;
+        let { x, y } = d;
+        let moving = false;
         if (d.walk) {
           const p = positionAlongPath(d.walk.path, d.walk.speed, now - d.walk.t0);
           ({ x, y } = p);
           if (!p.done) {
-            facing = facingFromDelta(p.dx, 0, a.facing ?? facing);
-            const step = Math.floor((now - d.walk.t0) / 150) % 4;
-            frame = [1, 0, 2, 0][step];
-            if (step !== a.step && step % 2 === 0 && id === app.view.you.townieId) sfx.step();
-            a.step = step;
+            moving = true;
+            a.t0 ??= d.walk.t0; // a new click in mid-stride carries on from the same foot
+            a.dir = heading(p.dx, a.walk ? p.dy : 0, a.dir); // three-frame people only know left and right
           }
         }
-        if (facing === 'left' || facing === 'right') a.facing = facing;
+        if (!moving) a.t0 = null;
+        const { frame, flip, half } = pose(a.walk, a.dir, moving ? now - a.t0 : null);
+        if (moving && half !== a.half && id === app.view.you.townieId) sfx.step();
+        a.half = half;
         const s = Phaser.Math.Linear(scale.far, scale.near, Phaser.Math.Clamp((y - scale.yFar) / (scale.yNear - scale.yFar), 0, 1));
         const lift = d.spec.ghost ? Math.sin(time / 420) * 4 - 6 : 0;
-        a.img.setPosition(Math.round(x), Math.round(y + lift)).setScale(s).setDepth(y).setFlipX(a.facing === 'left').setFrame(`f${frame}`);
+        a.img.setPosition(Math.round(x), Math.round(y + lift)).setScale(s).setDepth(y).setFlipX(flip).setFrame(frame);
         a.shade.setPosition(x, y).setScale(s).setDepth(y - 0.5);
         a.x = x;
         a.y = y;

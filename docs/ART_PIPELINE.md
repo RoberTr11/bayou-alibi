@@ -21,6 +21,7 @@ Every picture in the game is drawn in code right now, as a placeholder. Real art
 | `prop/<name>_open`, `_shut` | as listed | PNG with transparency |
 | `face/<person>_calm`, `_hard`, `_sad` | 72x72 | head and shoulders, light from the upper left |
 | `sheet/<person>` | 192x96 | three frames of 64x96, facing right: stand, step, other step. Feet on the bottom edge. Transparent |
+| `sheet/<person>` with a `walk` entry | frames x 64, directions x 96 | one row per direction, one column per frame. See section 5, Full walk |
 | `item/<item>` | 32x32 | transparent |
 | `card/<name>` | 640x360 | |
 Everything goes through the one 32-colour palette in `tools/art/palette.json`. That is what makes pictures from different days look like one game.
@@ -54,7 +55,11 @@ Check it in the game with **Names** switched on: every dot must sit on its thing
 
 **Item.** `--size 32x32 --fit contain --alpha 128`.
 
-**Walking figure.** Three poses at 64x96 on transparency, side by side in one 192x96 PNG. `tools/art/atlas.js` packs larger animation sets, for when you want more frames than the game uses today.
+**Full walk (from sprite-pipeline).** Export all eight directions, then:
+`node tools/art/walk-sheet.js C:/dev/sprite-pipeline/out/trey/walk/cel_hd public/assets/sheet/trey.png`
+It shrinks every frame to 64x96, keeps the feet where the export put them, snaps to the palette and adds the one-pixel outline. In the `assets.json` row set `size` and `status`, and add `walk`: `dirs` (the rows, top to bottom), `frames` (any number), `stand` (for each row, the frame to stand still on, such as `down_right_21`; side views rest in a three-quarter frame because their legs are never straight) and `loopMs` (time for two steps). Copy Trey's row. People without `walk` keep the three-frame sheet.
+
+**Walking figure.** Three poses at 64x96 on transparency, side by side in one 192x96 PNG. `tools/art/atlas.js` packs larger animation sets, for anything that is not a walk.
 
 ## 6. Folders
 ```

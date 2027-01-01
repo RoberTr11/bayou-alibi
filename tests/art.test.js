@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadPalette, newPng } from '../tools/art/png.js';
 import { resizeBox, snapToPalette } from '../tools/art/quantize.js';
 import { buildAtlas } from '../tools/art/atlas.js';
+import { buildWalkSheet, DIRS } from '../tools/art/walk-sheet.js';
 
 const palette = loadPalette(path.resolve('tools/art/palette.json'));
 const key = (p) => p.join(',');
@@ -70,4 +71,28 @@ test('CLI round trip: quantize a file, pack it, read the atlas back', async () =
   assert.ok(json.frames['remy/walk_side_01']);
   const sheet = readPng(path.join(dir, 'remy.png'));
   assert.equal(sheet.width, json.meta.size.w);
+});
+
+test('a walk sheet keeps the feet point still, in the palette, one row per direction', () => {
+  const cell = { w: 128, h: 192 };
+  const atlas = (dir) => {
+    const png = newPng(cell.w * 2, cell.h);
+    png.data.fill(0);
+    // the same 20x100 body in both frames; the second has an arm out to the right
+    const box = (x0, y0, w, h) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) png.data.set([90, 120, 180, 255], (y * png.width + x) * 4); };
+    box(54, 80, 20, 100); box(128 + 54, 80, 20, 100); box(128 + 74, 100, 30, 10);
+    const frames = Object.fromEntries([0, 1].map((i) => [`x_${dir}_0${i}`, { frame: { x: i * cell.w, y: 0, ...cell } }]));
+    return { png, json: { frames, meta: { cell, feet: { x: 64, y: 180 } } } };
+  };
+  const { sheet, count } = buildWalkSheet(Object.fromEntries(DIRS.map((d) => [d, atlas(d)])), palette);
+  assert.deepEqual([count, sheet.width, sheet.height], [2, 128, 768]);
+  const solid = (x, y) => sheet.data[(y * sheet.width + x) * 4 + 3] === 255;
+  const left = (col, y) => { for (let x = 0; x < 64; x++) if (solid(col * 64 + x, y)) return x; return -1; };
+  for (let row = 0; row < 8; row++) {
+    assert.equal(left(0, row * 96 + 90), 26); // body starts at 27, outline one before it
+    assert.equal(left(1, row * 96 + 90), 26); // the arm did not push the body sideways
+    assert.ok(solid(32, row * 96 + 93) && !solid(32, row * 96 + 94)); // outline under the feet, then nothing
+  }
+  const allowed = new Set(palette.map(key));
+  for (let i = 0; i < sheet.data.length; i += 4) if (sheet.data[i + 3]) assert.ok(allowed.has(key([...sheet.data.subarray(i, i + 3)])));
 });

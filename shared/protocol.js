@@ -76,7 +76,7 @@ export const LIMITS = Object.freeze({
   INVENTORY_SLOTS: 8,
   NAME_MAX: 16,
   CHAT_MAX: 140,
-  WALK_SPEED: 170, // px per second in authored 640x360 space
+  WALK_SPEED: 170, // px per second sideways, in authored 640x360 space. Up and down is slower: DEPTH in geometry.js
   RATE_PER_SEC: { default: 15, move: 8, chat: 3 },
   FLOOR_IDLE_MS: 45000, // after this anyone may take the floor in a conversation
   BEAT_TIMEOUT_MS: 45000, // a cutscene beat never waits longer than this
