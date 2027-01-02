@@ -80,12 +80,17 @@ $('#hear').onclick = () => { cover.restart(); playOn($('#coverTrack'), D.game.ta
     ]);
     if (busy && Math.sin(t * 9) > 0) k.text('RING', 300, 206, 13, '#fff4d6', 'center');
   }, 'parish_jail');
+  // Found by name, and by what they say, because the order of both lists changes.
+  const uses = (id) => D.locations.parish_jail.hotspots.find((h) => h.id === id).use;
+  const ring = uses('payphone').find((u) => u.say?.trey).say.trey;
+  const peek = uses('evidence_tray').find((u) => u.say?.remy).say.remy;
+  const caught = uses('evidence_tray').find((u) => u.who === 'sheriff_mouton').say;
   const say = (s) => { $('#hSay').textContent = s; };
-  $('#hPhone').onclick = () => { hold = true; want.trey = 92; say(D.locations.parish_jail.hotspots[0].use[1].say.trey); };
+  $('#hPhone').onclick = () => { hold = true; want.trey = 92; say(ring); };
   $('#hWalk').onclick = () => { hold = false; want.trey = 230; say('Trey hangs up and wanders off. The sheriff turns round again.'); };
   $('#hTray').onclick = () => {
     want.remy = 262;
-    if (hold) { looked = true; say(`Remy: "${D.locations.parish_jail.hotspots[1].use[0].say.remy}" Only Remy knows this now. He had better tell somebody.`); } else say(`Sheriff Mouton: ${D.locations.parish_jail.hotspots[1].use[2].say}${looked ? '' : ' Somebody has to keep him busy.'}`);
+    if (hold) { looked = true; say(`Remy: "${peek}" Only Remy knows this now. He had better tell somebody.`); } else say(`Sheriff Mouton: ${caught}${looked ? '' : ' Somebody has to keep him busy.'}`);
   };
 }
 
@@ -114,5 +119,17 @@ $('#reveal').onclick = () => {
 };
 $$('nav a').forEach((a) => a.addEventListener('click', () => { if (['#offers', '#josie', '#river'].includes(a.hash) && $('#after').hidden) { a.href = '#case'; setTimeout(() => { a.href = a.dataset.h; }, 0); } }));
 $$('nav a').forEach((a) => { a.dataset.h = a.hash; });
+{
+  // Fades whichever end of the chapter bar has more behind it.
+  const bar = $('nav div');
+  const ends = () => {
+    bar.classList.toggle('before', bar.scrollLeft > 2);
+    bar.classList.toggle('after', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
+  };
+  bar.addEventListener('scroll', ends, { passive: true });
+  new ResizeObserver(ends).observe(bar);
+  document.fonts.ready.then(ends);
+  ends();
+}
 town();
 building();

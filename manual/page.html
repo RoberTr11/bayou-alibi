@@ -28,15 +28,16 @@ button.main,button[aria-pressed=true]{background:var(--brass);border-color:var(-
 .cork{background:#96693e;border:6px solid #4a3020;border-radius:6px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
 .note{background:var(--paper);color:#1a140c;border:0;border-radius:2px;font-weight:400;font-size:14px;line-height:1.3;padding:12px 10px;display:block}.note b{display:block;font:700 16px/1.15 Georgia,serif;margin-bottom:4px}.note[aria-pressed=true]{background:#fff4d6;color:#1a140c;outline:4px solid #c4472e}
 .note:nth-child(odd){rotate:-1deg}.note:nth-child(3n){rotate:1.2deg}.note.new{background:#fff4d6;border-top:5px solid #c4472e;grid-column:1/-1;rotate:0deg}
-nav{position:sticky;top:0;z-index:10;background:#0b1214f2;border-bottom:1px solid var(--line)}nav div{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:780px;margin:0 auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:10;background:#0b1214f2;border-bottom:1px solid var(--line)}nav div{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:780px;margin:0 auto;scrollbar-width:none;--l:0px;--r:0px;mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}nav .before{--l:56px}nav .after{--r:56px}
+@media(min-width:960px){nav div{max-width:none;justify-content:center}}
 nav a{flex:none;color:var(--text);text-decoration:none;font:700 14px/1 var(--body);padding:14px 12px;border-radius:8px;border:1px solid var(--line)}
 .beats{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.track{position:relative;height:30px;flex:1;min-width:190px;background:#0b1214;border-radius:6px;overflow:hidden}.track i{position:absolute;top:7px;width:7px;height:16px;margin-left:4px;border-radius:3px;background:var(--line)}.track i.on{background:var(--neon)}
 .rhythm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.rhythm button{width:150px}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--brass);font-weight:700}
 input[type=range]{width:100%;accent-color:var(--brass);height:44px}
 .gate{text-align:center;padding:26px 14px}.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.stations .card{margin:0}
-.map{position:relative;background:linear-gradient(#14232a,#1f3a3f 70%,#2f4a7a 70%,#1d2a4a);border:2px solid var(--brassd);border-radius:8px;aspect-ratio:4/3;margin:12px 0}.map button{position:absolute;translate:-50% -50%;padding:7px 9px;font-size:13px;min-height:44px;max-width:112px;text-align:center}.map button.todo{border-style:dashed;color:var(--muted);background:#0b1214}
-.map button[aria-pressed=true]{background:var(--brass);color:#14100a;border-style:solid}
+.map{position:relative;background:linear-gradient(#14232a,#1f3a3f 70%,#2f4a7a 70%,#1d2a4a);border:2px solid var(--brassd);border-radius:8px;aspect-ratio:4/3;margin:12px 0}.map button{position:absolute;translate:-50% -50%;padding:7px 9px;font-size:13px;min-height:44px;max-width:112px;text-align:center}
+.map button[aria-pressed=true]{background:var(--brass);color:#14100a}
 footer{padding:30px 0 60px;border-top:2px solid var(--brassd);color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:480px){.map{aspect-ratio:3/4}.map button{font-size:12px;padding:5px 6px;max-width:92px}.who button{font-size:13px;padding:4px}}
@@ -123,23 +124,23 @@ footer{padding:30px 0 60px;border-top:2px solid var(--brassd);color:var(--muted)
   <canvas class="scene" id="tug" width="640" height="300" role="img" aria-label="A tug on a foggy river"></canvas>
   <p class="read" id="riddle" aria-live="polite"></p>
   <div class="row"><button class="main" id="port">Port</button><button class="main" id="star">Starboard</button><span id="paint"></span></div>
-  <div class="stations"><div class="card"><b>Remy, the wheel</b><br>Sees the gauges. No river.</div><div class="card"><b>Delphine, the bow</b><br>Hears Percy.</div><div class="card"><b>Maisie, the searchlight</b><br>Sees snags for three seconds.</div><div class="card"><b>Trey, the radio</b><br>Hears the barges.</div></div>
+  <div class="stations"><div class="card"><b>Remy, the wheel</b><br>Sees the gauges. No river.</div><div class="card"><b>Delphine, the bow</b><br>Hears Percy.</div><div class="card"><b>Maisie, the searchlight</b><br>Lights one side at a time.</div><div class="card"><b>Trey, the radio</b><br>Hears the barges.</div></div>
   <p style="margin-top:12px">You cannot fail it. You can only bring the captain's boat back with less paint on.</p>
 </div></section>
 </div>
 <section id="town"><div class="wrap">
   <h2>St. Jude's Bend</h2>
-  <p>Solid places are playable today. Dashed ones are designed and waiting to be written.</p>
+  <p>Every place here is in the game. Some only open in a later act. Tap one.</p>
   <div class="map" id="map"></div>
   <div class="card" id="place" aria-live="polite"></div>
 </div></section>
 <section id="build"><div class="wrap">
-  <h2>Building the rest</h2>
-  <p>The engine is finished, and so is Act 1. What is left is mostly places, people and conversations, written as data files the engine already plays.</p>
+  <h2>Finishing it</h2>
+  <p>The engine is finished, and the story can be played from the first card to the last. What is left is playing it with people, fixing what they trip over, and swapping the placeholder pictures for real art.</p>
   <table><tr><th>Who</th><th>Does what</th></tr>
-  <tr><td><b>You</b></td><td>Play it with friends first. Then choose what happens next.</td></tr>
+  <tr><td><b>You</b></td><td>Put it in front of three groups of strangers and take notes. Then choose what happens next.</td></tr>
   <tr><td><b>Claude</b></td><td>The big scenes and the few hard pieces of code. In the Claude chat or Claude Code. A Claude Pro login does not work inside Kilo.</td></tr>
-  <tr><td><b>Kilo</b> in VS Code</td><td>Small cards, with a free model or Gemini Flash. "go E1.4".</td></tr>
+  <tr><td><b>Kilo</b> in VS Code</td><td>Small cards, with a free model or Gemini Flash.</td></tr>
   <tr><td><b>ComfyUI</b> on the 4090</td><td>Real art, one file at a time. Drop in the PNG, change one word, reload.</td></tr>
   <tr><td><b>GitHub and Render</b></td><td>Every push goes live.</td></tr></table>
   <h3>One card, one evening</h3>
@@ -148,7 +149,8 @@ footer{padding:30px 0 60px;border-top:2px solid var(--brassd);color:var(--muted)
   <p class="read" id="tapSay" aria-live="polite"></p>
   <div class="row"><button id="tapNext">Next step</button></div>
   <h3>Three episodes</h3>
-  <table><tr><td><b>Episode 1</b></td><td>Playable now, alone or online. Ends on four envelopes.</td></tr><tr><td><b>Episode 2</b></td><td>The offers, four honest witnesses, the heist, the tape, the loss. Eleven cards.</td></tr><tr><td><b>Episode 3</b></td><td>The sprint, the route book, the trial, the river, the dusk. Designed; cards come after people have played Episode 2.</td></tr></table>
+  <table><tr><td><b>Episode 1</b></td><td>Act 1. Ends on four envelopes.</td></tr><tr><td><b>Episode 2</b></td><td>The offers, four honest witnesses, the heist, the tape, the loss.</td></tr><tr><td><b>Episode 3</b></td><td>The sprint, the route book, the trial, the river, the dusk.</td></tr></table>
+  <p style="margin-top:14px">All three can be played, alone or online. None is released until three groups have finished it without help.</p>
 </div></section>
 </main>
 <footer><div class="wrap">The pictures are placeholders drawn in code. The people are not finished either.</div></footer>
