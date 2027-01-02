@@ -7,6 +7,7 @@
     "words": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "determined",
       "text": "Maisie gets right up to the letters, with her pencil out. ERECTED 1891. ST. JUDE'S BEND NEVER FORGETS IT'S OWN. \"One thing up here is a mistake,\" she says. \"Give me a second. I like to do this part slowly.\"",
       "reads": {
         "remy": { "text": "Bronze letters, and every one is on its own pin. The little marks are, too." },
@@ -23,12 +24,14 @@
     "jude": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "eyes_closed",
       "text": "\"No, that one's right. It's his Bend, so he gets an apostrophe.\" She gives it a little check mark in the air.",
       "choices": [ { "label": "Look again.", "next": "words" } ]
     },
     "never": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "sad",
       "text": "\"That's spelled fine,\" says Maisie. She looks at it a while longer. \"It isn't true. But it's spelled fine.\"",
       "choices": [ { "label": "Look again.", "next": "words" } ]
     },
@@ -42,6 +45,7 @@
     "found": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "happy",
       "text": "\"IT'S is IT IS. Never forgets it is own.\" Maisie puts the point of her pencil on the second apostrophe. \"That one. It's been wrong for a hundred years, and they had it cast in bronze.\"",
       "reads": {
         "remy": { "text": "That's the only one with clean edges. All the rest have green in the cracks." }

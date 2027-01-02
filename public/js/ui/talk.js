@@ -1,7 +1,8 @@
 // Conversations and testimony. Everyone sees the line; only you see what your townie noticed.
 import { EV } from '/shared/protocol.js';
 import { el, swap, sheet, clearToasts } from './dom.js';
-import { face, icon } from '../art/faces.js';
+import { face, icon, talker } from '../art/faces.js';
+import { mouthAt, spoken } from '../art/mouth.js';
 import { sfx } from '../audio/synth.js';
 
 export function talkPanel(app, dock) {
@@ -10,15 +11,18 @@ export function talkPanel(app, dock) {
   let shown = 0;
   const first = (id) => app.content.townies[id]?.name.split(' ')[0] ?? id;
 
-  function type(node, text, pitch) {
+  function type(node, text, pitch, name, mouth) {
     clearInterval(typing);
     const instant = matchMedia('(prefers-reduced-motion: reduce)').matches || app.settings.instant;
     if (instant) { node.textContent = text; shown = text.length; return; }
     shown = 0;
+    const said = mouth && spoken(text, name, mouth.plain);
     const step = () => {
       shown = Math.min(text.length, shown + 2);
       node.textContent = text.slice(0, shown);
       if (shown % 6 === 0) sfx.talk(pitch);
+      const shape = mouth && mouthAt(text, said, shown);
+      if (shape) mouth.show(shape);
       if (shown >= text.length) clearInterval(typing);
     };
     step();
@@ -47,12 +51,13 @@ export function talkPanel(app, dock) {
     const fresh = t.key !== key;
     key = t.key;
     const line = el('p.line', { 'aria-live': 'polite' });
-    if (fresh) type(line, t.text, t.speaker === 'tolliver' ? 120 : 160 + (t.speaker.length * 23) % 140);
+    const portrait = Object.assign(face(t.speaker, t.mood), { className: 'face pix' });
+    if (fresh) type(line, t.text, t.speaker === 'tolliver' ? 120 : 160 + (t.speaker.length * 23) % 140, t.name, talker(portrait, t.speaker, t.mood));
     else line.textContent = t.text;
     const sug = Object.entries(t.suggest);
     const T = t.testimony;
     swap(dock, el('div', { id: 'talk' },
-      Object.assign(face(t.speaker, t.mood), { className: 'face pix' }),
+      portrait,
       el('div', {}, el('.who', {}, el('span', {}, t.name), T && el('span', {}, `${T.page + 1} of ${T.of}`)), line),
       el('.wide', {},
         t.reads.map((r) => el('.read', {}, el('b', {}, r.townieId === v.you.townieId ? 'Only you notice: ' : `${first(r.townieId)} notices: `), r.text)),

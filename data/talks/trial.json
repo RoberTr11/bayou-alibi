@@ -54,6 +54,7 @@
     "one_sunday": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "thinking",
       "mustFinish": true,
       "present": [ { "id": "limp_tape", "next": "tapes" }, { "id": "wrong_walk", "next": "tapes" } ],
       "wrong": [ "That isn't a tape." ],
@@ -63,6 +64,7 @@
     "one_tuesday": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "thinking",
       "mustFinish": true,
       "present": [ { "id": "boat_tape", "next": "tapes" }, { "id": "wrong_walk", "next": "tapes" } ],
       "wrong": [ "That isn't a tape." ],
@@ -154,6 +156,7 @@
     "photo": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "smug",
       "mustFinish": true,
       "asks": "maisie",
       "text": "It's a Polaroid. It's about three inches wide, and it's the whole town out there. He can see that Maisie has something in her hand. He doesn't know what it is.",
@@ -331,6 +334,7 @@
     "march": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "skeptical",
       "mustFinish": true,
       "present": [ { "id": "cut_garnet", "next": "bag" }, { "id": "red_bead", "next": "bag" }, { "id": "two_in_march", "next": "bag" } ],
       "wrong": [ "\"Hold on,\" says somebody. \"I'm counting eyes.\"" ],

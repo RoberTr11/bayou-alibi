@@ -131,6 +131,7 @@
     "maisie_yes": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "worried",
       "mustFinish": true,
       "text": "\"I said yes,\" says Maisie. \"I've written to that paper eleven times. I'd have said yes to the parking lot.\" Nobody boos. Wendell Aucoin has his hand up, like it's school. \"What did I say?\" says Wendell. \"What did I say that's worth a whole desk?\"",
       "choices": [
@@ -144,6 +145,7 @@
     "maisie_print": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "smug",
       "mustFinish": true,
       "text": "\"That's a good clear letter,\" says Maisie. \"I'm printing it. All of it, with my name in.\" She holds out her hand. He's so used to handing people things that he very nearly gives it to her.",
       "choices": [
@@ -157,6 +159,7 @@
     "maisie_note": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "determined",
       "mustFinish": true,
       "text": "She finds the page and reads it out, with the time. \"'Five to nine. He hollered. Nobody hollered back.'\" \"He always hollers back,\" says Wendell Aucoin. He's told her that before. This time he hears it.",
       "choices": [
@@ -306,6 +309,7 @@
     "stand_maisie": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "worried",
       "mustFinish": true,
       "asks": "maisie",
       "text": "Maisie gets up, and pushes her glasses back. She's written up everybody in this town at the end, when they couldn't argue. She's never had to be in one herself.",
@@ -317,6 +321,7 @@
     "told_maisie": {
       "speaker": "maisie",
       "name": "Maisie",
+      "mood": "sad",
       "mustFinish": true,
       "text": "\"He offered me a desk in Baton Rouge,\" says Maisie, \"to leave something out. I said yes. Then I read it to my friends, and it was a terrible sentence.\" \"Leave what out?\" says a lady with a fan. She has put the fan down.",
       "choices": [

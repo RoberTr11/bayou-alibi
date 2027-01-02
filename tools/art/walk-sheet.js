@@ -1,11 +1,11 @@
 // Turn a sprite-pipeline walk export (one atlas per direction) into one game sheet.
 // Rows are directions, columns are frames. Every frame is shrunk to 64x96 and snapped to the shared palette.
 // Frames are placed by the feet point in the export, never re-centred, so the body does not wobble.
-// usage: node tools/art/walk-sheet.js <export dir> <out.png> [--size 64x96] [--feet 93] [--alpha 128] [--palette tools/art/palette.json]
+// usage: node tools/art/walk-sheet.js <export dir> <out.png> [--size 64x96] [--feet 93] [--alpha 128] [--palette tools/art/palette.json] [--colours file]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readPng, writePng, newPng, blit, loadPalette } from './png.js';
+import { readPng, writePng, newPng, blit, loadPalette, loadColours } from './png.js';
 import { resizeBox, snapToPalette } from './quantize.js';
 
 export const DIRS = ['right', 'down_right', 'down', 'down_left', 'left', 'up_left', 'up', 'up_right'];
@@ -36,7 +36,7 @@ function outline(img, [r, g, b]) {
 }
 
 /** atlases: { right: { png, json }, ... }. feetY: the row in the small frame where the feet stand. */
-export function buildWalkSheet(atlases, palette, { w = 64, h = 96, feetY = 93, alpha = 128 } = {}) {
+export function buildWalkSheet(atlases, palette, { w = 64, h = 96, feetY = 93, alpha = 128, colours = [] } = {}) {
   const count = Object.keys(atlases[DIRS[0]].json.frames).length;
   const sheet = newPng(w * count, h * DIRS.length);
   sheet.data.fill(0);
@@ -50,7 +50,7 @@ export function buildWalkSheet(atlases, palette, { w = 64, h = 96, feetY = 93, a
       const f = json.frames[name].frame;
       const big = crop(png, f.x, f.y, f.w, f.h);
       const placed = crop(big, Math.round(feet.x - (w / 2) * k), Math.round(feet.y - feetY * k), Math.round(w * k), Math.round(h * k));
-      blit(outline(snapToPalette(resizeBox(placed, w, h), palette, { alpha }), palette[0]), sheet, col * w, row * h);
+      blit(outline(snapToPalette(resizeBox(placed, w, h), palette, { alpha, colours }), palette[0]), sheet, col * w, row * h);
     });
   });
   return { sheet, count };
@@ -73,12 +73,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const feetY = Number(take('--feet', 93));
   const alpha = Number(take('--alpha', 128));
   const palette = loadPalette(path.resolve(take('--palette', 'tools/art/palette.json')));
+  const own = take('--colours', null);
   if (args.length !== 2 || !/^\d+x\d+$/.test(size)) {
-    console.error('usage: node tools/art/walk-sheet.js <export dir> <out.png> [--size 64x96] [--feet 93] [--alpha 128] [--palette file]');
+    console.error('usage: node tools/art/walk-sheet.js <export dir> <out.png> [--size 64x96] [--feet 93] [--alpha 128] [--palette file] [--colours file]');
     process.exit(2);
   }
   const [w, h] = size.split('x').map(Number);
-  const { sheet, count } = buildWalkSheet(loadExport(args[0]), palette, { w, h, feetY, alpha });
+  const { sheet, count } = buildWalkSheet(loadExport(args[0]), palette, { w, h, feetY, alpha, colours: own ? loadColours(own, palette) : [] });
   writePng(args[1], sheet);
   console.log(`wrote ${args[1]} (${sheet.width}x${sheet.height}: ${DIRS.length} directions of ${count} frames)`);
 }

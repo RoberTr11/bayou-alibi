@@ -50,7 +50,7 @@ A line is a string, or `{ "default": "...", "remy": "...", "maisie": "..." }`. G
 
 ## `talks/<id>.json`
 `start`, `starts?: [{ if, node }]` (first match wins), `only?` (a townie; the rest see `outside`), `while?` (a condition: the conversation closes by itself, for everybody, once it stops being true), `nodes`.
-- **Conversation node:** `speaker`, `name`, `text`, `mood?` (`calm`, `hard`, `sad`), `reads?`, `onEnter?`, `choices`, `present?`, `wrong?`, `mustFinish?`, `outside?`, `asks?`.
+- **Conversation node:** `speaker`, `name`, `text`, `mood?` (`calm`, `hard`, `sad`; Maisie also has `happy`, `surprised`, `skeptical`, `worried`, `smug`, `laughing`, `scared`, `thinking`, `eyes_closed`, `wink`, `tired`, `disgusted`, `determined`), `reads?`, `onEnter?`, `choices`, `present?`, `wrong?`, `mustFinish?`, `outside?`, `asks?`.
 - **`asks: "<townie>"`**: the floor goes to whoever is playing that townie, and nobody else can take it for 45 seconds. If nobody plays them, or they drop out, anybody can go on. So the node needs a choice with `"if": { "not": { "townie": "<townie>" } }`, and the validator checks. It does not hold for a townie tagging along. See `letters.json`.
 - **Read:** `reads: { remy: { text, clue?, item? } }`. One or two per line, never four. A read is what that person would notice.
 - **Choice:** `label`, `next` (`null` ends it), `if?`, `once?`, `effects?`. At least one must always be there.

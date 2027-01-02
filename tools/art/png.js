@@ -32,6 +32,19 @@ export function loadPalette(file) {
   });
 }
 
+/**
+ * A person's own colours, for the ones the palette has nothing close to. The file says which palette colour
+ * stands in for each, or which two to weave together: { "#a35019": ["#c4472e", "#96693e"] }.
+ */
+export function loadColours(file, palette) {
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return Object.entries(JSON.parse(fs.readFileSync(file, 'utf8'))).map(([from, to]) => {
+    const use = [to].flat().map(rgb);
+    for (const c of use) if (!palette.some((p) => p.join() === c.join())) throw new Error(`${file}: ${from} uses a colour that is not in the palette`);
+    return { from: rgb(from), use };
+  });
+}
+
 /** Cheap perceptual distance ("redmean"); good enough for a 32-colour palette. */
 export function distance(a, b) {
   const rm = (a[0] + b[0]) / 2;

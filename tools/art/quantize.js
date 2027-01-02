@@ -3,7 +3,7 @@
 //        [--alpha 128] [--dither none|bayer] [--palette tools/art/palette.json]
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readPng, writePng, newPng, loadPalette, nearestIndex } from './png.js';
+import { readPng, writePng, newPng, loadPalette, nearestIndex, distance } from './png.js';
 
 const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
@@ -57,8 +57,8 @@ export function resizeBox(src, width, height, fit = 'stretch') {
   return out;
 }
 
-/** Snap every opaque pixel to the palette; pixels under the alpha threshold become fully transparent. */
-export function snapToPalette(img, palette, { alpha = 128, dither = 'none' } = {}) {
+/** Snap every opaque pixel to the palette; pixels under the alpha threshold become fully transparent. colours: see loadColours. */
+export function snapToPalette(img, palette, { alpha = 128, dither = 'none', colours = [] } = {}) {
   for (let y = 0; y < img.height; y++) {
     for (let x = 0; x < img.width; x++) {
       const i = (y * img.width + x) * 4;
@@ -68,7 +68,12 @@ export function snapToPalette(img, palette, { alpha = 128, dither = 'none' } = {
         const t = (BAYER4[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * 24;
         rgb = rgb.map((c) => Math.max(0, Math.min(255, c + t)));
       }
-      const p = palette[nearestIndex(rgb, palette)];
+      let p = palette[nearestIndex(rgb, palette)];
+      let d = distance(rgb, p);
+      for (const c of colours) {
+        const near = distance(rgb, c.from);
+        if (near < d) { d = near; p = c.use[(x + y) % c.use.length]; }
+      }
       img.data[i] = p[0]; img.data[i + 1] = p[1]; img.data[i + 2] = p[2]; img.data[i + 3] = 255;
     }
   }
