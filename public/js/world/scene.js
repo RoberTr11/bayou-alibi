@@ -19,9 +19,22 @@ export function makeScene(app) {
       this.people = new Map();
       this.flies = [];
       this.loc = null;
-      this.input.on('pointerup', (p) => { if (p.getDistance() < 14) app.world.click(p.worldX, p.worldY); });
+      this.held = null; // the pointer that is down, if it may be a hold
+      this.input.on('pointerdown', (p) => { if (p.leftButtonDown()) { this.held = p; app.world.press(...this.under(p)); } });
+      this.input.on('pointerup', (p) => { if (!this.letGo(p) && p.getDistance() < 14) app.world.click(p.worldX, p.worldY); });
+      this.input.on('pointerupoutside', (p) => this.letGo(p));
+      this.game.events.on('blur', () => { this.held = null; app.world.stopHold(); });
       this.input.on('pointermove', (p) => app.world.hover(p.worldX, p.worldY));
       app.world.ready(this);
+    }
+
+    // Where a pointer is in the world right now, even if only the camera has moved.
+    under(p) { return [p.x + this.cameras.main.scrollX, p.y]; }
+
+    letGo(p) {
+      if (p !== this.held) return false;
+      this.held = null;
+      return app.world.release(...this.under(p));
     }
 
     paintLocation(id) {
@@ -121,6 +134,7 @@ export function makeScene(app) {
       }
       for (const f of this.flies) f.o.setPosition(f.x + Math.sin(time / 1300 + f.s) * 30, f.y + Math.cos(time / 900 + f.s * 2) * 16).setVisible(Math.sin(time / 500 + f.s * 3) > 0.1);
       this.follow();
+      if (this.held) app.world.aim(...this.under(this.held));
       app.world.frame();
     }
 

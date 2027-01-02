@@ -1,8 +1,11 @@
 // Glue between the Phaser scene and the page: sizing, hit testing, labels and speech bubbles.
 import { EV } from '/shared/protocol.js';
 import { makeScene } from './scene.js';
+import { createHold } from './hold.js';
 import { el } from '../ui/dom.js';
 import { sfx } from '../audio/synth.js';
+
+const GROUND = 230; // above this a click on nothing is the sky or a wall
 
 export function createWorld(app, stage) {
   const over = el('div', { id: 'over' });
@@ -13,6 +16,8 @@ export function createWorld(app, stage) {
   const bubbles = new Map();
   let hoverId = null;
   let pinging = false;
+  let heldAt = null; // the location a hold began in
+  const hold = createHold((x, y) => { app.closeMenu(); walkTo(x, y); });
 
   const world = {
     showNames: false,
@@ -31,6 +36,14 @@ export function createWorld(app, stage) {
     sync(view) { if (scene) { scene.sync(view); buildMarks(view); } },
     frame() { place(); },
     click, hover(x, y) { hoverId = hit(x, y)?.id ?? null; },
+    press(x, y) {
+      if (pinging || busy() || y <= GROUND || hit(x, y)) { hold.stop(); return; } // a hold begins on open ground
+      heldAt = scene.loc;
+      hold.press(performance.now());
+    },
+    aim(x, y) { if (busy() || scene.loc !== heldAt) hold.stop(); else hold.aim(performance.now(), x, y); },
+    release: (x, y) => hold.release(performance.now(), x, y),
+    stopHold: () => hold.stop(),
     say(who, text) {
       bubbles.get(who)?.node.remove();
       const node = el('.bubble', {}, text);
@@ -92,12 +105,15 @@ export function createWorld(app, stage) {
     return friend ? { kind: 'townie', id: friend[0] } : null;
   }
 
+  const busy = () => Boolean((app.view.talk && !app.view.talk.outside) || app.view.film?.mine || app.view.river);
+  const walkTo = (x, y) => app.send(EV.MOVE_TO, { x, y: Math.max(y, scene.loc.scale.yFar + 8) }, true);
+
   function click(x, y) {
     app.closeMenu();
     if (pinging) { pinging = false; app.send(EV.PING_PLACE, { x, y }); return; }
     if (app.view.talk && !app.view.talk.outside) return;
     const h = hit(x, y);
-    if (!h) { if (y > 230) app.send(EV.MOVE_TO, { x, y: Math.max(y, scene.loc.scale.yFar + 8) }, true); return; }
+    if (!h) { if (y > GROUND) walkTo(x, y); return; }
     if (h.kind === 'exit') { app.send(EV.EXIT_USE, { exitId: h.id }); return; }
     if (h.kind === 'townie') { app.openTownie(h.id); return; }
     app.openMenu(h.id, world.screenOf(x, y));
